@@ -1,2205 +1,1563 @@
-[
-  {
-    "key": "drunken",
-    "name": "The Drunken Masterpiece",
-    "liveName": "The Drunken Masterpiece",
-    "id": "UCQV7ZHz3UUacwpQcfHNJwDg",
-    "url": "https://www.youtube.com/@drunkenmasterpiece",
-    "credit": "Drunken Masterpiece Bristol Dad",
-    "tagline": "Rude British pub anthems, builder bangers, domestic disasters & full-volume comedy music.",
-    "count": 280,
-    "videos": [
-      {
-        "id": "p-JRXFtPjqs",
-        "title": "Site Manager Said Easy Job. He Never Lifts. #Builders",
-        "publishedAt": "2026-12-13",
-        "thumb": "https://i.ytimg.com/vi/p-JRXFtPjqs/mqdefault.jpg",
-        "url": "https://youtu.be/p-JRXFtPjqs"
-      },
-      {
-        "id": "Ki5aQva_qP0",
-        "title": "Funny British Comedy Song: Wasp in the Bush | The Drunken Masterpiece",
-        "publishedAt": "2026-12-13",
-        "thumb": "https://i.ytimg.com/vi/Ki5aQva_qP0/mqdefault.jpg",
-        "url": "https://youtu.be/Ki5aQva_qP0"
-      },
-      {
-        "id": "fCG90FHfmrw",
-        "title": "Just One Pint – Me and Daves Night Out In Bristol",
-        "publishedAt": "2026-12-12",
-        "thumb": "https://i.ytimg.com/vi/fCG90FHfmrw/mqdefault.jpg",
-        "url": "https://youtu.be/fCG90FHfmrw"
-      },
-      {
-        "id": "Q6nc9E1CNpg",
-        "title": "Don't Pour Small (Funny Drinking Song) | Part 5 #Pub",
-        "publishedAt": "2026-12-12",
-        "thumb": "https://i.ytimg.com/vi/Q6nc9E1CNpg/mqdefault.jpg",
-        "url": "https://youtu.be/Q6nc9E1CNpg"
-      },
-      {
-        "id": "N4BxBkDxyjg",
-        "title": "Stubbed Toe Song: Wanted To Rip It Off | The Drunken Masterpiece",
-        "publishedAt": "2026-12-10",
-        "thumb": "https://i.ytimg.com/vi/N4BxBkDxyjg/mqdefault.jpg",
-        "url": "https://youtu.be/N4BxBkDxyjg"
-      },
-      {
-        "id": "lW191CwX-ts",
-        "title": "Getting Old Song: My Hips Are On Strike | The Drunken Masterpiece",
-        "publishedAt": "2026-12-09",
-        "thumb": "https://i.ytimg.com/vi/lW191CwX-ts/mqdefault.jpg",
-        "url": "https://youtu.be/lW191CwX-ts"
-      },
-      {
-        "id": "bUp_ZOeaY-s",
-        "title": "Funny Dad Song: Tidy House Gone In Seconds | The Drunken Masterpiece",
-        "publishedAt": "2026-12-09",
-        "thumb": "https://i.ytimg.com/vi/bUp_ZOeaY-s/mqdefault.jpg",
-        "url": "https://youtu.be/bUp_ZOeaY-s"
-      },
-      {
-        "id": "SLA169jhTXk",
-        "title": "Funny Drinking Song: I Can't Drink For Sh*t | The Drunken Masterpiece",
-        "publishedAt": "2026-12-08",
-        "thumb": "https://i.ytimg.com/vi/SLA169jhTXk/mqdefault.jpg",
-        "url": "https://youtu.be/SLA169jhTXk"
-      },
-      {
-        "id": "t7rUGN7XxeA",
-        "title": "Funny Road Rage Song: The M5 Broke Me | The Drunken Masterpiece",
-        "publishedAt": "2026-12-08",
-        "thumb": "https://i.ytimg.com/vi/t7rUGN7XxeA/mqdefault.jpg",
-        "url": "https://youtu.be/t7rUGN7XxeA"
-      },
-      {
-        "id": "c064OpGVCuk",
-        "title": "Funny Builder Song: Harvey Rolls In Rough | The Drunken Masterpiece",
-        "publishedAt": "2026-12-07",
-        "thumb": "https://i.ytimg.com/vi/c064OpGVCuk/mqdefault.jpg",
-        "url": "https://youtu.be/c064OpGVCuk"
-      },
-      {
-        "id": "LZiAUdQ2DbM",
-        "title": "Funny Dance Song: Vik's Knock Knock Dance | The Drunken Masterpiece",
-        "publishedAt": "2026-12-07",
-        "thumb": "https://i.ytimg.com/vi/LZiAUdQ2DbM/mqdefault.jpg",
-        "url": "https://youtu.be/LZiAUdQ2DbM"
-      },
-      {
-        "id": "efdAfrNa0zA",
-        "title": "Funny Pub Song: Stuart Won't Go Home | The Drunken Masterpiece",
-        "publishedAt": "2026-12-07",
-        "thumb": "https://i.ytimg.com/vi/efdAfrNa0zA/mqdefault.jpg",
-        "url": "https://youtu.be/efdAfrNa0zA"
-      },
-      {
-        "id": "yUDNgjyh7S8",
-        "title": "Funny Pub Song: Stuart Says One More Pint | The Drunken Masterpiece",
-        "publishedAt": "2026-12-06",
-        "thumb": "https://i.ytimg.com/vi/yUDNgjyh7S8/mqdefault.jpg",
-        "url": "https://youtu.be/yUDNgjyh7S8"
-      },
-      {
-        "id": "NLvWl6xXRJE",
-        "title": "Funny Dance Song: Nimmi Dances In A Sundae | The Drunken Masterpiece",
-        "publishedAt": "2026-12-06",
-        "thumb": "https://i.ytimg.com/vi/NLvWl6xXRJE/mqdefault.jpg",
-        "url": "https://youtu.be/NLvWl6xXRJE"
-      },
-      {
-        "id": "8p40d-Q3nB0",
-        "title": "Funny Driving Song: Ben Held Up The Traffic | The Drunken Masterpiece",
-        "publishedAt": "2026-12-06",
-        "thumb": "https://i.ytimg.com/vi/8p40d-Q3nB0/mqdefault.jpg",
-        "url": "https://youtu.be/8p40d-Q3nB0"
-      },
-      {
-        "id": "1yHki7B9Pu4",
-        "title": "Funny Parenting Song: Dino In The Shower | The Drunken Masterpiece",
-        "publishedAt": "2026-12-05",
-        "thumb": "https://i.ytimg.com/vi/1yHki7B9Pu4/mqdefault.jpg",
-        "url": "https://youtu.be/1yHki7B9Pu4"
-      },
-      {
-        "id": "JTcdkW3FhkQ",
-        "title": "Funny Pub Song: Last Bus Home Drove Past Me | The Drunken Masterpiece",
-        "publishedAt": "2026-12-05",
-        "thumb": "https://i.ytimg.com/vi/JTcdkW3FhkQ/mqdefault.jpg",
-        "url": "https://youtu.be/JTcdkW3FhkQ"
-      },
-      {
-        "id": "kz_-Fvn46Rs",
-        "title": "Funny Dance Song: Brick's Wedding Dad Dance | The Drunken Masterpiece",
-        "publishedAt": "2026-12-05",
-        "thumb": "https://i.ytimg.com/vi/kz_-Fvn46Rs/mqdefault.jpg",
-        "url": "https://youtu.be/kz_-Fvn46Rs"
-      },
-      {
-        "id": "bx1JGAH5xiE",
-        "title": "Funny Garden Song: Wasp Got Me Mid-Squat | The Drunken Masterpiece",
-        "publishedAt": "2026-12-05",
-        "thumb": "https://i.ytimg.com/vi/bx1JGAH5xiE/mqdefault.jpg",
-        "url": "https://youtu.be/bx1JGAH5xiE"
-      },
-      {
-        "id": "H9x8n_MHZzg",
-        "title": "Funny Xmas Song: Santa's Sleigh Failed MOT | The Drunken Masterpiece",
-        "publishedAt": "2026-12-05",
-        "thumb": "https://i.ytimg.com/vi/H9x8n_MHZzg/mqdefault.jpg",
-        "url": "https://youtu.be/H9x8n_MHZzg"
-      },
-      {
-        "id": "240GcANlCqg",
-        "title": "Getting Old Song: First Step Out Of Bed | The Drunken Masterpiece",
-        "publishedAt": "2026-12-04",
-        "thumb": "https://i.ytimg.com/vi/240GcANlCqg/mqdefault.jpg",
-        "url": "https://youtu.be/240GcANlCqg"
-      },
-      {
-        "id": "14TR9KhfGR0",
-        "title": "Funny Dance Song: Lila's Silver Boots Dance | The Drunken Masterpiece",
-        "publishedAt": "2026-12-04",
-        "thumb": "https://i.ytimg.com/vi/14TR9KhfGR0/mqdefault.jpg",
-        "url": "https://youtu.be/14TR9KhfGR0"
-      },
-      {
-        "id": "jCcpfhICJLU",
-        "title": "Being Broke Song: Midnight Klarna Scroll | The Drunken Masterpiece",
-        "publishedAt": "2026-12-04",
-        "thumb": "https://i.ytimg.com/vi/jCcpfhICJLU/mqdefault.jpg",
-        "url": "https://youtu.be/jCcpfhICJLU"
-      },
-      {
-        "id": "lR6O91Q2iOI",
-        "title": "Funny Drinking Song: One Pint And He's Done | The Drunken Masterpiece",
-        "publishedAt": "2026-12-04",
-        "thumb": "https://i.ytimg.com/vi/lR6O91Q2iOI/mqdefault.jpg",
-        "url": "https://youtu.be/lR6O91Q2iOI"
-      },
-      {
-        "id": "BRJLiBpInvc",
-        "title": "Funny Xmas Song: Boxing Day Hangover | The Drunken Masterpiece",
-        "publishedAt": "2026-12-04",
-        "thumb": "https://i.ytimg.com/vi/BRJLiBpInvc/mqdefault.jpg",
-        "url": "https://youtu.be/BRJLiBpInvc"
-      },
-      {
-        "id": "cnjMsTlVz28",
-        "title": "Funny Dance Song: Chetan's Space Shuffle | The Drunken Masterpiece",
-        "publishedAt": "2026-12-03",
-        "thumb": "https://i.ytimg.com/vi/cnjMsTlVz28/mqdefault.jpg",
-        "url": "https://youtu.be/cnjMsTlVz28"
-      },
-      {
-        "id": "4RfenQctnis",
-        "title": "Funny Dance Song: Indi Yans Roof Dance-Off | The Drunken Masterpiece",
-        "publishedAt": "2026-12-03",
-        "thumb": "https://i.ytimg.com/vi/4RfenQctnis/mqdefault.jpg",
-        "url": "https://youtu.be/4RfenQctnis"
-      },
-      {
-        "id": "E6QoxxfXUws",
-        "title": "Elf On The Shelf Song: Elf Keeps Watching | The Drunken Masterpiece",
-        "publishedAt": "2026-12-03",
-        "thumb": "https://i.ytimg.com/vi/E6QoxxfXUws/mqdefault.jpg",
-        "url": "https://youtu.be/E6QoxxfXUws"
-      },
-      {
-        "id": "5pP6axXb3V0",
-        "title": "Funny Dog Song: Dobby Wrecked The Xmas Tree | The Drunken Masterpiece",
-        "publishedAt": "2026-12-03",
-        "thumb": "https://i.ytimg.com/vi/5pP6axXb3V0/mqdefault.jpg",
-        "url": "https://youtu.be/5pP6axXb3V0"
-      },
-      {
-        "id": "q4NDLUBtoYY",
-        "title": "Weight Loss Song: I Look Ill Now | The Drunken Masterpiece",
-        "publishedAt": "2026-12-02",
-        "thumb": "https://i.ytimg.com/vi/q4NDLUBtoYY/mqdefault.jpg",
-        "url": "https://youtu.be/q4NDLUBtoYY"
-      },
-      {
-        "id": "Qx9AgO4TTYY",
-        "title": "Rude Xmas Song: Rudolph's Done His Ankle | The Drunken Masterpiece",
-        "publishedAt": "2026-12-02",
-        "thumb": "https://i.ytimg.com/vi/Qx9AgO4TTYY/mqdefault.jpg",
-        "url": "https://youtu.be/Qx9AgO4TTYY"
-      },
-      {
-        "id": "2oFuIlYt5G0",
-        "title": "Funny Christmas Songs For Adults (1 Hour) | The Drunken Masterpiece",
-        "publishedAt": "2026-12-01",
-        "thumb": "https://i.ytimg.com/vi/2oFuIlYt5G0/mqdefault.jpg",
-        "url": "https://youtu.be/2oFuIlYt5G0"
-      },
-      {
-        "id": "A_gd0v4_FHg",
-        "title": "Funny Xmas Song: Advent Eaten By Breakfast | The Drunken Masterpiece",
-        "publishedAt": "2026-12-01",
-        "thumb": "https://i.ytimg.com/vi/A_gd0v4_FHg/mqdefault.jpg",
-        "url": "https://youtu.be/A_gd0v4_FHg"
-      },
-      {
-        "id": "sGd_KLaLon0",
-        "title": "Funny Xmas Song: Santa Got The Wrong House | The Drunken Masterpiece",
-        "publishedAt": "2026-12-01",
-        "thumb": "https://i.ytimg.com/vi/sGd_KLaLon0/mqdefault.jpg",
-        "url": "https://youtu.be/sGd_KLaLon0"
-      },
-      {
-        "id": "KK1jaS4zGlU",
-        "title": "I'm A Celebrity Song: Get Me Out, Rooney | The Drunken Masterpiece",
-        "publishedAt": "2026-11-30",
-        "thumb": "https://i.ytimg.com/vi/KK1jaS4zGlU/mqdefault.jpg",
-        "url": "https://youtu.be/KK1jaS4zGlU"
-      },
-      {
-        "id": "aKxM-mdWIps",
-        "title": "Funny French Dance Song: Purple Tracksuit | The Drunken Masterpiece",
-        "publishedAt": "2026-11-29",
-        "thumb": "https://i.ytimg.com/vi/aKxM-mdWIps/mqdefault.jpg",
-        "url": "https://youtu.be/aKxM-mdWIps"
-      },
-      {
-        "id": "nZ-IOyQ6PMQ",
-        "title": "Funny Xmas Song: All I Want Is Wine | The Drunken Masterpiece",
-        "publishedAt": "2026-11-29",
-        "thumb": "https://i.ytimg.com/vi/nZ-IOyQ6PMQ/mqdefault.jpg",
-        "url": "https://youtu.be/nZ-IOyQ6PMQ"
-      },
-      {
-        "id": "4VzgFav_CHI",
-        "title": "Poundland Xmas Song: Nothing Costs A Pound | The Drunken Masterpiece",
-        "publishedAt": "2026-11-29",
-        "thumb": "https://i.ytimg.com/vi/4VzgFav_CHI/mqdefault.jpg",
-        "url": "https://youtu.be/4VzgFav_CHI"
-      },
-      {
-        "id": "DyROZAMkZfU",
-        "title": "Funny French Dance Song: Beehive Dance-Off | The Drunken Masterpiece",
-        "publishedAt": "2026-11-29",
-        "thumb": "https://i.ytimg.com/vi/DyROZAMkZfU/mqdefault.jpg",
-        "url": "https://youtu.be/DyROZAMkZfU"
-      },
-      {
-        "id": "auzpkU79hZo",
-        "title": "Funny Night Out Song: Boots And A Kebab | The Drunken Masterpiece",
-        "publishedAt": "2026-11-28",
-        "thumb": "https://i.ytimg.com/vi/auzpkU79hZo/mqdefault.jpg",
-        "url": "https://youtu.be/auzpkU79hZo"
-      },
-      {
-        "id": "LSB2cbFvzCE",
-        "title": "Funny French Dance Song: Texting Mid Dance | The Drunken Masterpiece",
-        "publishedAt": "2026-11-28",
-        "thumb": "https://i.ytimg.com/vi/LSB2cbFvzCE/mqdefault.jpg",
-        "url": "https://youtu.be/LSB2cbFvzCE"
-      },
-      {
-        "id": "Ogep3iJbMo4",
-        "title": "Funny French Dance Song: Cowboy Boots | The Drunken Masterpiece",
-        "publishedAt": "2026-11-28",
-        "thumb": "https://i.ytimg.com/vi/Ogep3iJbMo4/mqdefault.jpg",
-        "url": "https://youtu.be/Ogep3iJbMo4"
-      },
-      {
-        "id": "H9x8n_MHZzg",
-        "title": "Funny Xmas Song: Santa's Sleigh Failed MOT | The Drunken Masterpiece",
-        "publishedAt": "2026-12-05",
-        "thumb": "https://i.ytimg.com/vi/H9x8n_MHZzg/mqdefault.jpg",
-        "url": "https://youtu.be/H9x8n_MHZzg"
-      },
-      {
-        "id": "Qx9AgO4TTYY",
-        "title": "Rude Xmas Song: Rudolph's Done His Ankle | The Drunken Masterpiece",
-        "publishedAt": "2026-12-02",
-        "thumb": "https://i.ytimg.com/vi/Qx9AgO4TTYY/mqdefault.jpg",
-        "url": "https://youtu.be/Qx9AgO4TTYY"
-      },
-      {
-        "id": "jEb3obA9834",
-        "title": "Back To The Future Parody: Doc's Plutonium | The Drunken Masterpiece",
-        "publishedAt": "2026-11-26",
-        "thumb": "https://i.ytimg.com/vi/jEb3obA9834/mqdefault.jpg",
-        "url": "https://youtu.be/jEb3obA9834"
-      },
-      {
-        "id": "ZPM4KC6C0X0",
-        "title": "GTA 6 Roast Song: Men Are Dogs | The Drunken Masterpiece",
-        "publishedAt": "2026-11-26",
-        "thumb": "https://i.ytimg.com/vi/ZPM4KC6C0X0/mqdefault.jpg",
-        "url": "https://youtu.be/ZPM4KC6C0X0"
-      },
-      {
-        "id": "kp-avHvU5ko",
-        "title": "Funny Xmas Song: Santa Stuck In The Chimney | The Drunken Masterpiece",
-        "publishedAt": "2026-11-25",
-        "thumb": "https://i.ytimg.com/vi/kp-avHvU5ko/mqdefault.jpg",
-        "url": "https://youtu.be/kp-avHvU5ko"
-      },
-      {
-        "id": "QAlXV7FIPS0",
-        "title": "Funny Night Out Song: Rank In The Rain | The Drunken Masterpiece",
-        "publishedAt": "2026-11-25",
-        "thumb": "https://i.ytimg.com/vi/QAlXV7FIPS0/mqdefault.jpg",
-        "url": "https://youtu.be/QAlXV7FIPS0"
-      },
-      {
-        "id": "zNBn1bLwk3U",
-        "title": "Funny Dog Song: Dog Pooed In The Trolley | The Drunken Masterpiece",
-        "publishedAt": "2026-11-23",
-        "thumb": "https://i.ytimg.com/vi/zNBn1bLwk3U/mqdefault.jpg",
-        "url": "https://youtu.be/zNBn1bLwk3U"
-      },
-      {
-        "id": "27PyEu__xYM",
-        "title": "Funny Xmas Song: Turkey Did A Runner | The Drunken Masterpiece",
-        "publishedAt": "2026-11-22",
-        "thumb": "https://i.ytimg.com/vi/27PyEu__xYM/mqdefault.jpg",
-        "url": "https://youtu.be/27PyEu__xYM"
-      },
-      {
-        "id": "TqkdUXs1mzU",
-        "title": "Funny Dog Song: Saved His Poo For Carpet | The Drunken Masterpiece",
-        "publishedAt": "2026-11-21",
-        "thumb": "https://i.ytimg.com/vi/TqkdUXs1mzU/mqdefault.jpg",
-        "url": "https://youtu.be/TqkdUXs1mzU"
-      },
-      {
-        "id": "NOUZbHAV15U",
-        "title": "Funny Pub Song: Stuck To The Pub Table | The Drunken Masterpiece",
-        "publishedAt": "2026-11-21",
-        "thumb": "https://i.ytimg.com/vi/NOUZbHAV15U/mqdefault.jpg",
-        "url": "https://youtu.be/NOUZbHAV15U"
-      },
-      {
-        "id": "VBmzBJO1xxw",
-        "title": "Xmas Lights Song: Blacked Out The Street | The Drunken Masterpiece",
-        "publishedAt": "2026-11-21",
-        "thumb": "https://i.ytimg.com/vi/VBmzBJO1xxw/mqdefault.jpg",
-        "url": "https://youtu.be/VBmzBJO1xxw"
-      },
-      {
-        "id": "hh1GH2gklMU",
-        "title": "Funny Xmas Song: Xmas Tree Up On Halloween | The Drunken Masterpiece",
-        "publishedAt": "2026-11-21",
-        "thumb": "https://i.ytimg.com/vi/hh1GH2gklMU/mqdefault.jpg",
-        "url": "https://youtu.be/hh1GH2gklMU"
-      },
-      {
-        "id": "bnjCotNuZQE",
-        "title": "Funny Marriage Song: She Trips On Thin Air | The Drunken Masterpiece",
-        "publishedAt": "2026-11-20",
-        "thumb": "https://i.ytimg.com/vi/bnjCotNuZQE/mqdefault.jpg",
-        "url": "https://youtu.be/bnjCotNuZQE"
-      },
-      {
-        "id": "iaIGdgZdL70",
-        "title": "Funny Marriage Song: Found Keys In Her Bra | The Drunken Masterpiece",
-        "publishedAt": "2026-11-20",
-        "thumb": "https://i.ytimg.com/vi/iaIGdgZdL70/mqdefault.jpg",
-        "url": "https://youtu.be/iaIGdgZdL70"
-      },
-      {
-        "id": "TsL49G9vTBk",
-        "title": "Funny Wine Song: Just One Little Pour | The Drunken Masterpiece",
-        "publishedAt": "2026-11-19",
-        "thumb": "https://i.ytimg.com/vi/TsL49G9vTBk/mqdefault.jpg",
-        "url": "https://youtu.be/TsL49G9vTBk"
-      },
-      {
-        "id": "qt-mFkVtI6g",
-        "title": "Funny Dog Song: Dog Humped Nan At Dinner | The Drunken Masterpiece",
-        "publishedAt": "2026-11-19",
-        "thumb": "https://i.ytimg.com/vi/qt-mFkVtI6g/mqdefault.jpg",
-        "url": "https://youtu.be/qt-mFkVtI6g"
-      },
-      {
-        "id": "GNLSndB6BtE",
-        "title": "GTA 6 Cuck Simulator – 13 Years Of Waiting | The Drunken Masterpiece",
-        "publishedAt": "2026-11-19",
-        "thumb": "https://i.ytimg.com/vi/GNLSndB6BtE/mqdefault.jpg",
-        "url": "https://youtu.be/GNLSndB6BtE"
-      },
-      {
-        "id": "tjQkcJwQAbE",
-        "title": "GTA 6 Song: Boyfriend Simulator Parody | The Drunken Masterpiece",
-        "publishedAt": "2026-11-19",
-        "thumb": "https://i.ytimg.com/vi/tjQkcJwQAbE/mqdefault.jpg",
-        "url": "https://youtu.be/tjQkcJwQAbE"
-      },
-      {
-        "id": "WEMuK700gYQ",
-        "title": "GTA 6 Song: Calling In Sick Simulator | The Drunken Masterpiece",
-        "publishedAt": "2026-11-18",
-        "thumb": "https://i.ytimg.com/vi/WEMuK700gYQ/mqdefault.jpg",
-        "url": "https://youtu.be/WEMuK700gYQ"
-      },
-      {
-        "id": "u0Cw8MvgdNE",
-        "title": "Christmas Jumper Song: Can't Feel Me Arms | The Drunken Masterpiece",
-        "publishedAt": "2026-11-18",
-        "thumb": "https://i.ytimg.com/vi/u0Cw8MvgdNE/mqdefault.jpg",
-        "url": "https://youtu.be/u0Cw8MvgdNE"
-      },
-      {
-        "id": "okJhI_0c7Fk",
-        "title": "Funny Xmas Song: £400 Energy Bill Blues | The Drunken Masterpiece",
-        "publishedAt": "2026-11-18",
-        "thumb": "https://i.ytimg.com/vi/okJhI_0c7Fk/mqdefault.jpg",
-        "url": "https://youtu.be/okJhI_0c7Fk"
-      },
-      {
-        "id": "GJ1xDeHNqlY",
-        "title": "Funny Bitcoin Song: Pump Was About Chickens | The Drunken Masterpiece",
-        "publishedAt": "2026-11-18",
-        "thumb": "https://i.ytimg.com/vi/GJ1xDeHNqlY/mqdefault.jpg",
-        "url": "https://youtu.be/GJ1xDeHNqlY"
-      },
-      {
-        "id": "G_B6vmu6sto",
-        "title": "Funny Dog Song: Dobby Humped Mother-In-Law | The Drunken Masterpiece",
-        "publishedAt": "2026-11-15",
-        "thumb": "https://i.ytimg.com/vi/G_B6vmu6sto/mqdefault.jpg",
-        "url": "https://youtu.be/G_B6vmu6sto"
-      },
-      {
-        "id": "YsxkGnihsi0",
-        "title": "Helen Found The Keys In Her Bra",
-        "publishedAt": "2026-11-14",
-        "thumb": "https://i.ytimg.com/vi/YsxkGnihsi0/mqdefault.jpg",
-        "url": "https://youtu.be/YsxkGnihsi0"
-      },
-      {
-        "id": "I61pIXmcJb8",
-        "title": "Funny Wine Song: She Locked The Bathroom | The Drunken Masterpiece",
-        "publishedAt": "2026-11-14",
-        "thumb": "https://i.ytimg.com/vi/I61pIXmcJb8/mqdefault.jpg",
-        "url": "https://youtu.be/I61pIXmcJb8"
-      },
-      {
-        "id": "BZNGxbeHM2c",
-        "title": "Funny Wine Song: Quit Wine, Locked The Loo | The Drunken Masterpiece",
-        "publishedAt": "2026-11-13",
-        "thumb": "https://i.ytimg.com/vi/BZNGxbeHM2c/mqdefault.jpg",
-        "url": "https://youtu.be/BZNGxbeHM2c"
-      },
-      {
-        "id": "S8EK_qECuwE",
-        "title": "Funny Cleaning Song: Why Is My House Dusty? | The Drunken Masterpiece",
-        "publishedAt": "2026-11-11",
-        "thumb": "https://i.ytimg.com/vi/S8EK_qECuwE/mqdefault.jpg",
-        "url": "https://youtu.be/S8EK_qECuwE"
-      },
-      {
-        "id": "yAvgG3a2eSo",
-        "title": "Funny Builder Song: Easy Job? Never Lifts | The Drunken Masterpiece",
-        "publishedAt": "2026-11-11",
-        "thumb": "https://i.ytimg.com/vi/yAvgG3a2eSo/mqdefault.jpg",
-        "url": "https://youtu.be/yAvgG3a2eSo"
-      },
-      {
-        "id": "JOAQyvXH0dM",
-        "title": "Funny Builder Song: Dropped A Screw On Site | The Drunken Masterpiece",
-        "publishedAt": "2026-11-11",
-        "thumb": "https://i.ytimg.com/vi/JOAQyvXH0dM/mqdefault.jpg",
-        "url": "https://youtu.be/JOAQyvXH0dM"
-      },
-      {
-        "id": "V5Hnly5vUSA",
-        "title": "Funny Drinking Song: Drinks Till He Tips | The Drunken Masterpiece",
-        "publishedAt": "2026-11-11",
-        "thumb": "https://i.ytimg.com/vi/V5Hnly5vUSA/mqdefault.jpg",
-        "url": "https://youtu.be/V5Hnly5vUSA"
-      },
-      {
-        "id": "Lb7kL3m3XII",
-        "title": "Funny Xmas Song: All Mum Wants Is Wine | The Drunken Masterpiece",
-        "publishedAt": "2026-11-10",
-        "thumb": "https://i.ytimg.com/vi/Lb7kL3m3XII/mqdefault.jpg",
-        "url": "https://youtu.be/Lb7kL3m3XII"
-      },
-      {
-        "id": "gN6o7k1tkTk",
-        "title": "Louis Vuitton Song: Outfit Cost HOW Much? | The Drunken Masterpiece",
-        "publishedAt": "2026-11-08",
-        "thumb": "https://i.ytimg.com/vi/gN6o7k1tkTk/mqdefault.jpg",
-        "url": "https://youtu.be/gN6o7k1tkTk"
-      },
-      {
-        "id": "ZTrgXAJt1Fg",
-        "title": "The Stickiest Pub Table in Britain (Funny Song) - Drinking Song",
-        "publishedAt": "2026-11-08",
-        "thumb": "https://i.ytimg.com/vi/ZTrgXAJt1Fg/mqdefault.jpg",
-        "url": "https://youtu.be/ZTrgXAJt1Fg"
-      },
-      {
-        "id": "h8axWxiYVnw",
-        "title": "Funny Wine Song: Helen Said One Glass | The Drunken Masterpiece",
-        "publishedAt": "2026-11-07",
-        "thumb": "https://i.ytimg.com/vi/h8axWxiYVnw/mqdefault.jpg",
-        "url": "https://youtu.be/h8axWxiYVnw"
-      },
-      {
-        "id": "bHBz_U-Bcvw",
-        "title": "Funny Marriage Song: Unflappable Helen | The Drunken Masterpiece",
-        "publishedAt": "2026-11-06",
-        "thumb": "https://i.ytimg.com/vi/bHBz_U-Bcvw/mqdefault.jpg",
-        "url": "https://youtu.be/bHBz_U-Bcvw"
-      },
-      {
-        "id": "Lll9DjFuzjc",
-        "title": "Funny Xmas Song: Santa On Roof In October | The Drunken Masterpiece",
-        "publishedAt": "2026-11-06",
-        "thumb": "https://i.ytimg.com/vi/Lll9DjFuzjc/mqdefault.jpg",
-        "url": "https://youtu.be/Lll9DjFuzjc"
-      },
-      {
-        "id": "c8iEySvzhn4",
-        "title": "Christmas Jumper Too Tight 🎄 (Drum & Bass Christmas Song)",
-        "publishedAt": "2026-11-05",
-        "thumb": "https://i.ytimg.com/vi/c8iEySvzhn4/mqdefault.jpg",
-        "url": "https://youtu.be/c8iEySvzhn4"
-      },
-      {
-        "id": "x43HWrOwaOM",
-        "title": "Funny Marriage Song: Helen Trips On Nothing | The Drunken Masterpiece",
-        "publishedAt": "2026-11-05",
-        "thumb": "https://i.ytimg.com/vi/x43HWrOwaOM/mqdefault.jpg",
-        "url": "https://youtu.be/x43HWrOwaOM"
-      },
-      {
-        "id": "Iq-qEl3zvMo",
-        "title": "Turkey's Gone Rogue 🦃 (Drum & Bass Christmas Song)",
-        "publishedAt": "2026-11-04",
-        "thumb": "https://i.ytimg.com/vi/Iq-qEl3zvMo/mqdefault.jpg",
-        "url": "https://youtu.be/Iq-qEl3zvMo"
-      },
-      {
-        "id": "YusxNkYSjkU",
-        "title": "Elf On The Shelf Song: Watching Me Sleep | The Drunken Masterpiece",
-        "publishedAt": "2026-11-04",
-        "thumb": "https://i.ytimg.com/vi/YusxNkYSjkU/mqdefault.jpg",
-        "url": "https://youtu.be/YusxNkYSjkU"
-      },
-      {
-        "id": "9zFt8su8Lok",
-        "title": "Elf On The Shelf Song: Posted To Finland | The Drunken Masterpiece",
-        "publishedAt": "2026-11-04",
-        "thumb": "https://i.ytimg.com/vi/9zFt8su8Lok/mqdefault.jpg",
-        "url": "https://youtu.be/9zFt8su8Lok"
-      },
-      {
-        "id": "e0F9OEMVFOc",
-        "title": "Funny Xmas Song: Donkey On Zero Hours | The Drunken Masterpiece",
-        "publishedAt": "2026-11-01",
-        "thumb": "https://i.ytimg.com/vi/e0F9OEMVFOc/mqdefault.jpg",
-        "url": "https://youtu.be/e0F9OEMVFOc"
-      },
-      {
-        "id": "jDpB9_xLb5Y",
-        "title": "Funny Xmas Song: Mince Pies Beat The Gym | The Drunken Masterpiece",
-        "publishedAt": "2026-10-31",
-        "thumb": "https://i.ytimg.com/vi/jDpB9_xLb5Y/mqdefault.jpg",
-        "url": "https://youtu.be/jDpB9_xLb5Y"
-      },
-      {
-        "id": "CVhFOmS9vuo",
-        "title": "Louis Vuitton Song: Shop Floor's Too Large | The Drunken Masterpiece",
-        "publishedAt": "2026-10-29",
-        "thumb": "https://i.ytimg.com/vi/CVhFOmS9vuo/mqdefault.jpg",
-        "url": "https://youtu.be/CVhFOmS9vuo"
-      },
-      {
-        "id": "89j1X2wFIYw",
-        "title": "Ikea Argument Song: 400 Identical Screws | The Drunken Masterpiece",
-        "publishedAt": "2026-10-29",
-        "thumb": "https://i.ytimg.com/vi/89j1X2wFIYw/mqdefault.jpg",
-        "url": "https://youtu.be/89j1X2wFIYw"
-      },
-      {
-        "id": "TnMhB85RctE",
-        "title": "Funny Marriage Song: Keys Lost In The Peas | The Drunken Masterpiece",
-        "publishedAt": "2026-10-28",
-        "thumb": "https://i.ytimg.com/vi/TnMhB85RctE/mqdefault.jpg",
-        "url": "https://youtu.be/TnMhB85RctE"
-      },
-      {
-        "id": "H9x8n_MHZzg",
-        "title": "Funny Xmas Song: Santa's Sleigh Failed MOT | The Drunken Masterpiece",
-        "publishedAt": "2026-12-05",
-        "thumb": "https://i.ytimg.com/vi/H9x8n_MHZzg/mqdefault.jpg",
-        "url": "https://youtu.be/H9x8n_MHZzg"
-      },
-      {
-        "id": "Qx9AgO4TTYY",
-        "title": "Rude Xmas Song: Rudolph's Done His Ankle | The Drunken Masterpiece",
-        "publishedAt": "2026-12-02",
-        "thumb": "https://i.ytimg.com/vi/Qx9AgO4TTYY/mqdefault.jpg",
-        "url": "https://youtu.be/Qx9AgO4TTYY"
-      },
-      {
-        "id": "kp-avHvU5ko",
-        "title": "Funny Xmas Song: Santa Stuck In The Chimney | The Drunken Masterpiece",
-        "publishedAt": "2026-11-25",
-        "thumb": "https://i.ytimg.com/vi/kp-avHvU5ko/mqdefault.jpg",
-        "url": "https://youtu.be/kp-avHvU5ko"
-      },
-      {
-        "id": "VBmzBJO1xxw",
-        "title": "Xmas Lights Song: Blacked Out The Street | The Drunken Masterpiece",
-        "publishedAt": "2026-11-21",
-        "thumb": "https://i.ytimg.com/vi/VBmzBJO1xxw/mqdefault.jpg",
-        "url": "https://youtu.be/VBmzBJO1xxw"
-      },
-      {
-        "id": "okJhI_0c7Fk",
-        "title": "Funny Xmas Song: £400 Energy Bill Blues | The Drunken Masterpiece",
-        "publishedAt": "2026-11-18",
-        "thumb": "https://i.ytimg.com/vi/okJhI_0c7Fk/mqdefault.jpg",
-        "url": "https://youtu.be/okJhI_0c7Fk"
-      },
-      {
-        "id": "Lb7kL3m3XII",
-        "title": "Funny Xmas Song: All Mum Wants Is Wine | The Drunken Masterpiece",
-        "publishedAt": "2026-11-10",
-        "thumb": "https://i.ytimg.com/vi/Lb7kL3m3XII/mqdefault.jpg",
-        "url": "https://youtu.be/Lb7kL3m3XII"
-      },
-      {
-        "id": "e0F9OEMVFOc",
-        "title": "Funny Xmas Song: Donkey On Zero Hours | The Drunken Masterpiece",
-        "publishedAt": "2026-11-01",
-        "thumb": "https://i.ytimg.com/vi/e0F9OEMVFOc/mqdefault.jpg",
-        "url": "https://youtu.be/e0F9OEMVFOc"
-      },
-      {
-        "id": "N8JThVH-I_k",
-        "title": "Funny Survival Song: 72 Hours Of Supplies | The Drunken Masterpiece",
-        "publishedAt": "2026-10-26",
-        "thumb": "https://i.ytimg.com/vi/N8JThVH-I_k/mqdefault.jpg",
-        "url": "https://youtu.be/N8JThVH-I_k"
-      },
-      {
-        "id": "ELyVf2OZWqg",
-        "title": "Funny Storm Song: Storm Took Me Trampoline | The Drunken Masterpiece",
-        "publishedAt": "2026-10-26",
-        "thumb": "https://i.ytimg.com/vi/ELyVf2OZWqg/mqdefault.jpg",
-        "url": "https://youtu.be/ELyVf2OZWqg"
-      },
-      {
-        "id": "LihOcj6-woA",
-        "title": "Funny Heating Song: Heating On In November | The Drunken Masterpiece",
-        "publishedAt": "2026-10-25",
-        "thumb": "https://i.ytimg.com/vi/LihOcj6-woA/mqdefault.jpg",
-        "url": "https://youtu.be/LihOcj6-woA"
-      },
-      {
-        "id": "zzPCpWisSM8",
-        "title": "Clocks Go Back Song: Extra Hour Bonus | The Drunken Masterpiece",
-        "publishedAt": "2026-10-25",
-        "thumb": "https://i.ytimg.com/vi/zzPCpWisSM8/mqdefault.jpg",
-        "url": "https://youtu.be/zzPCpWisSM8"
-      },
-      {
-        "id": "jlh7HJpyOho",
-        "title": "Being Broke Song: My Life's On Klarna | The Drunken Masterpiece",
-        "publishedAt": "2026-10-24",
-        "thumb": "https://i.ytimg.com/vi/jlh7HJpyOho/mqdefault.jpg",
-        "url": "https://youtu.be/jlh7HJpyOho"
-      },
-      {
-        "id": "VdWo1EGWeHo",
-        "title": "AI Slop Song: Types AI Slop Everywhere | The Drunken Masterpiece",
-        "publishedAt": "2026-10-21",
-        "thumb": "https://i.ytimg.com/vi/VdWo1EGWeHo/mqdefault.jpg",
-        "url": "https://youtu.be/VdWo1EGWeHo"
-      },
-      {
-        "id": "pgAv6WwhYGU",
-        "title": "AI Slop Song: He Watched It, Called It Slop | The Drunken Masterpiece",
-        "publishedAt": "2026-10-21",
-        "thumb": "https://i.ytimg.com/vi/pgAv6WwhYGU/mqdefault.jpg",
-        "url": "https://youtu.be/pgAv6WwhYGU"
-      },
-      {
-        "id": "-lcZSQ58vBs",
-        "title": "Elon Flying Car Song: 9 Years, 30 Minutes | The Drunken Masterpiece",
-        "publishedAt": "2026-10-17",
-        "thumb": "https://i.ytimg.com/vi/-lcZSQ58vBs/mqdefault.jpg",
-        "url": "https://youtu.be/-lcZSQ58vBs"
-      },
-      {
-        "id": "mbC2uG_3pZg",
-        "title": "Elon Flying Car Song: Waited 9 Years | The Drunken Masterpiece",
-        "publishedAt": "2026-10-17",
-        "thumb": "https://i.ytimg.com/vi/mbC2uG_3pZg/mqdefault.jpg",
-        "url": "https://youtu.be/mbC2uG_3pZg"
-      },
-      {
-        "id": "cYVARFsbTWY",
-        "title": "Cost Of Living Song: We Work, They Chill | The Drunken Masterpiece",
-        "publishedAt": "2026-10-16",
-        "thumb": "https://i.ytimg.com/vi/cYVARFsbTWY/mqdefault.jpg",
-        "url": "https://youtu.be/cYVARFsbTWY"
-      },
-      {
-        "id": "Y_DhrrOKCl4",
-        "title": "Cost Of Living Song: We Graft, They Party | The Drunken Masterpiece",
-        "publishedAt": "2026-10-16",
-        "thumb": "https://i.ytimg.com/vi/Y_DhrrOKCl4/mqdefault.jpg",
-        "url": "https://youtu.be/Y_DhrrOKCl4"
-      },
-      {
-        "id": "F_b-xMwlatA",
-        "title": "Funny Dance Mum Song: Meltdown On The Floor | The Drunken Masterpiece",
-        "publishedAt": "2026-10-13",
-        "thumb": "https://i.ytimg.com/vi/F_b-xMwlatA/mqdefault.jpg",
-        "url": "https://youtu.be/F_b-xMwlatA"
-      },
-      {
-        "id": "rY5ky8LeAMA",
-        "title": "Funny Dad Song: Dad Smashed The PS5 | The Drunken Masterpiece",
-        "publishedAt": "2026-10-13",
-        "thumb": "https://i.ytimg.com/vi/rY5ky8LeAMA/mqdefault.jpg",
-        "url": "https://youtu.be/rY5ky8LeAMA"
-      },
-      {
-        "id": "RQKxDBNdnec",
-        "title": "Rude Toilet Song: Bath Time Cheeky Fingers | The Drunken Masterpiece",
-        "publishedAt": "2026-10-12",
-        "thumb": "https://i.ytimg.com/vi/RQKxDBNdnec/mqdefault.jpg",
-        "url": "https://youtu.be/RQKxDBNdnec"
-      },
-      {
-        "id": "mzwEatEyg00",
-        "title": "Green Lantern Song: Magic Light Prick | The Drunken Masterpiece",
-        "publishedAt": "2026-10-12",
-        "thumb": "https://i.ytimg.com/vi/mzwEatEyg00/mqdefault.jpg",
-        "url": "https://youtu.be/mzwEatEyg00"
-      },
-      {
-        "id": "p6YTBIUtTYA",
-        "title": "Funny Alexa Song: Alexa Wanted A Rave | The Drunken Masterpiece",
-        "publishedAt": "2026-10-12",
-        "thumb": "https://i.ytimg.com/vi/p6YTBIUtTYA/mqdefault.jpg",
-        "url": "https://youtu.be/p6YTBIUtTYA"
-      },
-      {
-        "id": "SGkiK1OYmIA",
-        "title": "Funny Pub Song: Rumpelstiltskin At 3am | The Drunken Masterpiece",
-        "publishedAt": "2026-10-11",
-        "thumb": "https://i.ytimg.com/vi/SGkiK1OYmIA/mqdefault.jpg",
-        "url": "https://youtu.be/SGkiK1OYmIA"
-      },
-      {
-        "id": "fwxeww9egXA",
-        "title": "Funny YouTube Song: Three Likes, One Was Me | The Drunken Masterpiece",
-        "publishedAt": "2026-10-09",
-        "thumb": "https://i.ytimg.com/vi/fwxeww9egXA/mqdefault.jpg",
-        "url": "https://youtu.be/fwxeww9egXA"
-      },
-      {
-        "id": "Srramz04tq4",
-        "title": "Funny Car Song: Helen's Car Is A Skip | The Drunken Masterpiece",
-        "publishedAt": "2026-10-09",
-        "thumb": "https://i.ytimg.com/vi/Srramz04tq4/mqdefault.jpg",
-        "url": "https://youtu.be/Srramz04tq4"
-      },
-      {
-        "id": "IkC0yDXlF6I",
-        "title": "Funny Car Song: Helen's Capri Is A Skip | The Drunken Masterpiece",
-        "publishedAt": "2026-10-09",
-        "thumb": "https://i.ytimg.com/vi/IkC0yDXlF6I/mqdefault.jpg",
-        "url": "https://youtu.be/IkC0yDXlF6I"
-      },
-      {
-        "id": "PWUluDS7KdE",
-        "title": "Funny Marriage Song: Goldfish Memory Helen | The Drunken Masterpiece",
-        "publishedAt": "2026-10-09",
-        "thumb": "https://i.ytimg.com/vi/PWUluDS7KdE/mqdefault.jpg",
-        "url": "https://youtu.be/PWUluDS7KdE"
-      },
-      {
-        "id": "nG-WA2w6w_8",
-        "title": "Celebrity Traitors Song: Richard E Grant | The Drunken Masterpiece",
-        "publishedAt": "2026-10-08",
-        "thumb": "https://i.ytimg.com/vi/nG-WA2w6w_8/mqdefault.jpg",
-        "url": "https://youtu.be/nG-WA2w6w_8"
-      },
-      {
-        "id": "HuuHqFPHnkU",
-        "title": "Funny Lawnmower Song: Mowed Through Dog Poo | The Drunken Masterpiece",
-        "publishedAt": "2026-10-08",
-        "thumb": "https://i.ytimg.com/vi/HuuHqFPHnkU/mqdefault.jpg",
-        "url": "https://youtu.be/HuuHqFPHnkU"
-      },
-      {
-        "id": "NvWWtT1jbBk",
-        "title": "Funny Road Rage Song: Middle Lane Meltdown | The Drunken Masterpiece",
-        "publishedAt": "2026-10-08",
-        "thumb": "https://i.ytimg.com/vi/NvWWtT1jbBk/mqdefault.jpg",
-        "url": "https://youtu.be/NvWWtT1jbBk"
-      },
-      {
-        "id": "uJXuUrS1il4",
-        "title": "Rude Ghostbusters Song: Who You Gonna Call? | The Drunken Masterpiece",
-        "publishedAt": "2026-10-07",
-        "thumb": "https://i.ytimg.com/vi/uJXuUrS1il4/mqdefault.jpg",
-        "url": "https://youtu.be/uJXuUrS1il4"
-      },
-      {
-        "id": "eTyL8u1WLYM",
-        "title": "Funny Pub Song: Harvey's Never Home | The Drunken Masterpiece",
-        "publishedAt": "2026-10-06",
-        "thumb": "https://i.ytimg.com/vi/eTyL8u1WLYM/mqdefault.jpg",
-        "url": "https://youtu.be/eTyL8u1WLYM"
-      },
-      {
-        "id": "EdO9yr-etRQ",
-        "title": "Cost Of Living Song: Power Burns Your Money | The Drunken Masterpiece",
-        "publishedAt": "2026-10-06",
-        "thumb": "https://i.ytimg.com/vi/EdO9yr-etRQ/mqdefault.jpg",
-        "url": "https://youtu.be/EdO9yr-etRQ"
-      },
-      {
-        "id": "m4qbQ4l1xKY",
-        "title": "YouTube Guru Song: Monetised In 3 Days? | The Drunken Masterpiece",
-        "publishedAt": "2026-10-05",
-        "thumb": "https://i.ytimg.com/vi/m4qbQ4l1xKY/mqdefault.jpg",
-        "url": "https://youtu.be/m4qbQ4l1xKY"
-      },
-      {
-        "id": "vHKp70rhE_g",
-        "title": "Ghostbusters Parody Song: Ghost Nuttin | The Drunken Masterpiece",
-        "publishedAt": "2026-10-05",
-        "thumb": "https://i.ytimg.com/vi/vHKp70rhE_g/mqdefault.jpg",
-        "url": "https://youtu.be/vHKp70rhE_g"
-      },
-      {
-        "id": "Vb0otlz5qsA",
-        "title": "Funny God Song: God Left You The Kettle | The Drunken Masterpiece",
-        "publishedAt": "2026-10-05",
-        "thumb": "https://i.ytimg.com/vi/Vb0otlz5qsA/mqdefault.jpg",
-        "url": "https://youtu.be/Vb0otlz5qsA"
-      },
-      {
-        "id": "afb54tKHST4",
-        "title": "YouTube Guru Song: Ten Days To A Million | The Drunken Masterpiece",
-        "publishedAt": "2026-10-04",
-        "thumb": "https://i.ytimg.com/vi/afb54tKHST4/mqdefault.jpg",
-        "url": "https://youtu.be/afb54tKHST4"
-      },
-      {
-        "id": "cSTFYBduMng",
-        "title": "Funny God Song: God's On Annual Leave | The Drunken Masterpiece",
-        "publishedAt": "2026-10-04",
-        "thumb": "https://i.ytimg.com/vi/cSTFYBduMng/mqdefault.jpg",
-        "url": "https://youtu.be/cSTFYBduMng"
-      },
-      {
-        "id": "5aU_YbaWJAo",
-        "title": "He-Man Parody Song: Bargain Bin Wee Man | The Drunken Masterpiece",
-        "publishedAt": "2026-10-03",
-        "thumb": "https://i.ytimg.com/vi/5aU_YbaWJAo/mqdefault.jpg",
-        "url": "https://youtu.be/5aU_YbaWJAo"
-      },
-      {
-        "id": "t5lgFsLS1iY",
-        "title": "He-Man Parody Song: He's Just A Wee Man | The Drunken Masterpiece",
-        "publishedAt": "2026-10-03",
-        "thumb": "https://i.ytimg.com/vi/t5lgFsLS1iY/mqdefault.jpg",
-        "url": "https://youtu.be/t5lgFsLS1iY"
-      },
-      {
-        "id": "Y4Vqx6SPw4M",
-        "title": "Cost Of Living Song: Power Never Clocked In | The Drunken Masterpiece",
-        "publishedAt": "2026-10-03",
-        "thumb": "https://i.ytimg.com/vi/Y4Vqx6SPw4M/mqdefault.jpg",
-        "url": "https://youtu.be/Y4Vqx6SPw4M"
-      },
-      {
-        "id": "KZlkvzL7U_o",
-        "title": "Sebastian Croft Song: Drum Kit Disaster | The Drunken Masterpiece",
-        "publishedAt": "2026-10-02",
-        "thumb": "https://i.ytimg.com/vi/KZlkvzL7U_o/mqdefault.jpg",
-        "url": "https://youtu.be/KZlkvzL7U_o"
-      },
-      {
-        "id": "tJ_O9CrVifU",
-        "title": "Sebastian Croft Song: Fell In The Drum Kit | The Drunken Masterpiece",
-        "publishedAt": "2026-10-02",
-        "thumb": "https://i.ytimg.com/vi/tJ_O9CrVifU/mqdefault.jpg",
-        "url": "https://youtu.be/tJ_O9CrVifU"
-      },
-      {
-        "id": "7ntyX-aRr0s",
-        "title": "Funny Song For Haters: Keep Your Opinions | The Drunken Masterpiece",
-        "publishedAt": "2026-10-02",
-        "thumb": "https://i.ytimg.com/vi/7ntyX-aRr0s/mqdefault.jpg",
-        "url": "https://youtu.be/7ntyX-aRr0s"
-      },
-      {
-        "id": "UOqIFGY3kqw",
-        "title": "Rude Dad Song: Rick The Prick Never Paid | The Drunken Masterpiece",
-        "publishedAt": "2026-10-02",
-        "thumb": "https://i.ytimg.com/vi/UOqIFGY3kqw/mqdefault.jpg",
-        "url": "https://youtu.be/UOqIFGY3kqw"
-      },
-      {
-        "id": "uPOrQ6oxmiI",
-        "title": "Louis Vuitton Fever Song: She's Got Fever | The Drunken Masterpiece",
-        "publishedAt": "2026-10-02",
-        "thumb": "https://i.ytimg.com/vi/uPOrQ6oxmiI/mqdefault.jpg",
-        "url": "https://youtu.be/uPOrQ6oxmiI"
-      },
-      {
-        "id": "2gf9sKUg97k",
-        "title": "Funny Pub Song: Said Gym, Had One More | The Drunken Masterpiece",
-        "publishedAt": "2026-10-02",
-        "thumb": "https://i.ytimg.com/vi/2gf9sKUg97k/mqdefault.jpg",
-        "url": "https://youtu.be/2gf9sKUg97k"
-      },
-      {
-        "id": "62zaCAg9CZY",
-        "title": "Funny British Comedy Songs: Start Here | The Drunken Masterpiece",
-        "publishedAt": "2026-10-02",
-        "thumb": "https://i.ytimg.com/vi/62zaCAg9CZY/mqdefault.jpg",
-        "url": "https://youtu.be/62zaCAg9CZY"
-      },
-      {
-        "id": "U-8zYQ89dR4",
-        "title": "Funny Hangover Song: Stuart Swore Off Drink | The Drunken Masterpiece",
-        "publishedAt": "2026-10-01",
-        "thumb": "https://i.ytimg.com/vi/U-8zYQ89dR4/mqdefault.jpg",
-        "url": "https://youtu.be/U-8zYQ89dR4"
-      },
-      {
-        "id": "toeo615aYPQ",
-        "title": "Funny Bitcoin Song: Chickens Pump Chant | The Drunken Masterpiece",
-        "publishedAt": "2026-10-01",
-        "thumb": "https://i.ytimg.com/vi/toeo615aYPQ/mqdefault.jpg",
-        "url": "https://youtu.be/toeo615aYPQ"
-      },
-      {
-        "id": "BJszYCU9_gc",
-        "title": "Louis Vuitton Song: Twenty Glitter Faces | The Drunken Masterpiece",
-        "publishedAt": "2026-09-30",
-        "thumb": "https://i.ytimg.com/vi/BJszYCU9_gc/mqdefault.jpg",
-        "url": "https://youtu.be/BJszYCU9_gc"
-      },
-      {
-        "id": "WZDfdU-KuzU",
-        "title": "Louis Vuitton Fever Song: Glitter Faces | The Drunken Masterpiece",
-        "publishedAt": "2026-09-30",
-        "thumb": "https://i.ytimg.com/vi/WZDfdU-KuzU/mqdefault.jpg",
-        "url": "https://youtu.be/WZDfdU-KuzU"
-      },
-      {
-        "id": "BwZy8K852qc",
-        "title": "Funny Pub Song: Text The Wife I'm Stuck | The Drunken Masterpiece",
-        "publishedAt": "2026-09-30",
-        "thumb": "https://i.ytimg.com/vi/BwZy8K852qc/mqdefault.jpg",
-        "url": "https://youtu.be/BwZy8K852qc"
-      },
-      {
-        "id": "tbQ7lozeEMg",
-        "title": "Funny Pub Song: One More After Last Orders | The Drunken Masterpiece",
-        "publishedAt": "2026-09-30",
-        "thumb": "https://i.ytimg.com/vi/tbQ7lozeEMg/mqdefault.jpg",
-        "url": "https://youtu.be/tbQ7lozeEMg"
-      },
-      {
-        "id": "UJJ-zYQP6-4",
-        "title": "Funny Shopping Song: Can't Come Down Off It | The Drunken Masterpiece",
-        "publishedAt": "2026-09-28",
-        "thumb": "https://i.ytimg.com/vi/UJJ-zYQP6-4/mqdefault.jpg",
-        "url": "https://youtu.be/UJJ-zYQP6-4"
-      },
-      {
-        "id": "ARzYLPdLyaw",
-        "title": "Funny Driving Song: Ben's Long Drive Home | The Drunken Masterpiece",
-        "publishedAt": "2026-09-28",
-        "thumb": "https://i.ytimg.com/vi/ARzYLPdLyaw/mqdefault.jpg",
-        "url": "https://youtu.be/ARzYLPdLyaw"
-      },
-      {
-        "id": "JulEacBgl3E",
-        "title": "Funny Driving Song: Ben, Learn To Drive | The Drunken Masterpiece",
-        "publishedAt": "2026-09-28",
-        "thumb": "https://i.ytimg.com/vi/JulEacBgl3E/mqdefault.jpg",
-        "url": "https://youtu.be/JulEacBgl3E"
-      },
-      {
-        "id": "G-Xo1FEpA1E",
-        "title": "Funny Tesco Song: Unexpected Item Again | The Drunken Masterpiece",
-        "publishedAt": "2026-09-28",
-        "thumb": "https://i.ytimg.com/vi/G-Xo1FEpA1E/mqdefault.jpg",
-        "url": "https://youtu.be/G-Xo1FEpA1E"
-      },
-      {
-        "id": "9AH2gkgszU4",
-        "title": "Funny Tesco Song: Item In Bagging Area | The Drunken Masterpiece",
-        "publishedAt": "2026-09-27",
-        "thumb": "https://i.ytimg.com/vi/9AH2gkgszU4/mqdefault.jpg",
-        "url": "https://youtu.be/9AH2gkgszU4"
-      },
-      {
-        "id": "nDZDKhB6Ddo",
-        "title": "Funny Reggae Song: Spank The Like Button | The Drunken Masterpiece",
-        "publishedAt": "2026-09-27",
-        "thumb": "https://i.ytimg.com/vi/nDZDKhB6Ddo/mqdefault.jpg",
-        "url": "https://youtu.be/nDZDKhB6Ddo"
-      },
-      {
-        "id": "LW8tH4GQnOY",
-        "title": "Ikea Argument Song: Mr Bean Ikea Dance | The Drunken Masterpiece",
-        "publishedAt": "2026-09-27",
-        "thumb": "https://i.ytimg.com/vi/LW8tH4GQnOY/mqdefault.jpg",
-        "url": "https://youtu.be/LW8tH4GQnOY"
-      },
-      {
-        "id": "JOAxsO718IE",
-        "title": "90s Trance Song: Boosting Cars At Night | The Drunken Masterpiece",
-        "publishedAt": "2026-09-27",
-        "thumb": "https://i.ytimg.com/vi/JOAxsO718IE/mqdefault.jpg",
-        "url": "https://youtu.be/JOAxsO718IE"
-      },
-      {
-        "id": "3upGBbt93Ds",
-        "title": "Funny Pub Song: Pour It Slow, One More | The Drunken Masterpiece",
-        "publishedAt": "2026-09-26",
-        "thumb": "https://i.ytimg.com/vi/3upGBbt93Ds/mqdefault.jpg",
-        "url": "https://youtu.be/3upGBbt93Ds"
-      },
-      {
-        "id": "l2xoF3mxpsE",
-        "title": "Funny Pub Song: Don't You Dare Pour Fast | The Drunken Masterpiece",
-        "publishedAt": "2026-09-26",
-        "thumb": "https://i.ytimg.com/vi/l2xoF3mxpsE/mqdefault.jpg",
-        "url": "https://youtu.be/l2xoF3mxpsE"
-      },
-      {
-        "id": "fm6DpV-9QjI",
-        "title": "Funny Pub Song: Don't Pour It Fast | The Drunken Masterpiece",
-        "publishedAt": "2026-09-26",
-        "thumb": "https://i.ytimg.com/vi/fm6DpV-9QjI/mqdefault.jpg",
-        "url": "https://youtu.be/fm6DpV-9QjI"
-      },
-      {
-        "id": "UZWnfjzGDJ0",
-        "title": "Ikea Divorce | 400 identical fittings and the marriage is gone",
-        "publishedAt": "2026-09-26",
-        "thumb": "https://i.ytimg.com/vi/UZWnfjzGDJ0/mqdefault.jpg",
-        "url": "https://youtu.be/UZWnfjzGDJ0"
-      },
-      {
-        "id": "_OQI1k5QQws",
-        "title": "Funny Marriage Song: Helen Lost The Keys | The Drunken Masterpiece",
-        "publishedAt": "2026-09-26",
-        "thumb": "https://i.ytimg.com/vi/_OQI1k5QQws/mqdefault.jpg",
-        "url": "https://youtu.be/_OQI1k5QQws"
-      },
-      {
-        "id": "_OQI1k5QQws",
-        "title": "Funny Marriage Song: Helen Lost The Keys | The Drunken Masterpiece",
-        "publishedAt": "2026-09-26",
-        "thumb": "https://i.ytimg.com/vi/_OQI1k5QQws/mqdefault.jpg",
-        "url": "https://youtu.be/_OQI1k5QQws"
-      },
-      {
-        "id": "-dTdL5D7A-Q",
-        "title": "Rude Toilet Song: Cheeky Little Fingers | The Drunken Masterpiece",
-        "publishedAt": "2026-09-25",
-        "thumb": "https://i.ytimg.com/vi/-dTdL5D7A-Q/mqdefault.jpg",
-        "url": "https://youtu.be/-dTdL5D7A-Q"
-      },
-      {
-        "id": "OLDwD_01jxE",
-        "title": "Ikea Argument Song: The Missing Screw | The Drunken Masterpiece",
-        "publishedAt": "2026-09-24",
-        "thumb": "https://i.ytimg.com/vi/OLDwD_01jxE/mqdefault.jpg",
-        "url": "https://youtu.be/OLDwD_01jxE"
-      },
-      {
-        "id": "c9kC7dbhFOE",
-        "title": "Mr Bean Face For Every New Subscriber | The Drunken Masterpiece",
-        "publishedAt": "2026-09-24",
-        "thumb": "https://i.ytimg.com/vi/c9kC7dbhFOE/mqdefault.jpg",
-        "url": "https://youtu.be/c9kC7dbhFOE"
-      },
-      {
-        "id": "lgZN2qgOkMk",
-        "title": "Sydney Sweeney Song: Called Her Dumb Blonde | The Drunken Masterpiece",
-        "publishedAt": "2026-09-24",
-        "thumb": "https://i.ytimg.com/vi/lgZN2qgOkMk/mqdefault.jpg",
-        "url": "https://youtu.be/lgZN2qgOkMk"
-      },
-      {
-        "id": "yO0GslhhXFQ",
-        "title": "Sydney Sweeney Song: She Already Won | The Drunken Masterpiece",
-        "publishedAt": "2026-09-24",
-        "thumb": "https://i.ytimg.com/vi/yO0GslhhXFQ/mqdefault.jpg",
-        "url": "https://youtu.be/yO0GslhhXFQ"
-      },
-      {
-        "id": "CK-bjKRDkVM",
-        "title": "Acharya Movie Song: What Is This Film? | The Drunken Masterpiece",
-        "publishedAt": "2026-09-24",
-        "thumb": "https://i.ytimg.com/vi/CK-bjKRDkVM/mqdefault.jpg",
-        "url": "https://youtu.be/CK-bjKRDkVM"
-      },
-      {
-        "id": "PsS8WlLB-OM",
-        "title": "Acharya Movie Song: WTF Is This Film? | The Drunken Masterpiece",
-        "publishedAt": "2026-09-24",
-        "thumb": "https://i.ytimg.com/vi/PsS8WlLB-OM/mqdefault.jpg",
-        "url": "https://youtu.be/PsS8WlLB-OM"
-      },
-      {
-        "id": "LmoNu3HOMnY",
-        "title": "He-Man Parody Song: He-Man's Just A Wee Man | The Drunken Masterpiece",
-        "publishedAt": "2026-09-24",
-        "thumb": "https://i.ytimg.com/vi/LmoNu3HOMnY/mqdefault.jpg",
-        "url": "https://youtu.be/LmoNu3HOMnY"
-      },
-      {
-        "id": "u-gbU_dDPuM",
-        "title": "Resident Evil Song: It's Rubbish | The Drunken Masterpiece",
-        "publishedAt": "2026-09-24",
-        "thumb": "https://i.ytimg.com/vi/u-gbU_dDPuM/mqdefault.jpg",
-        "url": "https://youtu.be/u-gbU_dDPuM"
-      },
-      {
-        "id": "Bz115VWY8Oc",
-        "title": "Funny Marriage Song: Keys In The Plant | The Drunken Masterpiece",
-        "publishedAt": "2026-09-23",
-        "thumb": "https://i.ytimg.com/vi/Bz115VWY8Oc/mqdefault.jpg",
-        "url": "https://youtu.be/Bz115VWY8Oc"
-      },
-      {
-        "id": "w8Ku2qALBoI",
-        "title": "Resident Evil Song: A Load Of Sh*te | The Drunken Masterpiece",
-        "publishedAt": "2026-09-23",
-        "thumb": "https://i.ytimg.com/vi/w8Ku2qALBoI/mqdefault.jpg",
-        "url": "https://youtu.be/w8Ku2qALBoI"
-      },
-      {
-        "id": "SoO8Ww3JkfQ",
-        "title": "He-Man Parody Song: Just A Wee Man | The Drunken Masterpiece",
-        "publishedAt": "2026-09-23",
-        "thumb": "https://i.ytimg.com/vi/SoO8Ww3JkfQ/mqdefault.jpg",
-        "url": "https://youtu.be/SoO8Ww3JkfQ"
-      },
-      {
-        "id": "Ghh02sZ1c8c",
-        "title": "Abby Hangover Records Miller Song: Abbey Hangover Records Minger | The Drunken Masterpiece",
-        "publishedAt": "2026-09-23",
-        "thumb": "https://i.ytimg.com/vi/Ghh02sZ1c8c/mqdefault.jpg",
-        "url": "https://youtu.be/Ghh02sZ1c8c"
-      },
-      {
-        "id": "L59F0ky5wDc",
-        "title": "Funny Pub Song: Fighting Man Kicked Out | The Drunken Masterpiece",
-        "publishedAt": "2026-09-22",
-        "thumb": "https://i.ytimg.com/vi/L59F0ky5wDc/mqdefault.jpg",
-        "url": "https://youtu.be/L59F0ky5wDc"
-      },
-      {
-        "id": "9OCrfopyXLk",
-        "title": "Funny Builder Song: Sparky Left Half A Job | The Drunken Masterpiece",
-        "publishedAt": "2026-09-22",
-        "thumb": "https://i.ytimg.com/vi/9OCrfopyXLk/mqdefault.jpg",
-        "url": "https://youtu.be/9OCrfopyXLk"
-      },
-      {
-        "id": "sBQwrWgBihQ",
-        "title": "Funny Shopping Song: High Fashion Addiction | The Drunken Masterpiece",
-        "publishedAt": "2026-09-22",
-        "thumb": "https://i.ytimg.com/vi/sBQwrWgBihQ/mqdefault.jpg",
-        "url": "https://youtu.be/sBQwrWgBihQ"
-      },
-      {
-        "id": "UnvIrkP24UU",
-        "title": "Funny Pub Song: He Thought He Was Hard | The Drunken Masterpiece",
-        "publishedAt": "2026-09-22",
-        "thumb": "https://i.ytimg.com/vi/UnvIrkP24UU/mqdefault.jpg",
-        "url": "https://youtu.be/UnvIrkP24UU"
-      },
-      {
-        "id": "wRUcOKbZ3kE",
-        "title": "Funny Shopping Song: Can't Stop Shopping | The Drunken Masterpiece",
-        "publishedAt": "2026-09-21",
-        "thumb": "https://i.ytimg.com/vi/wRUcOKbZ3kE/mqdefault.jpg",
-        "url": "https://youtu.be/wRUcOKbZ3kE"
-      },
-      {
-        "id": "eRcw_5afOto",
-        "title": "Funny Marriage Song: Keys In The Fridge | The Drunken Masterpiece",
-        "publishedAt": "2026-09-21",
-        "thumb": "https://i.ytimg.com/vi/eRcw_5afOto/mqdefault.jpg",
-        "url": "https://youtu.be/eRcw_5afOto"
-      },
-      {
-        "id": "IJutk6XScEA",
-        "title": "Funny Marriage Song: Keys Left On The Roof | The Drunken Masterpiece",
-        "publishedAt": "2026-09-20",
-        "thumb": "https://i.ytimg.com/vi/IJutk6XScEA/mqdefault.jpg",
-        "url": "https://youtu.be/IJutk6XScEA"
-      },
-      {
-        "id": "EUb3m-8RA3M",
-        "title": "Funny Parenting Song: Toy Raptor In Shower | The Drunken Masterpiece",
-        "publishedAt": "2026-09-20",
-        "thumb": "https://i.ytimg.com/vi/EUb3m-8RA3M/mqdefault.jpg",
-        "url": "https://youtu.be/EUb3m-8RA3M"
-      },
-      {
-        "id": "z7wLaIrcM5s",
-        "title": "Taylor Swift Roast Song: Park The Jet | The Drunken Masterpiece",
-        "publishedAt": "2026-09-20",
-        "thumb": "https://i.ytimg.com/vi/z7wLaIrcM5s/mqdefault.jpg",
-        "url": "https://youtu.be/z7wLaIrcM5s"
-      },
-      {
-        "id": "AHp9B7Rp5sU",
-        "title": "Green Lantern Song: Who Killed Hal Jordan? | The Drunken Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/AHp9B7Rp5sU/mqdefault.jpg",
-        "url": "https://youtu.be/AHp9B7Rp5sU"
-      },
-      {
-        "id": "44ABwFYqkF0",
-        "title": "Green Lantern Song: Guy Gardner Bad Optics | The Drunken Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/44ABwFYqkF0/mqdefault.jpg",
-        "url": "https://youtu.be/44ABwFYqkF0"
-      },
-      {
-        "id": "ZcxHFYADwy8",
-        "title": "Green Lantern Song: Prick With Magic Light | The Drunken Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/ZcxHFYADwy8/mqdefault.jpg",
-        "url": "https://youtu.be/ZcxHFYADwy8"
-      },
-      {
-        "id": "3w_d8xixS0Y",
-        "title": "Green Lantern Song: Lantern Bad Optics | The Drunken Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/3w_d8xixS0Y/mqdefault.jpg",
-        "url": "https://youtu.be/3w_d8xixS0Y"
-      },
-      {
-        "id": "oZFCsHBJUMQ",
-        "title": "Funny Alexa Song: Lights Off? Got A Rave | The Drunken Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/oZFCsHBJUMQ/mqdefault.jpg",
-        "url": "https://youtu.be/oZFCsHBJUMQ"
-      },
-      {
-        "id": "afcf_lLBHnI",
-        "title": "Funny British Comedy Songs: We're Here | The Drunken Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/afcf_lLBHnI/mqdefault.jpg",
-        "url": "https://youtu.be/afcf_lLBHnI"
-      },
-      {
-        "id": "soEG6uBdrl8",
-        "title": "90s Trance Song: Boosting Cars On Estate | The Drunken Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/soEG6uBdrl8/mqdefault.jpg",
-        "url": "https://youtu.be/soEG6uBdrl8"
-      },
-      {
-        "id": "NWZAMIwDpVU",
-        "title": "Funny Labour Song: Promises Gone By Morning | The Drunken Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/NWZAMIwDpVU/mqdefault.jpg",
-        "url": "https://youtu.be/NWZAMIwDpVU"
-      },
-      {
-        "id": "a8wuegz9vpo",
-        "title": "Funny Temu Song: Socks? Got A Warehouse | The Drunken Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/a8wuegz9vpo/mqdefault.jpg",
-        "url": "https://youtu.be/a8wuegz9vpo"
-      },
-      {
-        "id": "3O5Cc5rR880",
-        "title": "Funny Ice Cream Song: Soft Scoop? Spoon 90 | The Drunken Masterpiece",
-        "publishedAt": "2026-09-17",
-        "thumb": "https://i.ytimg.com/vi/3O5Cc5rR880/mqdefault.jpg",
-        "url": "https://youtu.be/3O5Cc5rR880"
-      },
-      {
-        "id": "632JxzVjfxk",
-        "title": "Funny Pub Song: Harvey's Out At All Hours | The Drunken Masterpiece",
-        "publishedAt": "2026-09-17",
-        "thumb": "https://i.ytimg.com/vi/632JxzVjfxk/mqdefault.jpg",
-        "url": "https://youtu.be/632JxzVjfxk"
-      },
-      {
-        "id": "ObOd2r8ynko",
-        "title": "Rude Cycling Song: Three Abreast On Sunday | The Drunken Masterpiece",
-        "publishedAt": "2026-09-17",
-        "thumb": "https://i.ytimg.com/vi/ObOd2r8ynko/mqdefault.jpg",
-        "url": "https://youtu.be/ObOd2r8ynko"
-      },
-      {
-        "id": "HtPGKpblCYo",
-        "title": "Funny Dream Song: Helen Fought A T-Rex | The Drunken Masterpiece",
-        "publishedAt": "2026-09-17",
-        "thumb": "https://i.ytimg.com/vi/HtPGKpblCYo/mqdefault.jpg",
-        "url": "https://youtu.be/HtPGKpblCYo"
-      },
-      {
-        "id": "GyhRo9R4oeg",
-        "title": "Funny Lawnmower Song: Dog Sh*t Mower Fail | The Drunken Masterpiece",
-        "publishedAt": "2026-09-17",
-        "thumb": "https://i.ytimg.com/vi/GyhRo9R4oeg/mqdefault.jpg",
-        "url": "https://youtu.be/GyhRo9R4oeg"
-      },
-      {
-        "id": "IAdWo20Osdo",
-        "title": "Funny Road Rage Song: Truck Cut Me Off | The Drunken Masterpiece",
-        "publishedAt": "2026-09-17",
-        "thumb": "https://i.ytimg.com/vi/IAdWo20Osdo/mqdefault.jpg",
-        "url": "https://youtu.be/IAdWo20Osdo"
-      },
-      {
-        "id": "gopCxFjFiLc",
-        "title": "Stubbed Toe Song: Coffee Table Strikes | The Drunken Masterpiece",
-        "publishedAt": "2026-09-16",
-        "thumb": "https://i.ytimg.com/vi/gopCxFjFiLc/mqdefault.jpg",
-        "url": "https://youtu.be/gopCxFjFiLc"
-      },
-      {
-        "id": "9V_iegtUlNI",
-        "title": "Funny Road Rage Song: Motorway Rage | The Drunken Masterpiece",
-        "publishedAt": "2026-09-16",
-        "thumb": "https://i.ytimg.com/vi/9V_iegtUlNI/mqdefault.jpg",
-        "url": "https://youtu.be/9V_iegtUlNI"
-      },
-      {
-        "id": "3tVBZPxo17c",
-        "title": "Funny Road Rage Song: Motorway Meltdown | The Drunken Masterpiece",
-        "publishedAt": "2026-09-16",
-        "thumb": "https://i.ytimg.com/vi/3tVBZPxo17c/mqdefault.jpg",
-        "url": "https://youtu.be/3tVBZPxo17c"
-      },
-      {
-        "id": "7NNAdfpqlnI",
-        "title": "Funny Parenting Song: Play-Doh In The Wine | The Drunken Masterpiece",
-        "publishedAt": "2026-09-16",
-        "thumb": "https://i.ytimg.com/vi/7NNAdfpqlnI/mqdefault.jpg",
-        "url": "https://youtu.be/7NNAdfpqlnI"
-      },
-      {
-        "id": "OJrk9osvxHQ",
-        "title": "Funny Bath Song: I'm In The Bath, Go Away | The Drunken Masterpiece",
-        "publishedAt": "2026-09-16",
-        "thumb": "https://i.ytimg.com/vi/OJrk9osvxHQ/mqdefault.jpg",
-        "url": "https://youtu.be/OJrk9osvxHQ"
-      },
-      {
-        "id": "FVf1ezoZxes",
-        "title": "I Got in the Bath. Everyone Needed a Poo. #Family",
-        "publishedAt": "2026-09-16",
-        "thumb": "https://i.ytimg.com/vi/FVf1ezoZxes/mqdefault.jpg",
-        "url": "https://youtu.be/FVf1ezoZxes"
-      },
-      {
-        "id": "TjRVRBCaB9g",
-        "title": "Funny Garden Song: Wasp In The Bush | The Drunken Masterpiece",
-        "publishedAt": "2026-09-15",
-        "thumb": "https://i.ytimg.com/vi/TjRVRBCaB9g/mqdefault.jpg",
-        "url": "https://youtu.be/TjRVRBCaB9g"
-      },
-      {
-        "id": "pALv3g3YtH0",
-        "title": "Getting Old Song: Hips On Strike | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/pALv3g3YtH0/mqdefault.jpg",
-        "url": "https://youtu.be/pALv3g3YtH0"
-      },
-      {
-        "id": "TI6nhutrXkA",
-        "title": "Funny Greggs Song: No Greggs, I'm On A Diet | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/TI6nhutrXkA/mqdefault.jpg",
-        "url": "https://youtu.be/TI6nhutrXkA"
-      },
-      {
-        "id": "n5BMNBaq-lo",
-        "title": "Rude Cycling Song: Bike W*nkers Again | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/n5BMNBaq-lo/mqdefault.jpg",
-        "url": "https://youtu.be/n5BMNBaq-lo"
-      },
-      {
-        "id": "f2Y92ieZf3w",
-        "title": "Funny Parenting Song: Toys Everywhere | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/f2Y92ieZf3w/mqdefault.jpg",
-        "url": "https://youtu.be/f2Y92ieZf3w"
-      },
-      {
-        "id": "W7OFwrtEZ-k",
-        "title": "Funny Parenting Song: Sausage In Shoe Rack | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/W7OFwrtEZ-k/mqdefault.jpg",
-        "url": "https://youtu.be/W7OFwrtEZ-k"
-      },
-      {
-        "id": "GOo73GQdbCw",
-        "title": "Funny Kids Song: My House Is A Sh*thole | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/GOo73GQdbCw/mqdefault.jpg",
-        "url": "https://youtu.be/GOo73GQdbCw"
-      },
-      {
-        "id": "XjQ0YwuHBq0",
-        "title": "Funny Parenting Song: Stepped On Lego Again | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/XjQ0YwuHBq0/mqdefault.jpg",
-        "url": "https://youtu.be/XjQ0YwuHBq0"
-      },
-      {
-        "id": "PJuiRz7Z7D4",
-        "title": "Stubbed Toe Song: The House Is Alive | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/PJuiRz7Z7D4/mqdefault.jpg",
-        "url": "https://youtu.be/PJuiRz7Z7D4"
-      },
-      {
-        "id": "RUbK6Z5DtwQ",
-        "title": "Getting Old Song: Knees Suing Me | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/RUbK6Z5DtwQ/mqdefault.jpg",
-        "url": "https://youtu.be/RUbK6Z5DtwQ"
-      },
-      {
-        "id": "8qHSpdctG9Y",
-        "title": "Louis Vuitton Song: Hooked On The Logo | The Drunken Masterpiece",
-        "publishedAt": "2026-09-14",
-        "thumb": "https://i.ytimg.com/vi/8qHSpdctG9Y/mqdefault.jpg",
-        "url": "https://youtu.be/8qHSpdctG9Y"
-      },
-      {
-        "id": "wOVXWqid0y8",
-        "title": "Rude Cycling Song: Helmet Explodes | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/wOVXWqid0y8/mqdefault.jpg",
-        "url": "https://youtu.be/wOVXWqid0y8"
-      },
-      {
-        "id": "DMsYJK5jJTY",
-        "title": "Funny Marriage Song: Same Dinner 10 Years | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/DMsYJK5jJTY/mqdefault.jpg",
-        "url": "https://youtu.be/DMsYJK5jJTY"
-      },
-      {
-        "id": "i_ZOZFEZQ_g",
-        "title": "Funny Lawnmower Song: Mowed Over A Frog | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/i_ZOZFEZQ_g/mqdefault.jpg",
-        "url": "https://youtu.be/i_ZOZFEZQ_g"
-      },
-      {
-        "id": "YHHiur3KcXU",
-        "title": "Funny Marriage Song: Dinosaur Called Colin? | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/YHHiur3KcXU/mqdefault.jpg",
-        "url": "https://youtu.be/YHHiur3KcXU"
-      },
-      {
-        "id": "M34aIOCf5PY",
-        "title": "Stubbed Toe Song: Hopping Like A Frog | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/M34aIOCf5PY/mqdefault.jpg",
-        "url": "https://youtu.be/M34aIOCf5PY"
-      },
-      {
-        "id": "IUggiCAihnc",
-        "title": "Funny Crypto Song: Lost Money On Crypto | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/IUggiCAihnc/mqdefault.jpg",
-        "url": "https://youtu.be/IUggiCAihnc"
-      },
-      {
-        "id": "lPt-jXeEtG8",
-        "title": "Funny Drinking Song: Can't Drink For Sh*t | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/lPt-jXeEtG8/mqdefault.jpg",
-        "url": "https://youtu.be/lPt-jXeEtG8"
-      },
-      {
-        "id": "xlxJzRT3BO4",
-        "title": "Funny Garden Song: Mid Nature Break Wasp | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/xlxJzRT3BO4/mqdefault.jpg",
-        "url": "https://youtu.be/xlxJzRT3BO4"
-      },
-      {
-        "id": "dwKqgxjT2Ps",
-        "title": "Louis Vuitton Song: Can't Quit The Logo | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/dwKqgxjT2Ps/mqdefault.jpg",
-        "url": "https://youtu.be/dwKqgxjT2Ps"
-      },
-      {
-        "id": "16Hj6AG07YE",
-        "title": "Louis Vuitton Song: Addicted To Designer | The Drunken Masterpiece",
-        "publishedAt": "2026-09-13",
-        "thumb": "https://i.ytimg.com/vi/16Hj6AG07YE/mqdefault.jpg",
-        "url": "https://youtu.be/16Hj6AG07YE"
-      },
-      {
-        "id": "1oFZBpqkhL8",
-        "title": "Funny Pub Song: One Sip And Mia's Gone | The Drunken Masterpiece",
-        "publishedAt": "2026-09-12",
-        "thumb": "https://i.ytimg.com/vi/1oFZBpqkhL8/mqdefault.jpg",
-        "url": "https://youtu.be/1oFZBpqkhL8"
-      },
-      {
-        "id": "_2GgUCTFH74",
-        "title": "Funny Crypto Song: Rich Tue, Liquidated Thu | The Drunken Masterpiece",
-        "publishedAt": "2026-09-11",
-        "thumb": "https://i.ytimg.com/vi/_2GgUCTFH74/mqdefault.jpg",
-        "url": "https://youtu.be/_2GgUCTFH74"
-      },
-      {
-        "id": "RTu5gdypJQ0",
-        "title": "Weight Loss Song: Everyone Says I Look Ill | The Drunken Masterpiece",
-        "publishedAt": "2026-09-10",
-        "thumb": "https://i.ytimg.com/vi/RTu5gdypJQ0/mqdefault.jpg",
-        "url": "https://youtu.be/RTu5gdypJQ0"
-      },
-      {
-        "id": "UrsN5zATKQ8",
-        "title": "Funny Dad Song: Dad Smashes The PS5 | The Drunken Masterpiece",
-        "publishedAt": "2026-09-10",
-        "thumb": "https://i.ytimg.com/vi/UrsN5zATKQ8/mqdefault.jpg",
-        "url": "https://youtu.be/UrsN5zATKQ8"
-      },
-      {
-        "id": "5EJfa7qi-po",
-        "title": "Funny Parenting Song: Kids Left A Raptor | The Drunken Masterpiece",
-        "publishedAt": "2026-09-08",
-        "thumb": "https://i.ytimg.com/vi/5EJfa7qi-po/mqdefault.jpg",
-        "url": "https://youtu.be/5EJfa7qi-po"
-      },
-      {
-        "id": "tk6zzg3edc8",
-        "title": "Rude British Song: Frozen Peas Needed | The Drunken Masterpiece",
-        "publishedAt": "2026-09-08",
-        "thumb": "https://i.ytimg.com/vi/tk6zzg3edc8/mqdefault.jpg",
-        "url": "https://youtu.be/tk6zzg3edc8"
-      },
-      {
-        "id": "0oi_kLQaaeU",
-        "title": "Funny Prank Song: School Run Butcher Prank | The Drunken Masterpiece",
-        "publishedAt": "2026-09-08",
-        "thumb": "https://i.ytimg.com/vi/0oi_kLQaaeU/mqdefault.jpg",
-        "url": "https://youtu.be/0oi_kLQaaeU"
-      },
-      {
-        "id": "oYIEOuDGk7o",
-        "title": "Funny Car Song: My Car's A Satanic Sh*tbox | The Drunken Masterpiece",
-        "publishedAt": "2026-09-07",
-        "thumb": "https://i.ytimg.com/vi/oYIEOuDGk7o/mqdefault.jpg",
-        "url": "https://youtu.be/oYIEOuDGk7o"
-      },
-      {
-        "id": "L0o9TEpO784",
-        "title": "Funny Prank Song: Never Prank The Butcher | The Drunken Masterpiece",
-        "publishedAt": "2026-09-07",
-        "thumb": "https://i.ytimg.com/vi/L0o9TEpO784/mqdefault.jpg",
-        "url": "https://youtu.be/L0o9TEpO784"
-      },
-      {
-        "id": "PVVoXnDDpVA",
-        "title": "Rude British Song: Skewered My Nob | The Drunken Masterpiece",
-        "publishedAt": "2026-09-07",
-        "thumb": "https://i.ytimg.com/vi/PVVoXnDDpVA/mqdefault.jpg",
-        "url": "https://youtu.be/PVVoXnDDpVA"
-      },
-      {
-        "id": "xDubfZDLjZA",
-        "title": "Funny Dream Song: Helen's Mid-Dream Crime | The Drunken Masterpiece",
-        "publishedAt": "2026-09-07",
-        "thumb": "https://i.ytimg.com/vi/xDubfZDLjZA/mqdefault.jpg",
-        "url": "https://youtu.be/xDubfZDLjZA"
-      },
-      {
-        "id": "DasIi6uBl5Y",
-        "title": "Funny Marriage Song: Hoovering The Garden | The Drunken Masterpiece",
-        "publishedAt": "2026-09-07",
-        "thumb": "https://i.ytimg.com/vi/DasIi6uBl5Y/mqdefault.jpg",
-        "url": "https://youtu.be/DasIi6uBl5Y"
-      },
-      {
-        "id": "WACQXSWsyqI",
-        "title": "Funny Car Song: Satanic Car Won't Start | The Drunken Masterpiece",
-        "publishedAt": "2026-09-07",
-        "thumb": "https://i.ytimg.com/vi/WACQXSWsyqI/mqdefault.jpg",
-        "url": "https://youtu.be/WACQXSWsyqI"
-      },
-      {
-        "id": "YU-GoOkqSr8",
-        "title": "Funny Marriage Song: Dishwasher Plate Blast | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/YU-GoOkqSr8/mqdefault.jpg",
-        "url": "https://youtu.be/YU-GoOkqSr8"
-      },
-      {
-        "id": "MlnXS9D0LcQ",
-        "title": "Funny British Comedy Songs: Come Visit | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/MlnXS9D0LcQ/mqdefault.jpg",
-        "url": "https://youtu.be/MlnXS9D0LcQ"
-      },
-      {
-        "id": "t8W77KGN67k",
-        "title": "Funny Pothole Song: Pray For Potholes | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/t8W77KGN67k/mqdefault.jpg",
-        "url": "https://youtu.be/t8W77KGN67k"
-      },
-      {
-        "id": "Z8d9PfnICP4",
-        "title": "Funny Pothole Song: Pray For The Potholes | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/Z8d9PfnICP4/mqdefault.jpg",
-        "url": "https://youtu.be/Z8d9PfnICP4"
-      },
-      {
-        "id": "CZFsS_wzjnA",
-        "title": "Rude Shower Song: Clip Nails Before Shower | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/CZFsS_wzjnA/mqdefault.jpg",
-        "url": "https://youtu.be/CZFsS_wzjnA"
-      },
-      {
-        "id": "JPO6JJm8VTo",
-        "title": "Getting Old Song: In Bed By 8 | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/JPO6JJm8VTo/mqdefault.jpg",
-        "url": "https://youtu.be/JPO6JJm8VTo"
-      },
-      {
-        "id": "3C45EDFz2aI",
-        "title": "Funny Family Song: Dressed Like Tramps | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/3C45EDFz2aI/mqdefault.jpg",
-        "url": "https://youtu.be/3C45EDFz2aI"
-      },
-      {
-        "id": "AYTRlxQszm0",
-        "title": "Funny Gym Song: Stop Copying, Start Lifting | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/AYTRlxQszm0/mqdefault.jpg",
-        "url": "https://youtu.be/AYTRlxQszm0"
-      },
-      {
-        "id": "4neKBa-dr54",
-        "title": "Funny Marriage Song: Why No Dinosaur Colin? | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/4neKBa-dr54/mqdefault.jpg",
-        "url": "https://youtu.be/4neKBa-dr54"
-      },
-      {
-        "id": "ccwky7XY8M0",
-        "title": "Funny Narrowboat Song: Frozen Sheets | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/ccwky7XY8M0/mqdefault.jpg",
-        "url": "https://youtu.be/ccwky7XY8M0"
-      },
-      {
-        "id": "0Jgc6Wz72cM",
-        "title": "Rude Cycling Song: Driver vs Cyclists | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/0Jgc6Wz72cM/mqdefault.jpg",
-        "url": "https://youtu.be/0Jgc6Wz72cM"
-      },
-      {
-        "id": "eAVYNx0Ikf8",
-        "title": "Funny Gym Song: Influencer Hogs The Bench | The Drunken Masterpiece",
-        "publishedAt": "2026-09-06",
-        "thumb": "https://i.ytimg.com/vi/eAVYNx0Ikf8/mqdefault.jpg",
-        "url": "https://youtu.be/eAVYNx0Ikf8"
-      },
-      {
-        "id": "tP2uLB7e3I8",
-        "title": "Funny Narrowboat Song: Mind Your Head | The Drunken Masterpiece",
-        "publishedAt": "2026-09-05",
-        "thumb": "https://i.ytimg.com/vi/tP2uLB7e3I8/mqdefault.jpg",
-        "url": "https://youtu.be/tP2uLB7e3I8"
-      },
-      {
-        "id": "AU0Ibzl_iZ0",
-        "title": "Getting Old Song: In Bed By 8, Loving It | The Drunken Masterpiece",
-        "publishedAt": "2026-09-05",
-        "thumb": "https://i.ytimg.com/vi/AU0Ibzl_iZ0/mqdefault.jpg",
-        "url": "https://youtu.be/AU0Ibzl_iZ0"
-      },
-      {
-        "id": "LoivNmrzNdk",
-        "title": "Funny Family Song: I Ironed, They Didn't | The Drunken Masterpiece",
-        "publishedAt": "2026-09-05",
-        "thumb": "https://i.ytimg.com/vi/LoivNmrzNdk/mqdefault.jpg",
-        "url": "https://youtu.be/LoivNmrzNdk"
-      },
-      {
-        "id": "jVTc7-9TaQY",
-        "title": "Rude Cycling Song: Three Abreast, One Bell | The Drunken Masterpiece",
-        "publishedAt": "2026-09-05",
-        "thumb": "https://i.ytimg.com/vi/jVTc7-9TaQY/mqdefault.jpg",
-        "url": "https://youtu.be/jVTc7-9TaQY"
-      },
-      {
-        "id": "C0rbbysDdD0",
-        "title": "Rude Shower Song: Clip Your Nails First | The Drunken Masterpiece",
-        "publishedAt": "2026-09-05",
-        "thumb": "https://i.ytimg.com/vi/C0rbbysDdD0/mqdefault.jpg",
-        "url": "https://youtu.be/C0rbbysDdD0"
-      },
-      {
-        "id": "W5plgAVQMRM",
-        "title": "Funny Marriage Song: Helen Hoovered Garden | The Drunken Masterpiece",
-        "publishedAt": "2026-09-03",
-        "thumb": "https://i.ytimg.com/vi/W5plgAVQMRM/mqdefault.jpg",
-        "url": "https://youtu.be/W5plgAVQMRM"
-      },
-      {
-        "id": "WzxLhPh26zI",
-        "title": "Funny Cleaning Song: Where's All The Dust? | The Drunken Masterpiece",
-        "publishedAt": "2026-09-03",
-        "thumb": "https://i.ytimg.com/vi/WzxLhPh26zI/mqdefault.jpg",
-        "url": "https://youtu.be/WzxLhPh26zI"
-      },
-      {
-        "id": "2eWgxu40puE",
-        "title": "Funny Energy Drink Song: Still Buzzing | The Drunken Masterpiece",
-        "publishedAt": "2026-09-03",
-        "thumb": "https://i.ytimg.com/vi/2eWgxu40puE/mqdefault.jpg",
-        "url": "https://youtu.be/2eWgxu40puE"
-      },
-      {
-        "id": "VLSrHtQFZ-c",
-        "title": "Funny Energy Drink Song: Awake At 3am | The Drunken Masterpiece",
-        "publishedAt": "2026-09-03",
-        "thumb": "https://i.ytimg.com/vi/VLSrHtQFZ-c/mqdefault.jpg",
-        "url": "https://youtu.be/VLSrHtQFZ-c"
-      },
-      {
-        "id": "I8uFfOP8nk4",
-        "title": "Getting Old Song: Body Files Complaints | The Drunken Masterpiece",
-        "publishedAt": "2026-09-03",
-        "thumb": "https://i.ytimg.com/vi/I8uFfOP8nk4/mqdefault.jpg",
-        "url": "https://youtu.be/I8uFfOP8nk4"
-      },
-      {
-        "id": "Y61S0jU5rfw",
-        "title": "Funny Pub Song: Harvey's Wild Night | The Drunken Masterpiece",
-        "publishedAt": "2026-09-03",
-        "thumb": "https://i.ytimg.com/vi/Y61S0jU5rfw/mqdefault.jpg",
-        "url": "https://youtu.be/Y61S0jU5rfw"
-      },
-      {
-        "id": "vCM9lahveyE",
-        "title": "Funny Parenting Song: Wrecked Overnight | The Drunken Masterpiece",
-        "publishedAt": "2026-09-03",
-        "thumb": "https://i.ytimg.com/vi/vCM9lahveyE/mqdefault.jpg",
-        "url": "https://youtu.be/vCM9lahveyE"
-      },
-      {
-        "id": "9kr4dIMz714",
-        "title": "Rude Dad Song: Mum Did It All | The Drunken Masterpiece",
-        "publishedAt": "2026-09-03",
-        "thumb": "https://i.ytimg.com/vi/9kr4dIMz714/mqdefault.jpg",
-        "url": "https://youtu.be/9kr4dIMz714"
-      },
-      {
-        "id": "FJTUXRhxXIA",
-        "title": "Rude Dad Song: Beer Instead Of School Shoes | The Drunken Masterpiece",
-        "publishedAt": "2026-09-02",
-        "thumb": "https://i.ytimg.com/vi/FJTUXRhxXIA/mqdefault.jpg",
-        "url": "https://youtu.be/FJTUXRhxXIA"
-      },
-      {
-        "id": "rympj4tETQU",
-        "title": "Funny Builder Song: Manager Never Lifts | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/rympj4tETQU/mqdefault.jpg",
-        "url": "https://youtu.be/rympj4tETQU"
-      },
-      {
-        "id": "J725JwbDBBk",
-        "title": "Funny Parking Song: Trolley Rage | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/J725JwbDBBk/mqdefault.jpg",
-        "url": "https://youtu.be/J725JwbDBBk"
-      },
-      {
-        "id": "dCHfLxpgGmY",
-        "title": "Funny Builder Song: One Missing Screw | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/dCHfLxpgGmY/mqdefault.jpg",
-        "url": "https://youtu.be/dCHfLxpgGmY"
-      },
-      {
-        "id": "lcJRf6lzEO0",
-        "title": "Funny Parking Song: Parked Next To Me | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/lcJRf6lzEO0/mqdefault.jpg",
-        "url": "https://youtu.be/lcJRf6lzEO0"
-      },
-      {
-        "id": "Q1qYIgsTOdE",
-        "title": "Funny Midnight Snack Song: Empty Cupboard | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/Q1qYIgsTOdE/mqdefault.jpg",
-        "url": "https://youtu.be/Q1qYIgsTOdE"
-      },
-      {
-        "id": "JYyqa-b0NzI",
-        "title": "Funny Drinking Song: I Drank Too Much | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/JYyqa-b0NzI/mqdefault.jpg",
-        "url": "https://youtu.be/JYyqa-b0NzI"
-      },
-      {
-        "id": "w5pdogfMIJY",
-        "title": "Funny Midnight Snack Song: Fridge Raid | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/w5pdogfMIJY/mqdefault.jpg",
-        "url": "https://youtu.be/w5pdogfMIJY"
-      },
-      {
-        "id": "NcvDSvTp2nc",
-        "title": "Funny Garden Song: Look Before You Crouch | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/NcvDSvTp2nc/mqdefault.jpg",
-        "url": "https://youtu.be/NcvDSvTp2nc"
-      },
-      {
-        "id": "i0oknJTEhFE",
-        "title": "Funny Road Rage Song: Cut Up Three Lanes | The Drunken Masterpiece",
-        "publishedAt": "2026-08-31",
-        "thumb": "https://i.ytimg.com/vi/i0oknJTEhFE/mqdefault.jpg",
-        "url": "https://youtu.be/i0oknJTEhFE"
-      },
-      {
-        "id": "cueTTXj63-M",
-        "title": "Stubbed Toe Song: Furniture Hunts You | The Drunken Masterpiece",
-        "publishedAt": "2026-08-30",
-        "thumb": "https://i.ytimg.com/vi/cueTTXj63-M/mqdefault.jpg",
-        "url": "https://youtu.be/cueTTXj63-M"
-      },
-      {
-        "id": "Pchq6Fm3xqk",
-        "title": "Stubbed Toe Song: Nightmare In The Dark | The Drunken Masterpiece",
-        "publishedAt": "2026-08-30",
-        "thumb": "https://i.ytimg.com/vi/Pchq6Fm3xqk/mqdefault.jpg",
-        "url": "https://youtu.be/Pchq6Fm3xqk"
-      },
-      {
-        "id": "llZJxFKqJJE",
-        "title": "Funny Lawnmower Song: Mower Hit Dog Poo | The Drunken Masterpiece",
-        "publishedAt": "2026-08-30",
-        "thumb": "https://i.ytimg.com/vi/llZJxFKqJJE/mqdefault.jpg",
-        "url": "https://youtu.be/llZJxFKqJJE"
-      },
-      {
-        "id": "S5vuq1Jw6Yc",
-        "title": "Funny Road Rage Song: Caravan Won't Move | The Drunken Masterpiece",
-        "publishedAt": "2026-08-29",
-        "thumb": "https://i.ytimg.com/vi/S5vuq1Jw6Yc/mqdefault.jpg",
-        "url": "https://youtu.be/S5vuq1Jw6Yc"
-      },
-      {
-        "id": "zLuO80Xs7Ww",
-        "title": "Funny Stubbed Toe Song: Coffee Table Moved | The Drunken Masterpiece",
-        "publishedAt": "2026-08-28",
-        "thumb": "https://i.ytimg.com/vi/zLuO80Xs7Ww/mqdefault.jpg",
-        "url": "https://youtu.be/zLuO80Xs7Ww"
-      },
-      {
-        "id": "VXSFi3xaKu0",
-        "title": "Funny Parenting Song: Kids Wrecked House | The Drunken Masterpiece",
-        "publishedAt": "2026-08-28",
-        "thumb": "https://i.ytimg.com/vi/VXSFi3xaKu0/mqdefault.jpg",
-        "url": "https://youtu.be/VXSFi3xaKu0"
-      },
-      {
-        "id": "icxOC6EJdOk",
-        "title": "Funny Pub Song: Harvey Never Goes Home | The Drunken Masterpiece",
-        "publishedAt": "2026-08-28",
-        "thumb": "https://i.ytimg.com/vi/icxOC6EJdOk/mqdefault.jpg",
-        "url": "https://youtu.be/icxOC6EJdOk"
-      },
-      {
-        "id": "dMMbFaRwy3Q",
-        "title": "Funny Party Song: Stuart's Still Going 3am | The Drunken Masterpiece",
-        "publishedAt": "2026-08-28",
-        "thumb": "https://i.ytimg.com/vi/dMMbFaRwy3Q/mqdefault.jpg",
-        "url": "https://youtu.be/dMMbFaRwy3Q"
-      },
-      {
-        "id": "Cits2zU1sr0",
-        "title": "Funny Pub Singalong: Stuart Wants One More | The Drunken Masterpiece",
-        "publishedAt": "2026-08-28",
-        "thumb": "https://i.ytimg.com/vi/Cits2zU1sr0/mqdefault.jpg",
-        "url": "https://youtu.be/Cits2zU1sr0"
-      },
-      {
-        "id": "pQNlktT8_P8",
-        "title": "Funny Driving Song: Ben's On His Phone | The Drunken Masterpiece",
-        "publishedAt": "2026-08-28",
-        "thumb": "https://i.ytimg.com/vi/pQNlktT8_P8/mqdefault.jpg",
-        "url": "https://youtu.be/pQNlktT8_P8"
-      },
-      {
-        "id": "q5xhhKrKqC4",
-        "title": "Funny Parenting Song: Raptor In The Shower | The Drunken Masterpiece",
-        "publishedAt": "2026-08-28",
-        "thumb": "https://i.ytimg.com/vi/q5xhhKrKqC4/mqdefault.jpg",
-        "url": "https://youtu.be/q5xhhKrKqC4"
-      }
-    ],
-    "accent": "#ff5e1a"
-  },
-  {
-    "key": "quiet",
-    "name": "Quiet Masterpiece",
-    "liveName": "The Quiet Masterpiece",
-    "id": "UCF6W6CQUj01xz5FMmpOWuBA",
-    "url": "https://www.youtube.com/@quietmasterpiece",
-    "credit": "Hangover Records",
-    "tagline": "Late-night acoustic originals, stripped-back stories & songs from the Quiet Room.",
-    "count": 31,
-    "videos": [
-      {
-        "id": "4aLl8Nml4wA",
-        "title": "Addiction | A Gambling Addiction Song | The Quiet Masterpiece",
-        "publishedAt": "2026-12-07",
-        "thumb": "https://i.ytimg.com/vi/4aLl8Nml4wA/mqdefault.jpg",
-        "url": "https://youtu.be/4aLl8Nml4wA"
-      },
-      {
-        "id": "DoFcBuWblKk",
-        "title": "Behind the Bedroom Door | I Did Everything I Could | The Quiet Masterpiece",
-        "publishedAt": "2026-12-03",
-        "thumb": "https://i.ytimg.com/vi/DoFcBuWblKk/mqdefault.jpg",
-        "url": "https://youtu.be/DoFcBuWblKk"
-      },
-      {
-        "id": "279BaZDMaxE",
-        "title": "He Missed Our Street Again | Looking at Number Ten | The Quiet Masterpiece",
-        "publishedAt": "2026-11-30",
-        "thumb": "https://i.ytimg.com/vi/279BaZDMaxE/mqdefault.jpg",
-        "url": "https://youtu.be/279BaZDMaxE"
-      },
-      {
-        "id": "km6q_EwtwSU",
-        "title": "Alone at Christmas | One Plate on the Table | The Quiet Masterpiece",
-        "publishedAt": "2026-11-27",
-        "thumb": "https://i.ytimg.com/vi/km6q_EwtwSU/mqdefault.jpg",
-        "url": "https://youtu.be/km6q_EwtwSU"
-      },
-      {
-        "id": "sMkdsNea4WI",
-        "title": "Made That For My Husband | Her Christmas Jumper Part 3 | Saddest Christmas Song",
-        "publishedAt": "2026-11-06",
-        "thumb": "https://i.ytimg.com/vi/sMkdsNea4WI/mqdefault.jpg",
-        "url": "https://youtu.be/sMkdsNea4WI"
-      },
-      {
-        "id": "pI_jXsd1NhI",
-        "title": "Every Christmas It Saw | Her Christmas Jumper Part 2 | Sad Christmas Love Song",
-        "publishedAt": "2026-10-30",
-        "thumb": "https://i.ytimg.com/vi/pI_jXsd1NhI/mqdefault.jpg",
-        "url": "https://youtu.be/pI_jXsd1NhI"
-      },
-      {
-        "id": "V4_z73euW3k",
-        "title": "Fifth In Line – A True Story of Feeling Alone In My Own Family | The Quiet Masterpiece",
-        "publishedAt": "2026-10-25",
-        "thumb": "https://i.ytimg.com/vi/V4_z73euW3k/mqdefault.jpg",
-        "url": "https://youtu.be/V4_z73euW3k"
-      },
-      {
-        "id": "FIAgufY972o",
-        "title": "The Jumper | Her Christmas Jumper Part 1 | Sad Christmas Song About Dementia | The Quiet Masterpiece",
-        "publishedAt": "2026-10-23",
-        "thumb": "https://i.ytimg.com/vi/FIAgufY972o/mqdefault.jpg",
-        "url": "https://youtu.be/FIAgufY972o"
-      },
-      {
-        "id": "DAmJ5HGmZh8",
-        "title": "Told You I Was Ill | A Piano Ballad | The Quiet Masterpiece",
-        "publishedAt": "2026-09-30",
-        "thumb": "https://i.ytimg.com/vi/DAmJ5HGmZh8/mqdefault.jpg",
-        "url": "https://youtu.be/DAmJ5HGmZh8"
-      },
-      {
-        "id": "k-WnwnGTLcQ",
-        "title": "Afraid | He Never Told Anyone | The Quiet Masterpiece",
-        "publishedAt": "2026-09-28",
-        "thumb": "https://i.ytimg.com/vi/k-WnwnGTLcQ/mqdefault.jpg",
-        "url": "https://youtu.be/k-WnwnGTLcQ"
-      },
-      {
-        "id": "4eTKeVzar3o",
-        "title": "Last Light On The Road | A Night Drive Ballad | The Quiet Masterpiece",
-        "publishedAt": "2026-09-26",
-        "thumb": "https://i.ytimg.com/vi/4eTKeVzar3o/mqdefault.jpg",
-        "url": "https://youtu.be/4eTKeVzar3o"
-      },
-      {
-        "id": "pjFka8RCijg",
-        "title": "Writing Your Hurt | Piano Ballad | The Quiet Masterpiece",
-        "publishedAt": "2026-09-23",
-        "thumb": "https://i.ytimg.com/vi/pjFka8RCijg/mqdefault.jpg",
-        "url": "https://youtu.be/pjFka8RCijg"
-      },
-      {
-        "id": "aKAD_1h6dNc",
-        "title": "Blood Relief | The Boy Learned to Keep Quiet | The Quiet Masterpiece",
-        "publishedAt": "2026-09-23",
-        "thumb": "https://i.ytimg.com/vi/aKAD_1h6dNc/mqdefault.jpg",
-        "url": "https://youtu.be/aKAD_1h6dNc"
-      },
-      {
-        "id": "Ad0d3G-_HD0",
-        "title": "Feather Of A Condor | A Feather Falls Into a Volcano | The Quiet Masterpiece",
-        "publishedAt": "2026-09-22",
-        "thumb": "https://i.ytimg.com/vi/Ad0d3G-_HD0/mqdefault.jpg",
-        "url": "https://youtu.be/Ad0d3G-_HD0"
-      },
-      {
-        "id": "WuHibvWOOmU",
-        "title": "One More Day | You Were Never the Problem",
-        "publishedAt": "2026-09-22",
-        "thumb": "https://i.ytimg.com/vi/WuHibvWOOmU/mqdefault.jpg",
-        "url": "https://youtu.be/WuHibvWOOmU"
-      },
-      {
-        "id": "JtvUj-ekIMA",
-        "title": "Fishing | A Man and His Dog at Dawn | The Quiet Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/JtvUj-ekIMA/mqdefault.jpg",
-        "url": "https://youtu.be/JtvUj-ekIMA"
-      },
-      {
-        "id": "RuD-dolvx3Y",
-        "title": "His Boots Never Came Home | A War Ballad | The Quiet Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/RuD-dolvx3Y/mqdefault.jpg",
-        "url": "https://youtu.be/RuD-dolvx3Y"
-      },
-      {
-        "id": "_PUOWlHeCf8",
-        "title": "Welcome | The Quiet Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/_PUOWlHeCf8/mqdefault.jpg",
-        "url": "https://youtu.be/_PUOWlHeCf8"
-      },
-      {
-        "id": "M8-utMH0v48",
-        "title": "One More Day | A Piano Song About School Cruelty | The Quiet Masterpiece",
-        "publishedAt": "2026-09-19",
-        "thumb": "https://i.ytimg.com/vi/M8-utMH0v48/mqdefault.jpg",
-        "url": "https://youtu.be/M8-utMH0v48"
-      },
-      {
-        "id": "F1Rsiuzq9Fs",
-        "title": "Cuddles | They Grow Up Too Fast | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/F1Rsiuzq9Fs/mqdefault.jpg",
-        "url": "https://youtu.be/F1Rsiuzq9Fs"
-      },
-      {
-        "id": "p4lWY4MP_HA",
-        "title": "Horrors of War | What the Plan Costs | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/p4lWY4MP_HA/mqdefault.jpg",
-        "url": "https://youtu.be/p4lWY4MP_HA"
-      },
-      {
-        "id": "_4eyAYLH9U4",
-        "title": "Before God Set Me Down | Looking for Home | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/_4eyAYLH9U4/mqdefault.jpg",
-        "url": "https://youtu.be/_4eyAYLH9U4"
-      },
-      {
-        "id": "wKhr_3fyrjU",
-        "title": "God Found My Place | After All the Miles | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/wKhr_3fyrjU/mqdefault.jpg",
-        "url": "https://youtu.be/wKhr_3fyrjU"
-      },
-      {
-        "id": "-buMQ9Xrl7s",
-        "title": "Nurse's Pain | After the Shift Goes Quiet | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/-buMQ9Xrl7s/mqdefault.jpg",
-        "url": "https://youtu.be/-buMQ9Xrl7s"
-      },
-      {
-        "id": "hv1OPbL5ixU",
-        "title": "Child's Ghost | For Parents After Loss | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/hv1OPbL5ixU/mqdefault.jpg",
-        "url": "https://youtu.be/hv1OPbL5ixU"
-      },
-      {
-        "id": "-i_kUGsWgCE",
-        "title": "For Helen | A Quiet Song for My Wife | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/-i_kUGsWgCE/mqdefault.jpg",
-        "url": "https://youtu.be/-i_kUGsWgCE"
-      },
-      {
-        "id": "bpUaiu3Mt3s",
-        "title": "The Storm Will Carry Me Home | Let the Sea Be Last | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/bpUaiu3Mt3s/mqdefault.jpg",
-        "url": "https://youtu.be/bpUaiu3Mt3s"
-      },
-      {
-        "id": "eo3RUjdVJz4",
-        "title": "You Tried to Break Me | A Father Gets Them Back | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/eo3RUjdVJz4/mqdefault.jpg",
-        "url": "https://youtu.be/eo3RUjdVJz4"
-      },
-      {
-        "id": "F1OkKEs06Mk",
-        "title": "The Nail | The Night It Almost Ended | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/F1OkKEs06Mk/mqdefault.jpg",
-        "url": "https://youtu.be/F1OkKEs06Mk"
-      },
-      {
-        "id": "86EgEYKaLZI",
-        "title": "Life Hurts | Three Brothers Growing Up | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/86EgEYKaLZI/mqdefault.jpg",
-        "url": "https://youtu.be/86EgEYKaLZI"
-      },
-      {
-        "id": "TXMnIs9tfzU",
-        "title": "A Father's Struggle | Strength Isn’t Silence | The Quiet Masterpiece",
-        "publishedAt": "2026-09-18",
-        "thumb": "https://i.ytimg.com/vi/TXMnIs9tfzU/mqdefault.jpg",
-        "url": "https://youtu.be/TXMnIs9tfzU"
-      }
-    ],
-    "accent": "#38d9ff"
-  }
+﻿[
+    {
+        "key":  "drunken",
+        "name":  "The Drunken Masterpiece",
+        "liveName":  "The Drunken Masterpiece",
+        "id":  "UCQV7ZHz3UUacwpQcfHNJwDg",
+        "url":  "https://www.youtube.com/@drunkenmasterpiece",
+        "credit":  "Drunken Masterpiece Bristol Dad",
+        "tagline":  "Rude British pub anthems, builder bangers, domestic disasters \u0026 full-volume comedy music.",
+        "count":  119,
+        "videos":  [
+                       {
+                           "id":  "Ki5aQva_qP0",
+                           "title":  "Funny British Comedy Song: Wasp in the Bush | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-13",
+                           "duration":  "3:14",
+                           "durSec":  194,
+                           "thumb":  "https://i.ytimg.com/vi/Ki5aQva_qP0/mqdefault.jpg",
+                           "url":  "https://youtu.be/Ki5aQva_qP0",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "fCG90FHfmrw",
+                           "title":  "Just One Pint – Me and Daves Night Out In Bristol",
+                           "publishedAt":  "2026-12-12",
+                           "duration":  "3:10",
+                           "durSec":  190,
+                           "thumb":  "https://i.ytimg.com/vi/fCG90FHfmrw/mqdefault.jpg",
+                           "url":  "https://youtu.be/fCG90FHfmrw",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "Q6nc9E1CNpg",
+                           "title":  "Don\u0027t Pour Small (Funny Drinking Song) | Part 5 #Pub",
+                           "publishedAt":  "2026-12-12",
+                           "duration":  "3:15",
+                           "durSec":  195,
+                           "thumb":  "https://i.ytimg.com/vi/Q6nc9E1CNpg/mqdefault.jpg",
+                           "url":  "https://youtu.be/Q6nc9E1CNpg",
+                           "tags":  "nightout"
+                       },
+                       {
+                           "id":  "lW191CwX-ts",
+                           "title":  "Getting Old Song: My Hips Are On Strike | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-09",
+                           "duration":  "4:26",
+                           "durSec":  266,
+                           "thumb":  "https://i.ytimg.com/vi/lW191CwX-ts/mqdefault.jpg",
+                           "url":  "https://youtu.be/lW191CwX-ts",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "SLA169jhTXk",
+                           "title":  "Funny Drinking Song: I Can\u0027t Drink For Sh*t | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-08",
+                           "duration":  "2:27",
+                           "durSec":  147,
+                           "thumb":  "https://i.ytimg.com/vi/SLA169jhTXk/mqdefault.jpg",
+                           "url":  "https://youtu.be/SLA169jhTXk",
+                           "tags":  [
+                                        "rock",
+                                        "pub"
+                                    ]
+                       },
+                       {
+                           "id":  "JTcdkW3FhkQ",
+                           "title":  "Funny Pub Song: Last Bus Home Drove Past Me | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-05",
+                           "duration":  "2:47",
+                           "durSec":  167,
+                           "thumb":  "https://i.ytimg.com/vi/JTcdkW3FhkQ/mqdefault.jpg",
+                           "url":  "https://youtu.be/JTcdkW3FhkQ",
+                           "tags":  "nightout"
+                       },
+                       {
+                           "id":  "H9x8n_MHZzg",
+                           "title":  "Funny Xmas Song: Santa\u0027s Sleigh Failed MOT | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-05",
+                           "duration":  "4:02",
+                           "durSec":  242,
+                           "thumb":  "https://i.ytimg.com/vi/H9x8n_MHZzg/mqdefault.jpg",
+                           "url":  "https://youtu.be/H9x8n_MHZzg",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "BRJLiBpInvc",
+                           "title":  "Funny Xmas Song: Boxing Day Hangover | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-04",
+                           "duration":  "2:43",
+                           "durSec":  163,
+                           "thumb":  "https://i.ytimg.com/vi/BRJLiBpInvc/mqdefault.jpg",
+                           "url":  "https://youtu.be/BRJLiBpInvc",
+                           "tags":  [
+                                        "garage",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "4RfenQctnis",
+                           "title":  "Funny Dance Song: Indi Yans Roof Dance-Off | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-03",
+                           "duration":  "3:33",
+                           "durSec":  213,
+                           "thumb":  "https://i.ytimg.com/vi/4RfenQctnis/mqdefault.jpg",
+                           "url":  "https://youtu.be/4RfenQctnis",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "5pP6axXb3V0",
+                           "title":  "Funny Dog Song: Dobby Wrecked The Xmas Tree | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-03",
+                           "duration":  "2:41",
+                           "durSec":  161,
+                           "thumb":  "https://i.ytimg.com/vi/5pP6axXb3V0/mqdefault.jpg",
+                           "url":  "https://youtu.be/5pP6axXb3V0",
+                           "tags":  [
+                                        "country",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "Qx9AgO4TTYY",
+                           "title":  "Rude Xmas Song: Rudolph\u0027s Done His Ankle | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-02",
+                           "duration":  "4:23",
+                           "durSec":  263,
+                           "thumb":  "https://i.ytimg.com/vi/Qx9AgO4TTYY/mqdefault.jpg",
+                           "url":  "https://youtu.be/Qx9AgO4TTYY",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "2oFuIlYt5G0",
+                           "title":  "Funny Christmas Songs For Adults (1 Hour) | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-01",
+                           "duration":  "63:21",
+                           "durSec":  3801,
+                           "thumb":  "https://i.ytimg.com/vi/2oFuIlYt5G0/mqdefault.jpg",
+                           "url":  "https://youtu.be/2oFuIlYt5G0",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "A_gd0v4_FHg",
+                           "title":  "Funny Xmas Song: Advent Eaten By Breakfast | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-01",
+                           "duration":  "3:51",
+                           "durSec":  231,
+                           "thumb":  "https://i.ytimg.com/vi/A_gd0v4_FHg/mqdefault.jpg",
+                           "url":  "https://youtu.be/A_gd0v4_FHg",
+                           "tags":  [
+                                        "dance",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "sGd_KLaLon0",
+                           "title":  "Funny Xmas Song: Santa Got The Wrong House | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-01",
+                           "duration":  "2:43",
+                           "durSec":  163,
+                           "thumb":  "https://i.ytimg.com/vi/sGd_KLaLon0/mqdefault.jpg",
+                           "url":  "https://youtu.be/sGd_KLaLon0",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "KK1jaS4zGlU",
+                           "title":  "I\u0027m A Celebrity Song: Get Me Out, Rooney | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-30",
+                           "duration":  "3:24",
+                           "durSec":  204,
+                           "thumb":  "https://i.ytimg.com/vi/KK1jaS4zGlU/mqdefault.jpg",
+                           "url":  "https://youtu.be/KK1jaS4zGlU",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "4VzgFav_CHI",
+                           "title":  "Poundland Xmas Song: Nothing Costs A Pound | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-29",
+                           "duration":  "3:27",
+                           "durSec":  207,
+                           "thumb":  "https://i.ytimg.com/vi/4VzgFav_CHI/mqdefault.jpg",
+                           "url":  "https://youtu.be/4VzgFav_CHI",
+                           "tags":  [
+                                        "dance",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "H9x8n_MHZzg",
+                           "title":  "Funny Xmas Song: Santa\u0027s Sleigh Failed MOT | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-05",
+                           "duration":  "4:02",
+                           "durSec":  242,
+                           "thumb":  "https://i.ytimg.com/vi/H9x8n_MHZzg/mqdefault.jpg",
+                           "url":  "https://youtu.be/H9x8n_MHZzg",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "Qx9AgO4TTYY",
+                           "title":  "Rude Xmas Song: Rudolph\u0027s Done His Ankle | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-02",
+                           "duration":  "4:23",
+                           "durSec":  263,
+                           "thumb":  "https://i.ytimg.com/vi/Qx9AgO4TTYY/mqdefault.jpg",
+                           "url":  "https://youtu.be/Qx9AgO4TTYY",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "jEb3obA9834",
+                           "title":  "Back To The Future Parody: Doc\u0027s Plutonium | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-26",
+                           "duration":  "3:45",
+                           "durSec":  225,
+                           "thumb":  "https://i.ytimg.com/vi/jEb3obA9834/mqdefault.jpg",
+                           "url":  "https://youtu.be/jEb3obA9834",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "ZPM4KC6C0X0",
+                           "title":  "GTA 6 Roast Song: Men Are Dogs | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-26",
+                           "duration":  "3:15",
+                           "durSec":  195,
+                           "thumb":  "https://i.ytimg.com/vi/ZPM4KC6C0X0/mqdefault.jpg",
+                           "url":  "https://youtu.be/ZPM4KC6C0X0",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "kp-avHvU5ko",
+                           "title":  "Funny Xmas Song: Santa Stuck In The Chimney | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-25",
+                           "duration":  "4:59",
+                           "durSec":  299,
+                           "thumb":  "https://i.ytimg.com/vi/kp-avHvU5ko/mqdefault.jpg",
+                           "url":  "https://youtu.be/kp-avHvU5ko",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "QAlXV7FIPS0",
+                           "title":  "Funny Night Out Song: Rank In The Rain | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-25",
+                           "duration":  "4:08",
+                           "durSec":  248,
+                           "thumb":  "https://i.ytimg.com/vi/QAlXV7FIPS0/mqdefault.jpg",
+                           "url":  "https://youtu.be/QAlXV7FIPS0",
+                           "tags":  "nightout"
+                       },
+                       {
+                           "id":  "TqkdUXs1mzU",
+                           "title":  "Funny Dog Song: Saved His Poo For Carpet | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-21",
+                           "duration":  "2:43",
+                           "durSec":  163,
+                           "thumb":  "https://i.ytimg.com/vi/TqkdUXs1mzU/mqdefault.jpg",
+                           "url":  "https://youtu.be/TqkdUXs1mzU",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "VBmzBJO1xxw",
+                           "title":  "Xmas Lights Song: Blacked Out The Street | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-21",
+                           "duration":  "4:36",
+                           "durSec":  276,
+                           "thumb":  "https://i.ytimg.com/vi/VBmzBJO1xxw/mqdefault.jpg",
+                           "url":  "https://youtu.be/VBmzBJO1xxw",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "GNLSndB6BtE",
+                           "title":  "GTA 6 Cuck Simulator – 13 Years Of Waiting | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-19",
+                           "duration":  "3:22",
+                           "durSec":  202,
+                           "thumb":  "https://i.ytimg.com/vi/GNLSndB6BtE/mqdefault.jpg",
+                           "url":  "https://youtu.be/GNLSndB6BtE",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "WEMuK700gYQ",
+                           "title":  "GTA 6 Song: Calling In Sick Simulator | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-18",
+                           "duration":  "3:37",
+                           "durSec":  217,
+                           "thumb":  "https://i.ytimg.com/vi/WEMuK700gYQ/mqdefault.jpg",
+                           "url":  "https://youtu.be/WEMuK700gYQ",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "okJhI_0c7Fk",
+                           "title":  "Funny Xmas Song: £400 Energy Bill Blues | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-18",
+                           "duration":  "4:19",
+                           "durSec":  259,
+                           "thumb":  "https://i.ytimg.com/vi/okJhI_0c7Fk/mqdefault.jpg",
+                           "url":  "https://youtu.be/okJhI_0c7Fk",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "G_B6vmu6sto",
+                           "title":  "Funny Dog Song: Dobby Humped Mother-In-Law | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-15",
+                           "duration":  "3:41",
+                           "durSec":  221,
+                           "thumb":  "https://i.ytimg.com/vi/G_B6vmu6sto/mqdefault.jpg",
+                           "url":  "https://youtu.be/G_B6vmu6sto",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "YsxkGnihsi0",
+                           "title":  "Helen Found The Keys In Her Bra",
+                           "publishedAt":  "2026-11-14",
+                           "duration":  "3:02",
+                           "durSec":  182,
+                           "thumb":  "https://i.ytimg.com/vi/YsxkGnihsi0/mqdefault.jpg",
+                           "url":  "https://youtu.be/YsxkGnihsi0",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "BZNGxbeHM2c",
+                           "title":  "Funny Wine Song: Quit Wine, Locked The Loo | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-13",
+                           "duration":  "3:24",
+                           "durSec":  204,
+                           "thumb":  "https://i.ytimg.com/vi/BZNGxbeHM2c/mqdefault.jpg",
+                           "url":  "https://youtu.be/BZNGxbeHM2c",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "Lb7kL3m3XII",
+                           "title":  "Funny Xmas Song: All Mum Wants Is Wine | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-10",
+                           "duration":  "4:32",
+                           "durSec":  272,
+                           "thumb":  "https://i.ytimg.com/vi/Lb7kL3m3XII/mqdefault.jpg",
+                           "url":  "https://youtu.be/Lb7kL3m3XII",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "ZTrgXAJt1Fg",
+                           "title":  "The Stickiest Pub Table in Britain (Funny Song) - Drinking Song",
+                           "publishedAt":  "2026-11-08",
+                           "duration":  "3:05",
+                           "durSec":  185,
+                           "thumb":  "https://i.ytimg.com/vi/ZTrgXAJt1Fg/mqdefault.jpg",
+                           "url":  "https://youtu.be/ZTrgXAJt1Fg",
+                           "tags":  "nightout"
+                       },
+                       {
+                           "id":  "h8axWxiYVnw",
+                           "title":  "Funny Wine Song: Helen Said One Glass | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-07",
+                           "duration":  "2:53",
+                           "durSec":  173,
+                           "thumb":  "https://i.ytimg.com/vi/h8axWxiYVnw/mqdefault.jpg",
+                           "url":  "https://youtu.be/h8axWxiYVnw",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "bHBz_U-Bcvw",
+                           "title":  "Funny Marriage Song: Unflappable Helen | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-06",
+                           "duration":  "4:12",
+                           "durSec":  252,
+                           "thumb":  "https://i.ytimg.com/vi/bHBz_U-Bcvw/mqdefault.jpg",
+                           "url":  "https://youtu.be/bHBz_U-Bcvw",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "Lll9DjFuzjc",
+                           "title":  "Funny Xmas Song: Santa On Roof In October | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-06",
+                           "duration":  "3:19",
+                           "durSec":  199,
+                           "thumb":  "https://i.ytimg.com/vi/Lll9DjFuzjc/mqdefault.jpg",
+                           "url":  "https://youtu.be/Lll9DjFuzjc",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "c8iEySvzhn4",
+                           "title":  "Christmas Jumper Too Tight 🎄 (Drum \u0026 Bass Christmas Song)",
+                           "publishedAt":  "2026-11-05",
+                           "duration":  "3:37",
+                           "durSec":  217,
+                           "thumb":  "https://i.ytimg.com/vi/c8iEySvzhn4/mqdefault.jpg",
+                           "url":  "https://youtu.be/c8iEySvzhn4",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "x43HWrOwaOM",
+                           "title":  "Funny Marriage Song: Helen Trips On Nothing | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-05",
+                           "duration":  "4:19",
+                           "durSec":  259,
+                           "thumb":  "https://i.ytimg.com/vi/x43HWrOwaOM/mqdefault.jpg",
+                           "url":  "https://youtu.be/x43HWrOwaOM",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "Iq-qEl3zvMo",
+                           "title":  "Turkey\u0027s Gone Rogue 🦃 (Drum \u0026 Bass Christmas Song)",
+                           "publishedAt":  "2026-11-04",
+                           "duration":  "3:48",
+                           "durSec":  228,
+                           "thumb":  "https://i.ytimg.com/vi/Iq-qEl3zvMo/mqdefault.jpg",
+                           "url":  "https://youtu.be/Iq-qEl3zvMo",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "YusxNkYSjkU",
+                           "title":  "Elf On The Shelf Song: Watching Me Sleep | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-04",
+                           "duration":  "3:43",
+                           "durSec":  223,
+                           "thumb":  "https://i.ytimg.com/vi/YusxNkYSjkU/mqdefault.jpg",
+                           "url":  "https://youtu.be/YusxNkYSjkU",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "e0F9OEMVFOc",
+                           "title":  "Funny Xmas Song: Donkey On Zero Hours | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-01",
+                           "duration":  "3:20",
+                           "durSec":  200,
+                           "thumb":  "https://i.ytimg.com/vi/e0F9OEMVFOc/mqdefault.jpg",
+                           "url":  "https://youtu.be/e0F9OEMVFOc",
+                           "tags":  [
+                                        "pub",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "jDpB9_xLb5Y",
+                           "title":  "Funny Xmas Song: Mince Pies Beat The Gym | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-31",
+                           "duration":  "3:02",
+                           "durSec":  182,
+                           "thumb":  "https://i.ytimg.com/vi/jDpB9_xLb5Y/mqdefault.jpg",
+                           "url":  "https://youtu.be/jDpB9_xLb5Y",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "H9x8n_MHZzg",
+                           "title":  "Funny Xmas Song: Santa\u0027s Sleigh Failed MOT | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-05",
+                           "duration":  "4:02",
+                           "durSec":  242,
+                           "thumb":  "https://i.ytimg.com/vi/H9x8n_MHZzg/mqdefault.jpg",
+                           "url":  "https://youtu.be/H9x8n_MHZzg",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "Qx9AgO4TTYY",
+                           "title":  "Rude Xmas Song: Rudolph\u0027s Done His Ankle | The Drunken Masterpiece",
+                           "publishedAt":  "2026-12-02",
+                           "duration":  "4:23",
+                           "durSec":  263,
+                           "thumb":  "https://i.ytimg.com/vi/Qx9AgO4TTYY/mqdefault.jpg",
+                           "url":  "https://youtu.be/Qx9AgO4TTYY",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "kp-avHvU5ko",
+                           "title":  "Funny Xmas Song: Santa Stuck In The Chimney | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-25",
+                           "duration":  "4:59",
+                           "durSec":  299,
+                           "thumb":  "https://i.ytimg.com/vi/kp-avHvU5ko/mqdefault.jpg",
+                           "url":  "https://youtu.be/kp-avHvU5ko",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "VBmzBJO1xxw",
+                           "title":  "Xmas Lights Song: Blacked Out The Street | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-21",
+                           "duration":  "4:36",
+                           "durSec":  276,
+                           "thumb":  "https://i.ytimg.com/vi/VBmzBJO1xxw/mqdefault.jpg",
+                           "url":  "https://youtu.be/VBmzBJO1xxw",
+                           "tags":  [
+                                        "rock",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "okJhI_0c7Fk",
+                           "title":  "Funny Xmas Song: £400 Energy Bill Blues | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-18",
+                           "duration":  "4:19",
+                           "durSec":  259,
+                           "thumb":  "https://i.ytimg.com/vi/okJhI_0c7Fk/mqdefault.jpg",
+                           "url":  "https://youtu.be/okJhI_0c7Fk",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "Lb7kL3m3XII",
+                           "title":  "Funny Xmas Song: All Mum Wants Is Wine | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-10",
+                           "duration":  "4:32",
+                           "durSec":  272,
+                           "thumb":  "https://i.ytimg.com/vi/Lb7kL3m3XII/mqdefault.jpg",
+                           "url":  "https://youtu.be/Lb7kL3m3XII",
+                           "tags":  "xmas"
+                       },
+                       {
+                           "id":  "e0F9OEMVFOc",
+                           "title":  "Funny Xmas Song: Donkey On Zero Hours | The Drunken Masterpiece",
+                           "publishedAt":  "2026-11-01",
+                           "duration":  "3:20",
+                           "durSec":  200,
+                           "thumb":  "https://i.ytimg.com/vi/e0F9OEMVFOc/mqdefault.jpg",
+                           "url":  "https://youtu.be/e0F9OEMVFOc",
+                           "tags":  [
+                                        "pub",
+                                        "xmas"
+                                    ]
+                       },
+                       {
+                           "id":  "jlh7HJpyOho",
+                           "title":  "Being Broke Song: My Life\u0027s On Klarna | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-24",
+                           "duration":  "3:23",
+                           "durSec":  203,
+                           "thumb":  "https://i.ytimg.com/vi/jlh7HJpyOho/mqdefault.jpg",
+                           "url":  "https://youtu.be/jlh7HJpyOho",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "pgAv6WwhYGU",
+                           "title":  "AI Slop Song: He Watched It, Called It Slop | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-21",
+                           "duration":  "3:22",
+                           "durSec":  202,
+                           "thumb":  "https://i.ytimg.com/vi/pgAv6WwhYGU/mqdefault.jpg",
+                           "url":  "https://youtu.be/pgAv6WwhYGU",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "mbC2uG_3pZg",
+                           "title":  "Elon Flying Car Song: Waited 9 Years | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-17",
+                           "duration":  "4:09",
+                           "durSec":  249,
+                           "thumb":  "https://i.ytimg.com/vi/mbC2uG_3pZg/mqdefault.jpg",
+                           "url":  "https://youtu.be/mbC2uG_3pZg",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "Y_DhrrOKCl4",
+                           "title":  "Cost Of Living Song: We Graft, They Party | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-16",
+                           "duration":  "4:03",
+                           "durSec":  243,
+                           "thumb":  "https://i.ytimg.com/vi/Y_DhrrOKCl4/mqdefault.jpg",
+                           "url":  "https://youtu.be/Y_DhrrOKCl4",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "SGkiK1OYmIA",
+                           "title":  "Funny Pub Song: Rumpelstiltskin At 3am | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-11",
+                           "duration":  "3:54",
+                           "durSec":  234,
+                           "thumb":  "https://i.ytimg.com/vi/SGkiK1OYmIA/mqdefault.jpg",
+                           "url":  "https://youtu.be/SGkiK1OYmIA",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "fwxeww9egXA",
+                           "title":  "Funny YouTube Song: Three Likes, One Was Me | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-09",
+                           "duration":  "3:42",
+                           "durSec":  222,
+                           "thumb":  "https://i.ytimg.com/vi/fwxeww9egXA/mqdefault.jpg",
+                           "url":  "https://youtu.be/fwxeww9egXA",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "IkC0yDXlF6I",
+                           "title":  "Funny Car Song: Helen\u0027s Capri Is A Skip | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-09",
+                           "duration":  "3:35",
+                           "durSec":  215,
+                           "thumb":  "https://i.ytimg.com/vi/IkC0yDXlF6I/mqdefault.jpg",
+                           "url":  "https://youtu.be/IkC0yDXlF6I",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "nG-WA2w6w_8",
+                           "title":  "Celebrity Traitors Song: Richard E Grant | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-08",
+                           "duration":  "4:03",
+                           "durSec":  243,
+                           "thumb":  "https://i.ytimg.com/vi/nG-WA2w6w_8/mqdefault.jpg",
+                           "url":  "https://youtu.be/nG-WA2w6w_8",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "vHKp70rhE_g",
+                           "title":  "Ghostbusters Parody Song: Ghost Nuttin | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-05",
+                           "duration":  "2:47",
+                           "durSec":  167,
+                           "thumb":  "https://i.ytimg.com/vi/vHKp70rhE_g/mqdefault.jpg",
+                           "url":  "https://youtu.be/vHKp70rhE_g",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "afb54tKHST4",
+                           "title":  "YouTube Guru Song: Ten Days To A Million | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-04",
+                           "duration":  "3:17",
+                           "durSec":  197,
+                           "thumb":  "https://i.ytimg.com/vi/afb54tKHST4/mqdefault.jpg",
+                           "url":  "https://youtu.be/afb54tKHST4",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "cSTFYBduMng",
+                           "title":  "Funny God Song: God\u0027s On Annual Leave | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-04",
+                           "duration":  "4:12",
+                           "durSec":  252,
+                           "thumb":  "https://i.ytimg.com/vi/cSTFYBduMng/mqdefault.jpg",
+                           "url":  "https://youtu.be/cSTFYBduMng",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "Y4Vqx6SPw4M",
+                           "title":  "Cost Of Living Song: Power Never Clocked In | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-03",
+                           "duration":  "2:57",
+                           "durSec":  177,
+                           "thumb":  "https://i.ytimg.com/vi/Y4Vqx6SPw4M/mqdefault.jpg",
+                           "url":  "https://youtu.be/Y4Vqx6SPw4M",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "tJ_O9CrVifU",
+                           "title":  "Sebastian Croft Song: Fell In The Drum Kit | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-02",
+                           "duration":  "4:07",
+                           "durSec":  247,
+                           "thumb":  "https://i.ytimg.com/vi/tJ_O9CrVifU/mqdefault.jpg",
+                           "url":  "https://youtu.be/tJ_O9CrVifU",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "U-8zYQ89dR4",
+                           "title":  "Funny Hangover Song: Stuart Swore Off Drink | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-01",
+                           "duration":  "3:28",
+                           "durSec":  208,
+                           "thumb":  "https://i.ytimg.com/vi/U-8zYQ89dR4/mqdefault.jpg",
+                           "url":  "https://youtu.be/U-8zYQ89dR4",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "toeo615aYPQ",
+                           "title":  "Funny Bitcoin Song: Chickens Pump Chant | The Drunken Masterpiece",
+                           "publishedAt":  "2026-10-01",
+                           "duration":  "2:53",
+                           "durSec":  173,
+                           "thumb":  "https://i.ytimg.com/vi/toeo615aYPQ/mqdefault.jpg",
+                           "url":  "https://youtu.be/toeo615aYPQ",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "WZDfdU-KuzU",
+                           "title":  "Louis Vuitton Fever Song: Glitter Faces | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-30",
+                           "duration":  "4:04",
+                           "durSec":  244,
+                           "thumb":  "https://i.ytimg.com/vi/WZDfdU-KuzU/mqdefault.jpg",
+                           "url":  "https://youtu.be/WZDfdU-KuzU",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "tbQ7lozeEMg",
+                           "title":  "Funny Pub Song: One More After Last Orders | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-30",
+                           "duration":  "4:01",
+                           "durSec":  241,
+                           "thumb":  "https://i.ytimg.com/vi/tbQ7lozeEMg/mqdefault.jpg",
+                           "url":  "https://youtu.be/tbQ7lozeEMg",
+                           "tags":  "nightout"
+                       },
+                       {
+                           "id":  "JulEacBgl3E",
+                           "title":  "Funny Driving Song: Ben, Learn To Drive | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-28",
+                           "duration":  "3:02",
+                           "durSec":  182,
+                           "thumb":  "https://i.ytimg.com/vi/JulEacBgl3E/mqdefault.jpg",
+                           "url":  "https://youtu.be/JulEacBgl3E",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "9AH2gkgszU4",
+                           "title":  "Funny Tesco Song: Item In Bagging Area | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-27",
+                           "duration":  "4:47",
+                           "durSec":  287,
+                           "thumb":  "https://i.ytimg.com/vi/9AH2gkgszU4/mqdefault.jpg",
+                           "url":  "https://youtu.be/9AH2gkgszU4",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "fm6DpV-9QjI",
+                           "title":  "Funny Pub Song: Don\u0027t Pour It Fast | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-26",
+                           "duration":  "3:06",
+                           "durSec":  186,
+                           "thumb":  "https://i.ytimg.com/vi/fm6DpV-9QjI/mqdefault.jpg",
+                           "url":  "https://youtu.be/fm6DpV-9QjI",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "UZWnfjzGDJ0",
+                           "title":  "Ikea Divorce | 400 identical fittings and the marriage is gone",
+                           "publishedAt":  "2026-09-26",
+                           "duration":  "3:47",
+                           "durSec":  227,
+                           "thumb":  "https://i.ytimg.com/vi/UZWnfjzGDJ0/mqdefault.jpg",
+                           "url":  "https://youtu.be/UZWnfjzGDJ0",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "_OQI1k5QQws",
+                           "title":  "Funny Marriage Song: Helen Lost The Keys | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-26",
+                           "duration":  "3:42",
+                           "durSec":  222,
+                           "thumb":  "https://i.ytimg.com/vi/_OQI1k5QQws/mqdefault.jpg",
+                           "url":  "https://youtu.be/_OQI1k5QQws",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "_OQI1k5QQws",
+                           "title":  "Funny Marriage Song: Helen Lost The Keys | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-26",
+                           "duration":  "3:42",
+                           "durSec":  222,
+                           "thumb":  "https://i.ytimg.com/vi/_OQI1k5QQws/mqdefault.jpg",
+                           "url":  "https://youtu.be/_OQI1k5QQws",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "-dTdL5D7A-Q",
+                           "title":  "Rude Toilet Song: Cheeky Little Fingers | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-25",
+                           "duration":  "2:38",
+                           "durSec":  158,
+                           "thumb":  "https://i.ytimg.com/vi/-dTdL5D7A-Q/mqdefault.jpg",
+                           "url":  "https://youtu.be/-dTdL5D7A-Q",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "yO0GslhhXFQ",
+                           "title":  "Sydney Sweeney Song: She Already Won | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-24",
+                           "duration":  "3:22",
+                           "durSec":  202,
+                           "thumb":  "https://i.ytimg.com/vi/yO0GslhhXFQ/mqdefault.jpg",
+                           "url":  "https://youtu.be/yO0GslhhXFQ",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "PsS8WlLB-OM",
+                           "title":  "Acharya Movie Song: WTF Is This Film? | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-24",
+                           "duration":  "3:42",
+                           "durSec":  222,
+                           "thumb":  "https://i.ytimg.com/vi/PsS8WlLB-OM/mqdefault.jpg",
+                           "url":  "https://youtu.be/PsS8WlLB-OM",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "w8Ku2qALBoI",
+                           "title":  "Resident Evil Song: A Load Of Sh*te | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-23",
+                           "duration":  "3:24",
+                           "durSec":  204,
+                           "thumb":  "https://i.ytimg.com/vi/w8Ku2qALBoI/mqdefault.jpg",
+                           "url":  "https://youtu.be/w8Ku2qALBoI",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "SoO8Ww3JkfQ",
+                           "title":  "He-Man Parody Song: Just A Wee Man | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-23",
+                           "duration":  "2:01",
+                           "durSec":  121,
+                           "thumb":  "https://i.ytimg.com/vi/SoO8Ww3JkfQ/mqdefault.jpg",
+                           "url":  "https://youtu.be/SoO8Ww3JkfQ",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "Ghh02sZ1c8c",
+                           "title":  "Abby Hangover Records Miller Song: Abbey Hangover Records Minger | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-23",
+                           "duration":  "2:52",
+                           "durSec":  172,
+                           "thumb":  "https://i.ytimg.com/vi/Ghh02sZ1c8c/mqdefault.jpg",
+                           "url":  "https://youtu.be/Ghh02sZ1c8c",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "9OCrfopyXLk",
+                           "title":  "Funny Builder Song: Sparky Left Half A Job | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-22",
+                           "duration":  "4:20",
+                           "durSec":  260,
+                           "thumb":  "https://i.ytimg.com/vi/9OCrfopyXLk/mqdefault.jpg",
+                           "url":  "https://youtu.be/9OCrfopyXLk",
+                           "tags":  "pub"
+                       },
+                       {
+                           "id":  "UnvIrkP24UU",
+                           "title":  "Funny Pub Song: He Thought He Was Hard | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-22",
+                           "duration":  "3:07",
+                           "durSec":  187,
+                           "thumb":  "https://i.ytimg.com/vi/UnvIrkP24UU/mqdefault.jpg",
+                           "url":  "https://youtu.be/UnvIrkP24UU",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "wRUcOKbZ3kE",
+                           "title":  "Funny Shopping Song: Can\u0027t Stop Shopping | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-21",
+                           "duration":  "5:41",
+                           "durSec":  341,
+                           "thumb":  "https://i.ytimg.com/vi/wRUcOKbZ3kE/mqdefault.jpg",
+                           "url":  "https://youtu.be/wRUcOKbZ3kE",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "ZcxHFYADwy8",
+                           "title":  "Green Lantern Song: Prick With Magic Light | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-19",
+                           "duration":  "3:37",
+                           "durSec":  217,
+                           "thumb":  "https://i.ytimg.com/vi/ZcxHFYADwy8/mqdefault.jpg",
+                           "url":  "https://youtu.be/ZcxHFYADwy8",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "oZFCsHBJUMQ",
+                           "title":  "Funny Alexa Song: Lights Off? Got A Rave | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-19",
+                           "duration":  "3:54",
+                           "durSec":  234,
+                           "thumb":  "https://i.ytimg.com/vi/oZFCsHBJUMQ/mqdefault.jpg",
+                           "url":  "https://youtu.be/oZFCsHBJUMQ",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "soEG6uBdrl8",
+                           "title":  "90s Trance Song: Boosting Cars On Estate | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:38",
+                           "durSec":  278,
+                           "thumb":  "https://i.ytimg.com/vi/soEG6uBdrl8/mqdefault.jpg",
+                           "url":  "https://youtu.be/soEG6uBdrl8",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "NWZAMIwDpVU",
+                           "title":  "Funny Labour Song: Promises Gone By Morning | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:01",
+                           "durSec":  241,
+                           "thumb":  "https://i.ytimg.com/vi/NWZAMIwDpVU/mqdefault.jpg",
+                           "url":  "https://youtu.be/NWZAMIwDpVU",
+                           "tags":  "pub"
+                       },
+                       {
+                           "id":  "a8wuegz9vpo",
+                           "title":  "Funny Temu Song: Socks? Got A Warehouse | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:20",
+                           "durSec":  260,
+                           "thumb":  "https://i.ytimg.com/vi/a8wuegz9vpo/mqdefault.jpg",
+                           "url":  "https://youtu.be/a8wuegz9vpo",
+                           "tags":  "pub"
+                       },
+                       {
+                           "id":  "3O5Cc5rR880",
+                           "title":  "Funny Ice Cream Song: Soft Scoop? Spoon 90 | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-17",
+                           "duration":  "2:59",
+                           "durSec":  179,
+                           "thumb":  "https://i.ytimg.com/vi/3O5Cc5rR880/mqdefault.jpg",
+                           "url":  "https://youtu.be/3O5Cc5rR880",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "FVf1ezoZxes",
+                           "title":  "I Got in the Bath. Everyone Needed a Poo. #Family",
+                           "publishedAt":  "2026-09-16",
+                           "duration":  "4:43",
+                           "durSec":  283,
+                           "thumb":  "https://i.ytimg.com/vi/FVf1ezoZxes/mqdefault.jpg",
+                           "url":  "https://youtu.be/FVf1ezoZxes",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "16Hj6AG07YE",
+                           "title":  "Louis Vuitton Song: Addicted To Designer | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-13",
+                           "duration":  "3:31",
+                           "durSec":  211,
+                           "thumb":  "https://i.ytimg.com/vi/16Hj6AG07YE/mqdefault.jpg",
+                           "url":  "https://youtu.be/16Hj6AG07YE",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "1oFZBpqkhL8",
+                           "title":  "Funny Pub Song: One Sip And Mia\u0027s Gone | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-12",
+                           "duration":  "3:02",
+                           "durSec":  182,
+                           "thumb":  "https://i.ytimg.com/vi/1oFZBpqkhL8/mqdefault.jpg",
+                           "url":  "https://youtu.be/1oFZBpqkhL8",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "_2GgUCTFH74",
+                           "title":  "Funny Crypto Song: Rich Tue, Liquidated Thu | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-11",
+                           "duration":  "2:25",
+                           "durSec":  145,
+                           "thumb":  "https://i.ytimg.com/vi/_2GgUCTFH74/mqdefault.jpg",
+                           "url":  "https://youtu.be/_2GgUCTFH74",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "RTu5gdypJQ0",
+                           "title":  "Weight Loss Song: Everyone Says I Look Ill | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-10",
+                           "duration":  "2:43",
+                           "durSec":  163,
+                           "thumb":  "https://i.ytimg.com/vi/RTu5gdypJQ0/mqdefault.jpg",
+                           "url":  "https://youtu.be/RTu5gdypJQ0",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "UrsN5zATKQ8",
+                           "title":  "Funny Dad Song: Dad Smashes The PS5 | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-10",
+                           "duration":  "4:36",
+                           "durSec":  276,
+                           "thumb":  "https://i.ytimg.com/vi/UrsN5zATKQ8/mqdefault.jpg",
+                           "url":  "https://youtu.be/UrsN5zATKQ8",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "oYIEOuDGk7o",
+                           "title":  "Funny Car Song: My Car\u0027s A Satanic Sh*tbox | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-07",
+                           "duration":  "3:24",
+                           "durSec":  204,
+                           "thumb":  "https://i.ytimg.com/vi/oYIEOuDGk7o/mqdefault.jpg",
+                           "url":  "https://youtu.be/oYIEOuDGk7o",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "L0o9TEpO784",
+                           "title":  "Funny Prank Song: Never Prank The Butcher | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-07",
+                           "duration":  "3:23",
+                           "durSec":  203,
+                           "thumb":  "https://i.ytimg.com/vi/L0o9TEpO784/mqdefault.jpg",
+                           "url":  "https://youtu.be/L0o9TEpO784",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "PVVoXnDDpVA",
+                           "title":  "Rude British Song: Skewered My Nob | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-07",
+                           "duration":  "3:05",
+                           "durSec":  185,
+                           "thumb":  "https://i.ytimg.com/vi/PVVoXnDDpVA/mqdefault.jpg",
+                           "url":  "https://youtu.be/PVVoXnDDpVA",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "Z8d9PfnICP4",
+                           "title":  "Funny Pothole Song: Pray For The Potholes | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-06",
+                           "duration":  "3:35",
+                           "durSec":  215,
+                           "thumb":  "https://i.ytimg.com/vi/Z8d9PfnICP4/mqdefault.jpg",
+                           "url":  "https://youtu.be/Z8d9PfnICP4",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "eAVYNx0Ikf8",
+                           "title":  "Funny Gym Song: Influencer Hogs The Bench | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-06",
+                           "duration":  "3:02",
+                           "durSec":  182,
+                           "thumb":  "https://i.ytimg.com/vi/eAVYNx0Ikf8/mqdefault.jpg",
+                           "url":  "https://youtu.be/eAVYNx0Ikf8",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "tP2uLB7e3I8",
+                           "title":  "Funny Narrowboat Song: Mind Your Head | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-05",
+                           "duration":  "3:25",
+                           "durSec":  205,
+                           "thumb":  "https://i.ytimg.com/vi/tP2uLB7e3I8/mqdefault.jpg",
+                           "url":  "https://youtu.be/tP2uLB7e3I8",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "AU0Ibzl_iZ0",
+                           "title":  "Getting Old Song: In Bed By 8, Loving It | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-05",
+                           "duration":  "4:05",
+                           "durSec":  245,
+                           "thumb":  "https://i.ytimg.com/vi/AU0Ibzl_iZ0/mqdefault.jpg",
+                           "url":  "https://youtu.be/AU0Ibzl_iZ0",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "LoivNmrzNdk",
+                           "title":  "Funny Family Song: I Ironed, They Didn\u0027t | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-05",
+                           "duration":  "3:40",
+                           "durSec":  220,
+                           "thumb":  "https://i.ytimg.com/vi/LoivNmrzNdk/mqdefault.jpg",
+                           "url":  "https://youtu.be/LoivNmrzNdk",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "jVTc7-9TaQY",
+                           "title":  "Rude Cycling Song: Three Abreast, One Bell | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-05",
+                           "duration":  "3:09",
+                           "durSec":  189,
+                           "thumb":  "https://i.ytimg.com/vi/jVTc7-9TaQY/mqdefault.jpg",
+                           "url":  "https://youtu.be/jVTc7-9TaQY",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "C0rbbysDdD0",
+                           "title":  "Rude Shower Song: Clip Your Nails First | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-05",
+                           "duration":  "3:22",
+                           "durSec":  202,
+                           "thumb":  "https://i.ytimg.com/vi/C0rbbysDdD0/mqdefault.jpg",
+                           "url":  "https://youtu.be/C0rbbysDdD0",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "W5plgAVQMRM",
+                           "title":  "Funny Marriage Song: Helen Hoovered Garden | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-03",
+                           "duration":  "4:10",
+                           "durSec":  250,
+                           "thumb":  "https://i.ytimg.com/vi/W5plgAVQMRM/mqdefault.jpg",
+                           "url":  "https://youtu.be/W5plgAVQMRM",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "WzxLhPh26zI",
+                           "title":  "Funny Cleaning Song: Where\u0027s All The Dust? | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-03",
+                           "duration":  "2:27",
+                           "durSec":  147,
+                           "thumb":  "https://i.ytimg.com/vi/WzxLhPh26zI/mqdefault.jpg",
+                           "url":  "https://youtu.be/WzxLhPh26zI",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "VLSrHtQFZ-c",
+                           "title":  "Funny Energy Drink Song: Awake At 3am | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-03",
+                           "duration":  "2:03",
+                           "durSec":  123,
+                           "thumb":  "https://i.ytimg.com/vi/VLSrHtQFZ-c/mqdefault.jpg",
+                           "url":  "https://youtu.be/VLSrHtQFZ-c",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "FJTUXRhxXIA",
+                           "title":  "Rude Dad Song: Beer Instead Of School Shoes | The Drunken Masterpiece",
+                           "publishedAt":  "2026-09-02",
+                           "duration":  "3:12",
+                           "durSec":  192,
+                           "thumb":  "https://i.ytimg.com/vi/FJTUXRhxXIA/mqdefault.jpg",
+                           "url":  "https://youtu.be/FJTUXRhxXIA",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "rympj4tETQU",
+                           "title":  "Funny Builder Song: Manager Never Lifts | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-31",
+                           "duration":  "2:37",
+                           "durSec":  157,
+                           "thumb":  "https://i.ytimg.com/vi/rympj4tETQU/mqdefault.jpg",
+                           "url":  "https://youtu.be/rympj4tETQU",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "dCHfLxpgGmY",
+                           "title":  "Funny Builder Song: One Missing Screw | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-31",
+                           "duration":  "3:22",
+                           "durSec":  202,
+                           "thumb":  "https://i.ytimg.com/vi/dCHfLxpgGmY/mqdefault.jpg",
+                           "url":  "https://youtu.be/dCHfLxpgGmY",
+                           "tags":  "rock"
+                       },
+                       {
+                           "id":  "lcJRf6lzEO0",
+                           "title":  "Funny Parking Song: Parked Next To Me | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-31",
+                           "duration":  "2:20",
+                           "durSec":  140,
+                           "thumb":  "https://i.ytimg.com/vi/lcJRf6lzEO0/mqdefault.jpg",
+                           "url":  "https://youtu.be/lcJRf6lzEO0",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "w5pdogfMIJY",
+                           "title":  "Funny Midnight Snack Song: Fridge Raid | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-31",
+                           "duration":  "2:46",
+                           "durSec":  166,
+                           "thumb":  "https://i.ytimg.com/vi/w5pdogfMIJY/mqdefault.jpg",
+                           "url":  "https://youtu.be/w5pdogfMIJY",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "llZJxFKqJJE",
+                           "title":  "Funny Lawnmower Song: Mower Hit Dog Poo | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-30",
+                           "duration":  "4:08",
+                           "durSec":  248,
+                           "thumb":  "https://i.ytimg.com/vi/llZJxFKqJJE/mqdefault.jpg",
+                           "url":  "https://youtu.be/llZJxFKqJJE",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "S5vuq1Jw6Yc",
+                           "title":  "Funny Road Rage Song: Caravan Won\u0027t Move | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-29",
+                           "duration":  "3:40",
+                           "durSec":  220,
+                           "thumb":  "https://i.ytimg.com/vi/S5vuq1Jw6Yc/mqdefault.jpg",
+                           "url":  "https://youtu.be/S5vuq1Jw6Yc",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "zLuO80Xs7Ww",
+                           "title":  "Funny Stubbed Toe Song: Coffee Table Moved | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-28",
+                           "duration":  "3:45",
+                           "durSec":  225,
+                           "thumb":  "https://i.ytimg.com/vi/zLuO80Xs7Ww/mqdefault.jpg",
+                           "url":  "https://youtu.be/zLuO80Xs7Ww",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "VXSFi3xaKu0",
+                           "title":  "Funny Parenting Song: Kids Wrecked House | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-28",
+                           "duration":  "2:54",
+                           "durSec":  174,
+                           "thumb":  "https://i.ytimg.com/vi/VXSFi3xaKu0/mqdefault.jpg",
+                           "url":  "https://youtu.be/VXSFi3xaKu0",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "icxOC6EJdOk",
+                           "title":  "Funny Pub Song: Harvey Never Goes Home | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-28",
+                           "duration":  "2:05",
+                           "durSec":  125,
+                           "thumb":  "https://i.ytimg.com/vi/icxOC6EJdOk/mqdefault.jpg",
+                           "url":  "https://youtu.be/icxOC6EJdOk",
+                           "tags":  "originals"
+                       },
+                       {
+                           "id":  "dMMbFaRwy3Q",
+                           "title":  "Funny Party Song: Stuart\u0027s Still Going 3am | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-28",
+                           "duration":  "4:18",
+                           "durSec":  258,
+                           "thumb":  "https://i.ytimg.com/vi/dMMbFaRwy3Q/mqdefault.jpg",
+                           "url":  "https://youtu.be/dMMbFaRwy3Q",
+                           "tags":  "dance"
+                       },
+                       {
+                           "id":  "Cits2zU1sr0",
+                           "title":  "Funny Pub Singalong: Stuart Wants One More | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-28",
+                           "duration":  "3:31",
+                           "durSec":  211,
+                           "thumb":  "https://i.ytimg.com/vi/Cits2zU1sr0/mqdefault.jpg",
+                           "url":  "https://youtu.be/Cits2zU1sr0",
+                           "tags":  "country"
+                       },
+                       {
+                           "id":  "pQNlktT8_P8",
+                           "title":  "Funny Driving Song: Ben\u0027s On His Phone | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-28",
+                           "duration":  "3:07",
+                           "durSec":  187,
+                           "thumb":  "https://i.ytimg.com/vi/pQNlktT8_P8/mqdefault.jpg",
+                           "url":  "https://youtu.be/pQNlktT8_P8",
+                           "tags":  "garage"
+                       },
+                       {
+                           "id":  "q5xhhKrKqC4",
+                           "title":  "Funny Parenting Song: Raptor In The Shower | The Drunken Masterpiece",
+                           "publishedAt":  "2026-08-28",
+                           "duration":  "3:42",
+                           "durSec":  222,
+                           "thumb":  "https://i.ytimg.com/vi/q5xhhKrKqC4/mqdefault.jpg",
+                           "url":  "https://youtu.be/q5xhhKrKqC4",
+                           "tags":  "rock"
+                       }
+                   ]
+    },
+    {
+        "key":  "quiet",
+        "name":  "Quiet Masterpiece",
+        "liveName":  "The Quiet Masterpiece",
+        "id":  "UCF6W6CQUj01xz5FMmpOWuBA",
+        "url":  "https://www.youtube.com/@quietmasterpiece",
+        "credit":  "Hangover Records",
+        "tagline":  "Late-night acoustic originals, stripped-back stories \u0026 songs from the Quiet Room.",
+        "count":  29,
+        "videos":  [
+                       {
+                           "id":  "4aLl8Nml4wA",
+                           "title":  "Addiction | A Gambling Addiction Song | The Quiet Masterpiece",
+                           "publishedAt":  "2026-12-07",
+                           "duration":  "5:30",
+                           "durSec":  330,
+                           "thumb":  "https://i.ytimg.com/vi/4aLl8Nml4wA/mqdefault.jpg",
+                           "url":  "https://youtu.be/4aLl8Nml4wA",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "DoFcBuWblKk",
+                           "title":  "Behind the Bedroom Door | I Did Everything I Could | The Quiet Masterpiece",
+                           "publishedAt":  "2026-12-03",
+                           "duration":  "5:17",
+                           "durSec":  317,
+                           "thumb":  "https://i.ytimg.com/vi/DoFcBuWblKk/mqdefault.jpg",
+                           "url":  "https://youtu.be/DoFcBuWblKk",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "279BaZDMaxE",
+                           "title":  "He Missed Our Street Again | Looking at Number Ten | The Quiet Masterpiece",
+                           "publishedAt":  "2026-11-30",
+                           "duration":  "4:09",
+                           "durSec":  249,
+                           "thumb":  "https://i.ytimg.com/vi/279BaZDMaxE/mqdefault.jpg",
+                           "url":  "https://youtu.be/279BaZDMaxE",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "km6q_EwtwSU",
+                           "title":  "Alone at Christmas | One Plate on the Table | The Quiet Masterpiece",
+                           "publishedAt":  "2026-11-27",
+                           "duration":  "5:08",
+                           "durSec":  308,
+                           "thumb":  "https://i.ytimg.com/vi/km6q_EwtwSU/mqdefault.jpg",
+                           "url":  "https://youtu.be/km6q_EwtwSU",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "sMkdsNea4WI",
+                           "title":  "Made That For My Husband | Her Christmas Jumper Part 3 | Saddest Christmas Song",
+                           "publishedAt":  "2026-11-06",
+                           "duration":  "4:45",
+                           "durSec":  285,
+                           "thumb":  "https://i.ytimg.com/vi/sMkdsNea4WI/mqdefault.jpg",
+                           "url":  "https://youtu.be/sMkdsNea4WI",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "pI_jXsd1NhI",
+                           "title":  "Every Christmas It Saw | Her Christmas Jumper Part 2 | Sad Christmas Love Song",
+                           "publishedAt":  "2026-10-30",
+                           "duration":  "4:41",
+                           "durSec":  281,
+                           "thumb":  "https://i.ytimg.com/vi/pI_jXsd1NhI/mqdefault.jpg",
+                           "url":  "https://youtu.be/pI_jXsd1NhI",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "V4_z73euW3k",
+                           "title":  "Fifth In Line – A True Story of Feeling Alone In My Own Family | The Quiet Masterpiece",
+                           "publishedAt":  "2026-10-25",
+                           "duration":  "5:19",
+                           "durSec":  319,
+                           "thumb":  "https://i.ytimg.com/vi/V4_z73euW3k/mqdefault.jpg",
+                           "url":  "https://youtu.be/V4_z73euW3k",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "FIAgufY972o",
+                           "title":  "The Jumper | Her Christmas Jumper Part 1 | Sad Christmas Song About Dementia | The Quiet Masterpiece",
+                           "publishedAt":  "2026-10-23",
+                           "duration":  "4:30",
+                           "durSec":  270,
+                           "thumb":  "https://i.ytimg.com/vi/FIAgufY972o/mqdefault.jpg",
+                           "url":  "https://youtu.be/FIAgufY972o",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "DAmJ5HGmZh8",
+                           "title":  "Told You I Was Ill | A Piano Ballad | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-30",
+                           "duration":  "5:33",
+                           "durSec":  333,
+                           "thumb":  "https://i.ytimg.com/vi/DAmJ5HGmZh8/mqdefault.jpg",
+                           "url":  "https://youtu.be/DAmJ5HGmZh8",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "k-WnwnGTLcQ",
+                           "title":  "Afraid | He Never Told Anyone | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-28",
+                           "duration":  "5:40",
+                           "durSec":  340,
+                           "thumb":  "https://i.ytimg.com/vi/k-WnwnGTLcQ/mqdefault.jpg",
+                           "url":  "https://youtu.be/k-WnwnGTLcQ",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "4eTKeVzar3o",
+                           "title":  "Last Light On The Road | A Night Drive Ballad | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-26",
+                           "duration":  "3:03",
+                           "durSec":  183,
+                           "thumb":  "https://i.ytimg.com/vi/4eTKeVzar3o/mqdefault.jpg",
+                           "url":  "https://youtu.be/4eTKeVzar3o",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "pjFka8RCijg",
+                           "title":  "Writing Your Hurt | Piano Ballad | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-23",
+                           "duration":  "4:30",
+                           "durSec":  270,
+                           "thumb":  "https://i.ytimg.com/vi/pjFka8RCijg/mqdefault.jpg",
+                           "url":  "https://youtu.be/pjFka8RCijg",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "aKAD_1h6dNc",
+                           "title":  "Blood Relief | The Boy Learned to Keep Quiet | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-23",
+                           "duration":  "4:10",
+                           "durSec":  250,
+                           "thumb":  "https://i.ytimg.com/vi/aKAD_1h6dNc/mqdefault.jpg",
+                           "url":  "https://youtu.be/aKAD_1h6dNc",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "Ad0d3G-_HD0",
+                           "title":  "Feather Of A Condor | A Feather Falls Into a Volcano | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-22",
+                           "duration":  "4:24",
+                           "durSec":  264,
+                           "thumb":  "https://i.ytimg.com/vi/Ad0d3G-_HD0/mqdefault.jpg",
+                           "url":  "https://youtu.be/Ad0d3G-_HD0",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "JtvUj-ekIMA",
+                           "title":  "Fishing | A Man and His Dog at Dawn | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-19",
+                           "duration":  "4:30",
+                           "durSec":  270,
+                           "thumb":  "https://i.ytimg.com/vi/JtvUj-ekIMA/mqdefault.jpg",
+                           "url":  "https://youtu.be/JtvUj-ekIMA",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "RuD-dolvx3Y",
+                           "title":  "His Boots Never Came Home | A War Ballad | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-19",
+                           "duration":  "4:38",
+                           "durSec":  278,
+                           "thumb":  "https://i.ytimg.com/vi/RuD-dolvx3Y/mqdefault.jpg",
+                           "url":  "https://youtu.be/RuD-dolvx3Y",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "M8-utMH0v48",
+                           "title":  "One More Day | A Piano Song About School Cruelty | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-19",
+                           "duration":  "4:00",
+                           "durSec":  240,
+                           "thumb":  "https://i.ytimg.com/vi/M8-utMH0v48/mqdefault.jpg",
+                           "url":  "https://youtu.be/M8-utMH0v48",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "F1Rsiuzq9Fs",
+                           "title":  "Cuddles | They Grow Up Too Fast | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:02",
+                           "durSec":  242,
+                           "thumb":  "https://i.ytimg.com/vi/F1Rsiuzq9Fs/mqdefault.jpg",
+                           "url":  "https://youtu.be/F1Rsiuzq9Fs",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "p4lWY4MP_HA",
+                           "title":  "Horrors of War | What the Plan Costs | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "5:30",
+                           "durSec":  330,
+                           "thumb":  "https://i.ytimg.com/vi/p4lWY4MP_HA/mqdefault.jpg",
+                           "url":  "https://youtu.be/p4lWY4MP_HA",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "_4eyAYLH9U4",
+                           "title":  "Before God Set Me Down | Looking for Home | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "5:55",
+                           "durSec":  355,
+                           "thumb":  "https://i.ytimg.com/vi/_4eyAYLH9U4/mqdefault.jpg",
+                           "url":  "https://youtu.be/_4eyAYLH9U4",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "wKhr_3fyrjU",
+                           "title":  "God Found My Place | After All the Miles | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:42",
+                           "durSec":  282,
+                           "thumb":  "https://i.ytimg.com/vi/wKhr_3fyrjU/mqdefault.jpg",
+                           "url":  "https://youtu.be/wKhr_3fyrjU",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "-buMQ9Xrl7s",
+                           "title":  "Nurse\u0027s Pain | After the Shift Goes Quiet | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "3:38",
+                           "durSec":  218,
+                           "thumb":  "https://i.ytimg.com/vi/-buMQ9Xrl7s/mqdefault.jpg",
+                           "url":  "https://youtu.be/-buMQ9Xrl7s",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "hv1OPbL5ixU",
+                           "title":  "Child\u0027s Ghost | For Parents After Loss | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:50",
+                           "durSec":  290,
+                           "thumb":  "https://i.ytimg.com/vi/hv1OPbL5ixU/mqdefault.jpg",
+                           "url":  "https://youtu.be/hv1OPbL5ixU",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "-i_kUGsWgCE",
+                           "title":  "For Helen | A Quiet Song for My Wife | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:10",
+                           "durSec":  250,
+                           "thumb":  "https://i.ytimg.com/vi/-i_kUGsWgCE/mqdefault.jpg",
+                           "url":  "https://youtu.be/-i_kUGsWgCE",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "bpUaiu3Mt3s",
+                           "title":  "The Storm Will Carry Me Home | Let the Sea Be Last | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "3:45",
+                           "durSec":  225,
+                           "thumb":  "https://i.ytimg.com/vi/bpUaiu3Mt3s/mqdefault.jpg",
+                           "url":  "https://youtu.be/bpUaiu3Mt3s",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "eo3RUjdVJz4",
+                           "title":  "You Tried to Break Me | A Father Gets Them Back | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:45",
+                           "durSec":  285,
+                           "thumb":  "https://i.ytimg.com/vi/eo3RUjdVJz4/mqdefault.jpg",
+                           "url":  "https://youtu.be/eo3RUjdVJz4",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "F1OkKEs06Mk",
+                           "title":  "The Nail | The Night It Almost Ended | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "4:14",
+                           "durSec":  254,
+                           "thumb":  "https://i.ytimg.com/vi/F1OkKEs06Mk/mqdefault.jpg",
+                           "url":  "https://youtu.be/F1OkKEs06Mk",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "86EgEYKaLZI",
+                           "title":  "Life Hurts | Three Brothers Growing Up | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "6:56",
+                           "durSec":  416,
+                           "thumb":  "https://i.ytimg.com/vi/86EgEYKaLZI/mqdefault.jpg",
+                           "url":  "https://youtu.be/86EgEYKaLZI",
+                           "tags":  "quiet"
+                       },
+                       {
+                           "id":  "TXMnIs9tfzU",
+                           "title":  "A Father\u0027s Struggle | Strength Isn’t Silence | The Quiet Masterpiece",
+                           "publishedAt":  "2026-09-18",
+                           "duration":  "5:00",
+                           "durSec":  300,
+                           "thumb":  "https://i.ytimg.com/vi/TXMnIs9tfzU/mqdefault.jpg",
+                           "url":  "https://youtu.be/TXMnIs9tfzU",
+                           "tags":  "quiet"
+                       }
+                   ]
+    }
 ]
