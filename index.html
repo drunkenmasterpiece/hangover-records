@@ -465,6 +465,141 @@
     }
 
     /* Celebratory 10/10 Confetti Canvas + Toast */
+    /* Rating 1–4 pouring-out pint animation */
+    @keyframes pintTiltPour {
+      0%   { transform: translate(-50%, -24px) rotate(0deg) scale(0.85); opacity: 0; }
+      15%  { transform: translate(-50%, 0) rotate(0deg) scale(1); opacity: 1; }
+      32%  { transform: translate(-50%, 0) rotate(var(--pour-deg, 95deg)) scale(1.04); opacity: 1; }
+      82%  { transform: translate(-50%, 4px) rotate(var(--pour-deg, 95deg)) scale(1.02); opacity: 1; }
+      100% { transform: translate(-50%, 24px) rotate(var(--pour-deg, 95deg)) scale(0.9); opacity: 0; }
+    }
+    @keyframes beerStreamFall {
+      0%, 22% { transform: scaleY(0); opacity: 0; }
+      30%     { transform: scaleY(1); opacity: 1; }
+      78%     { transform: scaleY(1); opacity: 0.92; }
+      100%    { transform: scaleY(0); opacity: 0; }
+    }
+    @keyframes beerLevelDrain {
+      0%, 24% { transform: scaleY(1); }
+      82%, 100% { transform: scaleY(var(--drain-end, 0.04)); }
+    }
+    @keyframes puddleSpread {
+      0%, 28% { transform: translateX(-50%) scaleX(0); opacity: 0; }
+      45%     { opacity: 0.95; }
+      85%     { transform: translateX(-50%) scaleX(var(--puddle-scale, 1.4)); opacity: 0.9; }
+      100%    { transform: translateX(-50%) scaleX(var(--puddle-scale, 1.4)); opacity: 0; }
+    }
+    #pourPintOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #pourPintOverlay .pint-actor {
+      position: absolute;
+      top: 22%;
+      left: 50%;
+      width: 150px;
+      height: 195px;
+      animation: pintTiltPour 2.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: 50% 60%;
+      filter: drop-shadow(0 16px 32px rgba(0,0,0,0.65));
+    }
+    #pourPintOverlay .beer-level {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: beerLevelDrain 2.65s ease-in forwards;
+    }
+    #pourPintOverlay .beer-stream {
+      position: absolute;
+      top: calc(22% + 92px);
+      left: calc(50% + 52px);
+      width: var(--stream-w, 22px);
+      height: calc(78vh - 92px);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fef3c7 0%, #fbbf24 14%, #d97706 60%, #b45309 100%);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.65);
+      transform-origin: 50% 0%;
+      animation: beerStreamFall 2.65s ease-out forwards;
+    }
+    #pourPintOverlay .beer-puddle {
+      position: absolute;
+      bottom: 8px;
+      left: calc(50% + 60px);
+      width: 220px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, #fef3c7 0%, #fbbf24 32%, #d97706 72%, rgba(180,83,9,0) 100%);
+      box-shadow: 0 0 34px rgba(251, 191, 36, 0.55);
+      animation: puddleSpread 2.65s ease-out forwards;
+    }
+    /* Live animated pub drink overlays (rising bubbles, bobbing ice, glass sheen) */
+    @keyframes drinkBubbleRise {
+      0%   { transform: translateY(18px) scale(0.7); opacity: 0; }
+      18%  { opacity: 0.9; }
+      82%  { opacity: 0.75; }
+      100% { transform: translateY(-135px) translateX(var(--bx, 6px)) scale(1.15); opacity: 0; }
+    }
+    @keyframes drinkIceBob {
+      0%, 100% { transform: translateY(0px) rotate(var(--ir, -12deg)); }
+      50%      { transform: translateY(-7px) rotate(calc(var(--ir, -12deg) + 9deg)); }
+    }
+    @keyframes drinkSheenSweep {
+      0%   { transform: translateX(-140%) skewX(-22deg); }
+      55%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    @keyframes drinkAmbientGlow {
+      0%, 100% { opacity: 0.16; }
+      50%      { opacity: 0.36; }
+    }
+    .drink-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .drink-sheen {
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 42%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      animation: drinkSheenSweep 5.8s ease-in-out infinite;
+    }
+    .drink-bubble {
+      position: absolute;
+      bottom: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 32%, rgba(255,255,255,0.95), rgba(254,243,199,0.45) 55%, rgba(251,191,36,0.12));
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 0 5px rgba(255,255,255,0.35);
+      animation: drinkBubbleRise var(--bd, 3.2s) linear infinite;
+      animation-delay: var(--bdelay, 0s);
+    }
+    .drink-ice {
+      position: absolute;
+      border-radius: 5px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(186,230,253,0.22) 48%, rgba(255,255,255,0.08) 100%);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: inset 1px 1px 4px rgba(255,255,255,0.6), 0 4px 10px rgba(0,0,0,0.28);
+      backdrop-filter: blur(1px);
+      animation: drinkIceBob var(--id, 4.4s) ease-in-out infinite;
+      animation-delay: var(--idelay, 0s);
+    }
+    .drink-glow-pulse {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(251,191,36,0.34), transparent 68%);
+      animation: drinkAmbientGlow 3.2s ease-in-out infinite;
+    }
+    .drink-glow-shot {
+      background: radial-gradient(circle at 50% 50%, rgba(52,211,153,0.42), rgba(168,85,247,0.18) 45%, transparent 72%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .drink-bubble, .drink-ice, .drink-sheen, .drink-glow-pulse { animation: none !important; opacity: 0 !important; }
+    }
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -2457,8 +2592,8 @@
         }`;
         btn.addEventListener("click", (ev) => {
           rateTrack(currentTrack.id, n);
-          if (n === 10 && typeof launchTenConfetti === "function") {
-            launchTenConfetti(ev.currentTarget, currentTrack.title);
+          if (typeof triggerRatingReaction === "function") {
+            triggerRatingReaction(n, ev.currentTarget, currentTrack.title);
           }
         });
         wrap.appendChild(btn);
@@ -3414,16 +3549,52 @@
       });
     }
 
-    function buildDrinkCard(d, fromModal) {
+    function buildDrinkFxOverlay(d, idx) {
+      const cat = (d.cat || "").toLowerCase();
+      const seed = (idx * 17) % 10;
+      const bubbles = (count, sizeBase, speedBase) => Array.from({ length: count }, (_, i) => {
+        const left = 16 + ((i * 19 + seed * 7) % 68);
+        const sz = sizeBase + ((i * 3 + seed) % 4);
+        const dur = (speedBase + ((i * 7 + seed) % 16) * 0.14).toFixed(2);
+        const delay = (-((i * 11 + seed) % 35) * 0.12).toFixed(2);
+        const drift = (i % 2 === 0 ? 1 : -1) * (4 + (i % 7));
+        return `<span class="drink-bubble" style="left:${left}%;width:${sz}px;height:${sz}px;--bd:${dur}s;--bdelay:${delay}s;--bx:${drift}px;"></span>`;
+      }).join("");
+      const iceCubes = (count) => Array.from({ length: count }, (_, i) => {
+        const left = 26 + i * 19 + (seed % 5);
+        const top = 26 + (i % 2) * 14 + (seed % 6);
+        const sz = 14 + (i % 2) * 5;
+        const rot = i % 2 === 0 ? -16 : 14;
+        const dur = (3.8 + i * 0.7).toFixed(1);
+        const delay = (-(i * 1.1 + seed * 0.2)).toFixed(1);
+        return `<span class="drink-ice" style="left:${left}%;top:${top}%;width:${sz}px;height:${sz}px;--ir:${rot}deg;--id:${dur}s;--idelay:${delay}s;"></span>`;
+      }).join("");
+      const sheenDelay = (-(idx * 0.9) % 5).toFixed(1);
+      const sheen = `<span class="drink-sheen" style="animation-delay:${sheenDelay}s;"></span>`;
+      if (cat.includes("draught") || cat.includes("beer") || cat.includes("cider") || cat.includes("lager")) {
+        return `<div class="drink-fx-layer" aria-hidden="true">${bubbles(11, 3, 2.3)}${sheen}</div>`;
+      }
+      if (cat.includes("cocktail") || cat.includes("spirit")) {
+        return `<div class="drink-fx-layer" aria-hidden="true">${iceCubes(3)}${bubbles(6, 2.5, 3.1)}${sheen}</div>`;
+      }
+      if (cat.includes("shot")) {
+        return `<div class="drink-fx-layer" aria-hidden="true"><span class="drink-glow-pulse drink-glow-shot"></span>${bubbles(7, 3, 1.9)}${sheen}</div>`;
+      }
+      return `<div class="drink-fx-layer" aria-hidden="true"><span class="drink-glow-pulse"></span>${bubbles(4, 2, 3.8)}${sheen}</div>`;
+    }
+
+    function buildDrinkCard(d, fromModal, idx = 0) {
       const matched = TRACKS.find((t) => t.id === d.trackId) || TRACKS[0];
       const card = document.createElement("div");
       card.className = "drink-card overflow-hidden flex flex-col justify-between";
       const filterStyle = d.imgFilter ? `style="filter: ${d.imgFilter};"` : "";
+      const fxHtml = buildDrinkFxOverlay(d, idx);
       card.innerHTML = `
         <div>
           <!-- Backlit Pub Shelf Drink Showcase -->
-          <div class="relative aspect-[16/10] w-full overflow-hidden bg-black border-b border-amber-400/30">
-            <img src="${d.img}" alt="${d.name}" loading="lazy" ${filterStyle} class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+          <div class="group relative aspect-[16/10] w-full overflow-hidden bg-black border-b border-amber-400/30">
+            <img src="${d.img}" alt="${d.name}" loading="lazy" ${filterStyle} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+            ${fxHtml}
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none"></div>
             <span class="absolute top-2.5 left-2.5 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/75 text-amber-200 border border-amber-400/45 backdrop-blur-sm">${d.cat} · ${d.abv}</span>
             <span class="absolute top-2.5 right-2.5 text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-stone-950 shadow-lg">${d.price}</span>
@@ -3476,7 +3647,7 @@
         }
         const isMob = !fromModal && window.matchMedia("(max-width: 767px)").matches && !barMobileExpanded && !q && activeBarCat === "All";
         const toShow = isMob ? filtered.slice(0, 4) : filtered;
-        toShow.forEach((d) => el.appendChild(buildDrinkCard(d, fromModal)));
+        toShow.forEach((d, idx) => el.appendChild(buildDrinkCard(d, fromModal, idx)));
         if (!fromModal) {
           const wrap = document.getElementById("barShowMoreWrap");
           if (wrap) wrap.classList.toggle("hidden", !isMob || filtered.length <= 4);
@@ -7348,10 +7519,21 @@
       if (btn) { btn.disabled = false; btn.textContent = "Retry"; setTimeout(() => { btn.textContent = "Post"; }, 1800); }
     });
 
-    // --- J. HUGE 10/10 PUB CONFETTI BURST & FANFARE ---
+    // --- J. SCALED RATING CONFETTI (5–10) & POURING PINT (1–4) ---
     let __confettiRunning = false;
     let __confettiParticles = [];
-    function launchTenConfetti(originEl, trackTitle) {
+    function showRatingToast(text, cls) {
+      const oldToast = document.getElementById("tenOutOfTenToast");
+      if (oldToast) oldToast.remove();
+      const toast = document.createElement("div");
+      toast.id = "tenOutOfTenToast";
+      toast.className = `ten-toast-anim fixed top-20 left-1/2 z-[9999] px-6 py-3 rounded-full font-black text-sm sm:text-base border-2 pointer-events-none whitespace-nowrap max-w-[92vw] truncate ${cls}`;
+      toast.textContent = text;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2900);
+    }
+
+    function launchScaledConfetti(score, originEl, trackTitle) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const canvas = document.getElementById("confettiCanvas");
       if (!canvas) return;
@@ -7365,82 +7547,169 @@
       const ox = rect.left + rect.width / 2;
       const oy = rect.top + rect.height / 2;
 
+      // Dramatic scale from 10 (stadium explosion) down to 5 (small polite pop)
+      const presets = {
+        10: { main: 260, side: 105, topWave: 140, sizeMin: 11, sizeMax: 23, spdMin: 10, spdMax: 28, decay: 0.0042, toast: `🎉 10/10! ABSOLUTE BANGER!!${trackTitle ? " — " + trackTitle : ""}`, cls: "bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-500 text-stone-950 border-white shadow-[0_0_55px_rgba(251,191,36,0.95)]" },
+        9:  { main: 170, side: 70,  topWave: 80,  sizeMin: 9,  sizeMax: 18, spdMin: 8,  spdMax: 23, decay: 0.0052, toast: `🔥 9/10! Proper Pint-Worthy!${trackTitle ? " — " + trackTitle : ""}`, cls: "bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 border-amber-100 shadow-[0_0_38px_rgba(251,191,36,0.8)]" },
+        8:  { main: 115, side: 45,  topWave: 0,   sizeMin: 7,  sizeMax: 14, spdMin: 7,  spdMax: 20, decay: 0.0062, toast: `🍻 8/10! Cracking Tune!`, cls: "bg-amber-400 text-stone-950 border-amber-100 shadow-[0_0_26px_rgba(251,191,36,0.65)]" },
+        7:  { main: 75,  side: 24,  topWave: 0,   sizeMin: 6,  sizeMax: 11, spdMin: 6,  spdMax: 16, decay: 0.0074, toast: `👍 7/10! Goes Down Smooth`, cls: "bg-emerald-400 text-stone-950 border-white/80 shadow-[0_0_20px_rgba(52,211,153,0.55)]" },
+        6:  { main: 42,  side: 0,   topWave: 0,   sizeMin: 5,  sizeMax: 9,  spdMin: 5,  spdMax: 13, decay: 0.009,  toast: `🙂 6/10 — Solid Pub Track`, cls: "bg-sky-400 text-stone-950 border-white/70 shadow-[0_0_16px_rgba(56,189,248,0.45)]" },
+        5:  { main: 22,  side: 0,   topWave: 0,   sizeMin: 4,  sizeMax: 7,  spdMin: 4,  spdMax: 10, decay: 0.011,  toast: `🤷 5/10 — Half-Pint Worthy`, cls: "bg-slate-200 text-stone-950 border-slate-400 shadow-lg" },
+      };
+      const cfg = presets[Math.min(10, Math.max(5, score))] || presets[10];
       const palette = ["#fbbf24", "#fef08a", "#38bdf8", "#f43f5e", "#10b981", "#fb923c", "#ffffff", "#e879f9"];
-      // Massive two-wave burst (main fountain + wide side cannons!)
-      const spawnWave = (count, cx, cy, spread, speedMin, speedMax) => {
+
+      const spawnWave = (count, cx, cy, angleBase, spread, speedMin, speedMax) => {
         for (let i = 0; i < count; i++) {
-          const ang = -Math.PI / 2 + (Math.random() - 0.5) * spread;
+          const ang = angleBase + (Math.random() - 0.5) * spread;
           const spd = speedMin + Math.random() * (speedMax - speedMin);
+          const sz = cfg.sizeMin + Math.random() * (cfg.sizeMax - cfg.sizeMin);
+          const shapeRoll = Math.random();
           __confettiParticles.push({
             x: cx, y: cy,
             vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 2,
-            w: 7 + Math.random() * 8,
-            h: 4 + Math.random() * 6,
+            vy: Math.sin(ang) * spd - (score === 10 ? 3 : 1.5),
+            w: shapeRoll < 0.22 ? sz * 1.9 : sz,
+            h: shapeRoll < 0.22 ? sz * 0.38 : sz * 0.62,
             color: palette[Math.floor(Math.random() * palette.length)],
             rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.32,
+            vrot: (Math.random() - 0.5) * 0.34,
             life: 1,
-            decay: 0.0055 + Math.random() * 0.005,
-            shape: Math.random() < 0.16 ? "circle" : "rect"
+            decay: cfg.decay + Math.random() * 0.004,
+            shape: shapeRoll < 0.14 ? "circle" : "rect"
           });
         }
       };
-      spawnWave(135, ox, oy, Math.PI * 1.15, 7, 21);
-      spawnWave(45, 0, canvas.height * 0.72, Math.PI * 0.45, 11, 22);
-      spawnWave(45, canvas.width, canvas.height * 0.72, Math.PI * 0.45, 11, 22);
 
-      // Celebratory floating 10/10 banner
-      const oldToast = document.getElementById("tenOutOfTenToast");
-      if (oldToast) oldToast.remove();
-      const toast = document.createElement("div");
-      toast.id = "tenOutOfTenToast";
-      toast.className = "ten-toast-anim fixed top-20 left-1/2 z-[9999] px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-500 text-stone-950 font-black text-sm sm:text-base shadow-[0_0_40px_rgba(251,191,36,0.9)] border-2 border-white pointer-events-none whitespace-nowrap max-w-[92vw] truncate";
-      toast.textContent = `🎉 10/10 ABSOLUTE BANGER! ${trackTitle ? "— " + trackTitle : ""}`;
-      document.body.appendChild(toast);
-      setTimeout(() => toast.remove(), 2900);
-
-      // Pub cheer fanfare!
-      if (typeof playPubSfx === "function") playPubSfx("cheer");
-
-      if (__confettiRunning) return;
-      __confettiRunning = true;
-      function frame() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = __confettiParticles.length - 1; i >= 0; i--) {
-          const p = __confettiParticles[i];
-          p.vy += 0.34;
-          p.vx *= 0.99;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vrot;
-          p.life -= p.decay;
-          if (p.life <= 0 || p.y > canvas.height + 40) {
-            __confettiParticles.splice(i, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          if (p.shape === "circle") {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          }
-          ctx.restore();
-        }
-        if (__confettiParticles.length > 0) {
-          requestAnimationFrame(frame);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          __confettiRunning = false;
-        }
+      spawnWave(cfg.main, ox, oy, -Math.PI / 2, Math.PI * 1.25, cfg.spdMin, cfg.spdMax);
+      if (cfg.side > 0) {
+        spawnWave(cfg.side, 0, canvas.height * 0.72, -Math.PI * 0.34, Math.PI * 0.48, cfg.spdMin + 3, cfg.spdMax + 3);
+        spawnWave(cfg.side, canvas.width, canvas.height * 0.72, -Math.PI * 0.66, Math.PI * 0.48, cfg.spdMin + 3, cfg.spdMax + 3);
       }
-      requestAnimationFrame(frame);
+      if (cfg.topWave > 0) {
+        setTimeout(() => {
+          spawnWave(cfg.topWave, canvas.width * 0.28, -10, Math.PI / 2, Math.PI * 0.6, 5, 14);
+          spawnWave(cfg.topWave, canvas.width * 0.72, -10, Math.PI / 2, Math.PI * 0.6, 5, 14);
+          startConfettiLoop();
+        }, 320);
+      }
+
+      showRatingToast(cfg.toast, cfg.cls);
+      if (score >= 9 && typeof playPubSfx === "function") playPubSfx("cheer");
+      else if (score >= 7 && typeof playPubSfx === "function") playPubSfx("clink");
+      startConfettiLoop();
+
+      function startConfettiLoop() {
+        if (__confettiRunning) return;
+        __confettiRunning = true;
+        function frame() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = __confettiParticles.length - 1; i >= 0; i--) {
+            const p = __confettiParticles[i];
+            p.vy += 0.32;
+            p.vx *= 0.99;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            p.life -= p.decay;
+            if (p.life <= 0 || p.y > canvas.height + 40) {
+              __confettiParticles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.shape === "circle") {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            }
+            ctx.restore();
+          }
+          if (__confettiParticles.length > 0) {
+            requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            __confettiRunning = false;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+    }
+
+    function launchTenConfetti(originEl, trackTitle) {
+      launchScaledConfetti(10, originEl, trackTitle);
+    }
+
+    function launchPouringPint(score, trackTitle) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const old = document.getElementById("pourPintOverlay");
+      if (old) old.remove();
+      const severity = Math.max(1, Math.min(4, score));
+      const tiltMap = { 4: "68deg", 3: "88deg", 2: "108deg", 1: "128deg" };
+      const drainMap = { 4: "0.48", 3: "0.28", 2: "0.12", 1: "0.02" };
+      const streamW = { 4: "12px", 3: "18px", 2: "25px", 1: "32px" };
+      const puddleS = { 4: "0.75", 3: "1.05", 2: "1.35", 1: "1.7" };
+      const msgs = {
+        4: "🍺 4/10 — Pouring a Splash Out…",
+        3: "🍺 3/10 — Tipping Half The Pint Away!",
+        2: "🍺 2/10 — That Beer's Going On The Floor!",
+        1: "🍺 1/10 — DUMPING THE WHOLE PINT! Brutal!",
+      };
+
+      const overlay = document.createElement("div");
+      overlay.id = "pourPintOverlay";
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.style.setProperty("--pour-deg", tiltMap[severity]);
+      overlay.style.setProperty("--drain-end", drainMap[severity]);
+      overlay.style.setProperty("--stream-w", streamW[severity]);
+      overlay.style.setProperty("--puddle-scale", puddleS[severity]);
+      overlay.innerHTML = `
+        <div class="beer-stream"></div>
+        <div class="beer-puddle"></div>
+        <div class="pint-actor">
+          <svg viewBox="0 0 120 165" width="150" height="195" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="dmPintClip"><path d="M20 18 L100 18 L86 150 Q60 156 34 150 Z"/></clipPath>
+              <linearGradient id="dmBeerGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b45309"/>
+                <stop offset="35%" stop-color="#f59e0b"/>
+                <stop offset="68%" stop-color="#fbbf24"/>
+                <stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#dmPintClip)">
+              <g class="beer-level">
+                <rect x="16" y="42" width="88" height="118" fill="url(#dmBeerGrad)"/>
+                <ellipse cx="60" cy="44" rx="44" ry="12" fill="#fef3c7"/>
+                <circle cx="42" cy="88" r="3" fill="#fef3c7" opacity="0.65"/>
+                <circle cx="68" cy="112" r="2.5" fill="#fef3c7" opacity="0.6"/>
+                <circle cx="56" cy="70" r="2" fill="#fef3c7" opacity="0.7"/>
+                <circle cx="76" cy="130" r="3" fill="#fef3c7" opacity="0.5"/>
+              </g>
+            </g>
+            <path d="M20 18 L100 18 L86 150 Q60 156 34 150 Z" stroke="#e2e8f0" stroke-width="4" fill="rgba(255,255,255,0.08)"/>
+            <ellipse cx="60" cy="18" rx="40" ry="6" stroke="#f8fafc" stroke-width="3" fill="rgba(255,255,255,0.12)"/>
+            <path d="M32 36 L41 138" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      showRatingToast(
+        `${msgs[severity]}${trackTitle ? " — " + trackTitle : ""}`,
+        "bg-gradient-to-r from-rose-900 via-red-800 to-amber-900 text-amber-100 border-amber-400/70 shadow-[0_0_32px_rgba(225,29,72,0.55)]"
+      );
+      if (typeof playPubSfx === "function") playPubSfx("rimshot");
+      setTimeout(() => overlay.remove(), 2750);
+    }
+
+    function triggerRatingReaction(score, originEl, trackTitle) {
+      if (score >= 5) launchScaledConfetti(score, originEl, trackTitle);
+      else launchPouringPint(score, trackTitle);
     }
 
     // --- K. LANDLORD OF THE LOCAL (TOP REGULAR, GOLD DM COIN EVERY 4H, LIVE TIMER & MOST-PLAYED SONG) ---
@@ -7838,7 +8107,16 @@
           el.className = inModal
             ? `karaoke-line ${layoutCls} text-center px-4 py-2.5 rounded-xl text-2xl sm:text-4xl font-black text-amber-300 bg-amber-400/15 border border-amber-400/50 scale-[1.03] shadow-[0_0_24px_rgba(251,191,36,0.45)] transition-all duration-200 cursor-pointer`
             : `karaoke-line ${layoutCls} px-2.5 py-1.5 rounded-lg font-black text-amber-300 bg-amber-400/15 border border-amber-400/45 shadow-[0_0_14px_rgba(251,191,36,0.35)] transition-all duration-200 cursor-pointer`;
-          try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch {}
+          try {
+            const scroller = inModal
+              ? document.getElementById("karaokeModalLines")
+              : document.getElementById("lyricsBody");
+            const modalClosed = inModal && document.getElementById("karaokeModal")?.classList.contains("hidden");
+            if (scroller && !modalClosed && scroller.scrollHeight > scroller.clientHeight) {
+              const targetTop = (el.offsetTop - scroller.offsetTop) - (scroller.clientHeight / 2) + (el.clientHeight / 2);
+              scroller.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+            }
+          } catch {}
         } else {
           el.className = inModal
             ? `karaoke-line ${layoutCls} text-center px-4 py-2 rounded-xl text-xl sm:text-3xl font-bold text-slate-300/75 hover:text-white transition-all duration-200 cursor-pointer`
