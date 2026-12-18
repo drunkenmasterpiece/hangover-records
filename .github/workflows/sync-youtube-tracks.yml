@@ -1,0 +1,69 @@
+name: Daily YouTube Track Sync
+
+on:
+  schedule:
+    # Runs once daily at 18:00 UTC (6:00 PM UK GMT / 7:00 PM BST)
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-track-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-tracks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check YouTube RSS & sync new long-form releases
+        run: python3 scripts/sync_youtube_tracks.py
+
+      - name: Validate HTML, JSON, JS syntax, and exclusion rules
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess, tempfile
+          from pathlib import Path
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          m = re.search(r"const TRACKS = (\[.*?\]);", html)
+          assert m, "TRACKS array missing!"
+          tracks = json.loads(m.group(1))
+          ids = [t["ytId"] for t in tracks]
+          assert len(ids) == len(set(ids)), "Duplicate ytId found!"
+          assert "fm6DpV-9QjI" not in ids, "Banned track fm6DpV-9QjI found!"
+          assert "62zaCAg9CZY" not in ids, "Excluded intro 62zaCAg9CZY found!"
+
+          # Validate inline JS syntax using Node.js
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.S)
+          inline = [s for s in scripts if s.strip()]
+          assert inline, "Inline script missing!"
+          with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+              f.write(inline[-1])
+              js_path = f.name
+          res = subprocess.run(["node", "--check", js_path], capture_output=True, text=True)
+          if res.returncode != 0:
+              raise SystemExit(f"JS syntax check failed:\n{res.stderr}")
+          print(f"Validation passed: {len(tracks)} unique tracks, valid JSON & JS syntax.")
+          PY
+
+      - name: Commit and push if new songs were added
+        run: |
+          if git diff --quiet index.html; then
+            echo "No new songs found — skipping commit."
+            exit 0
+          fi
+          git config user.name "The Drunken Masterpiece Bot"
+          git config user.email "actions@drunkenmasterpiece.co.uk"
+          git add index.html
+          git commit -m "chore: auto-sync new YouTube long-form releases"
+          git push
