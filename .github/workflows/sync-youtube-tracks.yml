@@ -25,7 +25,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Check YouTube RSS & sync new long-form releases
+      - name: Install yt-dlp for automatic Karaoke caption sync
+        run: python3 -m pip install --quiet --upgrade yt-dlp
+
+      - name: Check YouTube RSS & sync new long-form releases + Karaoke lyrics
         run: python3 scripts/sync_youtube_tracks.py
 
       - name: Validate HTML, JSON, JS syntax, and exclusion rules
@@ -54,16 +57,24 @@ jobs:
           if res.returncode != 0:
               raise SystemExit(f"JS syntax check failed:\n{res.stderr}")
           print(f"Validation passed: {len(tracks)} unique tracks, valid JSON & JS syntax.")
+
+          lyrics_path = Path("assets/lyrics.json")
+          if lyrics_path.exists():
+              lyrics_map = json.loads(lyrics_path.read_text(encoding="utf-8"))
+              assert isinstance(lyrics_map, dict), "lyrics.json must be an object!"
+              assert "fm6DpV-9QjI" not in lyrics_map, "Banned track fm6DpV-9QjI found in lyrics.json!"
+              assert "62zaCAg9CZY" not in lyrics_map, "Excluded intro 62zaCAg9CZY found in lyrics.json!"
+              print(f"Karaoke lyrics validation passed: {len(lyrics_map)} synced songs.")
           PY
 
-      - name: Commit and push if new songs were added
+      - name: Commit and push if new songs or lyrics were added
         run: |
-          if git diff --quiet index.html; then
-            echo "No new songs found — skipping commit."
+          if git diff --quiet index.html assets/lyrics.json; then
+            echo "No new songs or lyrics found — skipping commit."
             exit 0
           fi
           git config user.name "The Drunken Masterpiece Bot"
           git config user.email "actions@drunkenmasterpiece.co.uk"
-          git add index.html
-          git commit -m "chore: auto-sync new YouTube long-form releases"
+          git add index.html assets/lyrics.json
+          git commit -m "chore: auto-sync new YouTube releases and Karaoke lyrics"
           git push
