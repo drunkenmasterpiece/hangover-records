@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landlord Mod Desk — The Drunken Masterpiece</title>
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-950 text-amber-50 min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-500/30">
+      <div>
+        <div class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">🔐 Private Landlord Desk</div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white mt-0.5" style="font-family: Georgia, serif;">
+          The Drunken Masterpiece — Mod Panel
+        </h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./index.html" class="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-200 transition">
+          ← Back to Pub
+        </a>
+        <button id="modRefreshBtn" class="hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-xs font-black text-amber-200 cursor-pointer">
+          ↻ Refresh
+        </button>
+        <button id="modSignOutBtn" class="hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-rose-950/90 hover:bg-rose-900 border border-rose-500/50 text-xs font-black text-rose-200 cursor-pointer">
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <!-- Sign-In Gate (Server-enforced via Supabase Auth + pub_moderators RLS) -->
+    <section id="modAuthCard" class="max-w-md mx-auto rounded-2xl bg-stone-950/95 border-2 border-amber-400/60 p-6 shadow-[0_0_32px_rgba(245,158,11,0.22)] space-y-4">
+      <div>
+        <h2 class="text-lg font-black text-amber-200">Sign In as Moderator</h2>
+        <p class="text-xs text-slate-300 mt-1">
+          Sign in with your approved moderator email (<code class="text-amber-300">thedrunkenmasterpiece@gmail.com</code>). Database Row Level Security enforces moderator access on the server.
+        </p>
+      </div>
+
+      <form id="modLoginForm" class="space-y-3">
+        <div>
+          <label for="modEmail" class="block text-xs font-bold text-amber-200 mb-1">Moderator Email</label>
+          <input id="modEmail" type="email" required autocomplete="email"
+                 placeholder="thedrunkenmasterpiece@gmail.com"
+                 class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 border border-amber-400/40 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label for="modPassword" class="block text-xs font-bold text-amber-200 mb-1">Password</label>
+          <input id="modPassword" type="password" required minlength="8" autocomplete="current-password"
+                 placeholder="Enter your Supabase password"
+                 class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 border border-amber-400/40 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="modSignInSubmit" type="submit"
+                  class="flex-1 min-h-[46px] px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-sm cursor-pointer">
+            🔐 Sign In
+          </button>
+          <button id="modFirstTimeBtn" type="button"
+                  class="min-h-[46px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+            First-Time Register
+          </button>
+        </div>
+        <p id="modAuthStatus" class="text-xs font-bold min-h-[1.25rem] text-amber-200"></p>
+      </form>
+    </section>
+
+    <!-- Authenticated Moderator Workspace -->
+    <main id="modDashboard" class="hidden space-y-5">
+      <!-- Live Queue Counters -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-amber-950/60 border border-amber-400/45 p-3.5">
+          <div class="text-[11px] font-bold uppercase text-amber-300">Pending Photos</div>
+          <div id="statPendingPhotos" class="text-2xl font-black text-white mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl bg-emerald-950/60 border border-emerald-400/45 p-3.5">
+          <div class="text-[11px] font-bold uppercase text-emerald-300">Pending Roasts</div>
+          <div id="statPendingRoasts" class="text-2xl font-black text-white mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl bg-cyan-950/60 border border-cyan-400/45 p-3.5">
+          <div class="text-[11px] font-bold uppercase text-cyan-300">Photo Comments</div>
+          <div id="statComments" class="text-2xl font-black text-white mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-slate-700 p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-300">Live Wall Items</div>
+          <div id="statLiveTotal" class="text-2xl font-black text-white mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Section Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button data-mod-tab="pendingPhotos" class="mod-tab min-h-[44px] px-4 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm cursor-pointer">📸 Pending Photos</button>
+        <button data-mod-tab="pendingRoasts" class="mod-tab min-h-[44px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs sm:text-sm cursor-pointer">🍺 Pending Roasts</button>
+        <button data-mod-tab="comments" class="mod-tab min-h-[44px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs sm:text-sm cursor-pointer">💬 Photo Comments</button>
+        <button data-mod-tab="liveItems" class="mod-tab min-h-[44px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs sm:text-sm cursor-pointer">✅ Live Wall</button>
+      </div>
+
+      <p id="modActionToast" class="hidden px-4 py-2.5 rounded-xl bg-emerald-950/90 border border-emerald-400/60 text-xs font-black text-emerald-200"></p>
+
+      <!-- Tab Panels -->
+      <div id="panelPendingPhotos" class="mod-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="panelPendingRoasts" class="mod-panel hidden space-y-3"></div>
+      <div id="panelComments" class="mod-panel hidden space-y-2.5"></div>
+      <div id="panelLiveItems" class="mod-panel hidden space-y-5"></div>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://ydnrfjshlhlwtqqzbcwy.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_RxtiFA8MZUj2XYy7YQPmpQ_6WjnNBDI";
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function safePhotoSrc(path) {
+      if (!sb || !path) return "./gastropub_poster.jpg";
+      const { data } = sb.storage.from("pub-photos").getPublicUrl(path);
+      if (data && typeof data.publicUrl === "string" && data.publicUrl.startsWith(SUPABASE_URL + "/storage/v1/object/public/pub-photos/")) {
+        return escapeHtml(data.publicUrl);
+      }
+      return "./gastropub_poster.jpg";
+    }
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById("modActionToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isErr
+        ? "px-4 py-2.5 rounded-xl bg-rose-950/90 border border-rose-400/60 text-xs font-black text-rose-200"
+        : "px-4 py-2.5 rounded-xl bg-emerald-950/90 border border-emerald-400/60 text-xs font-black text-emerald-200";
+      setTimeout(() => el.classList.add("hidden"), 3500);
+    }
+
+    let activeTab = "pendingPhotos";
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".mod-tab").forEach((b) => {
+        const on = b.dataset.modTab === tab;
+        b.className = on
+          ? "mod-tab min-h-[44px] px-4 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm cursor-pointer"
+          : "mod-tab min-h-[44px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs sm:text-sm cursor-pointer";
+      });
+      document.getElementById("panelPendingPhotos")?.classList.toggle("hidden", tab !== "pendingPhotos");
+      document.getElementById("panelPendingRoasts")?.classList.toggle("hidden", tab !== "pendingRoasts");
+      document.getElementById("panelComments")?.classList.toggle("hidden", tab !== "comments");
+      document.getElementById("panelLiveItems")?.classList.toggle("hidden", tab !== "liveItems");
+    }
+
+    document.querySelectorAll(".mod-tab").forEach((b) => {
+      b.addEventListener("click", () => switchTab(b.dataset.modTab));
+    });
+
+    async function verifyModeratorSession() {
+      const authCard = document.getElementById("modAuthCard");
+      const dash = document.getElementById("modDashboard");
+      const outBtn = document.getElementById("modSignOutBtn");
+      const refBtn = document.getElementById("modRefreshBtn");
+      const statusEl = document.getElementById("modAuthStatus");
+      if (!sb) return;
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session || !session.user) {
+        authCard?.classList.remove("hidden");
+        dash?.classList.add("hidden");
+        outBtn?.classList.add("hidden");
+        refBtn?.classList.add("hidden");
+        return;
+      }
+
+      // Server-enforced check against public.pub_moderators (RLS only returns matching moderator row)
+      const { data: modRows, error } = await sb.from("pub_moderators").select("email").limit(1);
+      if (error || !modRows || !modRows.length) {
+        await sb.auth.signOut();
+        authCard?.classList.remove("hidden");
+        dash?.classList.add("hidden");
+        outBtn?.classList.add("hidden");
+        refBtn?.classList.add("hidden");
+        if (statusEl) statusEl.textContent = "⛔ Access denied — this account is not on the moderator allowlist.";
+        return;
+      }
+
+      authCard?.classList.add("hidden");
+      dash?.classList.remove("hidden");
+      outBtn?.classList.remove("hidden");
+      refBtn?.classList.remove("hidden");
+      await loadAllModData();
+    }
+
+    async function loadAllModData() {
+      if (!sb) return;
+      const [photosRes, roastsRes, commentsRes] = await Promise.all([
+        sb.from("pub_photos").select("id, display_name, drink_name, caption, image_path, status, created_at").order("created_at", { ascending: false }).limit(100),
+        sb.from("roast_requests").select("id, author, category, message, status, created_at").order("created_at", { ascending: false }).limit(100),
+        sb.from("photo_comments").select("id, photo_id, author, comment, created_at").order("created_at", { ascending: false }).limit(100)
+      ]);
+
+      const photos = photosRes.data || [];
+      const roasts = roastsRes.data || [];
+      const comments = commentsRes.data || [];
+
+      const pendingPhotos = photos.filter((p) => p.status !== "approved");
+      const livePhotos = photos.filter((p) => p.status === "approved");
+      const pendingRoasts = roasts.filter((r) => r.status !== "approved");
+      const liveRoasts = roasts.filter((r) => r.status === "approved");
+
+      document.getElementById("statPendingPhotos").textContent = String(pendingPhotos.length);
+      document.getElementById("statPendingRoasts").textContent = String(pendingRoasts.length);
+      document.getElementById("statComments").textContent = String(comments.length);
+      document.getElementById("statLiveTotal").textContent = String(livePhotos.length + liveRoasts.length);
+
+      // 1. Pending Photos
+      const pPhotosEl = document.getElementById("panelPendingPhotos");
+      pPhotosEl.innerHTML = pendingPhotos.length
+        ? pendingPhotos.map((p) => `
+            <div class="rounded-2xl overflow-hidden bg-stone-950 border border-amber-400/50 flex flex-col">
+              <img src="${safePhotoSrc(p.image_path)}" alt="${escapeHtml(p.caption)}" class="w-full h-56 object-cover object-top" />
+              <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-black text-amber-300">🍺 ${escapeHtml(p.display_name)}</div>
+                  ${p.drink_name ? `<div class="text-[11px] text-cyan-300">Drink: ${escapeHtml(p.drink_name)}</div>` : ""}
+                  <p class="text-sm font-bold text-white mt-1">${escapeHtml(p.caption)}</p>
+                </div>
+                <div class="flex gap-2 pt-2">
+                  <button data-approve-photo="${p.id}" class="flex-1 min-h-[44px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-xs cursor-pointer">✅ Approve</button>
+                  <button data-delete-photo="${p.id}" data-path="${escapeHtml(p.image_path)}" class="min-h-[44px] px-3.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-black text-xs cursor-pointer">🗑 Delete</button>
+                </div>
+              </div>
+            </div>`).join("")
+        : `<div class="col-span-full rounded-xl bg-slate-900/70 border border-slate-800 p-6 text-center text-xs text-slate-300">✅ No pending photos waiting for review!</div>`;
+
+      // 2. Pending Roasts
+      const pRoastsEl = document.getElementById("panelPendingRoasts");
+      pRoastsEl.innerHTML = pendingRoasts.length
+        ? pendingRoasts.map((r) => `
+            <div class="rounded-xl bg-stone-950 border border-emerald-400/45 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-black text-amber-300">📌 ${escapeHtml(r.author)}</span>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-cyan-200">${escapeHtml(r.category)}</span>
+                </div>
+                <p class="text-sm text-white">${escapeHtml(r.message)}</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button data-approve-roast="${r.id}" class="min-h-[44px] px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-xs cursor-pointer">✅ Approve</button>
+                <button data-delete-roast="${r.id}" class="min-h-[44px] px-3.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-black text-xs cursor-pointer">🗑 Delete</button>
+              </div>
+            </div>`).join("")
+        : `<div class="rounded-xl bg-slate-900/70 border border-slate-800 p-6 text-center text-xs text-slate-300">✅ No pending roast requests waiting for review!</div>`;
+
+      // 3. Photo Comments
+      const commEl = document.getElementById("panelComments");
+      commEl.innerHTML = comments.length
+        ? comments.map((c) => `
+            <div class="rounded-xl bg-stone-950 border border-cyan-500/35 p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-black text-amber-300">${escapeHtml(c.author)} <span class="font-normal text-slate-400">on photo #${c.photo_id}</span></div>
+                <p class="text-xs sm:text-sm text-slate-100 mt-0.5 break-words">${escapeHtml(c.comment)}</p>
+              </div>
+              <button data-delete-comment="${c.id}" class="min-h-[44px] px-3.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-black text-xs shrink-0 cursor-pointer">🗑 Delete</button>
+            </div>`).join("")
+        : `<div class="rounded-xl bg-slate-900/70 border border-slate-800 p-6 text-center text-xs text-slate-300">No photo comments yet.</div>`;
+
+      // 4. Live Wall
+      const liveEl = document.getElementById("panelLiveItems");
+      liveEl.innerHTML = `
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-black uppercase tracking-wider text-amber-300">Live Photos (${livePhotos.length})</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${livePhotos.length ? livePhotos.map((p) => `
+              <div class="rounded-xl overflow-hidden bg-stone-950 border border-slate-700">
+                <img src="${safePhotoSrc(p.image_path)}" alt="${escapeHtml(p.caption)}" class="w-full h-44 object-cover object-top" />
+                <div class="p-3 space-y-2">
+                  <div class="text-xs font-black text-amber-200">${escapeHtml(p.display_name)}</div>
+                  <div class="text-xs text-white">${escapeHtml(p.caption)}</div>
+                  <div class="flex gap-2">
+                    <button data-hide-photo="${p.id}" class="flex-1 min-h-[40px] rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 font-bold text-xs cursor-pointer">Hide</button>
+                    <button data-delete-photo="${p.id}" data-path="${escapeHtml(p.image_path)}" class="min-h-[40px] px-3 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs cursor-pointer">🗑</button>
+                  </div>
+                </div>
+              </div>`).join("") : `<div class="text-xs text-slate-400">No live photos yet.</div>`}
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-black uppercase tracking-wider text-emerald-300">Live Roasts (${liveRoasts.length})</h3>
+          <div class="space-y-2">
+            ${liveRoasts.length ? liveRoasts.map((r) => `
+              <div class="rounded-xl bg-stone-950 border border-slate-700 p-3 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-amber-200">${escapeHtml(r.author)} · ${escapeHtml(r.category)}</div>
+                  <div class="text-xs text-slate-200">${escapeHtml(r.message)}</div>
+                </div>
+                <button data-delete-roast="${r.id}" class="min-h-[40px] px-3 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs shrink-0 cursor-pointer">🗑 Delete</button>
+              </div>`).join("") : `<div class="text-xs text-slate-400">No live roasts yet.</div>`}
+          </div>
+        </div>
+      `;
+
+      // Bind action buttons
+      document.querySelectorAll("[data-approve-photo]").forEach((b) => b.addEventListener("click", async () => {
+        const id = Number(b.dataset.approvePhoto);
+        const { error } = await sb.from("pub_photos").update({ status: "approved" }).eq("id", id);
+        showToast(error ? `Error: ${error.message}` : "✅ Photo approved & live on the pub wall!", Boolean(error));
+        await loadAllModData();
+      }));
+      document.querySelectorAll("[data-hide-photo]").forEach((b) => b.addEventListener("click", async () => {
+        const id = Number(b.dataset.hidePhoto);
+        const { error } = await sb.from("pub_photos").update({ status: "pending" }).eq("id", id);
+        showToast(error ? `Error: ${error.message}` : "Moved photo back to pending.", Boolean(error));
+        await loadAllModData();
+      }));
+      document.querySelectorAll("[data-delete-photo]").forEach((b) => b.addEventListener("click", async () => {
+        const id = Number(b.dataset.deletePhoto);
+        const path = b.dataset.path;
+        const { error } = await sb.from("pub_photos").delete().eq("id", id);
+        if (!error && path) { try { await sb.storage.from("pub-photos").remove([path]); } catch {} }
+        showToast(error ? `Error: ${error.message}` : "🗑 Photo deleted.", Boolean(error));
+        await loadAllModData();
+      }));
+      document.querySelectorAll("[data-approve-roast]").forEach((b) => b.addEventListener("click", async () => {
+        const id = Number(b.dataset.approveRoast);
+        const { error } = await sb.from("roast_requests").update({ status: "approved" }).eq("id", id);
+        showToast(error ? `Error: ${error.message}` : "✅ Roast approved & live on the coaster wall!", Boolean(error));
+        await loadAllModData();
+      }));
+      document.querySelectorAll("[data-delete-roast]").forEach((b) => b.addEventListener("click", async () => {
+        const id = Number(b.dataset.deleteRoast);
+        const { error } = await sb.from("roast_requests").delete().eq("id", id);
+        showToast(error ? `Error: ${error.message}` : "🗑 Roast deleted.", Boolean(error));
+        await loadAllModData();
+      }));
+      document.querySelectorAll("[data-delete-comment]").forEach((b) => b.addEventListener("click", async () => {
+        const id = Number(b.dataset.deleteComment);
+        const { error } = await sb.from("photo_comments").delete().eq("id", id);
+        showToast(error ? `Error: ${error.message}` : "🗑 Comment deleted.", Boolean(error));
+        await loadAllModData();
+      }));
+    }
+
+    document.getElementById("modLoginForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const email = (document.getElementById("modEmail")?.value || "").trim();
+      const password = document.getElementById("modPassword")?.value || "";
+      const st = document.getElementById("modAuthStatus");
+      if (st) st.textContent = "Signing in...";
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        if (st) st.textContent = `❌ ${error.message}`;
+        return;
+      }
+      if (st) st.textContent = "";
+      await verifyModeratorSession();
+    });
+
+    document.getElementById("modFirstTimeBtn")?.addEventListener("click", async () => {
+      if (!sb) return;
+      const email = (document.getElementById("modEmail")?.value || "").trim();
+      const password = document.getElementById("modPassword")?.value || "";
+      const st = document.getElementById("modAuthStatus");
+      if (!email || password.length < 8) {
+        if (st) st.textContent = "Enter your moderator email and an 8+ char password first.";
+        return;
+      }
+      if (st) st.textContent = "Creating account...";
+      const { error } = await sb.auth.signUp({ email, password });
+      if (error) {
+        if (st) st.textContent = `❌ ${error.message}`;
+        return;
+      }
+      if (st) st.textContent = "✅ Registered! Check email if confirmation is required, or click Sign In.";
+      await verifyModeratorSession();
+    });
+
+    document.getElementById("modSignOutBtn")?.addEventListener("click", async () => {
+      if (sb) await sb.auth.signOut();
+      await verifyModeratorSession();
+    });
+
+    document.getElementById("modRefreshBtn")?.addEventListener("click", loadAllModData);
+
+    verifyModeratorSession();
+  </script>
+</body>
+</html>

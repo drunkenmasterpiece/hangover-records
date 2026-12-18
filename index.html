@@ -824,8 +824,30 @@
       </div>
     </div>
 
+    <!-- UNIFIED PUB GAMES ARCADE (6 GAMES IN ONE COMPACT TAB SWITCHER — MUSIC PLAYS NON-STOP!) -->
+    <div id="gamesArcadeSection" class="space-y-4 scroll-mt-4">
+      <div class="rounded-2xl bg-slate-950/92 backdrop-blur-md border-2 border-amber-400/65 p-4 sm:p-5 shadow-[0_0_32px_rgba(245,158,11,0.25)]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">🕹️ The Pub Games Arcade • Pick a Game</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5" style="font-family: Georgia, serif;">
+              Play Pub Games While The Jukebox Spins
+            </h2>
+          </div>
+          <span class="text-[11px] font-bold text-cyan-200/85">🎵 Switching games never stops your music!</span>
+        </div>
+        <div id="arcadeTabBar" class="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Pub games selector">
+          <button type="button" role="tab" data-arcade-tab="dartsSection" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">🎯 Darts</button>
+          <button type="button" role="tab" data-arcade-tab="pongSection" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🏓 Beer Pong</button>
+          <button type="button" role="tab" data-arcade-tab="poolSection" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/45 text-emerald-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎱 3D 8-Ball Pool</button>
+          <button type="button" role="tab" data-arcade-tab="fruitMachineSection" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🍒 Fruit Machine</button>
+          <button type="button" role="tab" data-arcade-tab="rouletteSection" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🎡 Song Roulette</button>
+          <button type="button" role="tab" data-arcade-tab="quizSection" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/45 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer">🧠 Pub Quiz</button>
+        </div>
+      </div>
+
     <!-- PUB SONG ROULETTE WHEEL: SPIN FOR A RANDOM DRUNKEN MASTERPIECE TRACK -->
-    <section id="rouletteSection" class="oak-bar-counter p-5 sm:p-7 relative overflow-hidden">
+    <section id="rouletteSection" class="arcade-panel hidden oak-bar-counter p-5 sm:p-7 relative overflow-hidden">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-amber-500/25">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
@@ -893,7 +915,7 @@
     </section>
 
     <!-- PUB FRUIT MACHINE: CLASSIC BRITISH PUB BANDIT THAT PICKS A RANDOM SONG -->
-    <section id="fruitMachineSection" class="rounded-2xl bg-gradient-to-b from-stone-950/92 via-amber-950/85 to-black/95 backdrop-blur-md border-2 border-amber-400/75 p-5 sm:p-7 shadow-[0_0_38px_rgba(245,158,11,0.3)] relative overflow-hidden">
+    <section id="fruitMachineSection" class="arcade-panel hidden rounded-2xl bg-gradient-to-b from-stone-950/92 via-amber-950/85 to-black/95 backdrop-blur-md border-2 border-amber-400/75 p-5 sm:p-7 shadow-[0_0_38px_rgba(245,158,11,0.3)] relative overflow-hidden">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-amber-500/30">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
@@ -985,7 +1007,7 @@
     </section>
 
     <!-- INTERACTIVE PUB DARTS GAME (1P VS BOT OR 2-PLAYER LOCAL) -->
-    <section id="dartsSection" class="oak-chalkboard p-5 sm:p-7 relative overflow-hidden">
+    <section id="dartsSection" class="arcade-panel oak-chalkboard p-5 sm:p-7 relative overflow-hidden">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-dashed border-amber-400/35">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
@@ -1083,7 +1105,7 @@
     </section>
 
     <!-- INTERACTIVE PUB BEER PONG: IN-HOME DRINKING GAME -->
-    <section id="pongSection" class="oak-bar-counter p-5 sm:p-7 relative overflow-hidden">
+    <section id="pongSection" class="arcade-panel hidden oak-bar-counter p-5 sm:p-7 relative overflow-hidden">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-amber-500/30">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
@@ -1152,7 +1174,7 @@
 
 
     <!-- 3D 8-BALL POOL TABLE (SANDBOXED EMBED + NON-STOP JUKEBOX MUSIC CONTROLS) -->
-    <section id="poolSection" class="rounded-2xl bg-gradient-to-br from-emerald-950/92 via-stone-950/92 to-black/95 backdrop-blur-md border-2 border-emerald-400/65 p-5 sm:p-7 shadow-[0_0_34px_rgba(16,185,129,0.26)]">
+    <section id="poolSection" class="arcade-panel hidden rounded-2xl bg-gradient-to-br from-emerald-950/92 via-stone-950/92 to-black/95 backdrop-blur-md border-2 border-emerald-400/65 p-5 sm:p-7 shadow-[0_0_34px_rgba(16,185,129,0.26)]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-emerald-500/30">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-300">
@@ -1229,7 +1251,7 @@
     </section>
 
     <!-- PUB QUIZ: GUESS THE DRUNKEN MASTERPIECE SONG (10 ROUNDS) -->
-    <section id="quizSection" class="rounded-2xl bg-gradient-to-br from-slate-950/92 via-indigo-950/85 to-black/95 backdrop-blur-md border-2 border-cyan-400/60 p-5 sm:p-7 shadow-[0_0_32px_rgba(56,189,248,0.25)]">
+    <section id="quizSection" class="arcade-panel hidden rounded-2xl bg-gradient-to-br from-slate-950/92 via-indigo-950/85 to-black/95 backdrop-blur-md border-2 border-cyan-400/60 p-5 sm:p-7 shadow-[0_0_32px_rgba(56,189,248,0.25)]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-cyan-500/30">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
@@ -1284,6 +1306,8 @@
         </div>
       </div>
     </section>
+
+    </div>
 
     <!-- MODERATED PUB REGULARS PHOTO WALL (REGISTER + MODERATED DRINKING PHOTOS) -->
     <section id="photoWallSection" class="oak-bar-counter p-5 sm:p-7 relative overflow-hidden">
@@ -1504,26 +1528,28 @@
   </div>
 
 
-  <!-- STICKY MOBILE MINI-PLAYER (SHOWN WHEN A SONG IS ACTIVE) -->
-  <div id="mobileMiniPlayer" class="hidden fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur-md border-t-2 border-amber-400/75 px-3 py-2 shadow-[0_-8px_28px_rgba(0,0,0,0.85)]">
-    <div class="flex items-center justify-between gap-2 max-w-xl mx-auto">
-      <div class="flex items-center gap-2 min-w-0 flex-1">
+  <!-- STICKY DESKTOP & MOBILE MINI-PLAYER (SHOWN WHEN A SONG IS ACTIVE) -->
+  <div id="mobileMiniPlayer" class="hidden fixed bottom-0 inset-x-0 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-3xl z-40 bg-slate-950/95 backdrop-blur-md border-t-2 md:border-x-2 border-amber-400/75 md:rounded-t-2xl px-3 sm:px-4 py-2 shadow-[0_-8px_28px_rgba(0,0,0,0.85)]">
+    <div class="flex items-center justify-between gap-2 max-w-3xl mx-auto">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <img id="miniThumb" src="./gastropub_poster.jpg" alt="Now playing" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-amber-400/60" />
         <div class="min-w-0">
-          <div class="text-[9px] font-black uppercase tracking-wider text-amber-300">Now Spinning</div>
-          <div id="miniTitle" class="text-xs font-black text-white truncate">Wasp in the Bush</div>
+          <div class="text-[9px] font-black uppercase tracking-wider text-amber-300">🎵 Now Spinning</div>
+          <div id="miniTitle" class="text-xs sm:text-sm font-black text-white truncate">I Only Had Two!</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="miniPlayPauseBtn" aria-label="Play or pause" class="min-w-[44px] min-h-[44px] rounded-xl bg-amber-400 text-stone-950 font-black text-sm flex items-center justify-center cursor-pointer">⏸</button>
-        <button id="miniNextBtn" aria-label="Next song" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 text-cyan-200 font-black text-sm flex items-center justify-center cursor-pointer">⏭</button>
-        <button id="miniJumpBtn" aria-label="Jump to jukebox" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 border border-amber-400/40 text-amber-200 font-black text-xs flex items-center justify-center cursor-pointer">↑</button>
+        <button id="miniPrevBtn" aria-label="Previous song" class="hidden sm:flex min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 font-black text-sm items-center justify-center cursor-pointer">⏮</button>
+        <button id="miniPlayPauseBtn" aria-label="Play or pause" class="min-w-[44px] min-h-[44px] rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-sm flex items-center justify-center cursor-pointer">⏸</button>
+        <button id="miniNextBtn" aria-label="Next song" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 font-black text-sm flex items-center justify-center cursor-pointer">⏭</button>
+        <button id="miniJumpBtn" aria-label="Jump to jukebox" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-amber-200 font-black text-xs flex items-center justify-center cursor-pointer">↑</button>
+        <button id="miniHideBtn" aria-label="Hide mini-player" class="min-w-[40px] min-h-[44px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-white font-black text-xs flex items-center justify-center cursor-pointer">✕</button>
       </div>
     </div>
   </div>
 
   <!-- CONTEXTUAL NON-ANNOYING TIP / SUBSCRIBE NUDGE TOAST -->
-  <div id="pubNudgeToast" class="hidden fixed bottom-20 md:bottom-5 right-4 z-50 max-w-xs rounded-2xl bg-stone-950/95 border-2 border-amber-400/80 p-3.5 shadow-[0_0_30px_rgba(245,158,11,0.45)]">
+  <div id="pubNudgeToast" class="hidden fixed bottom-20 right-4 z-50 max-w-xs rounded-2xl bg-stone-950/95 border-2 border-amber-400/80 p-3.5 shadow-[0_0_30px_rgba(245,158,11,0.45)]">
     <div class="flex items-start justify-between gap-2">
       <p id="pubNudgeText" class="text-xs font-bold text-amber-100 leading-snug"></p>
       <button id="pubNudgeDismiss" aria-label="Dismiss message" class="text-slate-400 hover:text-white text-xs font-black px-1 cursor-pointer">✕</button>
@@ -1730,9 +1756,19 @@
         coverCarousel.innerHTML = `<div class="text-xs text-cyan-200/75 py-10 px-4">No matching tracks found — try another search!</div>`;
         return;
       }
+      const nowMs = Date.now();
+      const isNewTrack = (tr) => {
+        const dm = String(tr.vibe || "").match(/(\d{4}-\d{2}-\d{2})/);
+        if (!dm) return false;
+        const ts = Date.parse(dm[1] + "T00:00:00Z");
+        if (Number.isNaN(ts)) return false;
+        const ageDays = (nowMs - ts) / 86400000;
+        return ageDays >= -1 && ageDays <= 7;
+      };
       list.forEach((t) => {
         const active = t.id === currentTrack.id;
         const stats = getTrackRatingStats(t.id);
+        const isFresh = isNewTrack(t);
         const card = document.createElement("div");
         card.className = `album-card ${active ? "album-card-active" : ""}`;
         card.innerHTML = `
@@ -1742,7 +1778,10 @@
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/30 pointer-events-none"></div>
             <div class="relative z-10 h-full flex flex-col justify-between p-2">
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-black/70 text-amber-200 border border-amber-400/40">${t.cat}</span>
+                <div class="flex items-center gap-1 min-w-0">
+                  <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-black/70 text-amber-200 border border-amber-400/40">${t.cat}</span>
+                  ${isFresh ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-emerald-400 to-amber-300 text-stone-950 shadow">🆕 NEW</span>` : ""}
+                </div>
                 ${stats.avg ? `<span class="text-[9px] font-mono font-black px-1.5 py-0.5 rounded bg-amber-400 text-stone-950 shadow">⭐ ${stats.avg}</span>` : ""}
               </div>
               <div class="bg-black/65 backdrop-blur-[2px] rounded px-1.5 py-1 border border-white/10">
@@ -1796,13 +1835,15 @@
       box.classList.remove("hidden");
     }
 
+    let miniPlayerDismissed = false;
     function updateMobileMiniPlayer() {
       const bar = document.getElementById("mobileMiniPlayer");
       const th = document.getElementById("miniThumb");
       const ti = document.getElementById("miniTitle");
       const pp = document.getElementById("miniPlayPauseBtn");
       if (!bar) return;
-      if (isPlaying || document.getElementById("jukeboxLiveLyrics")?.classList.contains("hidden") === false) {
+      if (isPlaying) miniPlayerDismissed = false;
+      if (!miniPlayerDismissed && (isPlaying || document.getElementById("jukeboxLiveLyrics")?.classList.contains("hidden") === false)) {
         bar.classList.remove("hidden");
       }
       if (th) th.src = currentTrack.thumb;
@@ -1983,7 +2024,12 @@
     document.getElementById("bigPlayBtn").addEventListener("click", () => { beepTouch(); setPlaying(!isPlaying); });
     document.getElementById("prevTrackBtn")?.addEventListener("click", () => { beepTouch(); playPrevTrack(); });
     document.getElementById("nextTrackBtn")?.addEventListener("click", () => { beepTouch(); playNextInQueueOrCatalog(); });
+    document.getElementById("miniPrevBtn")?.addEventListener("click", () => { beepTouch(); playPrevTrack(); });
     document.getElementById("miniPlayPauseBtn")?.addEventListener("click", () => { beepTouch(); setPlaying(!isPlaying); });
+    document.getElementById("miniHideBtn")?.addEventListener("click", () => {
+      miniPlayerDismissed = true;
+      document.getElementById("mobileMiniPlayer")?.classList.add("hidden");
+    });
     document.getElementById("miniNextBtn")?.addEventListener("click", () => { beepTouch(); playNextInQueueOrCatalog(); });
     document.getElementById("miniJumpBtn")?.addEventListener("click", () => { window.scrollTo({ top: 240, behavior: "smooth" }); });
     document.getElementById("pubNudgeDismiss")?.addEventListener("click", () => { document.getElementById("pubNudgeToast")?.classList.add("hidden"); });
@@ -2112,7 +2158,8 @@
       document.getElementById("chalkboardSection").scrollIntoView({ behavior: "smooth" });
     });
     document.getElementById("jumpGames")?.addEventListener("click", () => {
-      document.getElementById("rouletteSection").scrollIntoView({ behavior: "smooth" });
+      if (typeof switchArcadeGame === "function") switchArcadeGame("dartsSection");
+      document.getElementById("gamesArcadeSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     // Live .mp4 Video Background Loader (Production wired to ./gastropub_loop_web.mp4 with poster fallback)
@@ -4543,6 +4590,8 @@
 
     // --- B. CHRISTMAS COUNTDOWN JUKEBOX (18 XMAS TRACKS) ---
     function initXmasCountdown() {
+      const xmasCard = document.getElementById("xmasCountdownCard");
+      const pintCard = document.getElementById("todaysPintCard");
       const xmasTracks = TRACKS.filter((t) => t.cat === "Xmas");
       const grid = document.getElementById("xmasDoorsGrid");
       const sub = document.getElementById("xmasCountdownSub");
@@ -4551,8 +4600,20 @@
       if (!grid || !xmasTracks.length) return;
 
       const now = new Date();
-      const isDec = now.getMonth() === 11;
+      const month = now.getMonth();
       const dayOfMonth = now.getDate();
+      // Automatically show Christmas Countdown Dec 1 - Jan 1, and auto-hide Jan 2 - Nov 30!
+      const isXmasSeason = month === 11 || (month === 0 && dayOfMonth <= 1);
+      if (!isXmasSeason) {
+        if (xmasCard) xmasCard.classList.add("hidden");
+        if (pintCard) {
+          pintCard.classList.remove("lg:col-span-7");
+          pintCard.classList.add("lg:col-span-12");
+        }
+        return;
+      }
+
+      const isDec = month === 11;
       // Unlock doors up to today's date in December (all 18 unlocked from Dec 18-25+ or outside Dec)
       const unlockedCount = isDec ? Math.min(xmasTracks.length, dayOfMonth >= 25 ? xmasTracks.length : Math.min(dayOfMonth, xmasTracks.length)) : xmasTracks.length;
       if (sub) sub.textContent = `${unlockedCount} of ${xmasTracks.length} festive bangers unlocked — tap any open door to play!`;
@@ -4888,7 +4949,8 @@
     initXmasCountdown();
     // --- E. 3D 8-BALL POOL (SANDBOXED LEXAPLAY EMBED + LIVE JUKEBOX CONTROLS) ---
     document.getElementById("jumpPool")?.addEventListener("click", () => {
-      document.getElementById("poolSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (typeof switchArcadeGame === "function") switchArcadeGame("poolSection");
+      document.getElementById("gamesArcadeSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     (function initPoolSection() {
@@ -4968,6 +5030,39 @@
         }
       });
     })();
+
+    // --- F. UNIFIED PUB GAMES ARCADE TAB SWITCHER ---
+    function switchArcadeGame(targetId) {
+      const panels = document.querySelectorAll("#gamesArcadeSection .arcade-panel");
+      if (!panels.length) return;
+      // Pause quiz 5s clip if switching away from Pub Quiz
+      if (targetId !== "quizSection" && typeof stopQuizClip === "function") {
+        stopQuizClip();
+      }
+      panels.forEach((p) => {
+        p.classList.toggle("hidden", p.id !== targetId);
+      });
+      document.querySelectorAll("#arcadeTabBar .arcade-tab").forEach((btn) => {
+        const active = btn.dataset.arcadeTab === targetId;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = active
+          ? "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer"
+          : "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer";
+      });
+      // Redraw canvas-based games cleanly when their tab becomes visible
+      requestAnimationFrame(() => {
+        if (targetId === "dartsSection" && typeof drawDartboard === "function") drawDartboard();
+        if (targetId === "pongSection" && typeof drawPongScene === "function") drawPongScene();
+        if (targetId === "rouletteSection" && typeof drawRouletteWheel === "function") drawRouletteWheel();
+      });
+    }
+
+    document.querySelectorAll("#arcadeTabBar .arcade-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        beepTouch();
+        switchArcadeGame(btn.dataset.arcadeTab);
+      });
+    });
 
     startQuizRound();
     checkSongDeepLink();
