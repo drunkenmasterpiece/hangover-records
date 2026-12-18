@@ -21,6 +21,9 @@
   <meta name="twitter:image" content="https://drunkenmasterpiece.co.uk/assets/og-preview.jpg" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
   <script src="https://www.youtube.com/iframe_api" async></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/styles.css" />
   <style>
     * { box-sizing: border-box; }
@@ -30,7 +33,7 @@
       background: #080504;
       color: #f8fafc;
       overflow-x: hidden;
-      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, sans-serif;
     }
 
     /* ================= PHOTOREALISTIC MODERN PUB BACKGROUND ================= */
@@ -359,6 +362,126 @@
     /* Crisp subtle scrollbar hide for compact mobile quick-jump strip */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* === LUXURY PUB TYPOGRAPHY, HARDWARE & COLOUR HARMONY === */
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important; }
+    h1, h2, h3 { letter-spacing: -0.015em; }
+
+    /* Subtle warm vignette + ultra-light film grain for atmospheric pub depth */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.08) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.42) 100%);
+    }
+
+    /* Upgraded Hardware Jukebox Chassis with Brushed Brass Rivets & Warm Ambient Glow */
+    .tt-chassis {
+      background: linear-gradient(145deg, #fef08a 0%, #d97706 28%, #92400e 52%, #fbbf24 82%, #fef9c3 100%) !important;
+      box-shadow:
+        0 0 18px rgba(251, 191, 36, 0.72),
+        0 0 58px rgba(245, 158, 11, 0.34),
+        0 34px 80px rgba(0, 0, 0, 0.94),
+        inset 0 1px 3px rgba(255, 255, 255, 0.95) !important;
+    }
+    .tt-chassis::before,
+    .tt-chassis::after {
+      content: "";
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fef9c3 0%, #b45309 65%, #451a03 100%);
+      border: 1px solid rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), 0 1px 3px rgba(0, 0, 0, 0.85);
+      z-index: 30;
+      pointer-events: none;
+    }
+    .tt-chassis::before { top: 12px; left: 12px; }
+    .tt-chassis::after { top: 12px; right: 12px; }
+
+    /* Spinning Vinyl Record peeking behind active album sleeve */
+    .np-vinyl-wrap {
+      position: relative;
+      width: 66px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .np-vinyl-disc {
+      position: absolute;
+      right: 0;
+      top: 1px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #fbbf24 0%, #fbbf24 14%, #0f172a 15%, #0f172a 18%, #1e293b 20%, #09090b 24%, #1e293b 32%, #050507 38%, #1f2937 46%, #050507 52%, #111827 75%, #000 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+      transition: transform 0.35s ease;
+    }
+    .np-vinyl-disc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.16) 28deg, transparent 60deg, transparent 180deg, rgba(255,255,255,0.12) 208deg, transparent 240deg);
+    }
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    body.jukebox-spinning .np-vinyl-disc {
+      animation: vinylSpin 2.6s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.jukebox-spinning .np-vinyl-disc { animation: none; }
+    }
+
+    /* Glassmorphic smoked-obsidian section depth & subtle top highlight */
+    .oak-bar-counter {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.14) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(36, 19, 10, 0.92) 0%, rgba(15, 8, 5, 0.96) 100%) !important;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 224, 150, 0.35), inset 0 18px 34px rgba(255, 175, 60, 0.08) !important;
+    }
+
+    /* Backlit Oak-Shelf Drink Card */
+    .drink-card {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 30% 18%, rgba(251, 191, 36, 0.12) 0%, transparent 55%),
+        linear-gradient(165deg, rgba(26, 15, 9, 0.95) 0%, rgba(10, 6, 4, 0.98) 100%) !important;
+      border: 1px solid rgba(251, 191, 36, 0.34) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.14), 0 12px 26px rgba(0, 0, 0, 0.72);
+    }
+    .drink-card:hover {
+      border-color: #fbbf24 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.25), 0 16px 34px rgba(0, 0, 0, 0.82), 0 0 24px rgba(251, 191, 36, 0.26) !important;
+    }
+
+    /* Celebratory 10/10 Confetti Canvas + Toast */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9998;
+    }
+    @keyframes tenPop {
+      0% { transform: translate(-50%, 16px) scale(0.75); opacity: 0; }
+      18% { transform: translate(-50%, 0) scale(1.06); opacity: 1; }
+      82% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -18px) scale(0.95); opacity: 0; }
+    }
+    .ten-toast-anim {
+      animation: tenPop 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body>
@@ -451,7 +574,7 @@
       <div id="xmasCountdownCard" class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-emerald-950/90 via-red-950/85 to-black/95 backdrop-blur-md border-2 border-emerald-400/60 p-4 sm:p-5 shadow-[0_0_24px_rgba(16,185,129,0.25)] flex flex-col justify-between gap-3">
         <div>
           <span class="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">🎄 Advent Jukebox • 19 Festive Tracks</span>
-          <h2 class="text-base sm:text-lg font-black text-amber-50 mt-0.5" style="font-family: Georgia, serif;">Christmas Countdown</h2>
+          <h2 class="text-base sm:text-lg font-black text-amber-50 mt-0.5" style="font-family: 'Fraunces', Georgia, serif;">Christmas Countdown</h2>
           <p id="xmasCountdownSub" class="text-xs text-emerald-100/80 mt-1">Unlock festive bangers up to today's date in December!</p>
         </div>
         <button id="toggleXmasDrawerBtn" class="w-full min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500/25 to-red-500/25 hover:from-emerald-500/40 hover:to-red-500/40 border border-emerald-400/55 text-emerald-100 font-black text-xs transition cursor-pointer">
@@ -533,8 +656,11 @@
                   <div>
                     <div class="text-[10px] font-black tracking-widest uppercase text-cyan-400 mb-1.5">NOW PLAYING</div>
                     <div class="flex items-center gap-2.5">
-                      <div id="npThumb" class="w-12 h-12 rounded-md shrink-0 overflow-hidden flex items-center justify-center text-xl shadow-lg border border-amber-400/60 bg-black">
-                        <img id="npThumbImg" src="https://i.ytimg.com/vi/Ki5aQva_qP0/mqdefault.jpg" alt="Album Sleeve" class="w-full h-full object-cover" />
+                      <div class="np-vinyl-wrap">
+                        <div class="np-vinyl-disc" aria-hidden="true"></div>
+                        <div id="npThumb" class="relative z-10 w-12 h-12 rounded-md shrink-0 overflow-hidden flex items-center justify-center text-xl shadow-lg border border-amber-400/70 bg-black">
+                          <img id="npThumbImg" src="https://i.ytimg.com/vi/Ki5aQva_qP0/mqdefault.jpg" alt="Album Sleeve" class="w-full h-full object-cover" />
+                        </div>
                       </div>
                       <div class="min-w-0">
                         <div id="npTitle" class="text-xs font-black text-white leading-tight line-clamp-2">Wasp in the Bush</div>
@@ -682,7 +808,7 @@
               Interactive
             </span>
           </div>
-          <h2 class="text-xl font-black text-amber-50 mt-1.5 leading-tight" style="font-family: Georgia, serif;">
+          <h2 class="text-xl font-black text-amber-50 mt-1.5 leading-tight" style="font-family: 'Fraunces', Georgia, serif;">
             Step Up To The Bar
           </h2>
           <p class="text-xs text-amber-100/80 mt-1.5 leading-relaxed">
@@ -706,7 +832,56 @@
           </button>
         </div>
 
+        <!-- 👑 LANDLORD OF THE LOCAL: TOP REGULAR + GOLD DM COIN (1 EVERY 4H) + LIVE SESSION TIMER -->
+        <div id="topRegularCard" class="mt-5 oak-bar-counter p-4 sm:p-5 relative overflow-hidden space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">👑 Top Regular • Local Legend</span>
+            <span id="dmCoinCooldownBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-200">🪙 Ready</span>
+          </div>
 
+          <!-- #1 Visitor Who Has Spent Most Time On Site -->
+          <div class="p-3 rounded-xl bg-black/60 border border-amber-400/45 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[9px] font-black uppercase tracking-wider text-amber-400">Longest Stay at the Bar</div>
+                <div id="topRegName" class="text-sm sm:text-base font-black text-amber-50 truncate" style="font-family: 'Fraunces', Georgia, serif;">Claim the Barstool!</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div id="topRegTime" class="text-xs font-mono font-extrabold text-emerald-300">0m 00s</div>
+                <div id="topRegCoins" class="text-[10px] font-mono font-bold text-amber-300">🪙 1 DM Coin</div>
+              </div>
+            </div>
+            <button id="topRegPlaySongBtn" type="button" class="w-full flex items-center gap-2 p-1.5 rounded-lg bg-slate-950/90 hover:bg-slate-900 border border-cyan-500/30 text-left transition cursor-pointer">
+              <img id="topRegSongThumb" src="https://i.ytimg.com/vi/koHPuCsdYnU/mqdefault.jpg" alt="" class="w-11 aspect-video rounded object-cover shrink-0 border border-amber-400/45" />
+              <div class="min-w-0 flex-1">
+                <div class="text-[9px] font-black uppercase tracking-wider text-cyan-300">Most Played Song</div>
+                <div id="topRegSongTitle" class="text-[11px] font-bold text-white truncate">I Only Had Two!</div>
+              </div>
+              <span class="text-xs text-amber-300 font-black px-1">▶</span>
+            </button>
+          </div>
+
+          <!-- Your Live Stats: Gold DM Coins (1 per 4h) + Session Timer -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-amber-950/45 border border-amber-400/35 text-center">
+              <div class="text-[9px] font-black uppercase tracking-wider text-amber-300">Your Gold Coins</div>
+              <div id="myDmCoins" class="text-lg font-mono font-extrabold text-yellow-300 leading-tight mt-0.5">🪙 1</div>
+              <div id="myCoinTimer" class="text-[9px] font-mono text-amber-200/80 mt-0.5">Next in 04:00:00</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-950/45 border border-emerald-400/35 text-center">
+              <div class="text-[9px] font-black uppercase tracking-wider text-emerald-300">Time on Site</div>
+              <div id="mySiteTimer" class="text-lg font-mono font-extrabold text-emerald-200 leading-tight mt-0.5">00:00</div>
+              <div id="myTotalTime" class="text-[9px] font-mono text-emerald-200/80 mt-0.5">Total: 0m 00s</div>
+            </div>
+          </div>
+
+          <!-- Claim Your Pub Name -->
+          <form id="regularNameForm" class="flex gap-1.5">
+            <input id="regularNameInput" type="text" maxlength="28" placeholder="Your barstool name..."
+                   class="flex-1 min-w-0 min-h-[40px] px-3 py-1 rounded-lg bg-stone-950 border border-amber-400/35 text-xs text-amber-50 placeholder-slate-400 focus:outline-none focus:border-amber-300" />
+            <button type="submit" class="min-h-[40px] px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs cursor-pointer shrink-0">Save</button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -717,7 +892,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             🎶 Pick Your Mood • 144 Full-Length Tracks
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             Choose By Genre
           </h2>
           <p class="text-xs sm:text-sm text-slate-300/85 mt-1">
@@ -759,7 +934,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             🍻 Pull Up a Stool • 18 House Pours &amp; Song Pairings
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             The Bar — Browse Behind The Bar, Spin Its Song
           </h2>
           <p class="text-xs sm:text-sm text-amber-100/75 mt-1">
@@ -809,7 +984,7 @@
             <span class="text-[11px] font-black uppercase tracking-[0.22em] text-amber-300">
               🍻 Behind The Bar • Illuminated Back-Bar Menu
             </span>
-            <h2 class="text-xl sm:text-2xl font-black text-amber-50 mt-0.5" style="font-family: Georgia, serif;">
+            <h2 class="text-xl sm:text-2xl font-black text-amber-50 mt-0.5" style="font-family: 'Fraunces', Georgia, serif;">
               The Drunken Masterpiece — Interactive Bar (18 Drinks)
             </h2>
           </div>
@@ -849,7 +1024,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
           <div>
             <span class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">🕹️ The Pub Games Arcade • Pick a Game</span>
-            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5" style="font-family: Georgia, serif;">
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5" style="font-family: 'Fraunces', Georgia, serif;">
               Play Pub Games While The Jukebox Spins
             </h2>
           </div>
@@ -887,7 +1062,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             🎰 Can't Decide What To Play? • Spin The Pub Wheel
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             Drunken Song Roulette — Spin For a Random Track
           </h2>
           <p class="text-xs sm:text-sm text-amber-100/75 mt-1">
@@ -955,7 +1130,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             🍒 British Pub Arcade • 3-Reel Bandit • 115 Pub Songs
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             The Pub Fruit Machine — Pull For a Random Song
           </h2>
           <p class="text-xs sm:text-sm text-amber-100/75 mt-1">
@@ -1047,7 +1222,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             🎯 Pub Oche • Real Regulation Bristle Board
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             Pub Darts — Play a Mate or Beat the Pub Bot
           </h2>
           <p class="text-xs sm:text-sm text-emerald-100/80 mt-1">
@@ -1145,7 +1320,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             🏓 In-Home Drinking Game • 3D Arc Physics • Music Plays Live
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             Pub Beer Pong — Sink Cups, Call Drinks
           </h2>
           <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
@@ -1214,7 +1389,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-300">
             🎱 Championship Pub Baize • Pro 8-Ball Pool • Music Plays Non-Stop
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             British Pub 8-Ball Pool
           </h2>
           <p class="text-xs sm:text-sm text-emerald-100/80 mt-1">
@@ -1341,7 +1516,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
             🧠 British Pub Quiz • 10 Rounds • 115 Comedy Tracks
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             Guess The Song — Pub Quiz
           </h2>
           <p class="text-xs sm:text-sm text-cyan-100/80 mt-1">
@@ -1400,7 +1575,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             📸 The Regulars' Gallery • Moderated 18+ Pub Wall
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             Pub Regulars Photo Wall — Share Your Pint
           </h2>
           <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
@@ -1515,7 +1690,7 @@
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             🍺 The Regulars’ Wall • Pin a Beer Coaster
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
             Comments &amp; Roast Suggestions
           </h2>
           <p class="text-xs sm:text-sm text-emerald-100/75 mt-1">
@@ -1568,7 +1743,7 @@
     <footer class="rounded-2xl bg-black/80 backdrop-blur-md border-t-2 border-amber-500/45 border-x border-b border-amber-500/20 p-6 sm:p-8 text-center sm:text-left shadow-2xl">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         <div class="md:col-span-6 space-y-2">
-          <div class="text-base font-black text-amber-300 tracking-wide" style="font-family: Georgia, serif;">
+          <div class="text-base font-black text-amber-300 tracking-wide" style="font-family: 'Fraunces', Georgia, serif;">
             The Drunken Masterpiece · Hangover Records
           </div>
           <p class="text-xs text-slate-300/85 leading-relaxed max-w-lg">
@@ -1645,7 +1820,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-black/90 border-b-2 border-amber-400/60 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
         <span class="px-3 py-1 rounded-full bg-amber-400 text-stone-950 font-black text-xs sm:text-sm tracking-wider shrink-0">📺 TV PARTY MODE</span>
-        <span class="text-sm sm:text-lg font-black text-amber-100 truncate" style="font-family: Georgia, serif;">The Drunken Masterpiece — Endless Pub Jukebox</span>
+        <span class="text-sm sm:text-lg font-black text-amber-100 truncate" style="font-family: 'Fraunces', Georgia, serif;">The Drunken Masterpiece — Endless Pub Jukebox</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span class="hidden lg:inline text-xs font-mono text-cyan-200/80 mr-2">Remote: Arrows + OK · Ch+/Ch- Next/Prev · Back to Exit</span>
@@ -1943,7 +2118,12 @@
             ? "bg-amber-400 text-stone-950 shadow-[0_0_10px_#fbbf24] scale-110"
             : "bg-slate-900 hover:bg-amber-400/30 text-slate-200 border border-slate-700 hover:border-amber-400/60"
         }`;
-        btn.addEventListener("click", () => rateTrack(currentTrack.id, n));
+        btn.addEventListener("click", (ev) => {
+          rateTrack(currentTrack.id, n);
+          if (n === 10 && typeof launchTenConfetti === "function") {
+            launchTenConfetti(ev.currentTarget, currentTrack.title);
+          }
+        });
         wrap.appendChild(btn);
       }
       summary.textContent = stats.avg
@@ -2070,6 +2250,7 @@
       const ti = document.getElementById("miniTitle");
       const pp = document.getElementById("miniPlayPauseBtn");
       if (!bar) return;
+      document.body.classList.toggle("jukebox-spinning", Boolean(isPlaying));
       if (isPlaying) miniPlayerDismissed = false;
       if (!miniPlayerDismissed && !inlinePlayerInView && (isPlaying || document.getElementById("jukeboxLiveLyrics")?.classList.contains("hidden") === false)) {
         bar.classList.remove("hidden");
@@ -2187,6 +2368,7 @@
       renderCarousel();
       if (autoPlay) {
         recordRecentTrack(t.ytId);
+        if (typeof recordRegularSongPlay === "function") recordRegularSongPlay(t);
         showJukeboxLyrics(true);
         mountOrLoadYouTube(t.ytId);
         if (typeof pausePubAmbienceForSong === "function") pausePubAmbienceForSong();
@@ -2751,96 +2933,84 @@
     const EXTRA_BAR_DRINKS = [
       {
         name: "Velvet Pint of Irish Stout",
-        img: BAR_DRINKS[2].img,
-        imgFilter: "brightness(0.55) contrast(1.25) sepia(0.25)",
+        img: "./assets/drink-6.webp",
         cat: "Draught", abv: "4.2% ABV", price: "£5.90",
         desc: "Dark, creamy, takes 119.5 seconds to settle while your mate talks absolute nonsense.",
         trackId: 30
       },
       {
         name: "Pub Landlord's Craft IPA",
-        img: BAR_DRINKS[4].img,
-        imgFilter: "saturate(1.35) hue-rotate(-12deg)",
+        img: "./assets/drink-7.webp",
         cat: "Draught", abv: "5.6% ABV", price: "£6.10",
         desc: "Hoppy enough to fight a garden hedge and lose. Served in a proper schooner.",
         trackId: 1
       },
       {
         name: "£1.99 \"Poundland\" Vodka & Cola",
-        img: BAR_DRINKS[1].img,
-        imgFilter: "brightness(0.7) contrast(1.2) saturate(0.85)",
+        img: "./assets/drink-8.webp",
         cat: "Spirits", abv: "37.5% ABV", price: "£4.50",
         desc: "Nothing costs a pound anymore — not even the ice cubes in this glass.",
         trackId: 16
       },
       {
         name: "Midlife Crisis Gin & Tonic",
-        img: BAR_DRINKS[4].img,
-        imgFilter: "saturate(0.35) brightness(1.15) hue-rotate(35deg)",
+        img: "./assets/drink-9.webp",
         cat: "Spirits", abv: "40% ABV", price: "£7.20",
         desc: "Craft botanical gin in a glass the size of a goldfish bowl. Still costs less than a Tesco meal deal.",
         trackId: 4
       },
       {
         name: "Wrong-Chimney Spiced Brandy",
-        img: BAR_DRINKS[1].img,
-        imgFilter: "hue-rotate(-14deg) saturate(1.3)",
+        img: "./assets/drink-10.webp",
         cat: "Spirits", abv: "40% ABV", price: "£7.50",
         desc: "Warming festive firewater for when Santa accidentally kicks down next door's fireplace.",
         trackId: 7
       },
       {
         name: "80s Neon Blue Lagoon",
-        img: BAR_DRINKS[5].img,
-        imgFilter: "hue-rotate(85deg) saturate(1.4) brightness(1.05)",
+        img: "./assets/drink-11.webp",
         cat: "Cocktails", abv: "12% ABV", price: "£8.40",
         desc: "Electric blue retro chaos with a paper umbrella and 1980s cartoon energy.",
         trackId: 65
       },
       {
         name: "Vice City Rum Punch",
-        img: BAR_DRINKS[0].img,
-        imgFilter: "hue-rotate(14deg) saturate(1.35) brightness(1.08)",
+        img: "./assets/drink-12.webp",
         cat: "Cocktails", abv: "13.5% ABV", price: "£9.00",
         desc: "Tropical rum & lime served while we all wait another decade for GTA 6 to drop.",
         trackId: 18
       },
       {
         name: "Unflappable Pinot Grigio (Large)",
-        img: BAR_DRINKS[4].img,
-        imgFilter: "saturate(0.55) brightness(1.18) hue-rotate(15deg)",
+        img: "./assets/drink-13.webp",
         cat: "Wine", abv: "12.5% ABV", price: "£7.90",
         desc: "Crisp, chilled, and completely unbothered by whatever domestic chaos is unfolding.",
         trackId: 27
       },
       {
         name: "\"Just One Glass\" Fishbowl Red",
-        img: BAR_DRINKS[0].img,
-        imgFilter: "hue-rotate(-20deg) brightness(0.72) contrast(1.25)",
+        img: "./assets/drink-14.webp",
         cat: "Wine", abv: "13.5% ABV", price: "£9.50",
         desc: "Technically one glass — if that glass holds half a bottle of Merlot.",
         trackId: 31
       },
       {
         name: "Spiced Mulled Wine (Festive Chaos)",
-        img: BAR_DRINKS[0].img,
-        imgFilter: "hue-rotate(-10deg) brightness(0.8) saturate(1.25)",
+        img: "./assets/drink-15.webp",
         cat: "Wine", abv: "11% ABV", price: "£6.80",
         desc: "Cinnamon, clove & orange peel to calm your nerves after finding that bloody elf on the shelf.",
         trackId: 37
       },
       {
         name: "2AM Rainy-Queue Jägerbomb",
-        img: BAR_DRINKS[3].img,
-        imgFilter: "hue-rotate(18deg) saturate(1.4) brightness(1.05)",
+        img: "./assets/drink-16.webp",
         cat: "Shots", abv: "35% ABV", price: "£5.50",
         desc: "Liquid bad decisions for standing outside a taxi rank in sideways British rain.",
         trackId: 20
       },
       {
         name: "T-Rex Triple Espresso Shot",
-        img: BAR_DRINKS[3].img,
-        imgFilter: "contrast(1.25) brightness(0.88)",
+        img: "./assets/drink-17.webp",
         cat: "Shots", abv: "20% ABV", price: "£5.80",
         desc: "Survival fuel for parents who just walked in on a dinosaur in the shower at 6am.",
         trackId: 91
@@ -2884,31 +3054,36 @@
     function buildDrinkCard(d, fromModal) {
       const matched = TRACKS.find((t) => t.id === d.trackId) || TRACKS[0];
       const card = document.createElement("div");
-      card.className = "drink-card p-4 flex flex-col justify-between gap-3";
+      card.className = "drink-card overflow-hidden flex flex-col justify-between";
       const filterStyle = d.imgFilter ? `style="filter: ${d.imgFilter};"` : "";
       card.innerHTML = `
         <div>
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <img src="${d.img}" alt="${d.name}" ${filterStyle} class="w-16 h-16 rounded-xl object-cover shrink-0 border-2 border-amber-400/60 shadow-lg shadow-black/70" />
-              <div>
-                <span class="inline-block text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">${d.cat} • ${d.abv}</span>
-                <h3 class="text-sm font-black text-amber-100 leading-tight">${d.name}</h3>
-                <span class="text-xs font-mono font-bold text-amber-400">${d.price}</span>
-              </div>
+          <!-- Backlit Pub Shelf Drink Showcase -->
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-black border-b border-amber-400/30">
+            <img src="${d.img}" alt="${d.name}" loading="lazy" ${filterStyle} class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none"></div>
+            <span class="absolute top-2.5 left-2.5 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/75 text-amber-200 border border-amber-400/45 backdrop-blur-sm">${d.cat} · ${d.abv}</span>
+            <span class="absolute top-2.5 right-2.5 text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-stone-950 shadow-lg">${d.price}</span>
+            <h3 class="absolute bottom-2 left-3 right-3 text-base font-black text-amber-50 leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]" style="font-family: 'Fraunces', Georgia, serif;">${d.name}</h3>
+          </div>
+          <p class="px-3.5 pt-2.5 text-xs text-amber-100/80 leading-relaxed">${d.desc}</p>
+        </div>
+
+        <div class="p-3.5 pt-2.5 mt-2 border-t border-amber-500/20 space-y-2.5">
+          <!-- Paired Song Mini Album Sleeve -->
+          <div class="flex items-center gap-2.5 p-1.5 rounded-xl bg-black/55 border border-cyan-500/25">
+            <img src="${matched.thumb}" alt="" loading="lazy" class="w-12 aspect-video rounded-md object-cover shrink-0 border border-amber-400/45" />
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] font-black uppercase tracking-wider text-cyan-300">🎵 Paired Track</div>
+              <div class="text-[11px] font-bold text-white truncate">${matched.title}</div>
             </div>
           </div>
-          <p class="text-xs text-amber-100/75 mt-2.5 leading-relaxed">${d.desc}</p>
-        </div>
-        <div class="pt-2.5 border-t border-amber-500/20 space-y-2">
-          <div class="text-[11px] text-cyan-300 font-semibold truncate">
-            🎵 Suggested Song: <span class="text-white font-bold">${matched.title}</span>
-          </div>
+
           <div class="flex gap-2">
-            <button data-tid="${matched.id}" data-dname="${d.name}" data-modal="${fromModal ? "1" : "0"}" class="pour-spin-btn flex-1 py-1.5 px-3 rounded-lg bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs shadow transition cursor-pointer">
-              🍻 Pour &amp; Spin Song
+            <button data-tid="${matched.id}" data-dname="${d.name}" data-modal="${fromModal ? "1" : "0"}" class="pour-spin-btn flex-1 min-h-[40px] py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs shadow transition cursor-pointer">
+              🍻 Pour &amp; Spin
             </button>
-            <button data-tid="${matched.id}" data-dname="${d.name}" class="pour-queue-btn py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-bold text-xs transition cursor-pointer">
+            <button data-tid="${matched.id}" data-dname="${d.name}" class="pour-queue-btn min-h-[40px] py-1.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/45 text-cyan-200 font-bold text-xs transition cursor-pointer">
               + Queue
             </button>
           </div>
@@ -4610,9 +4785,11 @@
           const { data, error } = await sb.auth.signUp({ email, password });
           if (error) throw error;
           if (data.session) {
-            statusEl.textContent = "✅ Welcome to the pub! You're signed in.";
+            statusEl.textContent = "✅ Welcome to the pub! Thank you for registering — you're signed in.";
+            if (typeof showWelcomeRegularModal === "function") showWelcomeRegularModal(true);
           } else {
-            statusEl.textContent = "📧 Check your email for the confirmation link, then sign in!";
+            statusEl.textContent = "📧 Thank you for joining! Check your email for the confirmation link, then sign in!";
+            if (typeof showWelcomeRegularModal === "function") showWelcomeRegularModal(false);
           }
         } else {
           const { error } = await sb.auth.signInWithPassword({ email, password });
@@ -6804,6 +6981,326 @@
       if (btn) { btn.disabled = false; btn.textContent = "Retry"; setTimeout(() => { btn.textContent = "Post"; }, 1800); }
     });
 
+    // --- J. HUGE 10/10 PUB CONFETTI BURST & FANFARE ---
+    let __confettiRunning = false;
+    let __confettiParticles = [];
+    function launchTenConfetti(originEl, trackTitle) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const rect = originEl && originEl.getBoundingClientRect
+        ? originEl.getBoundingClientRect()
+        : { left: canvas.width / 2, top: canvas.height / 2, width: 0, height: 0 };
+      const ox = rect.left + rect.width / 2;
+      const oy = rect.top + rect.height / 2;
+
+      const palette = ["#fbbf24", "#fef08a", "#38bdf8", "#f43f5e", "#10b981", "#fb923c", "#ffffff", "#e879f9"];
+      // Massive two-wave burst (main fountain + wide side cannons!)
+      const spawnWave = (count, cx, cy, spread, speedMin, speedMax) => {
+        for (let i = 0; i < count; i++) {
+          const ang = -Math.PI / 2 + (Math.random() - 0.5) * spread;
+          const spd = speedMin + Math.random() * (speedMax - speedMin);
+          __confettiParticles.push({
+            x: cx, y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 2,
+            w: 7 + Math.random() * 8,
+            h: 4 + Math.random() * 6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.32,
+            life: 1,
+            decay: 0.0055 + Math.random() * 0.005,
+            shape: Math.random() < 0.16 ? "circle" : "rect"
+          });
+        }
+      };
+      spawnWave(135, ox, oy, Math.PI * 1.15, 7, 21);
+      spawnWave(45, 0, canvas.height * 0.72, Math.PI * 0.45, 11, 22);
+      spawnWave(45, canvas.width, canvas.height * 0.72, Math.PI * 0.45, 11, 22);
+
+      // Celebratory floating 10/10 banner
+      const oldToast = document.getElementById("tenOutOfTenToast");
+      if (oldToast) oldToast.remove();
+      const toast = document.createElement("div");
+      toast.id = "tenOutOfTenToast";
+      toast.className = "ten-toast-anim fixed top-20 left-1/2 z-[9999] px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-500 text-stone-950 font-black text-sm sm:text-base shadow-[0_0_40px_rgba(251,191,36,0.9)] border-2 border-white pointer-events-none whitespace-nowrap max-w-[92vw] truncate";
+      toast.textContent = `🎉 10/10 ABSOLUTE BANGER! ${trackTitle ? "— " + trackTitle : ""}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2900);
+
+      // Pub cheer fanfare!
+      if (typeof playPubSfx === "function") playPubSfx("cheer");
+
+      if (__confettiRunning) return;
+      __confettiRunning = true;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = __confettiParticles.length - 1; i >= 0; i--) {
+          const p = __confettiParticles[i];
+          p.vy += 0.34;
+          p.vx *= 0.99;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.life -= p.decay;
+          if (p.life <= 0 || p.y > canvas.height + 40) {
+            __confettiParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.shape === "circle") {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        }
+        if (__confettiParticles.length > 0) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          __confettiRunning = false;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // --- K. LANDLORD OF THE LOCAL (TOP REGULAR, GOLD DM COIN EVERY 4H, LIVE TIMER & MOST-PLAYED SONG) ---
+    const REG_STATE_KEY = "dm_regular_state_v1";
+    const COIN_COOLDOWN_MS = 4 * 60 * 60 * 1000; // Strictly 1 Gold DM Coin every 4 hours!
+    const sessionStartMs = Date.now();
+    let regState = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(REG_STATE_KEY) || "null") || {
+          pubName: "",
+          coins: 0,
+          lastCoinAt: 0,
+          totalSeconds: 0,
+          songPlays: {}
+        };
+      } catch {
+        return { pubName: "", coins: 0, lastCoinAt: 0, totalSeconds: 0, songPlays: {} };
+      }
+    })();
+    let sessionCountedSec = 0;
+    let currentTopRegular = null;
+
+    function saveRegLocal() {
+      try { localStorage.setItem(REG_STATE_KEY, JSON.stringify(regState)); } catch {}
+    }
+
+    function fmtHMS(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m`;
+      return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    }
+
+    function getMyTopSong() {
+      const plays = regState.songPlays || {};
+      let bestId = "", bestCnt = 0;
+      Object.entries(plays).forEach(([ytId, cnt]) => {
+        if (cnt > bestCnt) { bestCnt = cnt; bestId = ytId; }
+      });
+      if (bestId) {
+        const tr = TRACKS.find((t) => t.ytId === bestId);
+        if (tr) return { ytId: tr.ytId, title: tr.title };
+      }
+      const fallback = currentTrack || TRACKS[0];
+      return fallback ? { ytId: fallback.ytId, title: fallback.title } : { ytId: "", title: "" };
+    }
+
+    function recordRegularSongPlay(track) {
+      if (!track || !track.ytId) return;
+      if (!regState.songPlays) regState.songPlays = {};
+      regState.songPlays[track.ytId] = (regState.songPlays[track.ytId] || 0) + 1;
+      saveRegLocal();
+      syncMyRegularToSupabase();
+    }
+
+    // Grant 1 Gold DM Coin on entry if >= 4 hours have passed since last coin!
+    function tryAwardEntryCoin() {
+      const now = Date.now();
+      if (!regState.lastCoinAt || now - regState.lastCoinAt >= COIN_COOLDOWN_MS) {
+        regState.coins = (regState.coins || 0) + 1;
+        regState.lastCoinAt = now;
+        saveRegLocal();
+        const badge = document.getElementById("dmCoinCooldownBadge");
+        if (badge) {
+          badge.textContent = "🪙 +1 Gold Coin!";
+          badge.className = "text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-yellow-400 text-stone-950 shadow";
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function renderMyRegularUI() {
+      const sessSec = Math.floor((Date.now() - sessionStartMs) / 1000);
+      const delta = Math.max(0, sessSec - sessionCountedSec);
+      if (delta > 0) {
+        regState.totalSeconds = (regState.totalSeconds || 0) + delta;
+        sessionCountedSec = sessSec;
+      }
+      const coinsEl = document.getElementById("myDmCoins");
+      const timerEl = document.getElementById("mySiteTimer");
+      const totEl = document.getElementById("myTotalTime");
+      const coinTmrEl = document.getElementById("myCoinTimer");
+      const badge = document.getElementById("dmCoinCooldownBadge");
+
+      if (coinsEl) coinsEl.textContent = `🪙 ${regState.coins || 0}`;
+      if (timerEl) timerEl.textContent = fmtHMS(sessSec);
+      if (totEl) totEl.textContent = `Total: ${fmtHMS(regState.totalSeconds || 0)}`;
+
+      const remMs = Math.max(0, COIN_COOLDOWN_MS - (Date.now() - (regState.lastCoinAt || 0)));
+      if (remMs <= 0) {
+        if (coinTmrEl) coinTmrEl.textContent = "Coin Ready!";
+      } else {
+        const hrs = Math.floor(remMs / 3600000);
+        const mins = Math.floor((remMs % 3600000) / 60000);
+        const secs = Math.floor((remMs % 60000) / 1000);
+        const cd = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        if (coinTmrEl) coinTmrEl.textContent = `Next in ${cd}`;
+        if (badge && !badge.textContent.includes("+1")) {
+          badge.textContent = `🪙 ${cd}`;
+        }
+      }
+    }
+
+    function renderTopRegularCard(row) {
+      currentTopRegular = row;
+      const nameEl = document.getElementById("topRegName");
+      const timeEl = document.getElementById("topRegTime");
+      const coinsEl = document.getElementById("topRegCoins");
+      const songTitleEl = document.getElementById("topRegSongTitle");
+      const songThumbEl = document.getElementById("topRegSongThumb");
+      if (!row) return;
+      if (nameEl) nameEl.textContent = row.pub_name || "Anonymous Regular";
+      if (timeEl) timeEl.textContent = fmtHMS(row.total_seconds || 0);
+      if (coinsEl) coinsEl.textContent = `🪙 ${row.gold_coins || 1} DM ${row.gold_coins === 1 ? "Coin" : "Coins"}`;
+      const matched = TRACKS.find((t) => t.ytId === row.top_song_yt_id) || TRACKS[0];
+      if (songTitleEl) songTitleEl.textContent = row.top_song_title || (matched ? matched.title : "I Only Had Two!");
+      if (songThumbEl && matched) songThumbEl.src = matched.thumb;
+    }
+
+    async function loadTopRegular() {
+      if (!sb) return;
+      try {
+        const { data, error } = await sb.from("pub_regulars")
+          .select("visitor_key, pub_name, gold_coins, total_seconds, top_song_yt_id, top_song_title")
+          .order("total_seconds", { ascending: false })
+          .limit(1);
+        if (!error && data && data.length) {
+          renderTopRegularCard(data[0]);
+        } else {
+          const top = getMyTopSong();
+          renderTopRegularCard({
+            pub_name: regState.pubName || "You (First Regular!)",
+            gold_coins: regState.coins || 1,
+            total_seconds: regState.totalSeconds || 0,
+            top_song_yt_id: top.ytId,
+            top_song_title: top.title
+          });
+        }
+      } catch {}
+    }
+
+    async function syncMyRegularToSupabase() {
+      if (!sb) return;
+      try {
+        const myKey = getVoterKey();
+        const top = getMyTopSong();
+        const cleanName = (regState.pubName || "Pub Regular").trim().slice(0, 28) || "Pub Regular";
+        const payload = {
+          visitor_key: myKey,
+          pub_name: SPAM_LINK_RE.test(cleanName) ? "Pub Regular" : cleanName,
+          gold_coins: Math.min(10000, Math.max(1, regState.coins || 1)),
+          last_coin_at: new Date(regState.lastCoinAt || Date.now()).toISOString(),
+          total_seconds: Math.max(0, Math.floor(regState.totalSeconds || 0)),
+          top_song_yt_id: top.ytId || "",
+          top_song_title: (top.title || "").slice(0, 120),
+          updated_at: new Date().toISOString()
+        };
+        await sb.from("pub_regulars").upsert(payload, { onConflict: "visitor_key" });
+        await loadTopRegular();
+      } catch {}
+    }
+
+    // Boot Regular Card
+    tryAwardEntryCoin();
+    const regNameInp = document.getElementById("regularNameInput");
+    if (regNameInp && regState.pubName) regNameInp.value = regState.pubName;
+    renderMyRegularUI();
+    setInterval(renderMyRegularUI, 1000);
+    setInterval(() => { saveRegLocal(); syncMyRegularToSupabase(); }, 30000);
+    window.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") { saveRegLocal(); syncMyRegularToSupabase(); }
+    });
+
+    document.getElementById("regularNameForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("regularNameInput");
+      const btn = e.currentTarget.querySelector('button[type="submit"]');
+      const raw = (inp?.value || "").trim().slice(0, 28);
+      if (!raw || SPAM_LINK_RE.test(raw)) {
+        if (btn) { btn.textContent = "No links!"; setTimeout(() => { btn.textContent = "Save"; }, 1600); }
+        return;
+      }
+      regState.pubName = raw;
+      saveRegLocal();
+      coinBeep();
+      if (btn) btn.textContent = "Saved!";
+      await syncMyRegularToSupabase();
+      setTimeout(() => { if (btn) btn.textContent = "Save"; }, 1600);
+    });
+
+    document.getElementById("topRegPlaySongBtn")?.addEventListener("click", () => {
+      const ytId = currentTopRegular?.top_song_yt_id;
+      const found = TRACKS.find((t) => t.ytId === ytId) || TRACKS[0];
+      if (found) {
+        coinBeep();
+        selectTrack(found, true);
+        window.scrollTo({ top: 260, behavior: "smooth" });
+      }
+    });
+
+    // Hook into Supabase init
+    setTimeout(() => { syncMyRegularToSupabase(); }, 1800);
+
+    function showWelcomeRegularModal(signedInNow) {
+      const modal = document.getElementById("welcomeRegularModal");
+      const msg = document.getElementById("welcomeRegularMsg");
+      if (!modal) return;
+      if (msg) {
+        msg.innerHTML = signedInNow
+          ? 'Thank you so much for joining <strong>The Drunken Masterpiece</strong>! Pull up a barstool — you\'re signed in and ready to post your pint photo, join conversations, and climb the Top Regular board!'
+          : 'Thank you so much for registering at <strong>The Drunken Masterpiece</strong>! We\'ve sent a quick confirmation link to your email — click it, sign back in, and pull up a barstool!';
+      }
+      modal.classList.remove("hidden");
+      if (typeof launchTenConfetti === "function") {
+        launchTenConfetti(null, "Welcome to the Pub!");
+      }
+    }
+    document.getElementById("closeWelcomeModalBtn")?.addEventListener("click", () => {
+      document.getElementById("welcomeRegularModal")?.classList.add("hidden");
+    });
+    document.getElementById("welcomeRegularModal")?.addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
+    });
+
     startQuizRound();
     checkSongDeepLink();
 
@@ -6811,5 +7308,30 @@
     renderBarDrinks();
     renderComments();
   </script>
+  <!-- WELCOME & THANK YOU MODAL FOR NEWLY REGISTERED PUB REGULARS -->
+  <div id="welcomeRegularModal" role="dialog" aria-modal="true" aria-label="Welcome to The Drunken Masterpiece"
+       class="hidden fixed inset-0 z-[9997] bg-black/85 backdrop-blur-md p-4 flex items-center justify-center">
+    <div class="relative w-full max-w-md rounded-2xl bg-gradient-to-b from-amber-950/95 via-stone-950 to-black border-2 border-amber-400/80 p-6 sm:p-7 text-center shadow-[0_0_55px_rgba(251,191,36,0.45)] space-y-4">
+      <div class="text-5xl">🍻</div>
+      <div>
+        <span class="text-[11px] font-black uppercase tracking-[0.22em] text-amber-300">Official Pub Regular</span>
+        <h3 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
+          Welcome to the Local!
+        </h3>
+      </div>
+      <p id="welcomeRegularMsg" class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+        Thank you so much for joining <strong>The Drunken Masterpiece</strong>! Pull up a barstool, spin the jukebox, share your pint photos, and have a laugh with the regulars.
+      </p>
+      <div class="rounded-xl bg-black/60 border border-amber-400/35 p-3 text-xs text-cyan-200 font-bold">
+        🪙 You've got your Gold DM Coin waiting — come back every 4 hours for another!
+      </div>
+      <button id="closeWelcomeModalBtn" type="button"
+              class="w-full min-h-[48px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-sm shadow cursor-pointer">
+        🎉 Cheers — Back to the Pub!
+      </button>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 </body>
 </html>
