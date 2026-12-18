@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -260,6 +262,131 @@ def update_ui_counts(html: str, tracks: list[dict]) -> str:
     return html
 
 
+def clean_lyric_line(text: str) -> str:
+    if not text:
+        return ""
+    t = text.replace("\n", " ").replace("\r", " ")
+    t = re.sub(
+        r"\[(?:music|applause|laughter|singing|cheering|instrumental|__|\s*)\]",
+        " ",
+        t,
+        flags=re.IGNORECASE,
+    )
+    t = re.sub(r"[♪♫]+", " ", t)
+    t = re.sub(r"^>>+\s*", "", t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
+    if t in ("", "-", "--", "...") or len(t) < 2:
+        return ""
+    return t
+
+
+def parse_json3_captions(data: dict) -> list[list]:
+    lines: list[list] = []
+    for ev in data.get("events") or []:
+        segs = ev.get("segs")
+        if not segs:
+            continue
+        txt = clean_lyric_line("".join(s.get("utf8", "") for s in segs))
+        if not txt:
+            continue
+        t_sec = round(ev.get("tStartMs", 0) / 1000.0, 2)
+        if lines and lines[-1][1].lower() == txt.lower() and abs(t_sec - lines[-1][0]) < 1.0:
+            continue
+        lines.append([t_sec, txt])
+    return lines
+
+
+def fetch_yt_captions(yt_id: str) -> list[list] | None:
+    if yt_id in EXCLUDED_IDS:
+        return None
+    try:
+        import yt_dlp  # type: ignore
+    except ImportError:
+        print("  [warn] yt-dlp not installed; skipping karaoke caption fetch.")
+        return None
+
+    tmp = tempfile.mkdtemp(prefix=f"dm_sub_{yt_id}_")
+    try:
+        opts = {
+            "skip_download": True,
+            "writeautomaticsub": True,
+            "writesubtitles": True,
+            "subtitleslangs": ["en-orig", "en", "en-GB", "en-US"],
+            "subtitlesformat": "json3",
+            "outtmpl": str(Path(tmp) / "%(id)s.%(ext)s"),
+            "quiet": True,
+            "no_warnings": True,
+            "socket_timeout": 15,
+            "retries": 2,
+        }
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            ydl.download([f"https://www.youtube.com/watch?v={yt_id}"])
+        files = sorted(p.name for p in Path(tmp).iterdir() if p.is_file())
+        preferred = None
+        for suffix in (".en.json3", ".en-GB.json3", ".en-orig.json3", ".en-US.json3"):
+            for fn in files:
+                if fn.endswith(suffix):
+                    preferred = fn
+                    break
+            if preferred:
+                break
+        if not preferred and files:
+            preferred = files[0]
+        if not preferred:
+            return None
+        raw = json.loads((Path(tmp) / preferred).read_text(encoding="utf-8", errors="replace"))
+        lines = parse_json3_captions(raw)
+        return lines if len(lines) >= 3 else None
+    except Exception as exc:
+        print(f"  [warn] Caption fetch skipped for {yt_id}: {exc}")
+        return None
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def sync_lyrics_json(tracks: list[dict], new_ids: set[str], dry_run: bool = False) -> int:
+    lyrics_path = Path("assets/lyrics.json")
+    if lyrics_path.exists():
+        lyrics_map: dict[str, list] = json.loads(lyrics_path.read_text(encoding="utf-8"))
+    else:
+        lyrics_map = {}
+
+    # Always attempt all brand-new songs, plus up to 3 older tracks still missing captions
+    targets = [t for t in tracks if t["ytId"] in new_ids and t["ytId"] not in lyrics_map]
+    backfill = [
+        t for t in tracks if t["ytId"] not in new_ids and t["ytId"] not in lyrics_map and t["ytId"] not in EXCLUDED_IDS
+    ][:3]
+    queue = targets + backfill
+
+    added = 0
+    for tr in queue:
+        yt_id = tr["ytId"]
+        if yt_id in EXCLUDED_IDS:
+            continue
+        if dry_run:
+            print(f"  [DRY RUN] Would check captions for {yt_id} — {tr.get('title', '')}")
+            continue
+        lines = fetch_yt_captions(yt_id)
+        if lines:
+            lyrics_map[yt_id] = lines
+            added += 1
+            print(f"  [LYRICS+] {yt_id} | {len(lines)} timed lines | {tr.get('title', '')}")
+        else:
+            print(f"  [lyrics-skip] {yt_id} — no anonymous captions yet")
+
+    if added > 0 and not dry_run:
+        # Enforce hard exclusions before writing
+        for bad in EXCLUDED_IDS:
+            lyrics_map.pop(bad, None)
+        lyrics_path.parent.mkdir(parents=True, exist_ok=True)
+        lyrics_path.write_text(
+            json.dumps(lyrics_map, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        print(f"SUCCESS: Added timed karaoke lyrics for {added} song(s). Total in lyrics.json: {len(lyrics_map)}.")
+    return added
+
+
 def main() -> int:
     dry_run = "--dry-run" in sys.argv
     index_path = Path("index.html")
@@ -350,7 +477,8 @@ def main() -> int:
         print(f"  [NEW] {yt_id} | {cat} | {dur_str} | {cleaned}")
 
     if not new_tracks:
-        print("No new public long-form songs found. Exiting cleanly with no changes.")
+        print("No new public long-form songs found. Checking missing karaoke captions...")
+        sync_lyrics_json(tracks, set(), dry_run=dry_run)
         return 0
 
     # Prepend newest songs to index 0 so they appear immediately in New Releases
@@ -371,10 +499,12 @@ def main() -> int:
 
     if dry_run:
         print(f"[DRY RUN] Would add {len(new_tracks)} new track(s) (total {len(updated_tracks)}).")
+        sync_lyrics_json(updated_tracks, {t["ytId"] for t in new_tracks}, dry_run=True)
         return 0
 
     index_path.write_text(new_html, encoding="utf-8")
     print(f"SUCCESS: Added {len(new_tracks)} new track(s). Total tracks: {len(updated_tracks)}.")
+    sync_lyrics_json(updated_tracks, {t["ytId"] for t in new_tracks}, dry_run=False)
     return 0
 
 
