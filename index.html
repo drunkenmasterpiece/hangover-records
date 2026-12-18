@@ -18,6 +18,7 @@
   <meta name="twitter:title" content="The Drunken Masterpiece — Interactive British Pub Jukebox" />
   <meta name="twitter:description" content="Funny British pub &amp; comedy songs — pick a pint, press play." />
   <meta name="twitter:image" content="https://www.drunkenmasterpiece.co.uk/assets/og-preview.jpg" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
   <link rel="stylesheet" href="./assets/styles.css" />
   <style>
     * { box-sizing: border-box; }
@@ -386,6 +387,10 @@
         <button id="pubAmbienceBtn"
                 class="px-4 py-2 rounded-full bg-amber-950/90 hover:bg-amber-900 border border-amber-400/60 text-amber-200 font-bold text-xs sm:text-sm shadow-lg transition">
           🔇 Pub Crowd Audio: OFF
+        </button>
+        <button id="jumpPhotoWall"
+                class="px-4 py-2 rounded-full bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-400/65 text-emerald-200 font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+          📸 Photo Wall
         </button>
         <button id="jumpChalkboard"
                 class="px-4 py-2 rounded-full bg-slate-950/85 hover:bg-slate-900 border border-emerald-400/50 text-emerald-200 font-bold text-xs sm:text-sm shadow-lg transition">
@@ -1078,6 +1083,122 @@
       </div>
     </section>
 
+
+    <!-- MODERATED PUB REGULARS PHOTO WALL (REGISTER + MODERATED DRINKING PHOTOS) -->
+    <section id="photoWallSection" class="oak-bar-counter p-5 sm:p-7 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-amber-500/30">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
+            📸 The Regulars' Gallery • Moderated 18+ Pub Wall
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
+            Pub Regulars Photo Wall — Share Your Pint
+          </h2>
+          <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
+            Register free to post your pint or pub-night photos. Every photo is checked by a moderator before going live — no spam links, no explicit/NSFW content.
+          </p>
+        </div>
+        <div id="photoWallAuthBadge" class="px-3.5 py-2 rounded-xl bg-black/60 border border-amber-400/45 text-xs font-bold text-amber-200 shrink-0">
+          🔒 Sign in or register to post a photo
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Register / Sign In OR Moderated Photo Upload Form -->
+        <div class="lg:col-span-5 rounded-2xl bg-black/65 border border-amber-400/40 p-4 sm:p-5 space-y-4">
+          <!-- Auth Box (Shown when signed out) -->
+          <div id="pubAuthBox" class="space-y-3">
+            <div class="flex rounded-xl overflow-hidden border border-amber-400/45 bg-stone-950 text-xs font-black">
+              <button id="authTabSignup" type="button" class="flex-1 py-2 bg-amber-400 text-stone-950 transition cursor-pointer">Register Free</button>
+              <button id="authTabLogin" type="button" class="flex-1 py-2 text-amber-200 hover:bg-amber-900/40 transition cursor-pointer">Sign In</button>
+            </div>
+
+            <form id="pubAuthForm" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-amber-200 mb-1">Email Address</label>
+                <input id="authEmail" type="email" required placeholder="you@example.com"
+                       class="w-full px-3 py-2 rounded-lg bg-stone-950/90 border border-amber-400/35 text-amber-50 text-xs sm:text-sm focus:outline-none focus:border-amber-300" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-amber-200 mb-1">Password (min 6 chars)</label>
+                <input id="authPassword" type="password" required minlength="6" placeholder="••••••••"
+                       class="w-full px-3 py-2 rounded-lg bg-stone-950/90 border border-amber-400/35 text-amber-50 text-xs sm:text-sm focus:outline-none focus:border-amber-300" />
+              </div>
+              <button id="authSubmitBtn" type="submit"
+                      class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
+                🍺 Create Free Pub Account
+              </button>
+            </form>
+            <div id="authStatusMsg" class="text-xs text-cyan-200 font-semibold hidden"></div>
+          </div>
+
+          <!-- Upload Box (Shown when signed in) -->
+          <div id="pubUploadBox" class="hidden space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-500/25">
+              <span id="signedInEmail" class="text-xs font-bold text-emerald-300 truncate"></span>
+              <button id="pubSignOutBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition cursor-pointer">Sign Out</button>
+            </div>
+
+            <form id="pubPhotoForm" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-amber-200 mb-1">Your Pub Name</label>
+                  <input id="photoDisplayName" type="text" required maxlength="40" placeholder="e.g. Bristol Dave"
+                         class="w-full px-3 py-1.5 rounded-lg bg-stone-950/90 border border-amber-400/35 text-amber-50 text-xs focus:outline-none focus:border-amber-300" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-amber-200 mb-1">What's in your glass?</label>
+                  <input id="photoDrinkName" type="text" maxlength="60" placeholder="e.g. Pint of Guinness"
+                         class="w-full px-3 py-1.5 rounded-lg bg-stone-950/90 border border-amber-400/35 text-amber-50 text-xs focus:outline-none focus:border-amber-300" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-amber-200 mb-1">Caption (no URLs or spam links)</label>
+                <textarea id="photoCaption" rows="2" required maxlength="240" placeholder="Cheers from the local! Listening to Wasp in the Bush..."
+                          class="w-full px-3 py-1.5 rounded-lg bg-stone-950/90 border border-amber-400/35 text-amber-50 text-xs focus:outline-none focus:border-amber-300"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-amber-200 mb-1">Drinking Photo (JPG, PNG or WebP · max 5 MB)</label>
+                <input id="photoFileInput" type="file" required accept="image/jpeg,image/png,image/webp"
+                       class="w-full text-xs text-amber-100 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-stone-950 file:font-black file:cursor-pointer" />
+                <img id="photoFilePreview" alt="Preview" class="hidden mt-2 w-full max-h-40 object-cover rounded-xl border border-amber-400/50" />
+              </div>
+
+              <label class="flex items-start gap-2 text-[11px] text-amber-100/85 cursor-pointer">
+                <input id="photoRulesCheck" type="checkbox" required class="mt-0.5 accent-amber-400" />
+                <span>I confirm I am 18+, this photo contains <strong>no pornography, nudity, or spam links</strong>, and will only go live after moderator approval.</span>
+              </label>
+
+              <button id="photoSubmitBtn" type="submit"
+                      class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
+                📸 Submit Photo For Moderation
+              </button>
+            </form>
+            <div id="photoUploadStatus" class="text-xs font-semibold hidden"></div>
+          </div>
+
+          <!-- User's own pending submissions -->
+          <div id="myPendingPhotosWrap" class="hidden pt-3 border-t border-amber-500/25 space-y-2">
+            <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">⏳ Your Pending Submissions (Awaiting Approval)</div>
+            <div id="myPendingPhotosList" class="space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Right: Approved Public Pub Photo Wall -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-amber-300">🍻 Approved Pub Wall Photos</span>
+            <span id="approvedPhotosCount" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-black/60 border border-amber-400/40 text-amber-200">Loading...</span>
+          </div>
+          <div id="approvedPhotosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="col-span-full text-center py-8 text-xs text-amber-200/70">Loading approved pub photos...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- COMMENTS & SUGGESTIONS: OAK-FRAMED PUB CHALKBOARD + BEER COASTERS -->
     <section id="chalkboardSection" class="oak-chalkboard p-5 sm:p-7">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-dashed border-emerald-300/25">
@@ -1302,6 +1423,11 @@
       try { localStorage.setItem(RATINGS_KEY, JSON.stringify(obj)); } catch {}
     }
     function getTrackRatingStats(trackId) {
+      const tr = TRACKS.find((x) => x.id === trackId);
+      const g = tr && tr.ytId ? globalRatingsMap[tr.ytId] : null;
+      if (g && g.count > 0) {
+        return { avg: (g.sum / g.count).toFixed(1), count: g.count, userScore: g.myScore };
+      }
       const all = loadRatings();
       const entry = all[trackId];
       if (!entry || !entry.count) return { avg: null, count: 0, userScore: null };
@@ -1320,8 +1446,9 @@
       all[trackId] = prev;
       saveRatings(all);
       coinBeep();
+      const ratedTr = TRACKS.find((x) => x.id === trackId);
+      if (ratedTr) saveGlobalRating(ratedTr, score);
       renderRatingControls();
-      renderTopRated();
       renderCarousel();
     }
     function renderRatingControls() {
@@ -3418,6 +3545,292 @@
     });
     document.getElementById("pongResetBtn")?.addEventListener("click", resetPongGame);
     resetPongGame();
+
+
+    // ================= 7F. SUPABASE: MODERATED PUB PHOTO WALL & GLOBAL 1-10 RATINGS =================
+    const SUPABASE_URL = "https://ydnrfjshlhlwtqqzbcwy.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_RxtiFA8MZUj2XYy7YQPmpQ_6WjnNBDI";
+    let sb = null;
+    let currentPubUser = null;
+    let authMode = "signup"; // "signup" | "login"
+    const SPAM_LINK_RE = /(https?:\/\/|www\.|\.com\b|\.net\b|\.org\b|\.ru\b|\.xyz\b|t\.me\/|bit\.ly|onlyfans)/i;
+
+    function getVoterKey() {
+      const k = "dm_voter_uuid_v1";
+      let v = "";
+      try { v = localStorage.getItem(k) || ""; } catch {}
+      if (!v) {
+        v = "v_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        try { localStorage.setItem(k, v); } catch {}
+      }
+      return v;
+    }
+
+    // Global ratings cache keyed by track ytId: { sum, count, myScore }
+    let globalRatingsMap = {};
+
+    async function loadGlobalRatings() {
+      if (!sb) return;
+      try {
+        const myKey = getVoterKey();
+        const { data, error } = await sb.from("song_ratings").select("track_yt_id, voter_key, score");
+        if (error || !data) return;
+        const map = {};
+        data.forEach((r) => {
+          if (!map[r.track_yt_id]) map[r.track_yt_id] = { sum: 0, count: 0, myScore: null };
+          map[r.track_yt_id].sum += Number(r.score);
+          map[r.track_yt_id].count += 1;
+          if (r.voter_key === myKey) map[r.track_yt_id].myScore = Number(r.score);
+        });
+        globalRatingsMap = map;
+        renderRatingControls();
+        renderCarousel();
+      } catch {}
+    }
+
+    async function saveGlobalRating(track, score) {
+      if (!sb || !track || !track.ytId) return;
+      try {
+        const myKey = getVoterKey();
+        await sb.from("song_ratings").upsert(
+          { track_yt_id: track.ytId, voter_key: myKey, score: Number(score), updated_at: new Date().toISOString() },
+          { onConflict: "track_yt_id,voter_key" }
+        );
+        await loadGlobalRatings();
+      } catch {}
+    }
+
+    function updatePhotoWallAuthUI() {
+      const authBox = document.getElementById("pubAuthBox");
+      const uploadBox = document.getElementById("pubUploadBox");
+      const badge = document.getElementById("photoWallAuthBadge");
+      const emailEl = document.getElementById("signedInEmail");
+      const pendingWrap = document.getElementById("myPendingPhotosWrap");
+      if (currentPubUser) {
+        authBox?.classList.add("hidden");
+        uploadBox?.classList.remove("hidden");
+        if (badge) badge.textContent = "🍺 Signed in — ready to submit a pint photo!";
+        if (emailEl) emailEl.textContent = `🍺 ${currentPubUser.email}`;
+        loadMyPendingPhotos();
+      } else {
+        authBox?.classList.remove("hidden");
+        uploadBox?.classList.add("hidden");
+        pendingWrap?.classList.add("hidden");
+        if (badge) badge.textContent = "🔒 Sign in or register to post a photo";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function loadApprovedPhotos() {
+      const grid = document.getElementById("approvedPhotosGrid");
+      const cnt = document.getElementById("approvedPhotosCount");
+      if (!sb || !grid) return;
+      try {
+        const { data, error } = await sb
+          .from("pub_photos")
+          .select("id, display_name, drink_name, caption, image_path, created_at")
+          .eq("status", "approved")
+          .order("created_at", { ascending: false })
+          .limit(24);
+        if (error) throw error;
+        if (cnt) cnt.textContent = `${data.length} ${data.length === 1 ? "photo" : "photos"}`;
+        if (!data.length) {
+          grid.innerHTML = `<div class="col-span-full rounded-xl bg-black/45 border border-dashed border-amber-400/35 p-8 text-center text-xs sm:text-sm text-amber-100/80">🍺 Be the first pub regular on the wall! Register free on the left and share your pint photo — once approved by our moderator, it'll shine right here.</div>`;
+          return;
+        }
+        grid.innerHTML = data.map((p) => {
+          const { data: pubUrl } = sb.storage.from("pub-photos").getPublicUrl(p.image_path);
+          const dt = new Date(p.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+          return `
+            <div class="rounded-2xl overflow-hidden bg-black/70 border border-amber-400/45 shadow-xl flex flex-col">
+              <img src="${pubUrl.publicUrl}" alt="${escapeHtml(p.caption)}" loading="lazy" class="w-full h-48 object-cover" />
+              <div class="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black text-amber-200 truncate">🍺 ${escapeHtml(p.display_name)}</span>
+                    <span class="text-[10px] font-mono text-slate-400 shrink-0">${dt}</span>
+                  </div>
+                  ${p.drink_name ? `<div class="text-[10px] font-bold text-cyan-300 mt-0.5">Drinking: ${escapeHtml(p.drink_name)}</div>` : ""}
+                  <p class="text-xs text-slate-200/90 mt-1.5 leading-relaxed">${escapeHtml(p.caption)}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch {
+        if (cnt) cnt.textContent = "Offline";
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-amber-200/70">Could not load pub wall right now — try refreshing!</div>`;
+      }
+    }
+
+    async function loadMyPendingPhotos() {
+      const wrap = document.getElementById("myPendingPhotosWrap");
+      const list = document.getElementById("myPendingPhotosList");
+      if (!sb || !currentPubUser || !wrap || !list) return;
+      try {
+        const { data } = await sb
+          .from("pub_photos")
+          .select("id, caption, status, created_at")
+          .eq("user_id", currentPubUser.id)
+          .neq("status", "approved")
+          .order("created_at", { ascending: false })
+          .limit(5);
+        if (!data || !data.length) { wrap.classList.add("hidden"); return; }
+        wrap.classList.remove("hidden");
+        list.innerHTML = data.map((p) => `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-stone-950/90 border border-amber-500/30">
+            <span class="truncate text-amber-100/90">${escapeHtml(p.caption)}</span>
+            <span class="shrink-0 text-[10px] font-mono uppercase px-1.5 py-0.5 rounded ${p.status === "rejected" ? "bg-rose-900/70 text-rose-200" : "bg-amber-500/20 text-amber-300"}">${p.status}</span>
+          </div>
+        `).join("");
+      } catch {}
+    }
+
+    function initSupabasePub() {
+      if (!window.supabase || !window.supabase.createClient) return;
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+      sb.auth.getSession().then(({ data }) => {
+        currentPubUser = data?.session?.user || null;
+        updatePhotoWallAuthUI();
+      });
+      sb.auth.onAuthStateChange((_event, session) => {
+        currentPubUser = session?.user || null;
+        updatePhotoWallAuthUI();
+      });
+
+      loadApprovedPhotos();
+      loadGlobalRatings();
+    }
+
+    document.getElementById("authTabSignup")?.addEventListener("click", () => {
+      authMode = "signup";
+      document.getElementById("authTabSignup").className = "flex-1 py-2 bg-amber-400 text-stone-950 transition cursor-pointer";
+      document.getElementById("authTabLogin").className = "flex-1 py-2 text-amber-200 hover:bg-amber-900/40 transition cursor-pointer";
+      document.getElementById("authSubmitBtn").textContent = "🍺 Create Free Pub Account";
+    });
+    document.getElementById("authTabLogin")?.addEventListener("click", () => {
+      authMode = "login";
+      document.getElementById("authTabLogin").className = "flex-1 py-2 bg-amber-400 text-stone-950 transition cursor-pointer";
+      document.getElementById("authTabSignup").className = "flex-1 py-2 text-amber-200 hover:bg-amber-900/40 transition cursor-pointer";
+      document.getElementById("authSubmitBtn").textContent = "🔑 Sign In To Post";
+    });
+
+    document.getElementById("pubAuthForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const statusEl = document.getElementById("authStatusMsg");
+      const btn = document.getElementById("authSubmitBtn");
+      btn.disabled = true;
+      statusEl.classList.remove("hidden");
+      statusEl.textContent = authMode === "signup" ? "Creating your pub account..." : "Signing in...";
+
+      try {
+        if (authMode === "signup") {
+          const { data, error } = await sb.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.session) {
+            statusEl.textContent = "✅ Welcome to the pub! You're signed in.";
+          } else {
+            statusEl.textContent = "📧 Check your email for the confirmation link, then sign in!";
+          }
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          statusEl.textContent = "✅ Signed in!";
+        }
+      } catch (err) {
+        statusEl.textContent = `❌ ${err.message || "Auth error — check email & password."}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("pubSignOutBtn")?.addEventListener("click", async () => {
+      if (!sb) return;
+      await sb.auth.signOut();
+      currentPubUser = null;
+      updatePhotoWallAuthUI();
+    });
+
+    document.getElementById("photoFileInput")?.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      const prev = document.getElementById("photoFilePreview");
+      if (!f || !prev) return;
+      prev.src = URL.createObjectURL(f);
+      prev.classList.remove("hidden");
+    });
+
+    document.getElementById("pubPhotoForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb || !currentPubUser) return;
+      const name = document.getElementById("photoDisplayName").value.trim();
+      const drink = document.getElementById("photoDrinkName").value.trim();
+      const caption = document.getElementById("photoCaption").value.trim();
+      const file = document.getElementById("photoFileInput").files?.[0];
+      const statusEl = document.getElementById("photoUploadStatus");
+      const btn = document.getElementById("photoSubmitBtn");
+
+      statusEl.classList.remove("hidden");
+      if (SPAM_LINK_RE.test(name) || SPAM_LINK_RE.test(drink) || SPAM_LINK_RE.test(caption)) {
+        statusEl.className = "text-xs font-bold text-rose-300";
+        statusEl.textContent = "🚫 Links & promotional URLs are not allowed on the Pub Wall.";
+        return;
+      }
+      if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        statusEl.className = "text-xs font-bold text-rose-300";
+        statusEl.textContent = "🚫 Please upload a JPG, PNG, or WebP image.";
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        statusEl.className = "text-xs font-bold text-rose-300";
+        statusEl.textContent = "🚫 Image must be under 5 MB.";
+        return;
+      }
+
+      btn.disabled = true;
+      statusEl.className = "text-xs font-bold text-cyan-200";
+      statusEl.textContent = "Uploading your pint photo for moderation...";
+
+      try {
+        const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+        const path = `${currentPubUser.id}/${Date.now()}.${ext}`;
+        const { error: upErr } = await sb.storage.from("pub-photos").upload(path, file, { contentType: file.type, upsert: false });
+        if (upErr) throw upErr;
+
+        const { error: insErr } = await sb.from("pub_photos").insert({
+          user_id: currentPubUser.id,
+          display_name: name,
+          drink_name: drink,
+          caption: caption,
+          image_path: path,
+          status: "pending"
+        });
+        if (insErr) throw insErr;
+
+        statusEl.className = "text-xs font-bold text-emerald-300";
+        statusEl.textContent = "✅ Submitted! Your photo is in the moderation queue and will appear once approved.";
+        document.getElementById("pubPhotoForm").reset();
+        document.getElementById("photoFilePreview")?.classList.add("hidden");
+        loadMyPendingPhotos();
+      } catch (err) {
+        statusEl.className = "text-xs font-bold text-rose-300";
+        statusEl.textContent = `❌ Upload failed: ${err.message || "Please try again."}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("jumpPhotoWall")?.addEventListener("click", () => {
+      document.getElementById("photoWallSection")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    window.addEventListener("load", initSupabasePub);
 
     // ================= 8. LIVE INTERACTIVE PUB BACKGROUND (PARALLAX + BOKEH + CLICK SPARKLES) =================
     const pubPhotoBg = document.getElementById("pubPhotoBg");
