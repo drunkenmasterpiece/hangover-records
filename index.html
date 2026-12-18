@@ -7863,7 +7863,7 @@
 
     // Lazy-load 142-song timestamped karaoke library without bloating initial HTML
     (function loadKaraokeLibrary() {
-      fetch("assets/lyrics.json?v=1", { cache: "default" })
+      fetch("assets/lyrics.json?v=2", { cache: "default" })
         .then((res) => (res.ok ? res.json() : null))
         .then((map) => {
           if (!map || typeof map !== "object") return;
