@@ -340,7 +340,7 @@ def main() -> int:
             "cat": cat,
             "tag": tag,
             "vibe": " • ".join(vibe_parts),
-            "thumb": f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg",
+            "thumb": f"https://i.ytimg.com/vi/{yt_id}/mqdefault.jpg",
             "coverBg": cover_bg,
             "url": f"https://www.youtube.com/watch?v={yt_id}",
             "lyrics": "",
