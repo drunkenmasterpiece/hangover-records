@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=quiznight" />
+  <link rel="stylesheet" href="./assets/styles.css?v=beermats150" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -579,6 +579,38 @@
       animation: qnPopSlam 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
       letter-spacing: 0.02em;
     }
+    /* Beer Mat Wall corkboard & brass pin styling */
+    .bm-cork-wall {
+      background:
+        radial-gradient(rgba(120, 62, 18, 0.28) 1px, transparent 1.5px),
+        radial-gradient(rgba(217, 155, 78, 0.16) 1px, transparent 1.5px),
+        linear-gradient(155deg, #5a3418 0%, #442510 50%, #311909 100%);
+      background-size: 16px 16px, 22px 22px, 100% 100%;
+      background-position: 0 0, 8px 11px, 0 0;
+      border: 8px solid #2b1407;
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(217, 119, 6, 0.55);
+    }
+    .bm-pin {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 55%, #78350f 100%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    @keyframes bmToastPop {
+      0%   { transform: translate(-50%, 24px) scale(0.92); opacity: 0; }
+      14%  { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      86%  { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, 14px) scale(0.96); opacity: 0; }
+    }
+    .bm-toast-anim { animation: bmToastPop 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes bmStickSlap {
+      0%   { transform: scale(1.22) rotate(var(--bm-rot, 0deg)); opacity: 0.7; }
+      60%  { transform: scale(0.96) rotate(var(--bm-rot, 0deg)); opacity: 1; }
+      100% { transform: scale(1) rotate(var(--bm-rot, 0deg)); opacity: 1; }
+    }
+    .bm-slap-anim { animation: bmStickSlap 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -829,6 +861,7 @@
         <button id="jumpPool" class="shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-black/60 hover:bg-emerald-950 border border-emerald-400/40 text-emerald-200 font-bold text-[11px] sm:text-xs transition cursor-pointer">🎱 8-Ball Pool</button>
         <button id="jumpPhotoWall" class="shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-black/60 hover:bg-emerald-950 border border-emerald-400/35 text-emerald-200 font-bold text-[11px] sm:text-xs transition cursor-pointer">📸 Photo Wall</button>
         <button id="jumpChalkboard" class="shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-black/60 hover:bg-slate-800 border border-cyan-400/35 text-cyan-200 font-bold text-[11px] sm:text-xs transition cursor-pointer">🍺 Roasts</button>
+        <button id="openProfileWallBtn" type="button" class="shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/25 to-orange-500/25 hover:from-amber-400/40 hover:to-orange-400/40 border border-amber-400/65 text-amber-200 font-black text-[11px] sm:text-xs transition cursor-pointer shadow">🍻 My Wall (<span id="heroMatCount">0</span>/150)</button>
         <a href="https://www.youtube.com/@DrunkenMasterpiece" target="_blank" rel="noopener noreferrer" class="shrink-0 min-h-[38px] inline-flex items-center px-3 py-1 rounded-full bg-black/60 hover:bg-rose-900 border border-rose-500/45 text-rose-200 font-bold text-[11px] sm:text-xs transition">▶ YouTube</a>
       </nav>
     </header>
@@ -2824,6 +2857,7 @@
       coinBeep();
       const ratedTr = TRACKS.find((x) => x.id === trackId);
       if (ratedTr) saveGlobalRating(ratedTr, score);
+      if (typeof window.bmOnRate === "function") window.bmOnRate(score);
       renderRatingControls();
       renderCarousel();
     }
@@ -7988,6 +8022,7 @@
       regState.songPlays[track.ytId] = (regState.songPlays[track.ytId] || 0) + 1;
       saveRegLocal();
       syncMyRegularToSupabase();
+      if (typeof window.bmOnSongPlay === "function") window.bmOnSongPlay(track);
     }
 
     // Grant 1 Gold DM Coin on entry if >= 4 hours have passed since last coin!
@@ -8149,6 +8184,7 @@
           : 'Thank you so much for registering at <strong>The Drunken Masterpiece</strong>! We\'ve sent a quick confirmation link to your email — click it, sign back in, and pull up a barstool!';
       }
       modal.classList.remove("hidden");
+      if (typeof window.bmUnlockWelcome === "function") window.bmUnlockWelcome();
       if (typeof launchTenConfetti === "function") {
         launchTenConfetti(null, "Welcome to the Pub!");
       }
@@ -9141,6 +9177,538 @@
     renderQueue();
     renderBarDrinks();
     renderComments();
+
+    // --- O. PERSONAL PROFILE & 150 COLLECTIBLE BEER MAT WALL ---
+    (function initBeerMatWall() {
+      const BM_STORAGE_KEY = "dm_beermats_v1";
+      let bmCatalog = null;
+      let bmState = {
+        stats: {},
+        sets: {},       // unique tracking sets stored as arrays
+        unlocked: {},   // matId -> ISO timestamp
+        stuck: [],      // ordered array of matIds pinned onto their wall
+        showcase: null, // featured matId at top of profile
+        toastedIds: {}, // prevent duplicate toast spam
+      };
+      let bmFilterMode = "all"; // all | ready | stuck | locked
+      let bmFilterCat = "All";
+      let bmActiveInspectId = null;
+
+      try {
+        const raw = JSON.parse(localStorage.getItem(BM_STORAGE_KEY) || "null");
+        if (raw && typeof raw === "object") {
+          bmState = Object.assign(bmState, raw);
+          bmState.stats = bmState.stats || {};
+          bmState.sets = bmState.sets || {};
+          bmState.unlocked = bmState.unlocked || {};
+          bmState.stuck = Array.isArray(bmState.stuck) ? bmState.stuck : [];
+          bmState.toastedIds = bmState.toastedIds || {};
+        }
+      } catch {}
+
+      function saveBM() {
+        try { localStorage.setItem(BM_STORAGE_KEY, JSON.stringify(bmState)); } catch {}
+        updateHeroCounter();
+        syncBMToSupabase();
+      }
+
+      let bmCloudDebounce = null;
+      function syncBMToSupabase() {
+        if (typeof sb === "undefined" || !sb || typeof currentPubUser === "undefined" || !currentPubUser) return;
+        clearTimeout(bmCloudDebounce);
+        bmCloudDebounce = setTimeout(async () => {
+          try {
+            await sb.from("user_beermats").upsert({
+              user_id: currentPubUser.id,
+              state_json: bmState,
+              unlocked_count: Object.keys(bmState.unlocked).length,
+              stuck_count: bmState.stuck.length,
+              updated_at: new Date().toISOString(),
+            }, { onConflict: "user_id" });
+          } catch {}
+        }, 1800);
+      }
+
+      async function loadBMFromSupabase() {
+        if (typeof sb === "undefined" || !sb || typeof currentPubUser === "undefined" || !currentPubUser) return;
+        try {
+          const { data } = await sb.from("user_beermats").select("state_json").eq("user_id", currentPubUser.id).maybeSingle();
+          if (data && data.state_json && typeof data.state_json === "object") {
+            const r = data.state_json;
+            // Merge cloud + local without losing any unlocked mats
+            bmState.unlocked = Object.assign({}, r.unlocked || {}, bmState.unlocked || {});
+            const mergedStuck = new Set([...(r.stuck || []), ...(bmState.stuck || [])]);
+            bmState.stuck = [...mergedStuck];
+            if (!bmState.showcase && r.showcase) bmState.showcase = r.showcase;
+            Object.entries(r.stats || {}).forEach(([k, v]) => {
+              bmState.stats[k] = Math.max(Number(bmState.stats[k] || 0), Number(v || 0));
+            });
+            saveBM();
+          }
+        } catch {}
+      }
+
+      function getStatVal(stat) {
+        if (stat === "coins_total") return Math.max(Number(bmState.stats.coins_total || 0), (typeof regState !== "undefined" && regState.coins) || 0);
+        if (stat === "seconds_on_site") return Math.max(Number(bmState.stats.seconds_on_site || 0), (typeof regState !== "undefined" && regState.totalSeconds) || 0);
+        if (stat === "mats_stuck") return bmState.stuck.length;
+        if (stat === "unique_songs") return (bmState.sets.unique_songs || []).length;
+        if (stat === "games_visited") return (bmState.sets.games_visited || []).length;
+        if (stat === "themes_tried") return (bmState.sets.themes_tried || []).length;
+        if (stat === "genres_clicked") return (bmState.sets.genres_clicked || []).length;
+        if (stat.startsWith("genre_")) return Number(bmState.stats[stat] || 0);
+        return Number(bmState.stats[stat] || 0);
+      }
+
+      function getProfileRank(count) {
+        if (count >= 145) return "👑 Master of the Local";
+        if (count >= 100) return "💎 Brewery Legend";
+        if (count >= 65)  return "🥇 Landlord's Right Hand";
+        if (count >= 35)  return "🍻 Pub Regular";
+        if (count >= 15)  return "🍺 Barstool Enthusiast";
+        if (count >= 5)   return "🥂 Fresh Pint";
+        return "🪑 New Arrival";
+      }
+
+      function updateHeroCounter() {
+        const cnt = Object.keys(bmState.unlocked).length;
+        const el = document.getElementById("heroMatCount");
+        if (el) el.textContent = String(cnt);
+      }
+
+      function buildBeerMatSVG(m, size, unlocked) {
+        const bg = unlocked ? m.bg : "#18181b";
+        const acc = unlocked ? m.accent : "#52525b";
+        const rim = unlocked ? m.rim : "#3f3f46";
+        const ink = unlocked ? m.ink : "#71717a";
+        const gid = `bmg_${m.id}_${size}`;
+        let shapeEl = "";
+        if (m.shape === "circle") {
+          shapeEl = `<circle cx="100" cy="100" r="92" fill="url(#${gid})" stroke="${rim}" stroke-width="6"/><circle cx="100" cy="100" r="80" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="6 4"/>`;
+        } else if (m.shape === "hex") {
+          shapeEl = `<polygon points="100,8 182,54 182,146 100,192 18,146 18,54" fill="url(#${gid})" stroke="${rim}" stroke-width="6"/><polygon points="100,20 170,60 170,140 100,180 30,140 30,60" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="5 3"/>`;
+        } else if (m.shape === "scallop") {
+          const pts = [];
+          for (let i = 0; i < 24; i++) {
+            const ang = (i / 24) * Math.PI * 2;
+            const r = i % 2 === 0 ? 94 : 84;
+            pts.push(`${(100 + Math.cos(ang) * r).toFixed(1)},${(100 + Math.sin(ang) * r).toFixed(1)}`);
+          }
+          shapeEl = `<polygon points="${pts.join(" ")}" fill="url(#${gid})" stroke="${rim}" stroke-width="4"/><circle cx="100" cy="100" r="76" fill="none" stroke="${acc}" stroke-width="2.2"/>`;
+        } else if (m.shape === "shield") {
+          shapeEl = `<path d="M100 10 L180 32 L176 118 Q166 168 100 192 Q34 168 24 118 L20 32 Z" fill="url(#${gid})" stroke="${rim}" stroke-width="6"/><path d="M100 22 L168 41 L164 114 Q156 156 100 178 Q44 156 36 114 L32 41 Z" fill="none" stroke="${acc}" stroke-width="2"/>`;
+        } else {
+          shapeEl = `<rect x="12" y="12" width="176" height="176" rx="30" fill="url(#${gid})" stroke="${rim}" stroke-width="6"/><rect x="24" y="24" width="152" height="152" rx="22" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="7 4"/>`;
+        }
+        const shortTitle = m.title.length > 20 ? m.title.slice(0, 19) + "…" : m.title;
+        return `<svg viewBox="0 0 200 200" width="${size}" height="${size}" class="block select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(m.title)}">
+          <defs>
+            <radialGradient id="${gid}" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="${acc}" stop-opacity="${unlocked ? "0.28" : "0.06"}"/>
+              <stop offset="55%" stop-color="${bg}"/>
+              <stop offset="100%" stop-color="#09090b"/>
+            </radialGradient>
+          </defs>
+          ${shapeEl}
+          <text x="100" y="60" text-anchor="middle" fill="${acc}" font-family="monospace" font-size="9.5" font-weight="800" letter-spacing="1">NO.${String(m.id).padStart(3, "0")} · ${escapeHtml(m.cat.toUpperCase())}</text>
+          <text x="100" y="109" text-anchor="middle" font-size="44" ${unlocked ? "" : 'opacity="0.35"'}>${unlocked ? m.icon : "🔒"}</text>
+          <text x="100" y="141" text-anchor="middle" fill="${ink}" font-family="Georgia, serif" font-size="12" font-weight="700">${escapeHtml(shortTitle)}</text>
+          <text x="100" y="158" text-anchor="middle" fill="${acc}" font-family="monospace" font-size="7.5" font-weight="700" letter-spacing="0.8">DRUNKEN MASTERPIECE</text>
+        </svg>`;
+      }
+
+      function showUnlockToast(mat) {
+        if (!mat || bmState.toastedIds[mat.id]) return;
+        bmState.toastedIds[mat.id] = 1;
+        const old = document.getElementById("bmUnlockToast");
+        if (old) old.remove();
+        const t = document.createElement("div");
+        t.id = "bmUnlockToast";
+        t.className = "bm-toast-anim fixed bottom-20 left-1/2 z-[9996] max-w-[92vw] flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-950 via-stone-950 to-amber-950 border-2 border-amber-400 shadow-[0_12px_36px_rgba(0,0,0,0.8)]";
+        t.innerHTML = `<span class="text-2xl shrink-0">${mat.icon}</span><div class="min-w-0 text-left"><div class="text-[10px] font-black uppercase tracking-wider text-amber-300">Beer Mat #${mat.id} Unlocked!</div><div class="text-xs font-bold text-white truncate">${escapeHtml(mat.title)}</div></div>`;
+        const go = document.createElement("button");
+        go.type = "button";
+        go.textContent = "Stick It →";
+        go.className = "shrink-0 min-h-[34px] px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-[11px] cursor-pointer";
+        go.addEventListener("click", () => {
+          t.remove();
+          openInspectModal(mat.id);
+        });
+        t.appendChild(go);
+        document.body.appendChild(t);
+        if (typeof playPubSfx === "function") playPubSfx("clink");
+        setTimeout(() => { if (t.parentNode) t.remove(); }, 4300);
+      }
+
+      function evaluateUnlocks(silent) {
+        if (!bmCatalog) return;
+        let newlyUnlocked = [];
+        for (const m of bmCatalog) {
+          if (bmState.unlocked[m.id]) continue;
+          if (getStatVal(m.stat) >= m.target) {
+            bmState.unlocked[m.id] = new Date().toISOString();
+            newlyUnlocked.push(m);
+          }
+        }
+        if (newlyUnlocked.length) {
+          saveBM();
+          if (!silent) showUnlockToast(newlyUnlocked[0]);
+          if (!document.getElementById("profileWallModal")?.classList.contains("hidden")) {
+            renderProfileWall();
+          }
+        }
+      }
+
+      function incStat(key, by = 1) {
+        bmState.stats[key] = Number(bmState.stats[key] || 0) + by;
+        saveBM();
+        evaluateUnlocks(false);
+      }
+
+      function addSetVal(setName, val) {
+        if (!bmState.sets[setName]) bmState.sets[setName] = [];
+        if (!bmState.sets[setName].includes(val)) {
+          bmState.sets[setName].push(val);
+          saveBM();
+          evaluateUnlocks(false);
+        }
+      }
+
+      async function ensureBMCatalog() {
+        if (bmCatalog) return bmCatalog;
+        try {
+          const res = await fetch("assets/beermats.json?v=1", { cache: "default" });
+          if (res.ok) {
+            bmCatalog = await res.json();
+            // Check night owl secret (00:00..04:59 UK)
+            try {
+              const hr = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hour12: false }).format(new Date()));
+              if (hr >= 0 && hr < 5) bmState.stats.night_owl = 1;
+            } catch {}
+            evaluateUnlocks(true);
+            updateHeroCounter();
+          }
+        } catch {}
+        return bmCatalog;
+      }
+
+      function openInspectModal(matId) {
+        if (!bmCatalog) return;
+        const m = bmCatalog.find((x) => x.id === matId);
+        if (!m) return;
+        bmActiveInspectId = matId;
+        const unlocked = Boolean(bmState.unlocked[m.id]);
+        const isStuck = bmState.stuck.includes(m.id);
+        const isShowcase = bmState.showcase === m.id;
+        const curVal = Math.min(m.target, getStatVal(m.stat));
+        const pct = Math.min(100, Math.round((curVal / Math.max(1, m.target)) * 100));
+
+        document.getElementById("bmInspectSvgWrap").innerHTML = buildBeerMatSVG(m, 230, unlocked);
+        document.getElementById("bmInspectMeta").textContent = `Beer Mat #${String(m.id).padStart(3, "0")} / 150 · ${m.cat}`;
+        document.getElementById("bmInspectTitle").textContent = m.title;
+        document.getElementById("bmInspectHow").textContent = m.how;
+        document.getElementById("bmInspectProgressText").textContent = unlocked
+          ? "✅ Unlocked!"
+          : `Progress: ${curVal} / ${m.target} (${pct}%)`;
+        document.getElementById("bmInspectProgressBar").style.width = `${unlocked ? 100 : pct}%`;
+
+        const stickBtn = document.getElementById("bmInspectStickBtn");
+        const showBtn = document.getElementById("bmInspectShowcaseBtn");
+        const lockNote = document.getElementById("bmInspectLockedNote");
+        if (unlocked) {
+          lockNote.classList.add("hidden");
+          stickBtn.classList.remove("hidden");
+          stickBtn.textContent = isStuck ? "Unstick From Wall" : "📌 Stick This Mat On My Wall!";
+          stickBtn.className = isStuck
+            ? "w-full min-h-[48px] px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-amber-100 font-bold text-sm cursor-pointer"
+            : "w-full min-h-[48px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-sm shadow-lg cursor-pointer";
+          showBtn.classList.toggle("hidden", !isStuck);
+          showBtn.textContent = isShowcase ? "★ Featured Showcase Mat" : "☆ Make Showcase Mat";
+        } else {
+          stickBtn.classList.add("hidden");
+          showBtn.classList.add("hidden");
+          lockNote.classList.remove("hidden");
+        }
+        document.getElementById("bmInspectModal")?.classList.remove("hidden");
+      }
+
+      function renderProfileWall() {
+        if (!bmCatalog) return;
+        const unlockedCount = Object.keys(bmState.unlocked).length;
+        const stuckCount = bmState.stuck.length;
+        const readyCount = Math.max(0, unlockedCount - stuckCount);
+
+        const nm = (typeof currentPubUser !== "undefined" && currentPubUser && currentPubUser.email)
+          ? currentPubUser.email.split("@")[0]
+          : ((typeof regState !== "undefined" && regState.name) ? regState.name : "Pub Guest");
+        document.getElementById("bmProfileName").textContent = nm;
+        document.getElementById("bmProfileRank").textContent = getProfileRank(unlockedCount);
+        document.getElementById("bmProfileProgressText").textContent = `${unlockedCount} / 150 Unlocked · ${stuckCount} Stuck on Wall`;
+        document.getElementById("bmProfileProgressBar").style.width = `${((unlockedCount / 150) * 100).toFixed(1)}%`;
+        document.getElementById("bmFilterReadyBtn").textContent = `Ready to Stick (${readyCount})`;
+        document.getElementById("bmFilterStuckBtn").textContent = `On My Wall (${stuckCount})`;
+        document.getElementById("bmFilterLockedBtn").textContent = `Locked (${150 - unlockedCount})`;
+
+        // Showcase mat
+        const scWrap = document.getElementById("bmShowcaseWrap");
+        if (scWrap) {
+          const scMat = bmCatalog.find((x) => x.id === bmState.showcase) || (bmState.stuck.length ? bmCatalog.find((x) => x.id === bmState.stuck[0]) : null);
+          scWrap.innerHTML = scMat ? buildBeerMatSVG(scMat, 76, true) : `<div class="w-[76px] h-[76px] rounded-full border-2 border-dashed border-amber-400/40 flex items-center justify-center text-xs text-amber-200/50">Empty</div>`;
+        }
+
+        // Corkboard Stuck Wall
+        const wall = document.getElementById("bmCorkWall");
+        const emptyHint = document.getElementById("bmCorkEmpty");
+        if (wall) {
+          wall.innerHTML = "";
+          if (!bmState.stuck.length) {
+            emptyHint?.classList.remove("hidden");
+          } else {
+            emptyHint?.classList.add("hidden");
+            const frag = document.createDocumentFragment();
+            bmState.stuck.forEach((id) => {
+              const m = bmCatalog.find((x) => x.id === id);
+              if (!m) return;
+              const deg = ((id * 7) % 9) - 4; // natural hand-pinned tilt -4..+4
+              const wrap = document.createElement("button");
+              wrap.type = "button";
+              wrap.className = "bm-slap-anim relative p-1 cursor-pointer hover:scale-110 transition-transform focus:outline-none";
+              wrap.style.setProperty("--bm-rot", `${deg}deg`);
+              wrap.style.transform = `rotate(${deg}deg)`;
+              wrap.innerHTML = `<span class="bm-pin absolute top-0 left-1/2 -translate-x-1/2 z-10"></span>${buildBeerMatSVG(m, 92, true)}`;
+              wrap.addEventListener("click", () => openInspectModal(m.id));
+              frag.appendChild(wrap);
+            });
+            wall.appendChild(frag);
+          }
+        }
+
+        // All 150 Collection Grid
+        const grid = document.getElementById("bmCatalogGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        const items = bmCatalog.filter((m) => {
+          const isUn = Boolean(bmState.unlocked[m.id]);
+          const isSt = bmState.stuck.includes(m.id);
+          if (bmFilterCat !== "All" && m.cat !== bmFilterCat) return false;
+          if (bmFilterMode === "ready" && !(isUn && !isSt)) return false;
+          if (bmFilterMode === "stuck" && !isSt) return false;
+          if (bmFilterMode === "locked" && isUn) return false;
+          return true;
+        });
+        if (!items.length) {
+          grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-amber-200/75">No beer mats in this filter yet — keep spinning &amp; playing!</div>`;
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        items.forEach((m) => {
+          const isUn = Boolean(bmState.unlocked[m.id]);
+          const isSt = bmState.stuck.includes(m.id);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = isUn
+            ? "flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-black/55 hover:bg-amber-950/50 border border-amber-400/50 text-center cursor-pointer transition"
+            : "flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-black/35 hover:bg-slate-900 border border-white/10 text-center cursor-pointer transition opacity-80";
+          const status = isSt
+            ? `<span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-400 text-stone-950">📌 On Wall</span>`
+            : isUn
+            ? `<span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400 text-stone-950">Tap to Stick!</span>`
+            : `<span class="text-[9px] font-mono text-slate-400">${Math.min(m.target, getStatVal(m.stat))}/${m.target}</span>`;
+          card.innerHTML = `${buildBeerMatSVG(m, 84, isUn)}<div class="text-[11px] font-bold text-amber-50 leading-tight line-clamp-1">${escapeHtml(m.title)}</div>${status}`;
+          card.addEventListener("click", () => openInspectModal(m.id));
+          frag.appendChild(card);
+        });
+        grid.appendChild(frag);
+      }
+
+      async function openProfileWall() {
+        await ensureBMCatalog();
+        await loadBMFromSupabase();
+        incStat("wall_opened", 1);
+        document.getElementById("profileWallModal")?.classList.remove("hidden");
+        renderProfileWall();
+      }
+
+      // Wire public hooks
+      window.bmUnlockWelcome = async () => { await ensureBMCatalog(); incStat("registered", 1); };
+      window.bmOnSongPlay = (tr) => {
+        incStat("songs_played", 1);
+        if (tr && tr.ytId) addSetVal("unique_songs", tr.ytId);
+        if (tr && tr.cat) incStat(`genre_${tr.cat}`, 1);
+      };
+      window.bmOnRate = (score) => {
+        incStat("ratings_total", 1);
+        if (score === 10) incStat("rated_10", 1);
+        if (score === 9) incStat("rated_9", 1);
+        if (score === 5) incStat("rated_5", 1);
+        if (score <= 4) incStat("rated_low", 1);
+        if (score === 1) incStat("rated_1", 1);
+      };
+
+      // Delegated automatic action tracker for clicks across the whole site (zero lag!)
+      document.addEventListener("click", (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest("button, a") : null;
+        if (!el) return;
+        incStat("total_clicks", 1);
+        const id = el.id || "";
+        const href = el.getAttribute("href") || "";
+        if (href.includes("buymeacoffee.com")) incStat("buy_pint", 1);
+        if (id.includes("share") || id.includes("Share") || el.classList.contains("share-song-btn")) incStat("shares", 1);
+        if (id === "heroPlayBangerBtn" || id === "playBangerBtn") incStat("banger_clicks", 1);
+        if (el.closest("header")) incStat("hero_clicks", 1);
+        if (id === "saveRegularNameBtn") incStat("barstool_saved", 1);
+        if (id === "submitCommentBtn") incStat("roasts_sent", 1);
+        if (el.classList.contains("pint-btn")) incStat("clinks", 1);
+        if (el.classList.contains("photo-lightbox-trigger")) incStat("photo_views", 1);
+        if (el.classList.contains("queue-add-btn") || id === "addToQueueBtn") incStat("queued", 1);
+        if (id === "shuffleModeBtn") incStat("shuffle_on", 1);
+        if (id === "repeatModeBtn") incStat("repeat_on", 1);
+        if (id === "karaokeFullscreenBtn") {
+          incStat("karaoke_opens", 1);
+          const ct = typeof currentTrack !== "undefined" ? currentTrack : null;
+          if (ct) {
+            const tl = (ct.title || "").toLowerCase();
+            if (tl.includes("wasp in the bush")) incStat("karaoke_wasp", 1);
+            if (tl.includes("only had two")) incStat("karaoke_two", 1);
+            if (tl.includes("spin cycle")) incStat("karaoke_spin", 1);
+            if (tl.includes("missing screw")) incStat("karaoke_screw", 1);
+          }
+        }
+        if (el.classList.contains("karaoke-line")) incStat("karaoke_seeks", 1);
+        if (id === "karaokeLargerBtn" || id === "karaokeModalLargerBtn") incStat("karaoke_zoom", 1);
+        if (id === "karaokeModalNextBtn") incStat("karaoke_next", 1);
+        if (id === "openInteractiveBarBtn" || id === "openInteractiveBarHeroBtn") incStat("bar_opens", 1);
+        if (el.classList.contains("pour-spin-btn")) { incStat("drinks_poured", 1); incStat("bar_orders_any", 1); }
+        if (el.classList.contains("pour-queue-btn")) { incStat("bar_queued", 1); incStat("bar_orders_any", 1); }
+        if (el.classList.contains("modal-bar-cat-btn") || el.classList.contains("bar-cat-btn")) {
+          const bc = (el.dataset.bcat || "").toLowerCase();
+          if (bc) incStat(`bar_cat_${bc}`, 1);
+        }
+        if (el.dataset.arcadeTab) {
+          addSetVal("games_visited", el.dataset.arcadeTab);
+          if (el.dataset.arcadeTab === "dartsSection") incStat("game_darts", 1);
+          if (el.dataset.arcadeTab === "pongSection") incStat("game_pong", 1);
+          if (el.dataset.arcadeTab === "poolSection") incStat("game_pool", 1);
+          if (el.dataset.arcadeTab === "quizNightSection") incStat("qn_opens", 1);
+        }
+        if (id === "pullFruitBtn") incStat("fruit_pulls", 1);
+        if (id === "spinRouletteBtn") incStat("roulette_spins", 1);
+        if (id === "quizPlayClipBtn") incStat("songquiz_clips", 1);
+        if (el.classList.contains("pub-sfx-btn")) {
+          incStat("sfx_clicks", 1);
+          if (el.dataset.sfx) incStat(`sfx_${el.dataset.sfx}`, 1);
+        }
+        if (id === "qnIntroStartBtn") incStat("qn_starts", 1);
+        if (id === "qnPrintSheetBtn" || id === "qnIntroPrintBtn") incStat("qn_prints", 1);
+        if (id === "qnToggleKeyBtn") incStat("qn_keys", 1);
+        if (el.classList.contains("qn-tcount-btn") && el.dataset.qnTcount === "4") incStat("qn_4teams", 1);
+        if (el.classList.contains("eq-theme-btn") && el.dataset.eqTheme) {
+          incStat(`theme_${el.dataset.eqTheme}`, 1);
+          addSetVal("themes_tried", el.dataset.eqTheme);
+        }
+        if (id === "bigPlayBtn") incStat("big_play_clicks", 1);
+        if (el.classList.contains("credit-acceptor")) incStat("credit_taps", 1);
+        if (id === "toggleCrowdAudioBtn") incStat("crowd_toggles", 1);
+        if (id === "openTvModeBtn") incStat("tv_opens", 1);
+        if (id === "playTodaysPintBtn") incStat("todays_pint", 1);
+        if (el.classList.contains("filter-btn") && el.dataset.cat) {
+          addSetVal("genres_clicked", el.dataset.cat);
+          if (el.dataset.cat === "toprated") incStat("top_rated_clicks", 1);
+          if (el.dataset.cat === "recent") incStat("recent_clicks", 1);
+        }
+        if (el.classList.contains("advent-door")) incStat("advent_clicks", 1);
+      }, { passive: true });
+
+      document.addEventListener("input", (ev) => {
+        if (!ev.target) return;
+        if (ev.target.id === "searchInput") incStat("searches", 1);
+        if (ev.target.id === "modalBarSearchInput" || ev.target.id === "barSearchInput") incStat("bar_searches", 1);
+      }, { passive: true });
+
+      document.addEventListener("submit", (ev) => {
+        if (ev.target && ev.target.classList && ev.target.classList.contains("photo-comment-form")) {
+          incStat("photo_comments", 1);
+        }
+      }, { passive: true });
+
+      // Wire Profile Wall + Up-Close Inspector controls after DOM parses
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("openProfileWallBtn")?.addEventListener("click", openProfileWall);
+        document.getElementById("welcomeOpenWallBtn")?.addEventListener("click", () => {
+          document.getElementById("welcomeRegularModal")?.classList.add("hidden");
+          openProfileWall().then(() => openInspectModal(1));
+        });
+        document.getElementById("closeProfileWallBtn")?.addEventListener("click", () => {
+          document.getElementById("profileWallModal")?.classList.add("hidden");
+        });
+        document.getElementById("closeBmInspectBtn")?.addEventListener("click", () => {
+          document.getElementById("bmInspectModal")?.classList.add("hidden");
+        });
+        document.getElementById("bmInspectModal")?.addEventListener("click", (e) => {
+          if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
+        });
+        document.getElementById("bmInspectStickBtn")?.addEventListener("click", () => {
+          if (!bmActiveInspectId || !bmState.unlocked[bmActiveInspectId]) return;
+          const pos = bmState.stuck.indexOf(bmActiveInspectId);
+          if (pos >= 0) {
+            bmState.stuck.splice(pos, 1);
+            if (bmState.showcase === bmActiveInspectId) bmState.showcase = bmState.stuck[0] || null;
+          } else {
+            bmState.stuck.push(bmActiveInspectId);
+            if (!bmState.showcase) bmState.showcase = bmActiveInspectId;
+            if (typeof playPubSfx === "function") playPubSfx("clink");
+          }
+          saveBM();
+          evaluateUnlocks(false);
+          openInspectModal(bmActiveInspectId);
+          renderProfileWall();
+        });
+        document.getElementById("bmInspectShowcaseBtn")?.addEventListener("click", () => {
+          if (!bmActiveInspectId || !bmState.stuck.includes(bmActiveInspectId)) return;
+          bmState.showcase = bmActiveInspectId;
+          saveBM();
+          openInspectModal(bmActiveInspectId);
+          renderProfileWall();
+        });
+        document.querySelectorAll(".bm-mode-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            bmFilterMode = b.dataset.bmmode || "all";
+            document.querySelectorAll(".bm-mode-btn").forEach((x) => {
+              const act = x.dataset.bmmode === bmFilterMode;
+              x.className = act
+                ? "bm-mode-btn min-h-[38px] px-3 rounded-full bg-amber-400 text-stone-950 font-black text-xs cursor-pointer"
+                : "bm-mode-btn min-h-[38px] px-3 rounded-full bg-black/55 border border-amber-400/35 text-amber-100 font-bold text-xs cursor-pointer";
+            });
+            renderProfileWall();
+          });
+        });
+        document.querySelectorAll(".bm-cat-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            bmFilterCat = b.dataset.bmcat || "All";
+            document.querySelectorAll(".bm-cat-btn").forEach((x) => {
+              const act = x.dataset.bmcat === bmFilterCat;
+              x.className = act
+                ? "bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-emerald-400 text-stone-950 font-black text-[11px] cursor-pointer"
+                : "bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer";
+            });
+            renderProfileWall();
+          });
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (!document.getElementById("bmInspectModal")?.classList.contains("hidden")) {
+              document.getElementById("bmInspectModal")?.classList.add("hidden");
+            } else {
+              document.getElementById("profileWallModal")?.classList.add("hidden");
+            }
+          }
+        });
+        // Periodically check time-on-site / coin unlocks gently every 30s
+        setInterval(() => { if (bmCatalog) evaluateUnlocks(false); }, 30000);
+        // Lazy-load catalog shortly after boot (non-blocking)
+        setTimeout(() => ensureBMCatalog(), 1400);
+      });
+    })();
   </script>
   <!-- FULL-SCREEN POV PUB KARAOKE SING-ALONG STAGE -->
   <div id="karaokeModal" role="dialog" aria-modal="true" aria-label="Full-screen Pub Karaoke"
@@ -9202,12 +9770,111 @@
         Thank you so much for joining <strong>The Drunken Masterpiece</strong>! Pull up a barstool, spin the jukebox, share your pint photos, and have a laugh with the regulars.
       </p>
       <div class="rounded-xl bg-black/60 border border-amber-400/35 p-3 text-xs text-cyan-200 font-bold">
-        🪙 You've got your Gold DM Coin waiting — come back every 4 hours for another!
+        🪙 You've got your Gold DM Coin waiting — AND your <strong>Welcome Beer Mat (#1/150)</strong> is ready to inspect &amp; stick on your wall!
       </div>
-      <button id="closeWelcomeModalBtn" type="button"
-              class="w-full min-h-[48px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-sm shadow cursor-pointer">
-        🎉 Cheers — Back to the Pub!
-      </button>
+      <div class="flex flex-col gap-2">
+        <button id="welcomeOpenWallBtn" type="button"
+                class="w-full min-h-[48px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-stone-950 font-black text-sm shadow cursor-pointer">
+          📌 Inspect &amp; Stick My Welcome Beer Mat!
+        </button>
+        <button id="closeWelcomeModalBtn" type="button"
+                class="w-full min-h-[44px] px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs cursor-pointer">
+          Cheers — Back to the Pub
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL PROFILE & 150 COLLECTIBLE BEER MAT WALL -->
+  <div id="profileWallModal" role="dialog" aria-modal="true" aria-label="My Beer Mat Wall"
+       class="hidden fixed inset-0 z-[9993] bg-black/88 p-2 sm:p-5 flex items-center justify-center">
+    <div class="w-full max-w-6xl max-h-[92vh] rounded-3xl bg-gradient-to-b from-stone-950 via-[#120d09] to-black border-2 border-amber-400/75 shadow-[0_0_60px_rgba(245,158,11,0.3)] flex flex-col overflow-hidden">
+      <!-- Profile Header -->
+      <div class="shrink-0 p-4 sm:p-5 border-b border-amber-400/30 bg-black/55 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="bmShowcaseWrap" class="shrink-0"></div>
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="bmProfileName" class="text-xl sm:text-2xl font-black text-amber-50 truncate" style="font-family: 'Fraunces', Georgia, serif;">Pub Regular</h2>
+              <span id="bmProfileRank" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[10px] font-black uppercase tracking-wider">🪑 New Arrival</span>
+            </div>
+            <div id="bmProfileProgressText" class="text-xs font-mono text-emerald-200">0 / 150 Unlocked · 0 Stuck on Wall</div>
+            <div class="w-48 sm:w-64 h-2 rounded-full bg-slate-800 overflow-hidden border border-amber-400/25">
+              <div id="bmProfileProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-300 via-yellow-400 to-emerald-400 transition-[width] duration-300"></div>
+            </div>
+          </div>
+        </div>
+        <button id="closeProfileWallBtn" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-black text-xs sm:text-sm cursor-pointer shrink-0">✕ Close</button>
+      </div>
+
+      <!-- Scrollable Body: Corkboard Wall + All 150 Challenges -->
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-6">
+        <!-- Stuck Beer Mat Corkboard Wall -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black uppercase tracking-[0.16em] text-amber-300">📌 My Stuck Beer Mat Wall</h3>
+            <span class="text-[11px] text-amber-100/70">Tap any mat below to view it up close &amp; stick it here!</span>
+          </div>
+          <div class="bm-cork-wall rounded-2xl p-4 sm:p-6 min-h-[160px] flex flex-wrap items-center justify-center gap-4">
+            <div id="bmCorkEmpty" class="text-center py-6 space-y-1">
+              <div class="text-3xl">📌🍺</div>
+              <div class="text-sm font-black text-amber-100">Your Beer Mat Wall is empty!</div>
+              <p class="text-xs text-amber-100/75">Register to claim <strong>Mat #1 (Welcome to the Local!)</strong> or spin a song, then tap any unlocked mat to inspect &amp; stick it here.</p>
+            </div>
+            <div id="bmCorkWall" class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-5"></div>
+          </div>
+        </div>
+
+        <!-- All 150 Collectible Beer Mats -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black uppercase tracking-[0.16em] text-emerald-300">📚 All 150 Collectible Beer Mats &amp; Challenges</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-bmmode="all" class="bm-mode-btn min-h-[38px] px-3 rounded-full bg-amber-400 text-stone-950 font-black text-xs cursor-pointer">All (150)</button>
+              <button id="bmFilterReadyBtn" type="button" data-bmmode="ready" class="bm-mode-btn min-h-[38px] px-3 rounded-full bg-black/55 border border-amber-400/35 text-amber-100 font-bold text-xs cursor-pointer">Ready to Stick (0)</button>
+              <button id="bmFilterStuckBtn" type="button" data-bmmode="stuck" class="bm-mode-btn min-h-[38px] px-3 rounded-full bg-black/55 border border-amber-400/35 text-amber-100 font-bold text-xs cursor-pointer">On My Wall (0)</button>
+              <button id="bmFilterLockedBtn" type="button" data-bmmode="locked" class="bm-mode-btn min-h-[38px] px-3 rounded-full bg-black/55 border border-amber-400/35 text-amber-100 font-bold text-xs cursor-pointer">Locked (150)</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-bmcat="All" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-emerald-400 text-stone-950 font-black text-[11px] cursor-pointer">All</button>
+            <button type="button" data-bmcat="Welcome" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Welcome</button>
+            <button type="button" data-bmcat="Jukebox" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Jukebox</button>
+            <button type="button" data-bmcat="Genres" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Genres</button>
+            <button type="button" data-bmcat="Karaoke" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Karaoke</button>
+            <button type="button" data-bmcat="Ratings" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Ratings</button>
+            <button type="button" data-bmcat="Bar" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Bar</button>
+            <button type="button" data-bmcat="Games" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Games</button>
+            <button type="button" data-bmcat="Clicks" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Clicks</button>
+            <button type="button" data-bmcat="Regular" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Regular</button>
+            <button type="button" data-bmcat="Legend" class="bm-cat-btn min-h-[34px] px-2.5 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">Legend (#149–150)</button>
+          </div>
+          <div id="bmCatalogGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UP-CLOSE BEER MAT INSPECTOR (ZOOMED VIEW + STICK ON WALL) -->
+  <div id="bmInspectModal" role="dialog" aria-modal="true" aria-label="Beer Mat Up Close"
+       class="hidden fixed inset-0 z-[9998] bg-black/90 p-4 flex items-center justify-center">
+    <div class="relative w-full max-w-md rounded-3xl bg-gradient-to-b from-amber-950/90 via-stone-950 to-black border-2 border-amber-400/80 p-6 text-center shadow-[0_0_65px_rgba(251,191,36,0.4)] space-y-4">
+      <button id="closeBmInspectBtn" type="button" aria-label="Close beer mat view" class="absolute top-3.5 right-3.5 min-h-[38px] min-w-[38px] rounded-full bg-black/70 hover:bg-slate-800 border border-white/20 text-white font-black text-sm cursor-pointer">✕</button>
+      <div id="bmInspectMeta" class="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-amber-300">Beer Mat #001 / 150</div>
+      <div id="bmInspectSvgWrap" class="flex justify-center py-1 drop-shadow-[0_14px_26px_rgba(0,0,0,0.85)]"></div>
+      <h3 id="bmInspectTitle" class="text-2xl font-black text-amber-50" style="font-family: 'Fraunces', Georgia, serif;">Beer Mat</h3>
+      <p id="bmInspectHow" class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed"></p>
+      <div class="space-y-1.5">
+        <div id="bmInspectProgressText" class="text-xs font-mono font-bold text-amber-200"></div>
+        <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden border border-amber-400/30">
+          <div id="bmInspectProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-300 to-emerald-400 transition-[width] duration-300"></div>
+        </div>
+      </div>
+      <div class="space-y-2 pt-1">
+        <button id="bmInspectStickBtn" type="button" class="hidden w-full min-h-[48px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 font-black text-sm cursor-pointer">📌 Stick This Mat On My Wall!</button>
+        <button id="bmInspectShowcaseBtn" type="button" class="hidden w-full min-h-[42px] px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-bold text-xs cursor-pointer">☆ Make Showcase Mat</button>
+        <div id="bmInspectLockedNote" class="text-xs font-bold text-slate-400 py-1">Complete the challenge above to unlock &amp; stick this beer mat on your wall!</div>
+      </div>
     </div>
   </div>
 
