@@ -8885,7 +8885,7 @@
       function loadStudioAudioManifest() {
         if (qnAudioLoaded) return Promise.resolve();
         qnAudioLoaded = true;
-        return fetch("assets/quiz-audio/manifest.json?v=1", { cache: "default" })
+        return fetch("assets/quiz-audio/manifest.json?v=2", { cache: "default" })
           .then((r) => (r.ok ? r.json() : null))
           .then((m) => {
             if (m && typeof m === "object") {
