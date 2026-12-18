@@ -625,6 +625,18 @@
     body.jukebox-spinning .jb-neon-rail { animation-duration: 1.3s; }
     .jb-neon-rail-top { top: -3px; }
     .jb-neon-rail-bottom { bottom: -3px; }
+    /* Tuck YouTube OOPIF safely behind Big Screen Karaoke while keeping audio playing */
+    #jukeboxYtWrap.yt-modal-tucked {
+      position: fixed !important;
+      left: 0 !important;
+      bottom: 0 !important;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0.01 !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
+      overflow: hidden !important;
+    }
 
     /* Interactive cursor-tracking specular glass spot */
     #jbCursorGlint {
@@ -915,7 +927,7 @@
                 <!-- Interactive Pub Karaoke Sing-Along Panel -->
                 <div id="karaokePanel" class="hidden pt-2.5 border-t border-amber-400/30 space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-300">🎤 Karaoke Sing-Along <span class="text-cyan-200/80 font-normal normal-case">(tap any line to jump!)</span></span>
+                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-300">🎤 Karaoke Sing-Along <span id="karaokeSyncBadge" class="hidden ml-1 px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-black uppercase tracking-wider">⏱ Synced</span> <span class="text-cyan-200/80 font-normal normal-case">(tap any line to jump!)</span></span>
                     <div class="flex items-center gap-1.5">
                       <button id="karaokeSmallerBtn" type="button" aria-label="Smaller lyrics" class="min-h-[34px] px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-black text-white cursor-pointer">A−</button>
                       <button id="karaokeLargerBtn" type="button" aria-label="Larger lyrics" class="min-h-[34px] px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-black text-white cursor-pointer">A+</button>
@@ -2269,7 +2281,7 @@
               const dEl = document.getElementById("npDurTime");
               if (cEl) cEl.textContent = fmtAudioSec(cur);
               if (dEl) dEl.textContent = fmtAudioSec(dur);
-              if (typeof syncKaraokeHighlight === "function") syncKaraokeHighlight(cur / dur);
+              if (typeof syncKaraokeHighlight === "function") syncKaraokeHighlight(cur / dur, cur);
             }
           } catch {}
         }
@@ -2698,7 +2710,8 @@
       const karaokePanel = document.getElementById("karaokePanel");
       const karaokeCcHint = document.getElementById("karaokeCcHint");
       const toggleLyricsBtn = document.getElementById("toggleLyricsBtn");
-      const hasLyrics = Boolean(t.lyrics && t.lyrics.trim().length > 0);
+      const timedLyrics = (window.DM_LYRICS_MAP && t && window.DM_LYRICS_MAP[t.ytId]) || null;
+      const hasLyrics = Boolean((timedLyrics && timedLyrics.length > 0) || (t.lyrics && t.lyrics.trim().length > 0));
       if (lyricTag) lyricTag.textContent = t.tag;
       if (lyricTitle) lyricTitle.textContent = t.title;
       if (karaokePanel) karaokePanel.classList.toggle("hidden", !hasLyrics);
@@ -7699,10 +7712,34 @@
       });
     })();
 
-    // --- M. INTERACTIVE PUB KARAOKE SING-ALONG ENGINE ---
+    // --- M. INTERACTIVE PUB KARAOKE SING-ALONG ENGINE (EXACT TIMESTAMPS + 142 SONGS) ---
+    window.DM_LYRICS_MAP = window.DM_LYRICS_MAP || null;
     var karaokeFontScale = karaokeFontScale || 1;
     var karaokeActiveIdx = (typeof karaokeActiveIdx === "number") ? karaokeActiveIdx : -1;
     var karaokeLines = Array.isArray(karaokeLines) ? karaokeLines : [];
+    var karaokeTimedEntries = Array.isArray(karaokeTimedEntries) ? karaokeTimedEntries : [];
+    var karaokeIsTimed = Boolean(karaokeIsTimed);
+
+    function fmtKaraokeTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, "0")}`;
+    }
+
+    function updateKaraokePanelsForTrack(track) {
+      const karaokePanel = document.getElementById("karaokePanel");
+      const karaokeCcHint = document.getElementById("karaokeCcHint");
+      const toggleLyricsBtn = document.getElementById("toggleLyricsBtn");
+      const syncBadge = document.getElementById("karaokeSyncBadge");
+      const timed = (window.DM_LYRICS_MAP && track && window.DM_LYRICS_MAP[track.ytId]) || null;
+      const hasPlain = Boolean(track && track.lyrics && track.lyrics.trim().length > 0);
+      const hasAny = Boolean((timed && timed.length > 0) || hasPlain);
+      if (karaokePanel) karaokePanel.classList.toggle("hidden", !hasAny);
+      if (karaokeCcHint) karaokeCcHint.classList.toggle("hidden", hasAny);
+      if (toggleLyricsBtn) toggleLyricsBtn.classList.toggle("hidden", !hasAny);
+      if (syncBadge) syncBadge.classList.toggle("hidden", !(timed && timed.length > 0));
+    }
 
     function renderKaraokeLyrics(track) {
       const box = document.getElementById("lyricsBody");
@@ -7710,35 +7747,63 @@
       const mTitle = document.getElementById("karaokeModalTitle");
       if (mTitle && track) mTitle.textContent = track.title;
       karaokeActiveIdx = -1;
-      const raw = (track && track.lyrics) ? track.lyrics.trim() : "";
-      if (!raw) {
-        karaokeLines = [];
+      updateKaraokePanelsForTrack(track);
+
+      const timed = (window.DM_LYRICS_MAP && track && window.DM_LYRICS_MAP[track.ytId]) || null;
+      if (timed && timed.length > 0) {
+        karaokeIsTimed = true;
+        karaokeTimedEntries = timed.map((row) => ({ t: Number(row[0]) || 0, text: String(row[1] || "") }));
+        karaokeLines = karaokeTimedEntries.map((e) => e.text);
+      } else {
+        karaokeIsTimed = false;
+        karaokeTimedEntries = [];
+        const raw = (track && track.lyrics) ? track.lyrics.trim() : "";
+        karaokeLines = raw ? raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean) : [];
+      }
+
+      if (!karaokeLines.length) {
         if (box) box.innerHTML = "";
         if (mBox) mBox.innerHTML = `<div class="text-lg text-slate-300 py-8">Tap the <strong>CC</strong> icon on the video player for live captions on this song!</div>`;
         return;
       }
-      karaokeLines = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-      const buildLine = (line, idx, isModal) => {
-        const isHeader = /^\[.*\]$/.test(line);
+
+      const buildLine = (line, idx, isModal, tSec) => {
+        const isHeader = !karaokeIsTimed && /^\[.*\]$/.test(line);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.kidx = String(idx);
-        btn.textContent = line;
+        if (typeof tSec === "number") btn.dataset.ksec = String(tSec);
         if (isHeader) {
+          btn.textContent = line;
           btn.className = isModal
             ? "block w-full text-center text-xs sm:text-sm font-black uppercase tracking-[0.2em] text-amber-300/80 pt-3 pb-1 cursor-pointer"
             : "block w-full text-left text-[10px] font-black uppercase tracking-[0.18em] text-amber-300/80 pt-2 cursor-pointer";
+        } else if (karaokeIsTimed && !isModal) {
+          btn.className = "karaoke-line flex items-baseline justify-between gap-2 w-full text-left px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all duration-200 cursor-pointer";
+          const txtSpan = document.createElement("span");
+          txtSpan.className = "min-w-0 flex-1";
+          txtSpan.textContent = line;
+          const timeSpan = document.createElement("span");
+          timeSpan.className = "shrink-0 text-[10px] font-mono text-cyan-300/60";
+          timeSpan.textContent = fmtKaraokeTime(tSec);
+          btn.appendChild(txtSpan);
+          btn.appendChild(timeSpan);
         } else {
+          btn.textContent = line;
           btn.className = isModal
             ? "karaoke-line block w-full text-center px-4 py-2 rounded-xl text-xl sm:text-3xl font-bold text-slate-300/80 hover:text-white transition-all duration-200 cursor-pointer"
             : "karaoke-line block w-full text-left px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all duration-200 cursor-pointer";
         }
         btn.addEventListener("click", () => {
-          const frac = idx / Math.max(1, karaokeLines.length);
-          if (ytPlayer && typeof ytPlayer.getDuration === "function" && typeof ytPlayer.seekTo === "function") {
+          if (ytPlayer && typeof ytPlayer.seekTo === "function") {
             try {
-              const dur = ytPlayer.getDuration() || 0;
-              if (dur > 0) ytPlayer.seekTo(dur * frac, true);
+              if (karaokeIsTimed && typeof tSec === "number") {
+                ytPlayer.seekTo(Math.max(0, tSec), true);
+              } else if (typeof ytPlayer.getDuration === "function") {
+                const dur = ytPlayer.getDuration() || 0;
+                const frac = idx / Math.max(1, karaokeLines.length);
+                if (dur > 0) ytPlayer.seekTo(dur * frac, true);
+              }
             } catch {}
           }
           highlightKaraokeLine(idx);
@@ -7747,12 +7812,12 @@
       };
       if (box) {
         box.innerHTML = "";
-        karaokeLines.forEach((l, idx) => box.appendChild(buildLine(l, idx, false)));
+        karaokeLines.forEach((l, idx) => box.appendChild(buildLine(l, idx, false, karaokeIsTimed ? karaokeTimedEntries[idx].t : undefined)));
         box.style.fontSize = `${karaokeFontScale || 1}rem`;
       }
       if (mBox) {
         mBox.innerHTML = "";
-        karaokeLines.forEach((l, idx) => mBox.appendChild(buildLine(l, idx, true)));
+        karaokeLines.forEach((l, idx) => mBox.appendChild(buildLine(l, idx, true, karaokeIsTimed ? karaokeTimedEntries[idx].t : undefined)));
       }
     }
 
@@ -7761,26 +7826,66 @@
       karaokeActiveIdx = idx;
       document.querySelectorAll("[data-kidx]").forEach((el) => {
         const isAct = Number(el.dataset.kidx) === idx;
-        const isHeader = /^\[.*\]$/.test(el.textContent || "");
+        const isHeader = !karaokeIsTimed && /^\[.*\]$/.test(el.textContent || "");
         if (isHeader) return;
         const inModal = Boolean(el.closest("#karaokeModalLines"));
+        const layoutCls = (karaokeIsTimed && !inModal) ? "flex items-baseline justify-between gap-2 w-full text-left" : "block w-full";
         if (isAct) {
           el.className = inModal
-            ? "karaoke-line block w-full text-center px-4 py-2.5 rounded-xl text-2xl sm:text-4xl font-black text-amber-300 bg-amber-400/15 border border-amber-400/50 scale-[1.03] shadow-[0_0_24px_rgba(251,191,36,0.45)] transition-all duration-200 cursor-pointer"
-            : "karaoke-line block w-full text-left px-2.5 py-1.5 rounded-lg font-black text-amber-300 bg-amber-400/15 border border-amber-400/45 shadow-[0_0_14px_rgba(251,191,36,0.35)] transition-all duration-200 cursor-pointer";
+            ? `karaoke-line ${layoutCls} text-center px-4 py-2.5 rounded-xl text-2xl sm:text-4xl font-black text-amber-300 bg-amber-400/15 border border-amber-400/50 scale-[1.03] shadow-[0_0_24px_rgba(251,191,36,0.45)] transition-all duration-200 cursor-pointer`
+            : `karaoke-line ${layoutCls} px-2.5 py-1.5 rounded-lg font-black text-amber-300 bg-amber-400/15 border border-amber-400/45 shadow-[0_0_14px_rgba(251,191,36,0.35)] transition-all duration-200 cursor-pointer`;
           try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch {}
         } else {
           el.className = inModal
-            ? "karaoke-line block w-full text-center px-4 py-2 rounded-xl text-xl sm:text-3xl font-bold text-slate-300/75 hover:text-white transition-all duration-200 cursor-pointer"
-            : "karaoke-line block w-full text-left px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all duration-200 cursor-pointer";
+            ? `karaoke-line ${layoutCls} text-center px-4 py-2 rounded-xl text-xl sm:text-3xl font-bold text-slate-300/75 hover:text-white transition-all duration-200 cursor-pointer`
+            : `karaoke-line ${layoutCls} px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all duration-200 cursor-pointer`;
         }
       });
     }
 
-    function syncKaraokeHighlight(progress01) {
+    function syncKaraokeHighlight(progress01, curSec) {
       if (!karaokeLines.length) return;
+      if (karaokeIsTimed && typeof curSec === "number" && karaokeTimedEntries.length) {
+        const target = curSec + 0.2;
+        let idx = -1;
+        for (let i = karaokeTimedEntries.length - 1; i >= 0; i--) {
+          if (karaokeTimedEntries[i].t <= target) {
+            idx = i;
+            break;
+          }
+        }
+        if (idx >= 0) highlightKaraokeLine(idx);
+        return;
+      }
       const idx = Math.min(karaokeLines.length - 1, Math.max(0, Math.floor(progress01 * karaokeLines.length)));
       highlightKaraokeLine(idx);
+    }
+
+    // Lazy-load 142-song timestamped karaoke library without bloating initial HTML
+    (function loadKaraokeLibrary() {
+      fetch("assets/lyrics.json?v=1", { cache: "default" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((map) => {
+          if (!map || typeof map !== "object") return;
+          window.DM_LYRICS_MAP = map;
+          if (typeof currentTrack !== "undefined" && currentTrack) {
+            renderKaraokeLyrics(currentTrack);
+          }
+        })
+        .catch(() => {});
+    })();
+
+    // Reduced-motion fallback timer so karaoke & seek bar still sync smoothly
+    if (!liveEqInterval) {
+      setInterval(() => {
+        if (isPlaying && ytPlayer && typeof ytPlayer.getCurrentTime === "function" && typeof ytPlayer.getDuration === "function") {
+          try {
+            const cur = ytPlayer.getCurrentTime() || 0;
+            const dur = ytPlayer.getDuration() || 0;
+            if (dur > 0) syncKaraokeHighlight(cur / dur, cur);
+          } catch {}
+        }
+      }, 300);
     }
 
     document.getElementById("karaokeSmallerBtn")?.addEventListener("click", () => {
@@ -7797,10 +7902,7 @@
       const m = document.getElementById("karaokeModal");
       const ytWrap = document.getElementById("jukeboxYtWrap");
       if (m) m.classList.toggle("hidden", !open);
-      if (ytWrap) {
-        ytWrap.style.visibility = open ? "hidden" : "";
-        ytWrap.style.pointerEvents = open ? "none" : "";
-      }
+      if (ytWrap) ytWrap.classList.toggle("yt-modal-tucked", open);
       if (open) {
         const pp = document.getElementById("karaokeModalPlayBtn");
         if (pp) pp.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
