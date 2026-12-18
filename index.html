@@ -1422,9 +1422,10 @@
     function saveRatings(obj) {
       try { localStorage.setItem(RATINGS_KEY, JSON.stringify(obj)); } catch {}
     }
+    var globalRatingsMap = {};
     function getTrackRatingStats(trackId) {
       const tr = TRACKS.find((x) => x.id === trackId);
-      const g = tr && tr.ytId ? globalRatingsMap[tr.ytId] : null;
+      const g = tr && tr.ytId && globalRatingsMap ? globalRatingsMap[tr.ytId] : null;
       if (g && g.count > 0) {
         return { avg: (g.sum / g.count).toFixed(1), count: g.count, userScore: g.myScore };
       }
@@ -1586,7 +1587,8 @@
           ytWrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(t.ytId)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t.title}"></iframe>`;
         }
         showJukeboxLyrics(true);
-        // Pause synth beat when real YouTube video plays so audio doesn't clash
+        // Auto-pause pub crowd audio while a song is playing (comes back on between songs!)
+        if (typeof pausePubAmbienceForSong === "function") pausePubAmbienceForSong();
         isPlaying = true;
         document.getElementById("bigPlayIcon").textContent = "⏸";
         document.getElementById("bigPlayIcon").classList.remove("ml-1");
@@ -1642,7 +1644,17 @@
       const box = document.getElementById("jukeboxLiveLyrics");
       if (box) box.classList.toggle("hidden");
     });
-    document.getElementById("closeLyricsBtn")?.addEventListener("click", () => { beepTouch(); const w = document.getElementById("jukeboxYtWrap"); if (w) w.innerHTML = ""; showJukeboxLyrics(false); });
+    document.getElementById("closeLyricsBtn")?.addEventListener("click", () => {
+      beepTouch();
+      const w = document.getElementById("jukeboxYtWrap");
+      if (w) w.innerHTML = "";
+      showJukeboxLyrics(false);
+      isPlaying = false;
+      document.getElementById("bigPlayIcon").textContent = "▶";
+      document.getElementById("bigPlayIcon").classList.add("ml-1");
+      document.getElementById("screenStatus").textContent = "READY";
+      if (typeof resumePubAmbienceBetweenSongs === "function") resumePubAmbienceBetweenSongs();
+    });
     document.getElementById("addToQueueBtn").addEventListener("click", () => {
       beepTouch();
       queue.push(currentTrack);
@@ -3566,8 +3578,7 @@
       return v;
     }
 
-    // Global ratings cache keyed by track ytId: { sum, count, myScore }
-    let globalRatingsMap = {};
+    // Global ratings cache keyed by track ytId: { sum, count, myScore } (declared above with var)
 
     async function loadGlobalRatings() {
       if (!sb) return;
@@ -3911,63 +3922,49 @@
     resizeFX();
     requestAnimationFrame(drawLiveFX);
 
-    // ================= 9. LIVE PUB CROWD AMBIENCE AUDIO (WARM MURMUR + PINT CLINKS) =================
+    // ================= 9. LIVE PUB CROWD AMBIENCE AUDIO (REAL BRITISH PUB AUDIO LOOP) =================
     let pubAmbOn = false;
-    let ambNode = null;
-    let ambGain = null;
-    let clinkInterval = null;
+    let pubAmbPausedForSong = false;
+    const pubAmbAudio = new Audio("./assets/pub-ambience.mp3");
+    pubAmbAudio.loop = true;
+    pubAmbAudio.preload = "auto";
+    pubAmbAudio.volume = 0.55;
+
+    function pausePubAmbienceForSong() {
+      if (pubAmbOn && !pubAmbAudio.paused) {
+        pubAmbAudio.pause();
+        pubAmbPausedForSong = true;
+        const btn = document.getElementById("pubAmbienceBtn");
+        if (btn) btn.textContent = "🔇 Pub Crowd: Paused (Song On)";
+      }
+    }
+
+    function resumePubAmbienceBetweenSongs() {
+      if (pubAmbOn && pubAmbPausedForSong) {
+        pubAmbPausedForSong = false;
+        pubAmbAudio.play().catch(() => {});
+        const btn = document.getElementById("pubAmbienceBtn");
+        if (btn) btn.textContent = "🔊 Pub Crowd Audio: ON";
+      }
+    }
 
     function togglePubAmbience() {
       const btn = document.getElementById("pubAmbienceBtn");
+      if (!btn) return;
       pubAmbOn = !pubAmbOn;
+      pubAmbPausedForSong = false;
       if (pubAmbOn) {
-        ensureAudio();
-        if (audioCtx) {
-          // Warm low-passed brown/pink noise mimicking cozy pub chatter murmur
-          const bufferSize = audioCtx.sampleRate * 3;
-          const noiseBuf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-          const out = noiseBuf.getChannelData(0);
-          let lastOut = 0;
-          for (let i = 0; i < bufferSize; i++) {
-            const white = Math.random() * 2 - 1;
-            out[i] = (lastOut + 0.035 * white) / 1.035;
-            lastOut = out[i];
-          }
-          const src = audioCtx.createBufferSource();
-          src.buffer = noiseBuf;
-          src.loop = true;
-
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = "bandpass";
-          filter.frequency.value = 420;
-          filter.Q.value = 0.7;
-
-          ambGain = audioCtx.createGain();
-          ambGain.gain.value = 0.22;
-
-          src.connect(filter);
-          filter.connect(ambGain);
-          ambGain.connect(audioCtx.destination);
-          src.start();
-          ambNode = src;
-
-          // Occasional realistic glass clink in the background
-          clinkInterval = setInterval(() => {
-            if (!pubAmbOn || !audioCtx) return;
-            if (Math.random() > 0.45) {
-              const f = 2200 + Math.random() * 750;
-              playTone(f, 0.07, "sine", 0.025);
-              setTimeout(() => playTone(f * 1.18, 0.09, "sine", 0.02), 55);
-            }
-          }, 3400);
-        }
-        btn.textContent = "🔊 Pub Crowd Audio: ON";
-        btn.className = "px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 border border-emerald-300 text-stone-950 font-black text-xs sm:text-sm shadow-lg transition";
+        pubAmbAudio.play().then(() => {
+          btn.textContent = "🔊 Pub Crowd Audio: ON";
+          btn.className = "px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 border border-emerald-300 text-stone-950 font-black text-xs sm:text-sm shadow-lg transition cursor-pointer";
+        }).catch(() => {
+          pubAmbOn = false;
+          btn.textContent = "🔇 Pub Crowd Audio: OFF";
+        });
       } else {
-        if (ambNode) { try { ambNode.stop(); } catch {} ambNode = null; }
-        if (clinkInterval) { clearInterval(clinkInterval); clinkInterval = null; }
+        pubAmbAudio.pause();
         btn.textContent = "🔇 Pub Crowd Audio: OFF";
-        btn.className = "px-4 py-2 rounded-full bg-amber-950/90 hover:bg-amber-900 border border-amber-400/60 text-amber-200 font-bold text-xs sm:text-sm shadow-lg transition";
+        btn.className = "px-4 py-2 rounded-full bg-amber-950/90 hover:bg-amber-900 border border-amber-400/60 text-amber-200 font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer";
       }
     }
 
