@@ -5145,7 +5145,11 @@
 
       try {
         if (authMode === "signup") {
-          const { data, error } = await sb.auth.signUp({ email, password });
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: "https://drunkenmasterpiece.co.uk/" }
+          });
           if (error) throw error;
           if (data.session) {
             statusEl.textContent = "✅ Welcome to the pub! Thank you for registering — you're signed in.";
