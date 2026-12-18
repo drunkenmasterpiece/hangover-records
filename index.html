@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=beermats150" />
+  <link rel="stylesheet" href="./assets/styles.css?v=riddles50" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -1412,6 +1412,7 @@
           <button type="button" role="tab" data-arcade-tab="rouletteSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🎡 Song Roulette</button>
           <button type="button" role="tab" data-arcade-tab="quizSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/45 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎵 Song Quiz</button>
           <button type="button" role="tab" data-arcade-tab="quizNightSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/55 text-amber-200 font-bold text-xs sm:text-sm transition cursor-pointer">🏆 Quiz Night (30 Packs)</button>
+          <button type="button" role="tab" data-arcade-tab="riddleSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-rose-400/55 text-rose-200 font-bold text-xs sm:text-sm transition cursor-pointer">🕵️ Impossible Riddles</button>
         </div>
 
         <!-- Compact Pub Soundboard + Regulars Leaderboard & Rank Bar -->
@@ -2213,6 +2214,128 @@
         </div>
       </div>
     </section>
+
+    <!-- THE IMPOSSIBLE VISUAL RESEARCH QUIZ (50 SEASON 1 LEVELS, SCALABLE TO 500 — 3 ATTEMPTS, 5-MIN LOCKOUT + LEADERBOARD) -->
+    <section id="riddleSection" class="arcade-panel hidden rounded-2xl bg-gradient-to-br from-slate-950/95 via-stone-950/95 to-black/95 backdrop-blur-md border-2 border-rose-400/55 p-4 sm:p-6 shadow-[0_0_38px_rgba(244,63,94,0.18)] space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-400/25">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-rose-300">🕵️ Visual Research Challenge • Season 1</span>
+            <span id="ridTierBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-[10px] font-black uppercase">Semi-Easy</span>
+          </div>
+          <h3 class="text-xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
+            The Impossible Research Quiz
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            Google it, ask your mates at work — nothing's handed to you! <strong class="text-amber-300">3 attempts per level</strong>, then a <strong class="text-rose-300">5-minute lockout</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="ridToggleLbBtn" type="button" class="min-h-[42px] px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/55 text-amber-200 font-black text-xs cursor-pointer">🏆 Leaderboard</button>
+          <button id="ridResetGuestBtn" type="button" class="min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-300 font-bold text-xs cursor-pointer" title="Reset local guest progress">↻ Restart</button>
+        </div>
+      </div>
+
+      <!-- Status & Progress Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="rounded-xl bg-black/55 border border-amber-400/30 px-3 py-2">
+          <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Level</div>
+          <div id="ridLevelCounter" class="text-lg font-mono font-black text-amber-300">1 / 50</div>
+        </div>
+        <div class="rounded-xl bg-black/55 border border-emerald-400/30 px-3 py-2">
+          <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Furthest Cleared</div>
+          <div id="ridClearedCounter" class="text-lg font-mono font-black text-emerald-300">0 / 50</div>
+        </div>
+        <div class="rounded-xl bg-black/55 border border-rose-400/30 px-3 py-2">
+          <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Attempts Left</div>
+          <div id="ridHearts" class="text-lg tracking-widest">❤️❤️❤️</div>
+        </div>
+        <div class="rounded-xl bg-black/55 border border-cyan-400/30 px-3 py-2">
+          <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Total Guesses</div>
+          <div id="ridTotalGuesses" class="text-lg font-mono font-black text-cyan-200">0</div>
+        </div>
+      </div>
+
+      <!-- Collapsible Furthest-Level Leaderboard -->
+      <div id="ridLeaderboardWrap" class="hidden rounded-2xl bg-black/70 border border-amber-400/40 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-amber-400/20">
+          <span class="text-xs font-black uppercase tracking-wider text-amber-300">🏆 Furthest-Level Leaderboard (Top 20)</span>
+          <span id="ridModeBadge" class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-[10px] font-bold text-slate-200">Guest Mode</span>
+        </div>
+        <div id="ridLeaderboardList" class="space-y-1.5 text-xs sm:text-sm max-h-64 overflow-y-auto">
+          <div class="text-slate-400 italic py-2">Loading leaderboard…</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+        <div id="ridProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-300" style="width: 2%;"></div>
+      </div>
+
+      <!-- Loading / Complete States -->
+      <div id="ridStatusMsg" class="text-center text-xs text-amber-200 py-4 hidden">Loading visual riddles…</div>
+
+      <!-- Active Riddle Card -->
+      <div id="ridCardWrap" class="space-y-4">
+        <div class="rounded-2xl bg-black/75 border border-amber-400/35 overflow-hidden shadow-inner">
+          <div class="flex items-center justify-between gap-2 px-4 py-2.5 bg-stone-950/90 border-b border-white/10">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="ridCatPill" class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-[10px] font-black uppercase">Architecture</span>
+              <span id="ridTitle" class="text-sm sm:text-base font-black text-amber-100" style="font-family: 'Fraunces', Georgia, serif;">Loading…</span>
+            </div>
+            <button id="ridZoomBtn" type="button" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-amber-200 cursor-pointer shrink-0">🔍 Full View</button>
+          </div>
+          <div class="relative bg-black flex items-center justify-center p-2 sm:p-4">
+            <img id="ridImg" src="" alt="Visual research clue" class="max-h-[380px] sm:max-h-[440px] w-auto max-w-full object-contain rounded-xl select-none" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-stone-950/80 border-t border-white/10 text-[10px] text-slate-400">
+            <span id="ridAttribution">Wikimedia Commons (CC / Public Domain)</span>
+            <span>Tip: Right-click or zoom to study details</span>
+          </div>
+        </div>
+
+        <!-- Prompt & Guess Box -->
+        <div class="rounded-2xl bg-stone-950/90 border border-amber-400/35 p-4 sm:p-5 space-y-3">
+          <p id="ridPrompt" class="text-sm sm:text-lg font-bold text-amber-50 leading-snug"></p>
+
+          <!-- Lockout Banner -->
+          <div id="ridLockBanner" class="hidden rounded-xl bg-rose-950/90 border border-rose-400/60 px-4 py-3 text-center space-y-1">
+            <div class="text-xs sm:text-sm font-black text-rose-200">🔒 Out of attempts! Take a breather &amp; ask your mates…</div>
+            <div id="ridLockTimer" class="text-2xl font-mono font-black text-amber-300">5:00</div>
+          </div>
+
+          <form id="ridForm" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="ridInput" type="text" autocomplete="off" spellcheck="false" maxlength="80"
+                   placeholder="Type your answer (case &amp; 'the' ignored)…"
+                   class="flex-1 min-h-[48px] px-4 rounded-xl bg-black/80 border border-amber-400/45 text-amber-50 placeholder-slate-400 text-sm sm:text-base font-bold focus:outline-none focus:border-amber-300" />
+            <button id="ridSubmitBtn" type="submit"
+                    class="min-h-[48px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-sm shadow-lg cursor-pointer shrink-0">
+              Submit Answer →
+            </button>
+          </form>
+
+          <div id="ridFeedback" class="hidden rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black text-center"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400">
+            <span id="ridAuthNote">💡 Playing as guest — sign in to lock your progress on the Live Leaderboard.</span>
+            <span class="font-mono">Season 1: 50 live (scaling to 500)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- All Levels Cleared View -->
+      <div id="ridCompleteWrap" class="hidden rounded-3xl bg-black/75 border-2 border-amber-400 p-6 sm:p-8 text-center space-y-3">
+        <div class="text-5xl">👑</div>
+        <h4 class="text-2xl sm:text-4xl font-black text-amber-300" style="font-family: 'Fraunces', Georgia, serif;">Absolute Legend — Season 1 Conquered!</h4>
+        <p class="text-sm text-emerald-100/85 max-w-xl mx-auto">You cleared all 50 research riddles! More brutal levels (51–500) are on the way — your spot is saved.</p>
+      </div>
+    </section>
+
+    <!-- Full-screen Zoom Lightbox for Visual Riddles -->
+    <div id="ridZoomModal" class="hidden fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-3 sm:p-6">
+      <button id="ridZoomCloseBtn" type="button" class="fixed top-4 right-4 min-h-[44px] min-w-[44px] px-3 rounded-full bg-amber-400 text-stone-950 font-black text-sm cursor-pointer z-10">✕</button>
+      <img id="ridZoomImg" src="" alt="Full size riddle clue" class="max-w-full max-h-[92vh] object-contain rounded-xl shadow-2xl" />
+    </div>
 
     </div>
 
@@ -7342,6 +7465,9 @@
       if (targetId === "quizNightSection" && typeof qnEnsureLoaded === "function") {
         qnEnsureLoaded();
       }
+      if (targetId === "riddleSection" && typeof ridEnsureLoaded === "function") {
+        ridEnsureLoaded();
+      }
       panels.forEach((p) => {
         p.classList.toggle("hidden", p.id !== targetId);
       });
@@ -9270,6 +9396,401 @@
 
     startQuizRound();
     checkSongDeepLink();
+
+    // --- N2. THE IMPOSSIBLE VISUAL RESEARCH QUIZ (50 LEVELS, 3 ATTEMPTS, 5-MIN LOCKOUT + LEADERBOARD) ---
+    (function initImpossibleRiddles() {
+      const RID_SALT = "dm_riddle_v1:";
+      const RID_STORE = "dm_riddles_state_v1";
+      const LOCK_MS = 5 * 60 * 1000;
+      let ridList = null;
+      let ridLockIv = null;
+      let ridBusy = false;
+      let ridUseServer = false; // auto-detected once Supabase RPC responds
+      let ridState = { current_level: 1, max_level_cleared: 0, attempts_on_current: 0, total_attempts: 0, locked_until: null };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(RID_STORE) || "null");
+        if (saved && saved.current_level >= 1) ridState = Object.assign(ridState, saved);
+      } catch {}
+
+      function saveLocal() {
+        try { localStorage.setItem(RID_STORE, JSON.stringify(ridState)); } catch {}
+      }
+
+      function normGuess(s) {
+        return String(s || "")
+          .trim()
+          .replace(/^\s*(the|a|an)\s+/i, "")
+          .replace(/[^a-zA-Z0-9]+/g, "")
+          .toLowerCase();
+      }
+
+      async function sha256Hex(str) {
+        const buf = new TextEncoder().encode(str);
+        const dig = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function getTier(lvl) {
+        if (lvl <= 10) return { label: "Semi-Easy", cls: "px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-[10px] font-black uppercase" };
+        if (lvl <= 25) return { label: "Detective", cls: "px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-200 text-[10px] font-black uppercase" };
+        if (lvl <= 40) return { label: "Rabbit Hole", cls: "px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/45 text-rose-200 text-[10px] font-black uppercase" };
+        return { label: "Pub Legend", cls: "px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[10px] font-black uppercase" };
+      }
+
+      function getActiveUserDisplayName() {
+        try {
+          if (typeof currentUser !== "undefined" && currentUser) {
+            return (currentUser.user_metadata?.display_name || currentUser.email?.split("@")[0] || "Pub Detective").slice(0, 28);
+          }
+        } catch {}
+        return null;
+      }
+
+      function isSignedIn() {
+        try { return !!(typeof sb !== "undefined" && sb && typeof currentUser !== "undefined" && currentUser); }
+        catch { return false; }
+      }
+
+      function showFeedback(text, kind) {
+        const el = document.getElementById("ridFeedback");
+        if (!el) return;
+        el.classList.remove("hidden");
+        el.textContent = text;
+        if (kind === "ok") el.className = "rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black text-center bg-emerald-500/25 border border-emerald-400/60 text-emerald-200";
+        else if (kind === "err") el.className = "rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black text-center bg-rose-500/25 border border-rose-400/60 text-rose-200";
+        else el.className = "rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black text-center bg-amber-500/20 border border-amber-400/50 text-amber-200";
+      }
+
+      function stopLockTimer() {
+        if (ridLockIv) { clearInterval(ridLockIv); ridLockIv = null; }
+      }
+
+      function syncLockUI() {
+        stopLockTimer();
+        const banner = document.getElementById("ridLockBanner");
+        const timerEl = document.getElementById("ridLockTimer");
+        const inp = document.getElementById("ridInput");
+        const btn = document.getElementById("ridSubmitBtn");
+        const lockTs = ridState.locked_until ? new Date(ridState.locked_until).getTime() : 0;
+
+        const tick = () => {
+          const left = lockTs - Date.now();
+          if (left <= 0) {
+            stopLockTimer();
+            ridState.locked_until = null;
+            if (ridState.attempts_on_current >= 3) ridState.attempts_on_current = 0;
+            saveLocal();
+            banner?.classList.add("hidden");
+            if (inp) inp.disabled = false;
+            if (btn) btn.disabled = false;
+            updateCounters();
+            return;
+          }
+          banner?.classList.remove("hidden");
+          if (inp) inp.disabled = true;
+          if (btn) btn.disabled = true;
+          const totalSec = Math.ceil(left / 1000);
+          const m = Math.floor(totalSec / 60);
+          const s = String(totalSec % 60).padStart(2, "0");
+          if (timerEl) timerEl.textContent = `${m}:${s}`;
+        };
+
+        if (lockTs > Date.now()) {
+          tick();
+          ridLockIv = setInterval(tick, 500);
+        } else {
+          banner?.classList.add("hidden");
+          if (inp) inp.disabled = false;
+          if (btn) btn.disabled = false;
+          if (ridState.locked_until) {
+            ridState.locked_until = null;
+            if (ridState.attempts_on_current >= 3) ridState.attempts_on_current = 0;
+            saveLocal();
+          }
+        }
+      }
+
+      function updateCounters() {
+        const total = ridList ? ridList.length : 50;
+        const lvl = Math.min(total, ridState.current_level || 1);
+        const cleared = ridState.max_level_cleared || 0;
+        const left = Math.max(0, 3 - (ridState.attempts_on_current || 0));
+        const lvlEl = document.getElementById("ridLevelCounter");
+        const clrEl = document.getElementById("ridClearedCounter");
+        const hEl = document.getElementById("ridHearts");
+        const totEl = document.getElementById("ridTotalGuesses");
+        const bar = document.getElementById("ridProgressBar");
+        const tier = getTier(lvl);
+        const tBadge = document.getElementById("ridTierBadge");
+        if (lvlEl) lvlEl.textContent = cleared >= total ? `${total} / ${total}` : `${lvl} / ${total}`;
+        if (clrEl) clrEl.textContent = `${cleared} / ${total}`;
+        if (hEl) hEl.textContent = "❤️".repeat(left) + "🖤".repeat(3 - left);
+        if (totEl) totEl.textContent = String(ridState.total_attempts || 0);
+        if (bar) bar.style.width = `${Math.max(2, (cleared / total) * 100).toFixed(1)}%`;
+        if (tBadge) { tBadge.textContent = tier.label; tBadge.className = tier.cls; }
+        const note = document.getElementById("ridAuthNote");
+        const mBadge = document.getElementById("ridModeBadge");
+        if (isSignedIn() && ridUseServer) {
+          if (note) note.textContent = "🔒 Signed in — progress verified server-side & synced to the Live Leaderboard!";
+          if (mBadge) mBadge.textContent = "Live Verified";
+        } else if (isSignedIn()) {
+          if (note) note.textContent = "💡 Signed in — your progress is saved locally (live leaderboard activates after SQL setup).";
+          if (mBadge) mBadge.textContent = "Local Save";
+        } else {
+          if (note) note.textContent = "💡 Playing as guest — sign in to claim your spot on the Live Leaderboard.";
+          if (mBadge) mBadge.textContent = "Guest Mode";
+        }
+      }
+
+      function renderLevel() {
+        if (!ridList || !ridList.length) return;
+        const cardWrap = document.getElementById("ridCardWrap");
+        const doneWrap = document.getElementById("ridCompleteWrap");
+        const total = ridList.length;
+        updateCounters();
+        if (ridState.max_level_cleared >= total) {
+          cardWrap?.classList.add("hidden");
+          doneWrap?.classList.remove("hidden");
+          stopLockTimer();
+          return;
+        }
+        cardWrap?.classList.remove("hidden");
+        doneWrap?.classList.add("hidden");
+        const item = ridList.find((r) => r.level === ridState.current_level) || ridList[0];
+        document.getElementById("ridCatPill").textContent = item.cat || "Mystery";
+        document.getElementById("ridTitle").textContent = item.title || `Level ${item.level}`;
+        document.getElementById("ridPrompt").textContent = item.prompt || "";
+        document.getElementById("ridAttribution").textContent = item.attribution || "Wikimedia Commons (CC / Public Domain)";
+        const img = document.getElementById("ridImg");
+        if (img) {
+          img.src = `./${item.image}?v=1`;
+          img.alt = `Visual clue for Level ${item.level}`;
+        }
+        const zImg = document.getElementById("ridZoomImg");
+        if (zImg) zImg.src = `./${item.image}?v=1`;
+        syncLockUI();
+      }
+
+      async function syncServerProgress() {
+        if (!isSignedIn()) return;
+        try {
+          const { data, error } = await sb
+            .from("riddle_progress")
+            .select("current_level,max_level_cleared,attempts_on_current,total_attempts,locked_until")
+            .eq("user_id", currentUser.id)
+            .maybeSingle();
+          if (error) {
+            ridUseServer = false;
+            return;
+          }
+          ridUseServer = true;
+          if (data) {
+            ridState = {
+              current_level: data.current_level || 1,
+              max_level_cleared: data.max_level_cleared || 0,
+              attempts_on_current: data.attempts_on_current || 0,
+              total_attempts: data.total_attempts || 0,
+              locked_until: data.locked_until || null,
+            };
+            saveLocal();
+          }
+        } catch {
+          ridUseServer = false;
+        }
+      }
+
+      async function loadLeaderboard() {
+        const listEl = document.getElementById("ridLeaderboardList");
+        if (!listEl) return;
+        if (typeof sb === "undefined" || !sb) {
+          listEl.innerHTML = `<div class="text-slate-400 italic py-2">Leaderboard unavailable right now.</div>`;
+          return;
+        }
+        try {
+          const { data, error } = await sb
+            .from("riddle_leaderboard")
+            .select("display_name,max_level_cleared,total_attempts,best_reached_at")
+            .order("max_level_cleared", { ascending: false })
+            .order("total_attempts", { ascending: true })
+            .order("best_reached_at", { ascending: true })
+            .limit(20);
+          if (error) {
+            listEl.innerHTML = `<div class="text-amber-200/80 py-2">Live leaderboard SQL table not enabled yet — your progress is still saved safely on this device!</div>`;
+            return;
+          }
+          if (!data || !data.length) {
+            listEl.innerHTML = `<div class="text-slate-300 py-2">No detectives on the board yet — sign in &amp; clear Level 1 to claim #1!</div>`;
+            return;
+          }
+          const medals = ["🥇", "🥈", "🥉"];
+          listEl.innerHTML = data.map((row, idx) => `
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono font-black text-amber-300 shrink-0">${medals[idx] || `#${idx + 1}`}</span>
+                <span class="font-bold text-white truncate">${escapeHtml(row.display_name || "Pub Detective")}</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0 font-mono text-[11px]">
+                <span class="text-emerald-300 font-black">Lv ${row.max_level_cleared}</span>
+                <span class="text-slate-400">${row.total_attempts} tries</span>
+              </div>
+            </div>
+          `).join("");
+        } catch {
+          listEl.innerHTML = `<div class="text-slate-400 italic py-2">Could not reach leaderboard right now.</div>`;
+        }
+      }
+
+      async function handleGuessSubmit(e) {
+        e.preventDefault();
+        if (ridBusy || !ridList) return;
+        if (ridState.locked_until && new Date(ridState.locked_until).getTime() > Date.now()) {
+          syncLockUI();
+          return;
+        }
+        const inp = document.getElementById("ridInput");
+        const raw = (inp?.value || "").trim();
+        if (!normGuess(raw)) {
+          showFeedback("Type a guess first!", "warn");
+          return;
+        }
+        ridBusy = true;
+        const lvl = ridState.current_level;
+        const item = ridList.find((r) => r.level === lvl);
+        if (!item) { ridBusy = false; return; }
+
+        try {
+          // Preferred cheat-proof path for signed-in users once Supabase migration is active
+          if (isSignedIn() && ridUseServer) {
+            const { data, error } = await sb.rpc("submit_riddle_guess", {
+              p_level: lvl,
+              p_guess: raw,
+              p_display_name: getActiveUserDisplayName(),
+            });
+            if (!error && data) {
+              if (data.status === "locked") {
+                ridState.attempts_on_current = 3;
+                ridState.locked_until = data.locked_until;
+                saveLocal();
+                syncLockUI();
+                updateCounters();
+                showFeedback("3 misses! Locked for 5 minutes — phone a mate!", "err");
+                if (typeof playPubSfx === "function") playPubSfx("bell");
+                return;
+              }
+              if (data.status === "correct") {
+                ridState.current_level = data.current_level;
+                ridState.max_level_cleared = data.max_level_cleared;
+                ridState.attempts_on_current = 0;
+                ridState.total_attempts = data.total_attempts;
+                ridState.locked_until = null;
+                saveLocal();
+                if (inp) inp.value = "";
+                showFeedback(`✅ SPOT ON! Level ${lvl} cracked — advancing to Level ${lvl + 1}!`, "ok");
+                if (typeof launchScaledConfetti === "function") launchScaledConfetti(lvl % 10 === 0 ? 10 : 7, null, "Nailed it!");
+                if (typeof playPubSfx === "function") playPubSfx("cheer");
+                renderLevel();
+                if (!document.getElementById("ridLeaderboardWrap")?.classList.contains("hidden")) loadLeaderboard();
+                return;
+              }
+              if (data.status === "wrong") {
+                ridState.attempts_on_current = 3 - (data.attempts_left || 0);
+                ridState.total_attempts = data.total_attempts || (ridState.total_attempts + 1);
+                saveLocal();
+                updateCounters();
+                showFeedback(`✕ Not quite — ${data.attempts_left} attempt${data.attempts_left === 1 ? "" : "s"} left!`, "err");
+                if (typeof playPubSfx === "function") playPubSfx("rimshot");
+                return;
+              }
+            }
+          }
+
+          // Salted SHA-256 fallback for guests (or pre-migration signed-in users) — zero plaintext answers!
+          const guessHash = await sha256Hex(`${RID_SALT}${lvl}:${normGuess(raw)}`);
+          const ok = Array.isArray(item.hashes) && item.hashes.includes(guessHash);
+          ridState.total_attempts = (ridState.total_attempts || 0) + 1;
+          if (ok) {
+            ridState.max_level_cleared = Math.max(ridState.max_level_cleared || 0, lvl);
+            ridState.current_level = lvl + 1;
+            ridState.attempts_on_current = 0;
+            ridState.locked_until = null;
+            saveLocal();
+            if (inp) inp.value = "";
+            showFeedback(`✅ SPOT ON! Level ${lvl} cracked — advancing to Level ${lvl + 1}!`, "ok");
+            if (typeof launchScaledConfetti === "function") launchScaledConfetti(lvl % 10 === 0 ? 10 : 7, null, "Nailed it!");
+            if (typeof playPubSfx === "function") playPubSfx("cheer");
+            renderLevel();
+          } else {
+            ridState.attempts_on_current = (ridState.attempts_on_current || 0) + 1;
+            if (ridState.attempts_on_current >= 3) {
+              ridState.locked_until = new Date(Date.now() + LOCK_MS).toISOString();
+              saveLocal();
+              updateCounters();
+              syncLockUI();
+              showFeedback("3 misses! Locked for 5 minutes — go ask your colleagues!", "err");
+              if (typeof playPubSfx === "function") playPubSfx("bell");
+            } else {
+              const left = 3 - ridState.attempts_on_current;
+              saveLocal();
+              updateCounters();
+              showFeedback(`✕ Not quite — ${left} attempt${left === 1 ? "" : "s"} left!`, "err");
+              if (typeof playPubSfx === "function") playPubSfx("rimshot");
+            }
+          }
+        } finally {
+          ridBusy = false;
+        }
+      }
+
+      window.ridEnsureLoaded = async function () {
+        if (!ridList) {
+          const st = document.getElementById("ridStatusMsg");
+          if (st) st.classList.remove("hidden");
+          try {
+            const resp = await fetch("assets/riddles.json?v=1", { cache: "default" });
+            if (resp.ok) ridList = await resp.json();
+          } catch {}
+          if (st) st.classList.add("hidden");
+        }
+        await syncServerProgress();
+        renderLevel();
+      };
+
+      document.getElementById("ridForm")?.addEventListener("submit", handleGuessSubmit);
+      document.getElementById("ridToggleLbBtn")?.addEventListener("click", () => {
+        const w = document.getElementById("ridLeaderboardWrap");
+        if (!w) return;
+        const willOpen = w.classList.contains("hidden");
+        w.classList.toggle("hidden", !willOpen);
+        if (willOpen) loadLeaderboard();
+      });
+      document.getElementById("ridResetGuestBtn")?.addEventListener("click", () => {
+        if (isSignedIn() && ridUseServer) {
+          showFeedback("Signed-in leaderboard runs can't be reset — keep pushing higher!", "warn");
+          return;
+        }
+        if (ridState.locked_until && new Date(ridState.locked_until).getTime() > Date.now()) {
+          showFeedback("Wait out your 5-minute lockout before restarting!", "err");
+          return;
+        }
+        ridState = { current_level: 1, max_level_cleared: 0, attempts_on_current: 0, total_attempts: 0, locked_until: null };
+        saveLocal();
+        document.getElementById("ridFeedback")?.classList.add("hidden");
+        renderLevel();
+      });
+      document.getElementById("ridZoomBtn")?.addEventListener("click", () => {
+        document.getElementById("ridZoomModal")?.classList.remove("hidden");
+      });
+      document.getElementById("ridImg")?.addEventListener("click", () => {
+        document.getElementById("ridZoomModal")?.classList.remove("hidden");
+      });
+      document.getElementById("ridZoomCloseBtn")?.addEventListener("click", () => {
+        document.getElementById("ridZoomModal")?.classList.add("hidden");
+      });
+      document.getElementById("ridZoomModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "ridZoomModal") e.currentTarget.classList.add("hidden");
+      });
+    })();
 
     renderQueue();
     renderBarDrinks();
