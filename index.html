@@ -3070,7 +3070,6 @@
           rouletteSpinning = false;
           rouletteWinner = ROULETTE_POOL[winIndex];
           if (spinRouletteBtn) spinRouletteBtn.disabled = false;
-          if (rouletteStatusPill) rouletteStatusPill.textContent = "WINNER!";
           if (rouletteWinImg) rouletteWinImg.src = rouletteWinner.thumb;
           if (rouletteWinTag) rouletteWinTag.textContent = rouletteWinner.tag;
           if (rouletteWinTitle) rouletteWinTitle.textContent = rouletteWinner.title;
@@ -3079,6 +3078,12 @@
           if (rouletteQueueBtn) rouletteQueueBtn.disabled = false;
           if (document.getElementById("rouletteShareBtn")) document.getElementById("rouletteShareBtn").disabled = false;
           coinBeep();
+          if (!isPlaying) {
+            selectTrack(rouletteWinner, true);
+            if (rouletteStatusPill) rouletteStatusPill.textContent = "🎵 PLAYING NOW!";
+          } else {
+            if (rouletteStatusPill) rouletteStatusPill.textContent = "WINNER — TAP PLAY OR QUEUE";
+          }
         }
       }
       requestAnimationFrame(frame);
