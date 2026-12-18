@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=kmobile" />
+  <link rel="stylesheet" href="./assets/styles.css?v=quiznight" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -559,6 +559,25 @@
     }
     .karaoke-line.kl-active .kword.kw-todo {
       color: rgba(255, 255, 255, 0.55);
+    }
+    /* 3D pop-out Pub Quiz "ARE YOU READY?!" slam */
+    @keyframes qnPopSlam {
+      0%   { transform: scale(0.72) rotate(-2deg); opacity: 0; }
+      65%  { transform: scale(1.06) rotate(0.5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .qn-3d-ready {
+      font-family: 'Fraunces', Georgia, serif;
+      color: #fef3c7;
+      text-shadow:
+        0 2px 0 #d97706,
+        0 4px 0 #b45309,
+        0 6px 0 #78350f,
+        0 8px 0 #451a03,
+        0 14px 28px rgba(0, 0, 0, 0.78),
+        0 0 36px rgba(251, 191, 36, 0.45);
+      animation: qnPopSlam 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+      letter-spacing: 0.02em;
     }
     #confettiCanvas {
       position: fixed;
@@ -1358,7 +1377,8 @@
           <button type="button" role="tab" data-arcade-tab="poolSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/45 text-emerald-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎱 8-Ball Pool</button>
           <button type="button" role="tab" data-arcade-tab="fruitMachineSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🍒 Fruit Machine</button>
           <button type="button" role="tab" data-arcade-tab="rouletteSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🎡 Song Roulette</button>
-          <button type="button" role="tab" data-arcade-tab="quizSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/45 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer">🧠 Pub Quiz</button>
+          <button type="button" role="tab" data-arcade-tab="quizSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/45 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎵 Song Quiz</button>
+          <button type="button" role="tab" data-arcade-tab="quizNightSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/55 text-amber-200 font-bold text-xs sm:text-sm transition cursor-pointer">🏆 Quiz Night (30 Packs)</button>
         </div>
 
         <!-- Compact Pub Soundboard + Regulars Leaderboard & Rank Bar -->
@@ -1884,6 +1904,279 @@
             <button id="quizNextBtn" class="hidden min-h-[44px] px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs transition cursor-pointer">Next Round →</button>
             <button id="quizShareBtn" class="hidden min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 font-black text-xs shadow transition cursor-pointer">🍻 Share Quiz Score Card</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEN & PAPER PUB QUIZ NIGHT (30 PACKS x 30 Qs = 900 QUESTIONS • 1-4 TEAMS • BRITISH AI VOICE) -->
+    <section id="quizNightSection" class="arcade-panel hidden rounded-2xl border-2 border-amber-400/75 p-4 sm:p-7 shadow-[0_0_40px_rgba(245,158,11,0.25)] space-y-5 relative overflow-hidden"
+             style="background: radial-gradient(circle at 20% 0%, rgba(16,185,129,0.16), transparent 48%), radial-gradient(circle at 85% 15%, rgba(245,158,11,0.16), transparent 46%), linear-gradient(160deg, #0d1d17 0%, #0b141a 52%, #090d12 100%);">
+
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b border-amber-400/30">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">
+            <span>🏆 Pen &amp; Paper Pub Quiz Night</span>
+            <span id="qnSeasonBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-200">Season #1 · Resets in 14d</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
+            30 Quiz Packs · 900 Questions · Live Voice Host
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/80 mt-0.5">
+            Grab a pen &amp; paper! The Quizmaster reads all 30 questions first — then marks every answer back through 1–30 at the end so teams tick their own sheets.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="qnPrintSheetBtn" type="button" class="min-h-[42px] px-3.5 py-2 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-amber-400/45 text-amber-200 font-bold text-xs cursor-pointer transition">🖨 Print Blank Sheet</button>
+          <button id="qnResetSeasonBtn" type="button" class="min-h-[42px] px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-300 font-bold text-xs cursor-pointer transition">↻ Reset Played</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: LOBBY (Team Setup + Voice Host + 30 Pack Cards) -->
+      <div id="qnLobbyView" class="space-y-5">
+        <!-- How To Play & Pub Quiz House Rules -->
+        <div class="rounded-2xl bg-black/45 border border-amber-400/30 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-amber-300">✍️ How To Play &amp; House Rules</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 uppercase tracking-wider">📵 No Googling!</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="rounded-xl bg-emerald-950/35 border border-emerald-400/20 p-3 space-y-1">
+              <div class="font-black text-amber-300">1. Grab Pen &amp; Paper</div>
+              <p class="text-emerald-100/80 leading-snug">Every team needs a sheet numbered 1–30 (or hit <strong>Print Blank Sheet</strong> above).</p>
+            </div>
+            <div class="rounded-xl bg-emerald-950/35 border border-emerald-400/20 p-3 space-y-1">
+              <div class="font-black text-amber-300">2. Teams &amp; Voice Host</div>
+              <p class="text-emerald-100/80 leading-snug">Add 1–4 team names, choose a British Voice Quizmaster, pace, and think timer.</p>
+            </div>
+            <div class="rounded-xl bg-emerald-950/35 border border-emerald-400/20 p-3 space-y-1">
+              <div class="font-black text-amber-300">3. Listen &amp; Write Down</div>
+              <p class="text-emerald-100/80 leading-snug">The Quizmaster reads Questions 1–30 aloud with <strong>zero spoilers</strong> on screen.</p>
+            </div>
+            <div class="rounded-xl bg-emerald-950/35 border border-emerald-400/20 p-3 space-y-1">
+              <div class="font-black text-amber-300">4. Pens Down &amp; Score</div>
+              <p class="text-emerald-100/80 leading-snug">At the end, we go back through Q1–Q30 with answers so you tick your sheet &amp; crown the winner!</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-amber-100/75 pt-1 border-t border-white/10">
+            <span>• <strong>1 point</strong> per correct answer (30 max)</span>
+            <span>• <strong>Phones face-down</strong> — Quizmaster's decision is final</span>
+            <span>• <strong>Ties</strong> = sudden-death coin flip or down a sip</span>
+            <span>• <strong>Fresh 2-week season</strong> resets all 30 packs automatically</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Team Setup Card -->
+          <div class="lg:col-span-7 rounded-2xl bg-black/45 border border-amber-400/35 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-black uppercase tracking-wider text-amber-300">👥 Teams / Players (1–4)</span>
+              <div class="flex items-center gap-1.5" role="group" aria-label="Number of teams">
+                <button type="button" data-qn-tcount="1" class="qn-tcount-btn min-h-[36px] min-w-[38px] px-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-black text-white cursor-pointer">1</button>
+                <button type="button" data-qn-tcount="2" class="qn-tcount-btn min-h-[36px] min-w-[38px] px-2.5 rounded-lg bg-amber-400 text-stone-950 text-xs font-black cursor-pointer">2</button>
+                <button type="button" data-qn-tcount="3" class="qn-tcount-btn min-h-[36px] min-w-[38px] px-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-black text-white cursor-pointer">3</button>
+                <button type="button" data-qn-tcount="4" class="qn-tcount-btn min-h-[36px] min-w-[38px] px-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-black text-white cursor-pointer">4</button>
+              </div>
+            </div>
+            <div id="qnTeamInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Voice Quizmaster Settings Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-black/45 border border-emerald-400/35 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black uppercase tracking-wider text-emerald-300">🎙️ Quizmaster Voice</span>
+              <button id="qnVoiceToggleBtn" type="button" class="min-h-[36px] px-3 rounded-full bg-emerald-500 text-stone-950 font-black text-[11px] cursor-pointer">🔊 Voice: ON</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Voice (UK preferred)</span>
+                <select id="qnVoiceSelect" class="w-full min-h-[38px] px-2.5 rounded-lg bg-slate-900 border border-slate-600 text-xs text-white focus:outline-none focus:border-amber-400"></select>
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Reading Speed</span>
+                <select id="qnSpeedSelect" class="w-full min-h-[38px] px-2.5 rounded-lg bg-slate-900 border border-slate-600 text-xs text-white focus:outline-none focus:border-amber-400">
+                  <option value="0.88">Slow &amp; Clear (0.88×)</option>
+                  <option value="0.98" selected>Pub Pace (0.98×)</option>
+                  <option value="1.12">Brisk (1.12×)</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex items-center justify-between gap-2 text-xs text-slate-200">
+              <span>⏱ Auto-advance timer (after reading):</span>
+              <select id="qnTimerSelect" class="min-h-[36px] px-2.5 rounded-lg bg-slate-900 border border-slate-600 text-xs text-white">
+                <option value="0">Manual (Tap Next)</option>
+                <option value="10">10 sec think time</option>
+                <option value="15" selected>15 sec think time</option>
+                <option value="20">20 sec think time</option>
+                <option value="30">30 sec think time</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Pack Filters & Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-qn-diff="All" class="qn-diff-btn min-h-[38px] px-3 rounded-full bg-amber-400 text-stone-950 font-black text-xs cursor-pointer">All (30)</button>
+            <button type="button" data-qn-diff="Easy" class="qn-diff-btn min-h-[38px] px-3 rounded-full bg-black/50 border border-emerald-400/40 text-emerald-200 font-bold text-xs cursor-pointer">Easy</button>
+            <button type="button" data-qn-diff="Medium" class="qn-diff-btn min-h-[38px] px-3 rounded-full bg-black/50 border border-amber-400/40 text-amber-200 font-bold text-xs cursor-pointer">Medium</button>
+            <button type="button" data-qn-diff="Hard" class="qn-diff-btn min-h-[38px] px-3 rounded-full bg-black/50 border border-rose-400/40 text-rose-200 font-bold text-xs cursor-pointer">Hard</button>
+            <span id="qnPlayedCount" class="ml-1 text-xs font-mono text-emerald-200/85">0 / 30 played</span>
+          </div>
+          <input id="qnSearchInput" type="text" placeholder="Search 30 packs (e.g. Music, History)..."
+                 class="min-h-[40px] px-3.5 rounded-full bg-black/60 border border-amber-400/40 text-xs text-white placeholder-amber-100/45 focus:outline-none focus:border-amber-300 sm:w-64" />
+        </div>
+
+        <!-- Loading & 30 Pack Cards Grid -->
+        <div id="qnPacksStatus" class="hidden text-center py-8 text-sm font-bold text-amber-200">Loading 30 quiz packs (900 questions)…</div>
+        <div id="qnPacksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- VIEW 1B: 3D POP-OUT "ARE YOU READY?!" + "HELL YEAH!" LAUNCH SCREEN -->
+      <div id="qnIntroView" class="hidden space-y-5">
+        <div class="rounded-3xl border-2 border-amber-400/80 p-6 sm:p-10 text-center space-y-5 shadow-[inset_0_0_70px_rgba(0,0,0,0.7),0_16px_48px_rgba(0,0,0,0.6)]"
+             style="background: radial-gradient(circle at 50% 25%, rgba(20,83,45,0.58), rgba(9,20,16,0.97) 72%);">
+          <div id="qnIntroPackBadge" class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/55 text-amber-200 text-xs font-black uppercase tracking-wider">Quiz Pack</div>
+
+          <div class="py-1">
+            <h3 class="qn-3d-ready text-4xl sm:text-6xl lg:text-7xl font-black uppercase leading-none">
+              ARE YOU<br class="sm:hidden" /> READY?!
+            </h3>
+            <div class="mt-3 text-lg sm:text-2xl font-black text-amber-200" style="font-family: 'Fraunces', Georgia, serif;">
+              ✍️ Get Your Pen &amp; Paper Ready!
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-100/90 max-w-2xl mx-auto mt-2 leading-relaxed">
+              Number your sheet <strong>1 to 30</strong>, put phones face-down (no Googling!), grab a fresh pint, and listen closely — all <strong>30 answers</strong> come at the end so every team can tick their own sheet.
+            </p>
+          </div>
+
+          <div id="qnIntroTeamPills" class="flex flex-wrap items-center justify-center gap-2"></div>
+
+          <!-- Auto 15s vs Manual Mode Picker -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 p-2 rounded-2xl bg-black/55 border border-amber-400/35">
+            <span class="text-[10px] font-black uppercase tracking-wider text-amber-200/80 px-1">Pace:</span>
+            <button id="qnIntroModeAutoBtn" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm cursor-pointer transition">⏱ Auto (15s per Q)</button>
+            <button id="qnIntroModeManualBtn" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition">✋ Manual (Click Next)</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+            <button id="qnIntroStartBtn" type="button" class="min-h-[58px] px-10 py-3 rounded-2xl bg-gradient-to-b from-yellow-300 via-amber-400 to-orange-500 hover:from-yellow-200 hover:to-orange-400 text-stone-950 font-black text-lg sm:text-2xl uppercase tracking-wide shadow-[0_6px_0_#92400e,0_12px_36px_rgba(251,191,36,0.55)] active:translate-y-1 transition cursor-pointer">
+              🔥 HELL YEAH!
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button id="qnIntroPrintBtn" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-amber-400/45 text-amber-200 font-bold text-xs cursor-pointer">🖨 Print Answer Sheet</button>
+            <button id="qnIntroBackBtn" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer">← Back to Packs</button>
+          </div>
+          <div id="qnIntroVoiceHint" class="text-[11px] font-mono text-cyan-200/80">🎙 British Quizmaster Voice is ON — turn your volume up!</div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: LIVE PEN & PAPER ROUND (Questions 1 -> 30, zero spoilers!) -->
+      <div id="qnPlayView" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span id="qnPlayPackTitle" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-black truncate">Pack</span>
+            <span id="qnPlayCounter" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-mono font-black">Q 1 / 30</span>
+            <span id="qnSpeakingBadge" class="hidden px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/45 text-cyan-200 text-[11px] font-black">🎙 Reading aloud…</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="qnPlayVoiceBtn" type="button" class="min-h-[40px] px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-bold text-xs cursor-pointer">🔊 Voice ON</button>
+            <button id="qnExitBtn" type="button" class="min-h-[40px] px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer">✕ Exit</button>
+          </div>
+        </div>
+
+        <!-- Giant Chalkboard Question Stage -->
+        <div class="rounded-3xl border-2 border-amber-400/65 p-6 sm:p-10 text-center space-y-6 shadow-[inset_0_0_60px_rgba(0,0,0,0.65),0_12px_40px_rgba(0,0,0,0.5)]"
+             style="background: radial-gradient(circle at 50% 25%, rgba(20,83,45,0.45), rgba(9,20,16,0.96) 72%);">
+          <div class="text-[11px] font-black uppercase tracking-[0.26em] text-amber-300/90">Write Your Answer On Paper — No Peeking!</div>
+          <div id="qnPlayQuestion" class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black text-amber-50 leading-snug max-w-3xl mx-auto" style="font-family: 'Fraunces', Georgia, serif;">
+            Ready for Question 1?
+          </div>
+          <div class="max-w-lg mx-auto space-y-1.5">
+            <div class="h-2.5 rounded-full bg-black/55 border border-amber-400/30 overflow-hidden">
+              <div id="qnTimerBar" class="h-full w-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-[width] duration-200"></div>
+            </div>
+            <div id="qnTimerLabel" class="text-xs font-mono font-bold text-amber-200/85">Tap Repeat or Next whenever your table is ready</div>
+          </div>
+        </div>
+
+        <!-- Progress bar across 30 Qs -->
+        <div class="h-1.5 rounded-full bg-black/60 overflow-hidden">
+          <div id="qnRoundProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-300 to-emerald-400 transition-[width] duration-200"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button id="qnPrevQBtn" type="button" class="min-h-[46px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-white font-bold text-xs sm:text-sm cursor-pointer">⏮ Prev Q</button>
+          <button id="qnRepeatQBtn" type="button" class="min-h-[46px] px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/55 text-cyan-100 font-black text-xs sm:text-sm cursor-pointer">🔊 Repeat Question</button>
+          <button id="qnPauseTimerBtn" type="button" class="hidden min-h-[46px] px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-400/45 text-amber-200 font-bold text-xs sm:text-sm cursor-pointer">⏸ Pause Timer</button>
+          <button id="qnNextQBtn" type="button" class="min-h-[46px] px-6 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs sm:text-sm shadow-lg cursor-pointer">Next Question →</button>
+        </div>
+        <div class="text-center">
+          <button id="qnJumpToMarkBtn" type="button" class="text-[11px] font-bold text-amber-200/75 hover:text-amber-300 underline underline-offset-2 cursor-pointer">Skip ahead to Answer Reveal &amp; Marking →</button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: MARKING TIME (Answer Reveal 1 -> 30 + Live Team Self-Scoring) -->
+      <div id="qnMarkView" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-rose-500/25 border border-rose-400/55 text-rose-200 text-xs font-black uppercase tracking-wider">Pens Down · Marking Time!</span>
+            <span id="qnMarkCounter" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-mono font-black">Answer 1 / 30</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="qnToggleKeyBtn" type="button" class="min-h-[40px] px-3 rounded-xl bg-stone-900 hover:bg-stone-800 border border-amber-400/45 text-amber-200 font-bold text-xs cursor-pointer">📋 Full Answer Key</button>
+            <button id="qnMarkExitBtn" type="button" class="min-h-[40px] px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer">✕ Exit</button>
+          </div>
+        </div>
+
+        <!-- Live Scoreboard Strip -->
+        <div id="qnScoreboardStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+        <!-- Step-by-Step Answer Chalkboard -->
+        <div id="qnMarkStepBox" class="space-y-4">
+          <div class="rounded-3xl border-2 border-emerald-400/60 p-6 sm:p-8 text-center space-y-4 shadow-[inset_0_0_50px_rgba(0,0,0,0.65)]"
+               style="background: radial-gradient(circle at 50% 25%, rgba(20,83,45,0.5), rgba(8,18,15,0.96) 72%);">
+            <div id="qnMarkQuestion" class="text-base sm:text-xl font-bold text-emerald-100/90 max-w-3xl mx-auto"></div>
+            <div class="h-px w-24 bg-amber-400/50 mx-auto"></div>
+            <div class="text-[11px] font-black uppercase tracking-[0.25em] text-emerald-300">Answer</div>
+            <div id="qnMarkAnswer" class="text-3xl sm:text-5xl font-black text-amber-300 drop-shadow-[0_0_24px_rgba(251,191,36,0.5)] max-w-3xl mx-auto" style="font-family: 'Fraunces', Georgia, serif;"></div>
+          </div>
+
+          <!-- Per-Team Tick Right / Wrong -->
+          <div class="space-y-1.5">
+            <div class="text-center text-[11px] font-black uppercase tracking-wider text-amber-200/85">Tick who got Question <span id="qnMarkQNum">1</span> right:</div>
+            <div id="qnMarkTeamBtns" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button id="qnMarkPrevBtn" type="button" class="min-h-[46px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-white font-bold text-xs sm:text-sm cursor-pointer">⏮ Prev</button>
+            <button id="qnMarkRepeatBtn" type="button" class="min-h-[46px] px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/55 text-cyan-100 font-black text-xs sm:text-sm cursor-pointer">🔊 Read Answer</button>
+            <button id="qnMarkNextBtn" type="button" class="min-h-[46px] px-6 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-stone-950 font-black text-xs sm:text-sm shadow-lg cursor-pointer">Next Answer →</button>
+          </div>
+        </div>
+
+        <!-- Optional Full Answer Key (all 30 at a glance) -->
+        <div id="qnFullKeyWrap" class="hidden rounded-2xl bg-black/55 border border-amber-400/35 p-4 space-y-2 max-h-[55vh] overflow-y-auto">
+          <div class="text-xs font-black uppercase tracking-wider text-amber-300 pb-2 border-b border-amber-400/20">Complete 1–30 Answer Key</div>
+          <div id="qnFullKeyList" class="space-y-1.5 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: CHAMPIONSHIP PODIUM -->
+      <div id="qnPodiumView" class="hidden space-y-5 text-center py-4">
+        <div class="text-5xl sm:text-6xl">🏆</div>
+        <div>
+          <div class="text-[11px] font-black uppercase tracking-[0.25em] text-amber-300">Final Whistle · Quiz Champions!</div>
+          <h3 id="qnWinnerHeadline" class="text-2xl sm:text-4xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">Champions!</h3>
+          <div id="qnWinnerSub" class="text-xs sm:text-sm text-emerald-200/85 mt-1"></div>
+        </div>
+        <div id="qnPodiumCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto"></div>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <button id="qnShareWinnerBtn" type="button" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs sm:text-sm shadow-lg cursor-pointer">🍻 Share Champions Card</button>
+          <button id="qnReplayPackBtn" type="button" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm cursor-pointer">↻ Replay Pack</button>
+          <button id="qnPickAnotherBtn" type="button" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-white font-bold text-xs sm:text-sm cursor-pointer">📚 Pick Another Pack</button>
         </div>
       </div>
     </section>
@@ -7005,9 +7298,15 @@
     function switchArcadeGame(targetId) {
       const panels = document.querySelectorAll("#gamesArcadeSection .arcade-panel");
       if (!panels.length) return;
-      // Pause quiz 5s clip if switching away from Pub Quiz
+      // Pause quiz 5s clip if switching away from Song Quiz; stop SpeechSynthesis if leaving Quiz Night
       if (targetId !== "quizSection" && typeof stopQuizClip === "function") {
         stopQuizClip();
+      }
+      if (targetId !== "quizNightSection" && typeof qnStopAll === "function") {
+        qnStopAll();
+      }
+      if (targetId === "quizNightSection" && typeof qnEnsureLoaded === "function") {
+        qnEnsureLoaded();
       }
       panels.forEach((p) => {
         p.classList.toggle("hidden", p.id !== targetId);
@@ -8280,6 +8579,561 @@
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") setKaraokeModalOpen(false);
     });
+
+    // --- N. PEN & PAPER PUB QUIZ NIGHT (30 PACKS x 30 Qs • 1-4 TEAMS • BRITISH AI VOICE) ---
+    (function initQuizNight() {
+      const DAY_MS = 86400000;
+      const SEASON_LEN = 14;
+      const seasonNum = Math.floor(Date.now() / (SEASON_LEN * DAY_MS));
+      const daysLeft = Math.max(1, SEASON_LEN - (Math.floor(Date.now() / DAY_MS) % SEASON_LEN));
+      const STORAGE_KEY = `dm_qn_season_${seasonNum}`;
+      const TEAMS_KEY = "dm_qn_teams_v1";
+
+      let qnPacks = null;
+      let qnTeamCount = 2;
+      let qnTeams = ["The Pint Pirates", "Quizteama Aguilera", "E=MC Hammered", "Agatha Quiztie"];
+      let qnVoiceOn = true;
+      let qnVoiceUri = "";
+      let qnRate = 0.98;
+      let qnAutoSec = 15;
+      let qnDiff = "All";
+      let qnSearch = "";
+      let qnPlayed = [];
+      let qnActivePack = null;
+      let qnIdx = 0;
+      let qnMarks = []; // qnMarks[teamIdx][qIdx] = true | false | null
+      let qnTimerIv = null;
+      let qnTimerPaused = false;
+      let qnTimerRemaining = 0;
+
+      try {
+        const savedTeams = JSON.parse(localStorage.getItem(TEAMS_KEY) || "null");
+        if (savedTeams && Array.isArray(savedTeams.names)) qnTeams = savedTeams.names.slice(0, 4);
+        if (savedTeams && savedTeams.count >= 1 && savedTeams.count <= 4) qnTeamCount = savedTeams.count;
+        const savedPlayed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(savedPlayed)) qnPlayed = savedPlayed;
+      } catch {}
+
+      const seasonBadge = document.getElementById("qnSeasonBadge");
+      if (seasonBadge) seasonBadge.textContent = `Season #${seasonNum - 1440} · Resets in ${daysLeft}d`;
+
+      function saveTeams() {
+        try { localStorage.setItem(TEAMS_KEY, JSON.stringify({ count: qnTeamCount, names: qnTeams })); } catch {}
+      }
+      function savePlayed() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(qnPlayed)); } catch {}
+      }
+
+      // --- Free British Web Speech API Voice Quizmaster ---
+      function populateVoices() {
+        const sel = document.getElementById("qnVoiceSelect");
+        if (!sel || !("speechSynthesis" in window)) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return;
+        const sorted = [...voices].sort((a, b) => {
+          const score = (v) => (/en-GB/i.test(v.lang) ? 3 : /en-/i.test(v.lang) ? 2 : 0) + (/male|george|daniel|oliver|ryan|arthur|libby|sonia|serena/i.test(v.name) ? 0.5 : 0);
+          return score(b) - score(a);
+        });
+        sel.innerHTML = "";
+        sorted.slice(0, 20).forEach((v) => {
+          const opt = document.createElement("option");
+          opt.value = v.voiceURI;
+          opt.textContent = `${v.name} (${v.lang})`;
+          sel.appendChild(opt);
+        });
+        if (!qnVoiceUri && sorted[0]) qnVoiceUri = sorted[0].voiceURI;
+        sel.value = qnVoiceUri;
+      }
+      if ("speechSynthesis" in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      } else {
+        qnVoiceOn = false;
+        const vb = document.getElementById("qnVoiceToggleBtn");
+        if (vb) { vb.textContent = "🔇 Voice N/A"; vb.disabled = true; }
+      }
+
+      function stopSpeech() {
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch {}
+        document.getElementById("qnSpeakingBadge")?.classList.add("hidden");
+      }
+
+      function speakText(text, onEnd) {
+        stopSpeech();
+        if (!qnVoiceOn || !("speechSynthesis" in window)) {
+          if (typeof onEnd === "function") onEnd();
+          return;
+        }
+        try {
+          const utt = new SpeechSynthesisUtterance(String(text || ""));
+          utt.lang = "en-GB";
+          utt.rate = qnRate;
+          utt.pitch = 1.0;
+          const voices = window.speechSynthesis.getVoices() || [];
+          const picked = voices.find((v) => v.voiceURI === qnVoiceUri) || voices.find((v) => /en-GB/i.test(v.lang));
+          if (picked) utt.voice = picked;
+          const badge = document.getElementById("qnSpeakingBadge");
+          utt.onstart = () => badge?.classList.remove("hidden");
+          utt.onend = () => {
+            badge?.classList.add("hidden");
+            if (typeof onEnd === "function") onEnd();
+          };
+          utt.onerror = () => {
+            badge?.classList.add("hidden");
+            if (typeof onEnd === "function") onEnd();
+          };
+          window.speechSynthesis.speak(utt);
+        } catch {
+          if (typeof onEnd === "function") onEnd();
+        }
+      }
+
+      function stopTimer() {
+        if (qnTimerIv) { clearInterval(qnTimerIv); qnTimerIv = null; }
+        qnTimerPaused = false;
+        document.getElementById("qnPauseTimerBtn")?.classList.add("hidden");
+      }
+
+      window.qnStopAll = function () {
+        stopSpeech();
+        stopTimer();
+      };
+
+      function showView(which) {
+        ["qnLobbyView", "qnIntroView", "qnPlayView", "qnMarkView", "qnPodiumView"].forEach((id) => {
+          document.getElementById(id)?.classList.toggle("hidden", id !== which);
+        });
+      }
+
+      function renderTeamInputs() {
+        const wrap = document.getElementById("qnTeamInputs");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        for (let i = 0; i < qnTeamCount; i++) {
+          const lbl = document.createElement("label");
+          lbl.className = "flex items-center gap-2 rounded-xl bg-black/50 border border-amber-400/25 px-3 py-2";
+          const badge = document.createElement("span");
+          badge.className = "shrink-0 w-6 h-6 rounded-full bg-amber-400 text-stone-950 font-black text-xs flex items-center justify-center";
+          badge.textContent = String(i + 1);
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.maxLength = 28;
+          inp.value = qnTeams[i] || `Team ${i + 1}`;
+          inp.placeholder = `Team ${i + 1} name`;
+          inp.className = "w-full bg-transparent text-xs sm:text-sm font-bold text-amber-50 placeholder-slate-400 focus:outline-none";
+          inp.addEventListener("input", () => {
+            qnTeams[i] = inp.value.trim() || `Team ${i + 1}`;
+            saveTeams();
+          });
+          lbl.appendChild(badge);
+          lbl.appendChild(inp);
+          wrap.appendChild(lbl);
+        }
+        document.querySelectorAll(".qn-tcount-btn").forEach((b) => {
+          const act = Number(b.dataset.qnTcount) === qnTeamCount;
+          b.className = act
+            ? "qn-tcount-btn min-h-[36px] min-w-[38px] px-2.5 rounded-lg bg-amber-400 text-stone-950 text-xs font-black cursor-pointer"
+            : "qn-tcount-btn min-h-[36px] min-w-[38px] px-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-black text-white cursor-pointer";
+        });
+      }
+
+      function renderPacks() {
+        const grid = document.getElementById("qnPacksGrid");
+        const cntEl = document.getElementById("qnPlayedCount");
+        if (cntEl) cntEl.textContent = `${qnPlayed.length} / ${qnPacks ? qnPacks.length : 30} played`;
+        if (!grid || !qnPacks) return;
+        const q = qnSearch.trim().toLowerCase();
+        const list = qnPacks.filter((p) => {
+          if (qnDiff !== "All" && p.difficulty !== qnDiff) return false;
+          if (!q) return true;
+          return p.title.toLowerCase().includes(q) || (p.tagline || "").toLowerCase().includes(q);
+        });
+        grid.innerHTML = "";
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-amber-200/75">No packs match "${escapeHtml(qnSearch)}".</div>`;
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        list.forEach((p) => {
+          const done = qnPlayed.includes(p.id);
+          const diffCls = p.difficulty === "Easy"
+            ? "bg-emerald-500/20 border-emerald-400/45 text-emerald-200"
+            : p.difficulty === "Hard"
+            ? "bg-rose-500/20 border-rose-400/45 text-rose-200"
+            : "bg-amber-500/20 border-amber-400/45 text-amber-200";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "group text-left rounded-2xl bg-black/50 hover:bg-emerald-950/60 border border-amber-400/30 hover:border-amber-400 p-4 flex flex-col justify-between gap-3 transition cursor-pointer shadow-md";
+          btn.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-2xl">${escapeHtml(p.emoji || "🧠")}</span>
+                <div class="flex items-center gap-1.5">
+                  ${done ? `<span class="px-2 py-0.5 rounded-full bg-emerald-400 text-stone-950 text-[9px] font-black uppercase">✓ Played</span>` : ""}
+                  <span class="px-2 py-0.5 rounded-full border text-[9px] font-black uppercase ${diffCls}">${escapeHtml(p.difficulty || "Medium")}</span>
+                </div>
+              </div>
+              <div class="text-base font-black text-amber-50 group-hover:text-amber-300 transition" style="font-family: 'Fraunces', Georgia, serif;">${escapeHtml(p.title)}</div>
+              <p class="text-[11px] text-emerald-100/75 leading-snug">${escapeHtml(p.tagline || "")}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] font-bold">
+              <span class="font-mono text-cyan-200/85">${p.questions.length} Questions</span>
+              <span class="text-amber-300">Start Round →</span>
+            </div>
+          `;
+          btn.addEventListener("click", () => startPack(p));
+          frag.appendChild(btn);
+        });
+        grid.appendChild(frag);
+      }
+
+      window.qnEnsureLoaded = function () {
+        if (qnPacks) { renderPacks(); return; }
+        const st = document.getElementById("qnPacksStatus");
+        if (st) st.classList.remove("hidden");
+        fetch("assets/pub-quiz-packs.json?v=1", { cache: "default" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (st) st.classList.add("hidden");
+            if (!Array.isArray(data)) return;
+            qnPacks = data;
+            renderPacks();
+          })
+          .catch(() => {
+            if (st) st.textContent = "Could not load quiz packs — please refresh and try again.";
+          });
+      };
+
+      function startPack(pack) {
+        if (!pack || !pack.questions || !pack.questions.length) return;
+        stopTimer();
+        stopSpeech();
+        qnActivePack = pack;
+        qnIdx = 0;
+        qnMarks = Array.from({ length: qnTeamCount }, () => Array(pack.questions.length).fill(null));
+        const tEl = document.getElementById("qnPlayPackTitle");
+        if (tEl) tEl.textContent = `${pack.emoji || "🧠"} ${pack.title}`;
+        const badge = document.getElementById("qnIntroPackBadge");
+        if (badge) badge.textContent = `${pack.emoji || "🧠"} ${pack.title} · ${pack.questions.length} Questions · ${pack.difficulty || "Medium"}`;
+        const pills = document.getElementById("qnIntroTeamPills");
+        if (pills) {
+          pills.innerHTML = "";
+          for (let i = 0; i < qnTeamCount; i++) {
+            const sp = document.createElement("span");
+            sp.className = "px-3 py-1 rounded-full bg-black/55 border border-emerald-400/40 text-xs font-bold text-amber-100";
+            sp.textContent = `Team ${i + 1}: ${qnTeams[i] || `Team ${i + 1}`}`;
+            pills.appendChild(sp);
+          }
+        }
+        const vh = document.getElementById("qnIntroVoiceHint");
+        if (vh) vh.textContent = qnVoiceOn
+          ? "🎙 British Quizmaster Voice is ON — turn your volume up!"
+          : "🔇 Voice is OFF — questions will display on screen to read aloud.";
+        showView("qnIntroView");
+        syncIntroPaceButtons();
+        speakText(`Are you ready?! Welcome to The Drunken Masterpiece Pub Quiz! Tonight's pack is ${pack.title}. Get your pen and paper ready, number your sheet one to ${pack.questions.length}, put your phones face down, no Googling, and grab a fresh pint. Hit Hell Yeah when you're ready for Question one!`);
+      }
+
+      function startAutoThinkTimer() {
+        stopTimer();
+        const bar = document.getElementById("qnTimerBar");
+        const lbl = document.getElementById("qnTimerLabel");
+        if (qnAutoSec <= 0) {
+          if (bar) bar.style.width = "100%";
+          if (lbl) lbl.textContent = "Tap Repeat Question or Next whenever your table is ready";
+          return;
+        }
+        qnTimerRemaining = qnAutoSec;
+        const pBtn = document.getElementById("qnPauseTimerBtn");
+        if (pBtn) { pBtn.classList.remove("hidden"); pBtn.textContent = "⏸ Pause Timer"; }
+        qnTimerIv = setInterval(() => {
+          if (qnTimerPaused) return;
+          qnTimerRemaining -= 0.25;
+          const pct = Math.max(0, (qnTimerRemaining / qnAutoSec) * 100);
+          if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+          if (lbl) lbl.textContent = qnTimerRemaining > 0 ? `${Math.ceil(qnTimerRemaining)}s to write your answer…` : "Time's up! Moving on…";
+          if (qnTimerRemaining <= 0) {
+            stopTimer();
+            if (qnIdx + 1 < qnActivePack.questions.length) {
+              qnIdx++;
+              showPlayQuestion();
+            } else {
+              startMarkingPhase();
+            }
+          }
+        }, 250);
+      }
+
+      function showPlayQuestion() {
+        stopTimer();
+        stopSpeech();
+        const total = qnActivePack.questions.length;
+        const item = qnActivePack.questions[qnIdx];
+        document.getElementById("qnPlayCounter").textContent = `Q ${qnIdx + 1} / ${total}`;
+        document.getElementById("qnPlayQuestion").textContent = item.q;
+        document.getElementById("qnRoundProgressBar").style.width = `${(((qnIdx + 1) / total) * 100).toFixed(1)}%`;
+        document.getElementById("qnPrevQBtn").disabled = qnIdx === 0;
+        document.getElementById("qnNextQBtn").textContent = qnIdx === total - 1 ? "✅ Finish — Reveal Answers!" : "Next Question →";
+        const bar = document.getElementById("qnTimerBar");
+        if (bar) bar.style.width = "100%";
+        const lbl = document.getElementById("qnTimerLabel");
+        if (lbl) lbl.textContent = qnVoiceOn ? "Quizmaster is reading the question…" : "Write your answer on paper!";
+        speakText(`Question ${qnIdx + 1}. ${item.q}`, () => {
+          if (!document.getElementById("qnPlayView")?.classList.contains("hidden")) {
+            startAutoThinkTimer();
+          }
+        });
+      }
+
+      function getTeamScore(ti) {
+        return (qnMarks[ti] || []).reduce((acc, v) => acc + (v === true ? 1 : 0), 0);
+      }
+
+      function renderScoreboardStrip() {
+        const strip = document.getElementById("qnScoreboardStrip");
+        if (!strip) return;
+        strip.innerHTML = "";
+        for (let i = 0; i < qnTeamCount; i++) {
+          const card = document.createElement("div");
+          card.className = "rounded-xl bg-black/55 border border-amber-400/35 px-3 py-2 flex items-center justify-between gap-2";
+          const nm = document.createElement("span");
+          nm.className = "text-xs font-bold text-amber-100 truncate";
+          nm.textContent = qnTeams[i] || `Team ${i + 1}`;
+          const sc = document.createElement("span");
+          sc.className = "text-base font-mono font-black text-amber-300 shrink-0";
+          sc.textContent = `${getTeamScore(i)}/${qnActivePack.questions.length}`;
+          card.appendChild(nm);
+          card.appendChild(sc);
+          strip.appendChild(card);
+        }
+      }
+
+      function startMarkingPhase() {
+        stopTimer();
+        stopSpeech();
+        qnIdx = 0;
+        document.getElementById("qnFullKeyWrap")?.classList.add("hidden");
+        document.getElementById("qnMarkStepBox")?.classList.remove("hidden");
+        document.getElementById("qnToggleKeyBtn").textContent = "📋 Full Answer Key";
+        showView("qnMarkView");
+        if (typeof playPubSfx === "function") playPubSfx("bell");
+        showMarkQuestion();
+      }
+
+      function showMarkQuestion() {
+        stopSpeech();
+        const total = qnActivePack.questions.length;
+        const item = qnActivePack.questions[qnIdx];
+        document.getElementById("qnMarkCounter").textContent = `Answer ${qnIdx + 1} / ${total}`;
+        document.getElementById("qnMarkQNum").textContent = String(qnIdx + 1);
+        document.getElementById("qnMarkQuestion").textContent = `Q${qnIdx + 1}: ${item.q}`;
+        document.getElementById("qnMarkAnswer").textContent = item.a;
+        document.getElementById("qnMarkPrevBtn").disabled = qnIdx === 0;
+        document.getElementById("qnMarkNextBtn").textContent = qnIdx === total - 1 ? "🏆 Crown The Winners!" : "Next Answer →";
+        renderScoreboardStrip();
+
+        const wrap = document.getElementById("qnMarkTeamBtns");
+        wrap.innerHTML = "";
+        for (let i = 0; i < qnTeamCount; i++) {
+          const val = qnMarks[i][qnIdx];
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-2 rounded-xl bg-black/50 border border-white/15 px-3 py-2";
+          const nm = document.createElement("span");
+          nm.className = "text-xs sm:text-sm font-bold text-white truncate";
+          nm.textContent = qnTeams[i] || `Team ${i + 1}`;
+          const btns = document.createElement("div");
+          btns.className = "flex items-center gap-1.5 shrink-0";
+          const ok = document.createElement("button");
+          ok.type = "button";
+          ok.textContent = "✓ Right";
+          ok.className = val === true
+            ? "min-h-[38px] px-3 rounded-lg bg-emerald-400 text-stone-950 font-black text-xs cursor-pointer"
+            : "min-h-[38px] px-3 rounded-lg bg-slate-800 hover:bg-emerald-900 border border-emerald-400/40 text-emerald-200 font-bold text-xs cursor-pointer";
+          const no = document.createElement("button");
+          no.type = "button";
+          no.textContent = "✕ Wrong";
+          no.className = val === false
+            ? "min-h-[38px] px-3 rounded-lg bg-rose-500 text-white font-black text-xs cursor-pointer"
+            : "min-h-[38px] px-3 rounded-lg bg-slate-800 hover:bg-rose-900 border border-rose-400/40 text-rose-200 font-bold text-xs cursor-pointer";
+          ok.addEventListener("click", () => { qnMarks[i][qnIdx] = true; showMarkQuestionQuiet(); });
+          no.addEventListener("click", () => { qnMarks[i][qnIdx] = false; showMarkQuestionQuiet(); });
+          btns.appendChild(ok);
+          btns.appendChild(no);
+          row.appendChild(nm);
+          row.appendChild(btns);
+          wrap.appendChild(row);
+        }
+        speakText(`Question ${qnIdx + 1}. ${item.q}. The answer is: ${item.a}.`);
+      }
+
+      function showMarkQuestionQuiet() {
+        const keepSpeak = qnVoiceOn;
+        qnVoiceOn = false;
+        showMarkQuestion();
+        qnVoiceOn = keepSpeak;
+      }
+
+      function showPodium() {
+        stopTimer();
+        stopSpeech();
+        if (!qnPlayed.includes(qnActivePack.id)) {
+          qnPlayed.push(qnActivePack.id);
+          savePlayed();
+        }
+        const total = qnActivePack.questions.length;
+        const ranked = Array.from({ length: qnTeamCount }, (_, i) => ({
+          name: qnTeams[i] || `Team ${i + 1}`,
+          score: getTeamScore(i),
+        })).sort((a, b) => b.score - a.score);
+        const topScore = ranked[0].score;
+        const winners = ranked.filter((r) => r.score === topScore).map((r) => r.name);
+        document.getElementById("qnWinnerHeadline").textContent = winners.length > 1
+          ? `Tie! ${winners.join(" & ")}`
+          : `${winners[0]} Take The Crown!`;
+        document.getElementById("qnWinnerSub").textContent = `${qnActivePack.title} · Top score: ${topScore} / ${total}`;
+
+        const medals = ["🥇", "🥈", "🥉", "🍺"];
+        const pc = document.getElementById("qnPodiumCards");
+        pc.innerHTML = "";
+        ranked.forEach((r, idx) => {
+          const card = document.createElement("div");
+          card.className = idx === 0
+            ? "rounded-2xl bg-gradient-to-b from-amber-500/30 to-black/70 border-2 border-amber-400 p-4 space-y-1 shadow-[0_0_25px_rgba(251,191,36,0.3)]"
+            : "rounded-2xl bg-black/50 border border-white/15 p-4 space-y-1";
+          card.innerHTML = `<div class="text-3xl">${medals[idx] || "🍺"}</div><div class="text-sm font-black text-white truncate">${escapeHtml(r.name)}</div><div class="text-2xl font-mono font-black text-amber-300">${r.score}/${total}</div>`;
+          pc.appendChild(card);
+        });
+        showView("qnPodiumView");
+        if (typeof launchScaledConfetti === "function") launchScaledConfetti(10, null, winners[0]);
+      }
+
+      function printBlankSheet() {
+        const win = window.open("", "_blank", "width=760,height=920");
+        if (!win) return;
+        const rows = Array.from({ length: 30 }, (_, i) => `<tr><td style="width:42px;font-weight:bold;">${i + 1}.</td><td style="border-bottom:1px solid #444;height:26px;"></td></tr>`).join("");
+        win.document.write(`<!doctype html><html><head><title>Drunken Masterpiece — Pub Quiz Answer Sheet</title><style>body{font-family:Georgia,serif;padding:24px;color:#111}h1{margin:0 0 6px}table{width:100%;border-collapse:collapse;column-count:2}td{padding:4px 8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}</style></head><body><h1>🍺 The Drunken Masterpiece — Pub Quiz Answer Sheet</h1><p>Team Name: _______________________________ &nbsp;&nbsp; Pack: _______________________</p><div class="grid"><table>${rows.slice(0, rows.indexOf('<tr><td style="width:42px;font-weight:bold;">16.'))}</table><table>${rows.slice(rows.indexOf('<tr><td style="width:42px;font-weight:bold;">16.'))}</table></div><p style="margin-top:20px;font-size:12px;">drunkenmasterpiece.co.uk · Good luck!</p><script>window.print();<\/script></body></html>`);
+        win.document.close();
+      }
+
+      // Wire controls
+      renderTeamInputs();
+      document.querySelectorAll(".qn-tcount-btn").forEach((b) => {
+        b.addEventListener("click", () => { qnTeamCount = Number(b.dataset.qnTcount) || 2; saveTeams(); renderTeamInputs(); });
+      });
+      document.querySelectorAll(".qn-diff-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          qnDiff = b.dataset.qnDiff || "All";
+          document.querySelectorAll(".qn-diff-btn").forEach((x) => {
+            const act = x.dataset.qnDiff === qnDiff;
+            x.className = act
+              ? "qn-diff-btn min-h-[38px] px-3 rounded-full bg-amber-400 text-stone-950 font-black text-xs cursor-pointer"
+              : "qn-diff-btn min-h-[38px] px-3 rounded-full bg-black/50 border border-amber-400/35 text-amber-100 font-bold text-xs cursor-pointer";
+          });
+          renderPacks();
+        });
+      });
+      document.getElementById("qnSearchInput")?.addEventListener("input", (e) => { qnSearch = e.target.value || ""; renderPacks(); });
+      document.getElementById("qnVoiceToggleBtn")?.addEventListener("click", (e) => {
+        qnVoiceOn = !qnVoiceOn;
+        if (!qnVoiceOn) stopSpeech();
+        e.currentTarget.textContent = qnVoiceOn ? "🔊 Voice: ON" : "🔇 Voice: OFF";
+        e.currentTarget.className = qnVoiceOn
+          ? "min-h-[36px] px-3 rounded-full bg-emerald-500 text-stone-950 font-black text-[11px] cursor-pointer"
+          : "min-h-[36px] px-3 rounded-full bg-slate-700 text-slate-200 font-black text-[11px] cursor-pointer";
+        const pv = document.getElementById("qnPlayVoiceBtn");
+        if (pv) pv.textContent = qnVoiceOn ? "🔊 Voice ON" : "🔇 Voice OFF";
+      });
+      document.getElementById("qnPlayVoiceBtn")?.addEventListener("click", () => document.getElementById("qnVoiceToggleBtn")?.click());
+      document.getElementById("qnVoiceSelect")?.addEventListener("change", (e) => { qnVoiceUri = e.target.value; });
+      document.getElementById("qnSpeedSelect")?.addEventListener("change", (e) => { qnRate = Number(e.target.value) || 0.98; });
+      document.getElementById("qnTimerSelect")?.addEventListener("change", (e) => { qnAutoSec = Number(e.target.value) || 0; syncIntroPaceButtons(); });
+      function syncIntroPaceButtons() {
+        const aBtn = document.getElementById("qnIntroModeAutoBtn");
+        const mBtn = document.getElementById("qnIntroModeManualBtn");
+        const sel = document.getElementById("qnTimerSelect");
+        const isAuto = qnAutoSec > 0;
+        if (aBtn) {
+          aBtn.textContent = isAuto ? `⏱ Auto (${qnAutoSec}s per Q)` : "⏱ Auto (15s per Q)";
+          aBtn.className = isAuto
+            ? "min-h-[42px] px-4 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm cursor-pointer transition"
+            : "min-h-[42px] px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition";
+        }
+        if (mBtn) {
+          mBtn.className = !isAuto
+            ? "min-h-[42px] px-4 py-1.5 rounded-xl bg-emerald-400 text-stone-950 font-black text-xs sm:text-sm cursor-pointer transition"
+            : "min-h-[42px] px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition";
+        }
+        if (sel) sel.value = String(qnAutoSec);
+      }
+
+      document.getElementById("qnPrintSheetBtn")?.addEventListener("click", printBlankSheet);
+      document.getElementById("qnIntroPrintBtn")?.addEventListener("click", printBlankSheet);
+      document.getElementById("qnIntroModeAutoBtn")?.addEventListener("click", () => {
+        qnAutoSec = qnAutoSec > 0 ? qnAutoSec : 15;
+        syncIntroPaceButtons();
+      });
+      document.getElementById("qnIntroModeManualBtn")?.addEventListener("click", () => {
+        qnAutoSec = 0;
+        syncIntroPaceButtons();
+      });
+      document.getElementById("qnIntroBackBtn")?.addEventListener("click", () => { window.qnStopAll(); showView("qnLobbyView"); renderPacks(); });
+      document.getElementById("qnIntroStartBtn")?.addEventListener("click", () => {
+        if (!qnActivePack) return;
+        if (typeof playPubSfx === "function") playPubSfx("bell");
+        showView("qnPlayView");
+        showPlayQuestion();
+      });
+      document.getElementById("qnResetSeasonBtn")?.addEventListener("click", () => { qnPlayed = []; savePlayed(); renderPacks(); });
+      document.getElementById("qnPrevQBtn")?.addEventListener("click", () => { if (qnIdx > 0) { qnIdx--; showPlayQuestion(); } });
+      document.getElementById("qnRepeatQBtn")?.addEventListener("click", () => { if (qnActivePack) speakText(`Question ${qnIdx + 1}. ${qnActivePack.questions[qnIdx].q}`); });
+      document.getElementById("qnPauseTimerBtn")?.addEventListener("click", (e) => {
+        qnTimerPaused = !qnTimerPaused;
+        e.currentTarget.textContent = qnTimerPaused ? "▶ Resume Timer" : "⏸ Pause Timer";
+      });
+      document.getElementById("qnNextQBtn")?.addEventListener("click", () => {
+        if (!qnActivePack) return;
+        if (qnIdx + 1 < qnActivePack.questions.length) { qnIdx++; showPlayQuestion(); }
+        else startMarkingPhase();
+      });
+      document.getElementById("qnJumpToMarkBtn")?.addEventListener("click", startMarkingPhase);
+      document.getElementById("qnExitBtn")?.addEventListener("click", () => { window.qnStopAll(); showView("qnLobbyView"); renderPacks(); });
+      document.getElementById("qnMarkExitBtn")?.addEventListener("click", () => { window.qnStopAll(); showView("qnLobbyView"); renderPacks(); });
+      document.getElementById("qnMarkPrevBtn")?.addEventListener("click", () => { if (qnIdx > 0) { qnIdx--; showMarkQuestion(); } });
+      document.getElementById("qnMarkRepeatBtn")?.addEventListener("click", () => {
+        if (qnActivePack) speakText(`Question ${qnIdx + 1}. The answer is: ${qnActivePack.questions[qnIdx].a}.`);
+      });
+      document.getElementById("qnMarkNextBtn")?.addEventListener("click", () => {
+        if (!qnActivePack) return;
+        if (qnIdx + 1 < qnActivePack.questions.length) { qnIdx++; showMarkQuestion(); }
+        else showPodium();
+      });
+      document.getElementById("qnToggleKeyBtn")?.addEventListener("click", (e) => {
+        const keyWrap = document.getElementById("qnFullKeyWrap");
+        const stepBox = document.getElementById("qnMarkStepBox");
+        const showingKey = !keyWrap.classList.contains("hidden");
+        if (showingKey) {
+          keyWrap.classList.add("hidden");
+          stepBox.classList.remove("hidden");
+          e.currentTarget.textContent = "📋 Full Answer Key";
+        } else {
+          const list = document.getElementById("qnFullKeyList");
+          list.innerHTML = qnActivePack.questions.map((it, i) => `<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 py-1.5 border-b border-white/10"><span class="text-slate-200"><strong class="text-amber-300 font-mono">${i + 1}.</strong> ${escapeHtml(it.q)}</span><span class="font-black text-emerald-300 shrink-0">${escapeHtml(it.a)}</span></div>`).join("");
+          keyWrap.classList.remove("hidden");
+          stepBox.classList.add("hidden");
+          e.currentTarget.textContent = "← Step-by-Step Reveal";
+        }
+      });
+      document.getElementById("qnShareWinnerBtn")?.addEventListener("click", () => {
+        if (!qnActivePack) return;
+        const total = qnActivePack.questions.length;
+        const ranked = Array.from({ length: qnTeamCount }, (_, i) => ({ name: qnTeams[i] || `Team ${i + 1}`, score: getTeamScore(i) })).sort((a, b) => b.score - a.score);
+        if (typeof openRoundCardModal === "function") {
+          openRoundCardModal("Quiz Night Champions!", `${ranked[0].name} — ${ranked[0].score}/${total} (${qnActivePack.title})`, TRACKS[0]);
+        }
+      });
+      document.getElementById("qnReplayPackBtn")?.addEventListener("click", () => startPack(qnActivePack));
+      document.getElementById("qnPickAnotherBtn")?.addEventListener("click", () => { window.qnStopAll(); showView("qnLobbyView"); renderPacks(); });
+    })();
 
     startQuizRound();
     checkSongDeepLink();
