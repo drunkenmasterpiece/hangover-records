@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Drunken Masterpiece — British Comedy Music &amp; Interactive Pub Jukebox</title>
   <meta name="description" content="Funny British pub &amp; comedy songs from The Drunken Masterpiece (Hangover Records). Spin 130+ full-length tracks on the interactive digital pub jukebox, browse The Bar, and play Pub Darts &amp; Beer Pong." />
-  <link rel="canonical" href="https://www.drunkenmasterpiece.co.uk/" />
+  <link rel="canonical" href="https://drunkenmasterpiece.co.uk/" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.drunkenmasterpiece.co.uk/" />
+  <meta property="og:url" content="https://drunkenmasterpiece.co.uk/" />
   <meta property="og:title" content="The Drunken Masterpiece — Interactive British Pub Jukebox" />
   <meta property="og:description" content="Funny British pub &amp; comedy songs — pick a pint, press play. 130+ full-length tracks, interactive bar pairings, Pub Darts &amp; Beer Pong." />
-  <meta property="og:image" content="https://www.drunkenmasterpiece.co.uk/assets/og-preview.jpg" />
+  <meta property="og:image" content="https://drunkenmasterpiece.co.uk/assets/og-preview.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Drunken Masterpiece — Interactive British Pub Jukebox" />
   <meta name="twitter:description" content="Funny British pub &amp; comedy songs — pick a pint, press play." />
-  <meta name="twitter:image" content="https://www.drunkenmasterpiece.co.uk/assets/og-preview.jpg" />
+  <meta name="twitter:image" content="https://drunkenmasterpiece.co.uk/assets/og-preview.jpg" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
+  <script src="https://www.youtube.com/iframe_api" async></script>
   <link rel="stylesheet" href="./assets/styles.css" />
   <style>
     * { box-sizing: border-box; }
@@ -336,7 +337,7 @@
   <img id="pubPhotoBg" src="./assets/pub-bg.webp" alt="Modern British Pub Crowd" class="pub-photo-bg" />
 
   <!-- LAYER 2: LIVE-ACTION .MP4 PUB VIDEO BACKGROUND -->
-  <video id="pubVideoBg" src="./gastropub_loop_web.mp4" poster="./gastropub_poster.jpg" autoplay muted loop playsinline preload="auto"
+  <video id="pubVideoBg" poster="./gastropub_poster.jpg" autoplay muted loop playsinline preload="none"
          style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.95;pointer-events:none;"
          class="fixed inset-0 w-full h-full object-cover z-0 opacity-95 transition-opacity duration-500 pointer-events-none"></video>
 
@@ -399,6 +400,47 @@
       </div>
     </header>
 
+    <!-- TODAY'S PINT (DETERMINISTIC DAILY FEATURED TRACK + BAR PAIRING) & CHRISTMAS COUNTDOWN -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <!-- Today's Pint -->
+      <div id="todaysPintCard" class="lg:col-span-7 rounded-2xl bg-gradient-to-r from-amber-950/90 via-stone-950/92 to-black/95 backdrop-blur-md border-2 border-amber-400/65 p-4 sm:p-5 shadow-[0_0_26px_rgba(245,158,11,0.3)] flex flex-col sm:flex-row items-center gap-4">
+        <img id="todaysPintImg" src="./gastropub_poster.jpg" alt="Today's Pint featured song" class="w-24 h-24 rounded-xl object-cover shrink-0 border-2 border-amber-400/75 shadow-lg" />
+        <div class="min-w-0 flex-1 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">🍺 Today's Pint • Song of the Day</span>
+            <span id="todaysPintDate" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200"></span>
+          </div>
+          <h2 id="todaysPintTitle" class="text-base sm:text-lg font-black text-white leading-tight mt-1 truncate">Loading today's pint...</h2>
+          <p id="todaysPintDrink" class="text-xs text-cyan-300/90 mt-0.5 truncate"></p>
+          <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <button id="todaysPintPlayBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs shadow transition cursor-pointer">
+              ▶ Play Today's Pint
+            </button>
+            <button id="todaysPintShareBtn" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">
+              🔗 Share
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Christmas Countdown Jukebox (18 Festive Tracks) -->
+      <div id="xmasCountdownCard" class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-emerald-950/90 via-red-950/85 to-black/95 backdrop-blur-md border-2 border-emerald-400/60 p-4 sm:p-5 shadow-[0_0_24px_rgba(16,185,129,0.25)] flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">🎄 Seasonal Advent • 18 Rude Xmas Tracks</span>
+            <h2 class="text-base sm:text-lg font-black text-amber-50 mt-0.5" style="font-family: Georgia, serif;">Christmas Countdown Jukebox</h2>
+            <p id="xmasCountdownSub" class="text-xs text-emerald-100/80 mt-0.5">Unlock festive bangers up to today's date in December!</p>
+          </div>
+          <button id="toggleXmasDrawerBtn" class="min-h-[44px] px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-black text-xs shrink-0 transition cursor-pointer">
+            🎁 Open Doors
+          </button>
+        </div>
+        <div id="xmasDoorsWrap" class="hidden pt-2 border-t border-emerald-500/25">
+          <div id="xmasDoorsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- MAIN STAGE: MODERN WALL-MOUNTED TOUCHSCREEN DIGITAL JUKEBOX + LYRICS -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
@@ -416,43 +458,48 @@
 
             <!-- INTERACTIVE WIDESCREEN GLASS TOUCHSCREEN -->
             <div class="tt-screen relative z-10">
-              <!-- Top Touchscreen Bar -->
-              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-black/60 border-b border-cyan-500/25">
-                <div class="relative flex-1 min-w-0">
-                  <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 pr-7">
-                    <button data-cat="All" class="tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-cyan-500 text-slate-950">🔥 All Full Songs (137)</button>
-                    <button data-cat="Pub" class="tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700">🍺 Pub Anthems (16)</button>
-                    <button data-cat="Comedy" class="tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700">😂 British Comedy (38)</button>
-                    <button data-cat="Rock" class="tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700">🎸 Rock &amp; Roasts (17)</button>
-                    <button data-cat="Country" class="tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700">🤠 Country &amp; Builder (19)</button>
-                    <button data-cat="Xmas" class="tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700">🎄 Christmas (18)</button>
-                    <button data-cat="Quiet" class="tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-slate-800/90 text-indigo-200 hover:bg-slate-700">🌙 Quiet Room (29)</button>
-                    <button id="toggleSearchBtn" class="shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-slate-800/90 text-amber-300 hover:bg-slate-700 border border-amber-400/30">🔍 Search</button>
+              <!-- Top Touchscreen Bar (Wrapped unclipped genre tabs + Credits) -->
+              <div class="px-3 py-2.5 bg-black/65 border-b border-cyan-500/25 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+                    <button data-cat="All" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 cursor-pointer">🔥 All Full Songs (137)</button>
+                    <button data-cat="Pub" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🍺 Pub Anthems (16)</button>
+                    <button data-cat="Comedy" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">😂 British Comedy (38)</button>
+                    <button data-cat="Rock" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🎸 Rock &amp; Roasts (17)</button>
+                    <button data-cat="Country" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🤠 Country &amp; Builder (19)</button>
+                    <button data-cat="Xmas" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🎄 Christmas (18)</button>
+                    <button data-cat="Quiet" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-indigo-200 hover:bg-slate-700 cursor-pointer">🌙 Quiet Room (29)</button>
                   </div>
-                  <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-9 bg-gradient-to-l from-black/95 via-black/60 to-transparent flex items-center justify-end pr-1 text-amber-300 text-xs font-black sm:hidden">›</div>
+
+                  <!-- Circular Glowing Credits Badge -->
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span id="screenStatus" class="hidden sm:inline text-[11px] font-mono text-cyan-300">READY</span>
+                    <div class="w-10 h-10 rounded-full border-2 border-cyan-400 bg-slate-950/90 flex flex-col items-center justify-center shadow-[0_0_12px_rgba(56,189,248,0.65)]">
+                      <span id="creditsNum" class="text-xs font-black text-white leading-none">25</span>
+                      <span class="text-[7px] font-bold text-cyan-300 uppercase leading-none mt-0.5">CR</span>
+                    </div>
+                  </div>
                 </div>
 
-                <!-- Circular Glowing Credits Badge -->
+                <!-- PERMANENTLY VISIBLE SEARCH BAR ABOVE COVERS -->
                 <div class="flex items-center gap-2">
-                  <span id="screenStatus" class="hidden sm:inline text-[11px] font-mono text-cyan-300">READY</span>
-                  <div class="w-10 h-10 rounded-full border-2 border-cyan-400 bg-slate-950/90 flex flex-col items-center justify-center shadow-[0_0_12px_rgba(56,189,248,0.65)]">
-                    <span id="creditsNum" class="text-xs font-black text-white leading-none">25</span>
-                    <span class="text-[7px] font-bold text-cyan-300 uppercase leading-none mt-0.5">CR</span>
+                  <div class="relative flex-1">
+                    <input id="searchInput" type="search" aria-label="Search all 137 songs"
+                           placeholder="🔍 Search all 137 songs by title or genre..."
+                           class="w-full min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-xs sm:text-sm text-white placeholder-cyan-200/55 focus:outline-none focus:border-amber-400" />
                   </div>
+                  <button id="clearSearchBtn" aria-label="Clear search" class="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">Clear</button>
+                  <button id="toggleSearchBtn" aria-label="Toggle on-screen keyboard" class="hidden sm:inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/35 text-xs font-bold text-amber-300 cursor-pointer">⌨ Keys</button>
                 </div>
               </div>
 
               <!-- ON-SCREEN SEARCH & QWERTY KEYBOARD DRAWER (AMI / TouchTunes Style) -->
-              <div id="searchDrawer" class="hidden bg-slate-950/95 border-b border-cyan-500/30 p-3 space-y-2">
-                <div class="flex items-center gap-2">
-                  <input id="searchInput" type="text" placeholder="Tap keys or type song / roast name..."
-                         class="flex-1 px-3 py-1.5 rounded bg-black border border-cyan-400/50 text-cyan-100 text-xs font-mono focus:outline-none" />
-                  <button id="clearSearchBtn" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Clear</button>
-                  <button id="closeSearchBtn" class="px-2.5 py-1.5 rounded bg-rose-700 hover:bg-rose-600 text-xs font-bold text-white">✕</button>
+              <div id="searchDrawer" class="hidden px-3 py-2.5 bg-slate-950/95 border-b border-cyan-500/30 space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-bold text-cyan-300">
+                  <span>⌨ TouchTunes On-Screen Keyboard</span>
+                  <button id="closeSearchBtn" aria-label="Close on-screen keyboard" class="min-h-[36px] px-2.5 py-1 rounded bg-rose-600/80 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer">✕ Close</button>
                 </div>
-                <div id="qwertyKeyboard" class="space-y-1 select-none">
-                  <!-- Populated by JS -->
-                </div>
+                <div id="qwertyKeyboard" class="space-y-1.5"></div>
               </div>
 
               <!-- MAIN SCREEN BODY: LEFT NOW PLAYING + QUEUE | RIGHT SCROLLABLE COVER-FLOW CAROUSEL -->
@@ -483,7 +530,7 @@
                       <span id="queueCount" class="text-cyan-300">0 queued</span>
                     </div>
                     <div id="queueList" class="space-y-1 max-h-20 overflow-y-auto text-[11px] text-slate-300">
-                      <div class="italic text-slate-500">Click "+ Queue" on any cover</div>
+                      <div class="italic text-slate-500">Select a song and tap "+ Add to Queue"</div>
                     </div>
                   </div>
                 </div>
@@ -495,8 +542,8 @@
                       ← Scroll, Drag or Click Covers →
                     </span>
                     <div class="flex items-center gap-1">
-                      <button id="scrollLeftBtn" class="w-7 h-7 rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-xs font-black transition">‹</button>
-                      <button id="scrollRightBtn" class="w-7 h-7 rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-xs font-black transition">›</button>
+                      <button id="scrollLeftBtn" aria-label="Scroll album covers left" class="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">‹</button>
+                      <button id="scrollRightBtn" aria-label="Scroll album covers right" class="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">›</button>
                     </div>
                   </div>
 
@@ -506,18 +553,23 @@
                   </div>
 
                   <!-- Curved TouchTunes Bottom Control Arc -->
-                  <div class="tt-arc-dial px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <button id="playNowScreenBtn" class="px-3 py-1 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs shadow transition">
+                  <div class="tt-arc-dial px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <button id="prevTrackBtn" aria-label="Previous song" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-xs transition cursor-pointer">⏮</button>
+                      <button id="playNowScreenBtn" class="min-h-[44px] sm:min-h-[34px] px-3.5 py-1 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs shadow transition cursor-pointer">
                         ▶ Play Selected
                       </button>
-                      <button id="addToQueueBtn" class="px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-xs transition">
+                      <button id="nextTrackBtn" aria-label="Next song" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-xs transition cursor-pointer">⏭</button>
+                      <button id="addToQueueBtn" class="min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-xs transition cursor-pointer">
                         + Add to Queue
                       </button>
+                      <button id="shareSongBtn" class="min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-bold text-xs transition cursor-pointer">
+                        🔗 Share
+                      </button>
                     </div>
-                    <div class="flex items-center gap-2">
-                      <button id="muteBeatBtn" class="px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-600 text-xs font-bold text-slate-200">🔊 Audio: ON</button>
-                      <button id="toggleLyricsBtn" class="px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition">📜 Lyrics</button>
+                    <div class="flex items-center gap-1.5">
+                      <button id="muteBeatBtn" aria-label="Toggle jukebox button sound effects" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">🔊 UI SFX: ON</button>
+                      <button id="toggleLyricsBtn" class="hidden min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">📜 Lyrics</button>
                     </div>
                   </div>
                 </div>
@@ -585,7 +637,7 @@
                 </div>
 
                 <!-- Iconic Glowing Circular Dotted-Arrow Play Button -->
-                <button id="bigPlayBtn" title="Play / Pause Jukebox" class="tt-play-ring shrink-0 flex items-center justify-center cursor-pointer">
+                <button id="bigPlayBtn" aria-label="Play or pause selected song on jukebox" title="Play / Pause Jukebox" class="tt-play-ring shrink-0 flex items-center justify-center cursor-pointer">
                   <span id="bigPlayIcon" class="text-amber-300 text-2xl ml-1 drop-shadow-[0_0_12px_#fbbf24]">▶</span>
                 </button>
               </div>
@@ -718,6 +770,11 @@
       <div id="barDrinksGrid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Populated by JS -->
       </div>
+      <div id="barShowMoreWrap" class="mt-4 text-center hidden">
+        <button id="barShowMoreBtn" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
+          🍻 Show All 18 Drinks
+        </button>
+      </div>
     </section>
 
     <!-- FULL-SCREEN INTERACTIVE BACK-BAR MODAL -->
@@ -819,6 +876,7 @@
                       class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 disabled:opacity-40 text-slate-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
                 ▶ Spin It On Jukebox
               </button>
+              <button id="rouletteShareBtn" disabled class="min-h-[44px] py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 disabled:opacity-40 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">🍻 Share Round</button>
               <button id="rouletteQueueBtn" disabled
                       class="py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-amber-400/45 text-amber-200 font-bold text-xs transition cursor-pointer">
                 + Queue
@@ -910,6 +968,7 @@
                       class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:opacity-40 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
                 ▶ Play On Jukebox
               </button>
+              <button id="fruitShareBtn" disabled class="min-h-[44px] py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 disabled:opacity-40 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">🍻 Share Round</button>
               <button id="fruitQueueBtn" disabled
                       class="py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-amber-400/45 text-amber-200 font-bold text-xs transition cursor-pointer">
                 + Queue
@@ -943,6 +1002,7 @@
             <button id="darts301Btn" class="px-2.5 py-1.5 bg-cyan-400 text-slate-950 transition cursor-pointer">301</button>
             <button id="darts501Btn" class="px-2.5 py-1.5 text-cyan-200 hover:bg-slate-800 transition cursor-pointer">501</button>
           </div>
+          <button id="dartsShareBtn" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-black transition cursor-pointer">🍻 Share Round</button>
           <button id="dartsResetBtn" class="px-3 py-1.5 rounded-xl bg-rose-600/85 hover:bg-rose-500 text-white text-xs font-black transition cursor-pointer">
             ↻ New Leg
           </button>
@@ -1041,6 +1101,7 @@
             <button id="pong6CupsBtn" class="px-2.5 py-1.5 bg-rose-500 text-white transition cursor-pointer">6 Cups</button>
             <button id="pong10CupsBtn" class="px-2.5 py-1.5 text-rose-200 hover:bg-rose-900/50 transition cursor-pointer">10 Cups</button>
           </div>
+          <button id="pongShareBtn" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-black transition cursor-pointer">🍻 Share Round</button>
           <button id="pongResetBtn" class="px-3 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/60 text-amber-100 text-xs font-black transition cursor-pointer">
             ↻ Re-Rack
           </button>
@@ -1083,6 +1144,52 @@
       </div>
     </section>
 
+
+
+    <!-- PUB QUIZ: GUESS THE DRUNKEN MASTERPIECE SONG (10 ROUNDS) -->
+    <section id="quizSection" class="rounded-2xl bg-gradient-to-br from-slate-950/92 via-indigo-950/85 to-black/95 backdrop-blur-md border-2 border-cyan-400/60 p-5 sm:p-7 shadow-[0_0_32px_rgba(56,189,248,0.25)]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-cyan-500/30">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
+            🧠 British Pub Quiz • 10 Rounds • 108 Comedy Tracks
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1" style="font-family: Georgia, serif;">
+            Guess The Song — Pub Quiz
+          </h2>
+          <p class="text-xs sm:text-sm text-cyan-100/80 mt-1">
+            Can you name the Drunken Masterpiece track from a blurred cover &amp; hint? Score 10/10 for ultimate pub bragging rights!
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="quizScoreBadge" class="px-3.5 py-2 rounded-xl bg-black/65 border border-cyan-400/50 text-xs font-mono font-black text-cyan-200">Round 1/10 · Score 0</span>
+          <button id="quizRestartBtn" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs transition cursor-pointer">↻ New Quiz</button>
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Blurred / Zoomed Mystery Album Sleeve -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden border-2 border-cyan-400/65 shadow-[0_0_28px_rgba(56,189,248,0.3)] bg-black relative">
+            <img id="quizCoverImg" src="./gastropub_poster.jpg" alt="Mystery song sleeve" class="w-full h-full object-cover transition-all duration-500" style="filter: blur(11px) saturate(1.2); transform: scale(1.25);" />
+            <div id="quizMysteryBadge" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="px-3 py-1 rounded-full bg-black/75 border border-amber-400/70 text-amber-300 text-xs font-black">❓ MYSTERY TRACK</span>
+            </div>
+          </div>
+          <div id="quizHintMeta" class="mt-2.5 text-xs font-bold text-cyan-200/85 text-center"></div>
+        </div>
+
+        <!-- 4 Multiple-Choice Answers + Result Controls -->
+        <div class="lg:col-span-7 space-y-3">
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div id="quizFeedback" class="hidden p-3.5 rounded-xl bg-black/65 border border-amber-400/45 text-xs sm:text-sm font-bold text-amber-100"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="quizPlayFullBtn" class="hidden min-h-[44px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs transition cursor-pointer">▶ Play Full Track on Jukebox</button>
+            <button id="quizNextBtn" class="hidden min-h-[44px] px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs transition cursor-pointer">Next Round →</button>
+            <button id="quizShareBtn" class="hidden min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 font-black text-xs shadow transition cursor-pointer">🍻 Share Quiz Score Card</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- MODERATED PUB REGULARS PHOTO WALL (REGISTER + MODERATED DRINKING PHOTOS) -->
     <section id="photoWallSection" class="oak-bar-counter p-5 sm:p-7 relative overflow-hidden">
@@ -1218,7 +1325,8 @@
           <button data-filter="All" class="filter-btn px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-stone-950">All</button>
           <button data-filter="Roast Request" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-black/40 text-amber-200 border border-amber-400/35">🔥 Roasts</button>
           <button data-filter="Pub Story" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-black/40 text-amber-200 border border-amber-400/35">🍻 Pub Stories</button>
-          <button data-filter="Feedback" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-black/40 text-amber-200 border border-amber-400/35">💬 Banter</button>
+          <button data-filter="Feedback" class="filter-btn min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full text-xs font-bold bg-black/40 text-amber-200 border border-amber-400/35 cursor-pointer">💬 Banter</button>
+          <button id="roastSortToggle" class="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full text-xs font-black bg-amber-400/20 text-amber-200 border border-amber-400/60 cursor-pointer">🏆 Sort: Top Voted</button>
         </div>
       </div>
 
@@ -1275,8 +1383,7 @@
             <a href="https://www.youtube.com/@DrunkenMasterpiece" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-600/80 border border-slate-700 text-slate-100 transition">▶ YouTube</a>
             <a href="https://www.tiktok.com/@drunkenmasterpiece" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-fuchsia-600/80 border border-slate-700 text-slate-100 transition">🎵 TikTok</a>
             <a href="https://www.instagram.com/thedrunkenmasterpiece" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-pink-600/80 border border-slate-700 text-slate-100 transition">📸 Instagram</a>
-            <a href="https://www.facebook.com/thedrunkenmasterpiece" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-600/80 border border-slate-700 text-slate-100 transition">👍 Facebook</a>
-            <a href="https://x.com/thedrunkenmasterpiece" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-sky-600/80 border border-slate-700 text-slate-100 transition">𝕏 X</a>
+            <a href="https://x.com/DrunkenMasterp" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-sky-600/80 border border-slate-700 text-slate-100 transition">𝕏 X</a>
             <a href="https://open.spotify.com/search/The%20Drunken%20Masterpiece" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600/80 border border-slate-700 text-slate-100 transition">🎧 Spotify</a>
           </div>
         </div>
@@ -1302,9 +1409,55 @@
     </footer>
   </div>
 
+
+  <!-- STICKY MOBILE MINI-PLAYER (SHOWN WHEN A SONG IS ACTIVE) -->
+  <div id="mobileMiniPlayer" class="hidden fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur-md border-t-2 border-amber-400/75 px-3 py-2 shadow-[0_-8px_28px_rgba(0,0,0,0.85)]">
+    <div class="flex items-center justify-between gap-2 max-w-xl mx-auto">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <img id="miniThumb" src="./gastropub_poster.jpg" alt="Now playing" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-amber-400/60" />
+        <div class="min-w-0">
+          <div class="text-[9px] font-black uppercase tracking-wider text-amber-300">Now Spinning</div>
+          <div id="miniTitle" class="text-xs font-black text-white truncate">Wasp in the Bush</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="miniPlayPauseBtn" aria-label="Play or pause" class="min-w-[44px] min-h-[44px] rounded-xl bg-amber-400 text-stone-950 font-black text-sm flex items-center justify-center cursor-pointer">⏸</button>
+        <button id="miniNextBtn" aria-label="Next song" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 text-cyan-200 font-black text-sm flex items-center justify-center cursor-pointer">⏭</button>
+        <button id="miniJumpBtn" aria-label="Jump to jukebox" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 border border-amber-400/40 text-amber-200 font-black text-xs flex items-center justify-center cursor-pointer">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXTUAL NON-ANNOYING TIP / SUBSCRIBE NUDGE TOAST -->
+  <div id="pubNudgeToast" class="hidden fixed bottom-20 md:bottom-5 right-4 z-50 max-w-xs rounded-2xl bg-stone-950/95 border-2 border-amber-400/80 p-3.5 shadow-[0_0_30px_rgba(245,158,11,0.45)]">
+    <div class="flex items-start justify-between gap-2">
+      <p id="pubNudgeText" class="text-xs font-bold text-amber-100 leading-snug"></p>
+      <button id="pubNudgeDismiss" aria-label="Dismiss message" class="text-slate-400 hover:text-white text-xs font-black px-1 cursor-pointer">✕</button>
+    </div>
+    <a id="pubNudgeLink" href="https://buymeacoffee.com/drunkenmasterpiece" target="_blank" rel="noopener noreferrer"
+       class="mt-2.5 inline-flex items-center justify-center w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 font-black text-xs shadow transition">
+      🍺 Buy Me a Pint
+    </a>
+  </div>
+
+  <!-- SHAREABLE "YOUR ROUND" RESULT CARD MODAL -->
+  <div id="roundCardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-stone-950 border-2 border-amber-400/75 p-5 shadow-[0_0_45px_rgba(245,158,11,0.4)] space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-black uppercase tracking-widest text-amber-300">🍻 Your Round — Shareable Pub Coaster</span>
+        <button id="closeRoundCardBtn" aria-label="Close share card" class="min-w-[40px] min-h-[40px] rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black text-xs cursor-pointer">✕</button>
+      </div>
+      <canvas id="roundCardCanvas" width="800" height="420" class="w-full h-auto rounded-xl border border-amber-400/50 shadow-lg"></canvas>
+      <div class="flex flex-wrap gap-2">
+        <button id="downloadRoundCardBtn" class="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 font-black text-xs sm:text-sm cursor-pointer">⬇ Download / Share PNG</button>
+        <button id="copyRoundLinkBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/50 text-cyan-200 font-bold text-xs cursor-pointer">🔗 Copy Song Link</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ================= 1. TRACK CATALOG WITH COLOURFUL ALBUM COVERS =================
-    const TRACKS = [{"id": 1, "ytId": "Ki5aQva_qP0", "title": "Wasp in the Bush", "cat": "Country", "tag": "Country & Builder", "vibe": "3:14 • The Drunken Masterpiece • 2026-12-13", "thumb": "https://i.ytimg.com/vi/Ki5aQva_qP0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=Ki5aQva_qP0", "lyrics": "[CHORUS]\nWasp in the bush! Wasp in the bush!\nI was minding my business, then it hit me good!\nWasp in the bush! Wasp in the bush!\nNow I check the leaves before I crouch in mud—\nI'll use a toilet like a smarter man should!"}, {"id": 2, "ytId": "fCG90FHfmrw", "title": "Just One Pint – Me and Daves Night Out In Bristol", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:10 • The Drunken Masterpiece • 2026-12-12", "thumb": "https://i.ytimg.com/vi/fCG90FHfmrw/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=fCG90FHfmrw", "lyrics": ""}, {"id": 3, "ytId": "Q6nc9E1CNpg", "title": "Don't Pour Small", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:15 • The Drunken Masterpiece • 2026-12-12", "thumb": "https://i.ytimg.com/vi/Q6nc9E1CNpg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=Q6nc9E1CNpg", "lyrics": ""}, {"id": 4, "ytId": "lW191CwX-ts", "title": "My Hips Are On Strike", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:26 • The Drunken Masterpiece • 2026-12-09", "thumb": "https://i.ytimg.com/vi/lW191CwX-ts/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=lW191CwX-ts", "lyrics": ""}, {"id": 5, "ytId": "SLA169jhTXk", "title": "I Can't Drink For Sh*t", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "2:27 • The Drunken Masterpiece • 2026-12-08", "thumb": "https://i.ytimg.com/vi/SLA169jhTXk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=SLA169jhTXk", "lyrics": ""}, {"id": 6, "ytId": "JTcdkW3FhkQ", "title": "Last Bus Home Drove Past Me", "cat": "Pub", "tag": "Pub Anthem", "vibe": "2:47 • The Drunken Masterpiece • 2026-12-05", "thumb": "https://i.ytimg.com/vi/JTcdkW3FhkQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=JTcdkW3FhkQ", "lyrics": ""}, {"id": 7, "ytId": "H9x8n_MHZzg", "title": "Santa's Sleigh Failed MOT", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:02 • The Drunken Masterpiece • 2026-12-05", "thumb": "https://i.ytimg.com/vi/H9x8n_MHZzg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=H9x8n_MHZzg", "lyrics": ""}, {"id": 8, "ytId": "BRJLiBpInvc", "title": "Boxing Day Hangover", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "2:43 • The Drunken Masterpiece • 2026-12-04", "thumb": "https://i.ytimg.com/vi/BRJLiBpInvc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=BRJLiBpInvc", "lyrics": ""}, {"id": 9, "ytId": "4RfenQctnis", "title": "Indi Yans Roof Dance-Off", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:33 • The Drunken Masterpiece • 2026-12-03", "thumb": "https://i.ytimg.com/vi/4RfenQctnis/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=4RfenQctnis", "lyrics": ""}, {"id": 10, "ytId": "5pP6axXb3V0", "title": "Dobby Wrecked The Xmas Tree", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "2:41 • The Drunken Masterpiece • 2026-12-03", "thumb": "https://i.ytimg.com/vi/5pP6axXb3V0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=5pP6axXb3V0", "lyrics": ""}, {"id": 11, "ytId": "Qx9AgO4TTYY", "title": "Rudolph's Done His Ankle", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:23 • The Drunken Masterpiece • 2026-12-02", "thumb": "https://i.ytimg.com/vi/Qx9AgO4TTYY/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=Qx9AgO4TTYY", "lyrics": ""}, {"id": 12, "ytId": "2oFuIlYt5G0", "title": "Funny Christmas Songs For Adults (1 Hour)", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "63:21 • The Drunken Masterpiece • 2026-12-01", "thumb": "https://i.ytimg.com/vi/2oFuIlYt5G0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=2oFuIlYt5G0", "lyrics": ""}, {"id": 13, "ytId": "A_gd0v4_FHg", "title": "Advent Eaten By Breakfast", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:51 • The Drunken Masterpiece • 2026-12-01", "thumb": "https://i.ytimg.com/vi/A_gd0v4_FHg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=A_gd0v4_FHg", "lyrics": ""}, {"id": 14, "ytId": "sGd_KLaLon0", "title": "Santa Got The Wrong House", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "2:43 • The Drunken Masterpiece • 2026-12-01", "thumb": "https://i.ytimg.com/vi/sGd_KLaLon0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=sGd_KLaLon0", "lyrics": ""}, {"id": 15, "ytId": "KK1jaS4zGlU", "title": "I'm A Celebrity Song: Get Me Out, Rooney", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:24 • The Drunken Masterpiece • 2026-11-30", "thumb": "https://i.ytimg.com/vi/KK1jaS4zGlU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=KK1jaS4zGlU", "lyrics": ""}, {"id": 16, "ytId": "4VzgFav_CHI", "title": "Nothing Costs A Pound", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:27 • The Drunken Masterpiece • 2026-11-29", "thumb": "https://i.ytimg.com/vi/4VzgFav_CHI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=4VzgFav_CHI", "lyrics": ""}, {"id": 17, "ytId": "jEb3obA9834", "title": "Back To The Future Parody: Doc's Plutonium", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:45 • The Drunken Masterpiece • 2026-11-26", "thumb": "https://i.ytimg.com/vi/jEb3obA9834/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=jEb3obA9834", "lyrics": ""}, {"id": 18, "ytId": "ZPM4KC6C0X0", "title": "Men Are Dogs", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:15 • The Drunken Masterpiece • 2026-11-26", "thumb": "https://i.ytimg.com/vi/ZPM4KC6C0X0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=ZPM4KC6C0X0", "lyrics": ""}, {"id": 19, "ytId": "kp-avHvU5ko", "title": "Santa Stuck In The Chimney", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:59 • The Drunken Masterpiece • 2026-11-25", "thumb": "https://i.ytimg.com/vi/kp-avHvU5ko/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=kp-avHvU5ko", "lyrics": ""}, {"id": 20, "ytId": "QAlXV7FIPS0", "title": "Rank In The Rain", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:08 • The Drunken Masterpiece • 2026-11-25", "thumb": "https://i.ytimg.com/vi/QAlXV7FIPS0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=QAlXV7FIPS0", "lyrics": ""}, {"id": 21, "ytId": "TqkdUXs1mzU", "title": "Saved His Poo For Carpet", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:43 • The Drunken Masterpiece • 2026-11-21", "thumb": "https://i.ytimg.com/vi/TqkdUXs1mzU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=TqkdUXs1mzU", "lyrics": ""}, {"id": 22, "ytId": "VBmzBJO1xxw", "title": "Blacked Out The Street", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:36 • The Drunken Masterpiece • 2026-11-21", "thumb": "https://i.ytimg.com/vi/VBmzBJO1xxw/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=VBmzBJO1xxw", "lyrics": ""}, {"id": 23, "ytId": "GNLSndB6BtE", "title": "GTA 6 Cuck Simulator – 13 Years Of Waiting", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:22 • The Drunken Masterpiece • 2026-11-19", "thumb": "https://i.ytimg.com/vi/GNLSndB6BtE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=GNLSndB6BtE", "lyrics": ""}, {"id": 24, "ytId": "WEMuK700gYQ", "title": "GTA 6 Song: Calling In Sick Simulator", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:37 • The Drunken Masterpiece • 2026-11-18", "thumb": "https://i.ytimg.com/vi/WEMuK700gYQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=WEMuK700gYQ", "lyrics": ""}, {"id": 25, "ytId": "okJhI_0c7Fk", "title": "£400 Energy Bill Blues", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:19 • The Drunken Masterpiece • 2026-11-18", "thumb": "https://i.ytimg.com/vi/okJhI_0c7Fk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=okJhI_0c7Fk", "lyrics": ""}, {"id": 26, "ytId": "G_B6vmu6sto", "title": "Dobby Humped Mother-In-Law", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:41 • The Drunken Masterpiece • 2026-11-15", "thumb": "https://i.ytimg.com/vi/G_B6vmu6sto/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=G_B6vmu6sto", "lyrics": ""}, {"id": 27, "ytId": "YsxkGnihsi0", "title": "Helen Found The Keys In Her Bra", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:02 • The Drunken Masterpiece • 2026-11-14", "thumb": "https://i.ytimg.com/vi/YsxkGnihsi0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=YsxkGnihsi0", "lyrics": ""}, {"id": 28, "ytId": "BZNGxbeHM2c", "title": "Quit Wine, Locked The Loo", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:24 • The Drunken Masterpiece • 2026-11-13", "thumb": "https://i.ytimg.com/vi/BZNGxbeHM2c/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=BZNGxbeHM2c", "lyrics": ""}, {"id": 29, "ytId": "Lb7kL3m3XII", "title": "All Mum Wants Is Wine", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:32 • The Drunken Masterpiece • 2026-11-10", "thumb": "https://i.ytimg.com/vi/Lb7kL3m3XII/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=Lb7kL3m3XII", "lyrics": ""}, {"id": 30, "ytId": "ZTrgXAJt1Fg", "title": "The Stickiest Pub Table in Britain (Funny Song) - Drinking Song", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:05 • The Drunken Masterpiece • 2026-11-08", "thumb": "https://i.ytimg.com/vi/ZTrgXAJt1Fg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=ZTrgXAJt1Fg", "lyrics": "[CHORUS]\nSticky table, get your hands off my skin!\nSticky table, let the evening begin!\nIf I stand up now, my trousers come too—\nSticky table, I'm not shagging you!"}, {"id": 31, "ytId": "h8axWxiYVnw", "title": "Helen Said One Glass", "cat": "Country", "tag": "Country & Builder", "vibe": "2:53 • The Drunken Masterpiece • 2026-11-07", "thumb": "https://i.ytimg.com/vi/h8axWxiYVnw/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=h8axWxiYVnw", "lyrics": ""}, {"id": 32, "ytId": "bHBz_U-Bcvw", "title": "Unflappable Helen", "cat": "Country", "tag": "Country & Builder", "vibe": "4:12 • The Drunken Masterpiece • 2026-11-06", "thumb": "https://i.ytimg.com/vi/bHBz_U-Bcvw/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=bHBz_U-Bcvw", "lyrics": ""}, {"id": 33, "ytId": "Lll9DjFuzjc", "title": "Santa On Roof In October", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:19 • The Drunken Masterpiece • 2026-11-06", "thumb": "https://i.ytimg.com/vi/Lll9DjFuzjc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=Lll9DjFuzjc", "lyrics": ""}, {"id": 34, "ytId": "c8iEySvzhn4", "title": "Christmas Jumper Too Tight 🎄 (Drum & Bass Christmas Song)", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:37 • The Drunken Masterpiece • 2026-11-05", "thumb": "https://i.ytimg.com/vi/c8iEySvzhn4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=c8iEySvzhn4", "lyrics": ""}, {"id": 35, "ytId": "x43HWrOwaOM", "title": "Helen Trips On Nothing", "cat": "Country", "tag": "Country & Builder", "vibe": "4:19 • The Drunken Masterpiece • 2026-11-05", "thumb": "https://i.ytimg.com/vi/x43HWrOwaOM/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=x43HWrOwaOM", "lyrics": ""}, {"id": 36, "ytId": "Iq-qEl3zvMo", "title": "Turkey's Gone Rogue 🦃 (Drum & Bass Christmas Song)", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:48 • The Drunken Masterpiece • 2026-11-04", "thumb": "https://i.ytimg.com/vi/Iq-qEl3zvMo/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=Iq-qEl3zvMo", "lyrics": ""}, {"id": 37, "ytId": "YusxNkYSjkU", "title": "Watching Me Sleep", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:43 • The Drunken Masterpiece • 2026-11-04", "thumb": "https://i.ytimg.com/vi/YusxNkYSjkU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=YusxNkYSjkU", "lyrics": ""}, {"id": 38, "ytId": "e0F9OEMVFOc", "title": "Donkey On Zero Hours", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:20 • The Drunken Masterpiece • 2026-11-01", "thumb": "https://i.ytimg.com/vi/e0F9OEMVFOc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=e0F9OEMVFOc", "lyrics": ""}, {"id": 39, "ytId": "jDpB9_xLb5Y", "title": "Mince Pies Beat The Gym", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:02 • The Drunken Masterpiece • 2026-10-31", "thumb": "https://i.ytimg.com/vi/jDpB9_xLb5Y/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=jDpB9_xLb5Y", "lyrics": ""}, {"id": 40, "ytId": "jlh7HJpyOho", "title": "Being Broke Song: My Life's On Klarna", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:23 • The Drunken Masterpiece • 2026-10-24", "thumb": "https://i.ytimg.com/vi/jlh7HJpyOho/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=jlh7HJpyOho", "lyrics": ""}, {"id": 41, "ytId": "pgAv6WwhYGU", "title": "AI Slop Song: He Watched It, Called It Slop", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:22 • The Drunken Masterpiece • 2026-10-21", "thumb": "https://i.ytimg.com/vi/pgAv6WwhYGU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=pgAv6WwhYGU", "lyrics": ""}, {"id": 42, "ytId": "mbC2uG_3pZg", "title": "Elon Flying Car Song: Waited 9 Years", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:09 • The Drunken Masterpiece • 2026-10-17", "thumb": "https://i.ytimg.com/vi/mbC2uG_3pZg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=mbC2uG_3pZg", "lyrics": ""}, {"id": 43, "ytId": "Y_DhrrOKCl4", "title": "Cost Of Living Song: We Graft, They Party", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:03 • The Drunken Masterpiece • 2026-10-16", "thumb": "https://i.ytimg.com/vi/Y_DhrrOKCl4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=Y_DhrrOKCl4", "lyrics": ""}, {"id": 44, "ytId": "SGkiK1OYmIA", "title": "Rumpelstiltskin At 3am", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:54 • The Drunken Masterpiece • 2026-10-11", "thumb": "https://i.ytimg.com/vi/SGkiK1OYmIA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=SGkiK1OYmIA", "lyrics": ""}, {"id": 45, "ytId": "fwxeww9egXA", "title": "Funny YouTube Song: Three Likes, One Was Me", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:42 • The Drunken Masterpiece • 2026-10-09", "thumb": "https://i.ytimg.com/vi/fwxeww9egXA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=fwxeww9egXA", "lyrics": ""}, {"id": 46, "ytId": "IkC0yDXlF6I", "title": "Funny Car Song: Helen's Capri Is A Skip", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:35 • The Drunken Masterpiece • 2026-10-09", "thumb": "https://i.ytimg.com/vi/IkC0yDXlF6I/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=IkC0yDXlF6I", "lyrics": ""}, {"id": 47, "ytId": "nG-WA2w6w_8", "title": "Celebrity Traitors Song: Richard E Grant", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:03 • The Drunken Masterpiece • 2026-10-08", "thumb": "https://i.ytimg.com/vi/nG-WA2w6w_8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=nG-WA2w6w_8", "lyrics": ""}, {"id": 48, "ytId": "vHKp70rhE_g", "title": "Ghostbusters Parody Song: Ghost Nuttin", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "2:47 • The Drunken Masterpiece • 2026-10-05", "thumb": "https://i.ytimg.com/vi/vHKp70rhE_g/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=vHKp70rhE_g", "lyrics": ""}, {"id": 49, "ytId": "afb54tKHST4", "title": "YouTube Guru Song: Ten Days To A Million", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:17 • The Drunken Masterpiece • 2026-10-04", "thumb": "https://i.ytimg.com/vi/afb54tKHST4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=afb54tKHST4", "lyrics": ""}, {"id": 50, "ytId": "cSTFYBduMng", "title": "Funny God Song: God's On Annual Leave", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:12 • The Drunken Masterpiece • 2026-10-04", "thumb": "https://i.ytimg.com/vi/cSTFYBduMng/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=cSTFYBduMng", "lyrics": ""}, {"id": 51, "ytId": "Y4Vqx6SPw4M", "title": "Cost Of Living Song: Power Never Clocked In", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "2:57 • The Drunken Masterpiece • 2026-10-03", "thumb": "https://i.ytimg.com/vi/Y4Vqx6SPw4M/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=Y4Vqx6SPw4M", "lyrics": ""}, {"id": 52, "ytId": "tJ_O9CrVifU", "title": "Sebastian Croft Song: Fell In The Drum Kit", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "4:07 • The Drunken Masterpiece • 2026-10-02", "thumb": "https://i.ytimg.com/vi/tJ_O9CrVifU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=tJ_O9CrVifU", "lyrics": ""}, {"id": 53, "ytId": "U-8zYQ89dR4", "title": "Stuart Swore Off Drink", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:28 • The Drunken Masterpiece • 2026-10-01", "thumb": "https://i.ytimg.com/vi/U-8zYQ89dR4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=U-8zYQ89dR4", "lyrics": ""}, {"id": 54, "ytId": "toeo615aYPQ", "title": "Funny Bitcoin Song: Chickens Pump Chant", "cat": "Country", "tag": "Country & Builder", "vibe": "2:53 • The Drunken Masterpiece • 2026-10-01", "thumb": "https://i.ytimg.com/vi/toeo615aYPQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=toeo615aYPQ", "lyrics": ""}, {"id": 55, "ytId": "WZDfdU-KuzU", "title": "Louis Vuitton Fever Song: Glitter Faces", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:04 • The Drunken Masterpiece • 2026-09-30", "thumb": "https://i.ytimg.com/vi/WZDfdU-KuzU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=WZDfdU-KuzU", "lyrics": ""}, {"id": 56, "ytId": "tbQ7lozeEMg", "title": "One More After Last Orders", "cat": "Pub", "tag": "Pub Anthem", "vibe": "4:01 • The Drunken Masterpiece • 2026-09-30", "thumb": "https://i.ytimg.com/vi/tbQ7lozeEMg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=tbQ7lozeEMg", "lyrics": ""}, {"id": 57, "ytId": "JulEacBgl3E", "title": "Funny Driving Song: Ben, Learn To Drive", "cat": "Country", "tag": "Country & Builder", "vibe": "3:02 • The Drunken Masterpiece • 2026-09-28", "thumb": "https://i.ytimg.com/vi/JulEacBgl3E/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=JulEacBgl3E", "lyrics": ""}, {"id": 58, "ytId": "9AH2gkgszU4", "title": "Funny Tesco Song: Item In Bagging Area", "cat": "Country", "tag": "Country & Builder", "vibe": "4:47 • The Drunken Masterpiece • 2026-09-27", "thumb": "https://i.ytimg.com/vi/9AH2gkgszU4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=9AH2gkgszU4", "lyrics": ""}, {"id": 59, "ytId": "UZWnfjzGDJ0", "title": "Ikea Divorce", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:47 • The Drunken Masterpiece • 2026-09-26", "thumb": "https://i.ytimg.com/vi/UZWnfjzGDJ0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=UZWnfjzGDJ0", "lyrics": ""}, {"id": 60, "ytId": "_OQI1k5QQws", "title": "Helen Lost The Keys", "cat": "Country", "tag": "Country & Builder", "vibe": "3:42 • The Drunken Masterpiece • 2026-09-26", "thumb": "https://i.ytimg.com/vi/_OQI1k5QQws/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=_OQI1k5QQws", "lyrics": ""}, {"id": 61, "ytId": "-dTdL5D7A-Q", "title": "Rude Toilet Song: Cheeky Little Fingers", "cat": "Country", "tag": "Country & Builder", "vibe": "2:38 • The Drunken Masterpiece • 2026-09-25", "thumb": "https://i.ytimg.com/vi/-dTdL5D7A-Q/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=-dTdL5D7A-Q", "lyrics": ""}, {"id": 62, "ytId": "yO0GslhhXFQ", "title": "Sydney Sweeney Song: She Already Won", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:22 • The Drunken Masterpiece • 2026-09-24", "thumb": "https://i.ytimg.com/vi/yO0GslhhXFQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=yO0GslhhXFQ", "lyrics": ""}, {"id": 63, "ytId": "PsS8WlLB-OM", "title": "Acharya Movie Song: WTF Is This Film?", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:42 • The Drunken Masterpiece • 2026-09-24", "thumb": "https://i.ytimg.com/vi/PsS8WlLB-OM/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=PsS8WlLB-OM", "lyrics": ""}, {"id": 64, "ytId": "w8Ku2qALBoI", "title": "A Load Of Sh*te", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:24 • The Drunken Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/w8Ku2qALBoI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=w8Ku2qALBoI", "lyrics": ""}, {"id": 65, "ytId": "SoO8Ww3JkfQ", "title": "Just A Wee Man", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "2:01 • The Drunken Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/SoO8Ww3JkfQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=SoO8Ww3JkfQ", "lyrics": ""}, {"id": 66, "ytId": "Ghh02sZ1c8c", "title": "Abby Hangover Records Miller Song: Abbey Hangover Records Minger", "cat": "Pub", "tag": "Pub Anthem", "vibe": "2:52 • The Drunken Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/Ghh02sZ1c8c/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=Ghh02sZ1c8c", "lyrics": ""}, {"id": 67, "ytId": "9OCrfopyXLk", "title": "Funny Builder Song: Sparky Left Half A Job", "cat": "Country", "tag": "Country & Builder", "vibe": "4:20 • The Drunken Masterpiece • 2026-09-22", "thumb": "https://i.ytimg.com/vi/9OCrfopyXLk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=9OCrfopyXLk", "lyrics": ""}, {"id": 68, "ytId": "UnvIrkP24UU", "title": "He Thought He Was Hard", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:07 • The Drunken Masterpiece • 2026-09-22", "thumb": "https://i.ytimg.com/vi/UnvIrkP24UU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=UnvIrkP24UU", "lyrics": ""}, {"id": 69, "ytId": "wRUcOKbZ3kE", "title": "Funny Shopping Song: Can't Stop Shopping", "cat": "Comedy", "tag": "British Comedy", "vibe": "5:41 • The Drunken Masterpiece • 2026-09-21", "thumb": "https://i.ytimg.com/vi/wRUcOKbZ3kE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=wRUcOKbZ3kE", "lyrics": ""}, {"id": 70, "ytId": "ZcxHFYADwy8", "title": "Green Lantern Song: Prick With Magic Light", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:37 • The Drunken Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/ZcxHFYADwy8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=ZcxHFYADwy8", "lyrics": ""}, {"id": 71, "ytId": "oZFCsHBJUMQ", "title": "Funny Alexa Song: Lights Off? Got A Rave", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:54 • The Drunken Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/oZFCsHBJUMQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=oZFCsHBJUMQ", "lyrics": ""}, {"id": 72, "ytId": "soEG6uBdrl8", "title": "90s Trance Song: Boosting Cars On Estate", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:38 • The Drunken Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/soEG6uBdrl8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=soEG6uBdrl8", "lyrics": ""}, {"id": 73, "ytId": "NWZAMIwDpVU", "title": "Funny Labour Song: Promises Gone By Morning", "cat": "Pub", "tag": "Pub Anthem", "vibe": "4:01 • The Drunken Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/NWZAMIwDpVU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=NWZAMIwDpVU", "lyrics": ""}, {"id": 74, "ytId": "a8wuegz9vpo", "title": "Funny Temu Song: Socks? Got A Warehouse", "cat": "Pub", "tag": "Pub Anthem", "vibe": "4:20 • The Drunken Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/a8wuegz9vpo/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=a8wuegz9vpo", "lyrics": ""}, {"id": 75, "ytId": "3O5Cc5rR880", "title": "Funny Ice Cream Song: Soft Scoop? Spoon 90", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:59 • The Drunken Masterpiece • 2026-09-17", "thumb": "https://i.ytimg.com/vi/3O5Cc5rR880/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=3O5Cc5rR880", "lyrics": ""}, {"id": 76, "ytId": "FVf1ezoZxes", "title": "I Got in the Bath. Everyone Needed a Poo.", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "4:43 • The Drunken Masterpiece • 2026-09-16", "thumb": "https://i.ytimg.com/vi/FVf1ezoZxes/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=FVf1ezoZxes", "lyrics": ""}, {"id": 77, "ytId": "16Hj6AG07YE", "title": "Louis Vuitton Song: Addicted To Designer", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:31 • The Drunken Masterpiece • 2026-09-13", "thumb": "https://i.ytimg.com/vi/16Hj6AG07YE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=16Hj6AG07YE", "lyrics": ""}, {"id": 78, "ytId": "1oFZBpqkhL8", "title": "One Sip And Mia's Gone", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:02 • The Drunken Masterpiece • 2026-09-12", "thumb": "https://i.ytimg.com/vi/1oFZBpqkhL8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=1oFZBpqkhL8", "lyrics": ""}, {"id": 79, "ytId": "_2GgUCTFH74", "title": "Funny Crypto Song: Rich Tue, Liquidated Thu", "cat": "Country", "tag": "Country & Builder", "vibe": "2:25 • The Drunken Masterpiece • 2026-09-11", "thumb": "https://i.ytimg.com/vi/_2GgUCTFH74/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=_2GgUCTFH74", "lyrics": ""}, {"id": 80, "ytId": "RTu5gdypJQ0", "title": "Weight Loss Song: Everyone Says I Look Ill", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:43 • The Drunken Masterpiece • 2026-09-10", "thumb": "https://i.ytimg.com/vi/RTu5gdypJQ0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=RTu5gdypJQ0", "lyrics": ""}, {"id": 81, "ytId": "UrsN5zATKQ8", "title": "Funny Dad Song: Dad Smashes The PS5", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:36 • The Drunken Masterpiece • 2026-09-10", "thumb": "https://i.ytimg.com/vi/UrsN5zATKQ8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=UrsN5zATKQ8", "lyrics": ""}, {"id": 82, "ytId": "oYIEOuDGk7o", "title": "Funny Car Song: My Car's A Satanic Sh*tbox", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:24 • The Drunken Masterpiece • 2026-09-07", "thumb": "https://i.ytimg.com/vi/oYIEOuDGk7o/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=oYIEOuDGk7o", "lyrics": ""}, {"id": 83, "ytId": "L0o9TEpO784", "title": "Funny Prank Song: Never Prank The Butcher", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:23 • The Drunken Masterpiece • 2026-09-07", "thumb": "https://i.ytimg.com/vi/L0o9TEpO784/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=L0o9TEpO784", "lyrics": ""}, {"id": 84, "ytId": "PVVoXnDDpVA", "title": "Rude British Song: Skewered My Nob", "cat": "Country", "tag": "Country & Builder", "vibe": "3:05 • The Drunken Masterpiece • 2026-09-07", "thumb": "https://i.ytimg.com/vi/PVVoXnDDpVA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=PVVoXnDDpVA", "lyrics": ""}, {"id": 85, "ytId": "Z8d9PfnICP4", "title": "Funny Pothole Song: Pray For The Potholes", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:35 • The Drunken Masterpiece • 2026-09-06", "thumb": "https://i.ytimg.com/vi/Z8d9PfnICP4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=Z8d9PfnICP4", "lyrics": ""}, {"id": 86, "ytId": "eAVYNx0Ikf8", "title": "Funny Gym Song: Influencer Hogs The Bench", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:02 • The Drunken Masterpiece • 2026-09-06", "thumb": "https://i.ytimg.com/vi/eAVYNx0Ikf8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=eAVYNx0Ikf8", "lyrics": ""}, {"id": 87, "ytId": "tP2uLB7e3I8", "title": "Funny Narrowboat Song: Mind Your Head", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:25 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/tP2uLB7e3I8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=tP2uLB7e3I8", "lyrics": ""}, {"id": 88, "ytId": "AU0Ibzl_iZ0", "title": "In Bed By 8, Loving It", "cat": "Country", "tag": "Country & Builder", "vibe": "4:05 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/AU0Ibzl_iZ0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=AU0Ibzl_iZ0", "lyrics": ""}, {"id": 89, "ytId": "LoivNmrzNdk", "title": "Funny Family Song: I Ironed, They Didn't", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:40 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/LoivNmrzNdk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=LoivNmrzNdk", "lyrics": ""}, {"id": 90, "ytId": "jVTc7-9TaQY", "title": "Rude Cycling Song: Three Abreast, One Bell", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:09 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/jVTc7-9TaQY/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=jVTc7-9TaQY", "lyrics": ""}, {"id": 91, "ytId": "C0rbbysDdD0", "title": "Clip Your Nails First", "cat": "Country", "tag": "Country & Builder", "vibe": "3:22 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/C0rbbysDdD0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=C0rbbysDdD0", "lyrics": ""}, {"id": 92, "ytId": "W5plgAVQMRM", "title": "Helen Hoovered Garden", "cat": "Country", "tag": "Country & Builder", "vibe": "4:10 • The Drunken Masterpiece • 2026-09-03", "thumb": "https://i.ytimg.com/vi/W5plgAVQMRM/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=W5plgAVQMRM", "lyrics": ""}, {"id": 93, "ytId": "WzxLhPh26zI", "title": "Funny Cleaning Song: Where's All The Dust?", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:27 • The Drunken Masterpiece • 2026-09-03", "thumb": "https://i.ytimg.com/vi/WzxLhPh26zI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=WzxLhPh26zI", "lyrics": ""}, {"id": 94, "ytId": "VLSrHtQFZ-c", "title": "Funny Energy Drink Song: Awake At 3am", "cat": "Pub", "tag": "Pub Anthem", "vibe": "2:03 • The Drunken Masterpiece • 2026-09-03", "thumb": "https://i.ytimg.com/vi/VLSrHtQFZ-c/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=VLSrHtQFZ-c", "lyrics": ""}, {"id": 95, "ytId": "FJTUXRhxXIA", "title": "Rude Dad Song: Beer Instead Of School Shoes", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:12 • The Drunken Masterpiece • 2026-09-02", "thumb": "https://i.ytimg.com/vi/FJTUXRhxXIA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=FJTUXRhxXIA", "lyrics": ""}, {"id": 96, "ytId": "rympj4tETQU", "title": "Funny Builder Song: Manager Never Lifts", "cat": "Country", "tag": "Country & Builder", "vibe": "2:37 • The Drunken Masterpiece • 2026-08-31", "thumb": "https://i.ytimg.com/vi/rympj4tETQU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=rympj4tETQU", "lyrics": ""}, {"id": 97, "ytId": "dCHfLxpgGmY", "title": "Funny Builder Song: One Missing Screw", "cat": "Country", "tag": "Country & Builder", "vibe": "3:22 • The Drunken Masterpiece • 2026-08-31", "thumb": "https://i.ytimg.com/vi/dCHfLxpgGmY/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=dCHfLxpgGmY", "lyrics": ""}, {"id": 98, "ytId": "lcJRf6lzEO0", "title": "Funny Parking Song: Parked Next To Me", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:20 • The Drunken Masterpiece • 2026-08-31", "thumb": "https://i.ytimg.com/vi/lcJRf6lzEO0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=lcJRf6lzEO0", "lyrics": ""}, {"id": 99, "ytId": "w5pdogfMIJY", "title": "Funny Midnight Snack Song: Fridge Raid", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:46 • The Drunken Masterpiece • 2026-08-31", "thumb": "https://i.ytimg.com/vi/w5pdogfMIJY/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=w5pdogfMIJY", "lyrics": ""}, {"id": 100, "ytId": "llZJxFKqJJE", "title": "Mower Hit Dog Poo", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:08 • The Drunken Masterpiece • 2026-08-30", "thumb": "https://i.ytimg.com/vi/llZJxFKqJJE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=llZJxFKqJJE", "lyrics": ""}, {"id": 101, "ytId": "S5vuq1Jw6Yc", "title": "Funny Road Rage Song: Caravan Won't Move", "cat": "Country", "tag": "Country & Builder", "vibe": "3:40 • The Drunken Masterpiece • 2026-08-29", "thumb": "https://i.ytimg.com/vi/S5vuq1Jw6Yc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=S5vuq1Jw6Yc", "lyrics": ""}, {"id": 102, "ytId": "zLuO80Xs7Ww", "title": "Funny Stubbed Toe Song: Coffee Table Moved", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:45 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/zLuO80Xs7Ww/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=zLuO80Xs7Ww", "lyrics": ""}, {"id": 103, "ytId": "VXSFi3xaKu0", "title": "Funny Parenting Song: Kids Wrecked House", "cat": "Country", "tag": "Country & Builder", "vibe": "2:54 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/VXSFi3xaKu0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=VXSFi3xaKu0", "lyrics": ""}, {"id": 104, "ytId": "icxOC6EJdOk", "title": "Harvey Never Goes Home", "cat": "Pub", "tag": "Pub Anthem", "vibe": "2:05 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/icxOC6EJdOk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=icxOC6EJdOk", "lyrics": ""}, {"id": 105, "ytId": "dMMbFaRwy3Q", "title": "Funny Party Song: Stuart's Still Going 3am", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:18 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/dMMbFaRwy3Q/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=dMMbFaRwy3Q", "lyrics": ""}, {"id": 106, "ytId": "Cits2zU1sr0", "title": "Funny Pub Singalong: Stuart Wants One More", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:31 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/Cits2zU1sr0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=Cits2zU1sr0", "lyrics": ""}, {"id": 107, "ytId": "pQNlktT8_P8", "title": "Funny Driving Song: Ben's On His Phone", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:07 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/pQNlktT8_P8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=pQNlktT8_P8", "lyrics": ""}, {"id": 108, "ytId": "q5xhhKrKqC4", "title": "Funny Parenting Song: Raptor In The Shower", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:42 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/q5xhhKrKqC4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=q5xhhKrKqC4", "lyrics": ""}, {"id": 109, "ytId": "4aLl8Nml4wA", "title": "Addiction", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:30 • The Quiet Masterpiece • 2026-12-07", "thumb": "https://i.ytimg.com/vi/4aLl8Nml4wA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=4aLl8Nml4wA", "lyrics": ""}, {"id": 110, "ytId": "DoFcBuWblKk", "title": "Behind the Bedroom Door", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:17 • The Quiet Masterpiece • 2026-12-03", "thumb": "https://i.ytimg.com/vi/DoFcBuWblKk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=DoFcBuWblKk", "lyrics": ""}, {"id": 111, "ytId": "279BaZDMaxE", "title": "He Missed Our Street Again", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:09 • The Quiet Masterpiece • 2026-11-30", "thumb": "https://i.ytimg.com/vi/279BaZDMaxE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=279BaZDMaxE", "lyrics": ""}, {"id": 112, "ytId": "km6q_EwtwSU", "title": "Alone at Christmas", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:08 • The Quiet Masterpiece • 2026-11-27", "thumb": "https://i.ytimg.com/vi/km6q_EwtwSU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=km6q_EwtwSU", "lyrics": ""}, {"id": 113, "ytId": "sMkdsNea4WI", "title": "Made That For My Husband", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:45 • The Quiet Masterpiece • 2026-11-06", "thumb": "https://i.ytimg.com/vi/sMkdsNea4WI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=sMkdsNea4WI", "lyrics": ""}, {"id": 114, "ytId": "pI_jXsd1NhI", "title": "Every Christmas It Saw", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:41 • The Quiet Masterpiece • 2026-10-30", "thumb": "https://i.ytimg.com/vi/pI_jXsd1NhI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=pI_jXsd1NhI", "lyrics": ""}, {"id": 115, "ytId": "V4_z73euW3k", "title": "Fifth In Line – A True Story of Feeling Alone In My Own Family", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:19 • The Quiet Masterpiece • 2026-10-25", "thumb": "https://i.ytimg.com/vi/V4_z73euW3k/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=V4_z73euW3k", "lyrics": ""}, {"id": 116, "ytId": "FIAgufY972o", "title": "The Jumper", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:30 • The Quiet Masterpiece • 2026-10-23", "thumb": "https://i.ytimg.com/vi/FIAgufY972o/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=FIAgufY972o", "lyrics": ""}, {"id": 117, "ytId": "DAmJ5HGmZh8", "title": "Told You I Was Ill", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:33 • The Quiet Masterpiece • 2026-09-30", "thumb": "https://i.ytimg.com/vi/DAmJ5HGmZh8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=DAmJ5HGmZh8", "lyrics": ""}, {"id": 118, "ytId": "k-WnwnGTLcQ", "title": "Afraid", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:40 • The Quiet Masterpiece • 2026-09-28", "thumb": "https://i.ytimg.com/vi/k-WnwnGTLcQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=k-WnwnGTLcQ", "lyrics": ""}, {"id": 119, "ytId": "4eTKeVzar3o", "title": "Last Light On The Road", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "3:03 • The Quiet Masterpiece • 2026-09-26", "thumb": "https://i.ytimg.com/vi/4eTKeVzar3o/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=4eTKeVzar3o", "lyrics": ""}, {"id": 120, "ytId": "pjFka8RCijg", "title": "Writing Your Hurt", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:30 • The Quiet Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/pjFka8RCijg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=pjFka8RCijg", "lyrics": ""}, {"id": 121, "ytId": "aKAD_1h6dNc", "title": "Blood Relief", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:10 • The Quiet Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/aKAD_1h6dNc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=aKAD_1h6dNc", "lyrics": ""}, {"id": 122, "ytId": "Ad0d3G-_HD0", "title": "Feather Of A Condor", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:24 • The Quiet Masterpiece • 2026-09-22", "thumb": "https://i.ytimg.com/vi/Ad0d3G-_HD0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=Ad0d3G-_HD0", "lyrics": ""}, {"id": 123, "ytId": "JtvUj-ekIMA", "title": "Fishing", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:30 • The Quiet Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/JtvUj-ekIMA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=JtvUj-ekIMA", "lyrics": ""}, {"id": 124, "ytId": "RuD-dolvx3Y", "title": "His Boots Never Came Home", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:38 • The Quiet Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/RuD-dolvx3Y/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=RuD-dolvx3Y", "lyrics": ""}, {"id": 125, "ytId": "M8-utMH0v48", "title": "One More Day", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:00 • The Quiet Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/M8-utMH0v48/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=M8-utMH0v48", "lyrics": ""}, {"id": 126, "ytId": "F1Rsiuzq9Fs", "title": "Cuddles", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:02 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/F1Rsiuzq9Fs/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=F1Rsiuzq9Fs", "lyrics": ""}, {"id": 127, "ytId": "p4lWY4MP_HA", "title": "Horrors of War", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:30 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/p4lWY4MP_HA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=p4lWY4MP_HA", "lyrics": ""}, {"id": 128, "ytId": "_4eyAYLH9U4", "title": "Before God Set Me Down", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:55 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/_4eyAYLH9U4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=_4eyAYLH9U4", "lyrics": ""}, {"id": 129, "ytId": "wKhr_3fyrjU", "title": "God Found My Place", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:42 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/wKhr_3fyrjU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=wKhr_3fyrjU", "lyrics": ""}, {"id": 130, "ytId": "-buMQ9Xrl7s", "title": "Nurse's Pain", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "3:38 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/-buMQ9Xrl7s/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=-buMQ9Xrl7s", "lyrics": ""}, {"id": 131, "ytId": "hv1OPbL5ixU", "title": "Child's Ghost", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:50 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/hv1OPbL5ixU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=hv1OPbL5ixU", "lyrics": ""}, {"id": 132, "ytId": "-i_kUGsWgCE", "title": "For Helen", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:10 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/-i_kUGsWgCE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=-i_kUGsWgCE", "lyrics": ""}, {"id": 133, "ytId": "bpUaiu3Mt3s", "title": "The Storm Will Carry Me Home", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "3:45 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/bpUaiu3Mt3s/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=bpUaiu3Mt3s", "lyrics": ""}, {"id": 134, "ytId": "eo3RUjdVJz4", "title": "You Tried to Break Me", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:45 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/eo3RUjdVJz4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=eo3RUjdVJz4", "lyrics": ""}, {"id": 135, "ytId": "F1OkKEs06Mk", "title": "The Nail", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:14 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/F1OkKEs06Mk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=F1OkKEs06Mk", "lyrics": ""}, {"id": 136, "ytId": "86EgEYKaLZI", "title": "Life Hurts", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "6:56 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/86EgEYKaLZI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=86EgEYKaLZI", "lyrics": ""}, {"id": 137, "ytId": "TXMnIs9tfzU", "title": "A Father's Struggle", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:00 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/TXMnIs9tfzU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=TXMnIs9tfzU", "lyrics": ""}];
+    const TRACKS = [{"id": 1, "ytId": "Ki5aQva_qP0", "title": "Wasp in the Bush", "cat": "Country", "tag": "Country & Builder", "vibe": "3:14 • The Drunken Masterpiece • 2026-12-13", "thumb": "https://i.ytimg.com/vi/Ki5aQva_qP0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=Ki5aQva_qP0", "lyrics": "[CHORUS]\nWasp in the bush! Wasp in the bush!\nI was minding my business, then it hit me good!\nWasp in the bush! Wasp in the bush!\nNow I check the leaves before I crouch in mud—\nI'll use a toilet like a smarter man should!"}, {"id": 2, "ytId": "fCG90FHfmrw", "title": "Just One Pint – Me and Daves Night Out In Bristol", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:10 • The Drunken Masterpiece • 2026-12-12", "thumb": "https://i.ytimg.com/vi/fCG90FHfmrw/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=fCG90FHfmrw", "lyrics": ""}, {"id": 3, "ytId": "Q6nc9E1CNpg", "title": "Don't Pour Small", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:15 • The Drunken Masterpiece • 2026-12-12", "thumb": "https://i.ytimg.com/vi/Q6nc9E1CNpg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=Q6nc9E1CNpg", "lyrics": ""}, {"id": 4, "ytId": "lW191CwX-ts", "title": "My Hips Are On Strike", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:26 • The Drunken Masterpiece • 2026-12-09", "thumb": "https://i.ytimg.com/vi/lW191CwX-ts/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=lW191CwX-ts", "lyrics": ""}, {"id": 5, "ytId": "SLA169jhTXk", "title": "I Can't Drink For Sh*t", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "2:27 • The Drunken Masterpiece • 2026-12-08", "thumb": "https://i.ytimg.com/vi/SLA169jhTXk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=SLA169jhTXk", "lyrics": ""}, {"id": 6, "ytId": "JTcdkW3FhkQ", "title": "Last Bus Home Drove Past Me", "cat": "Pub", "tag": "Pub Anthem", "vibe": "2:47 • The Drunken Masterpiece • 2026-12-05", "thumb": "https://i.ytimg.com/vi/JTcdkW3FhkQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=JTcdkW3FhkQ", "lyrics": ""}, {"id": 7, "ytId": "H9x8n_MHZzg", "title": "Santa's Sleigh Failed MOT", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:02 • The Drunken Masterpiece • 2026-12-05", "thumb": "https://i.ytimg.com/vi/H9x8n_MHZzg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=H9x8n_MHZzg", "lyrics": ""}, {"id": 8, "ytId": "BRJLiBpInvc", "title": "Boxing Day Hangover", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "2:43 • The Drunken Masterpiece • 2026-12-04", "thumb": "https://i.ytimg.com/vi/BRJLiBpInvc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=BRJLiBpInvc", "lyrics": ""}, {"id": 9, "ytId": "4RfenQctnis", "title": "Indi Yans Roof Dance-Off", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:33 • The Drunken Masterpiece • 2026-12-03", "thumb": "https://i.ytimg.com/vi/4RfenQctnis/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=4RfenQctnis", "lyrics": ""}, {"id": 10, "ytId": "5pP6axXb3V0", "title": "Dobby Wrecked The Xmas Tree", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "2:41 • The Drunken Masterpiece • 2026-12-03", "thumb": "https://i.ytimg.com/vi/5pP6axXb3V0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=5pP6axXb3V0", "lyrics": ""}, {"id": 11, "ytId": "Qx9AgO4TTYY", "title": "Rudolph's Done His Ankle", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:23 • The Drunken Masterpiece • 2026-12-02", "thumb": "https://i.ytimg.com/vi/Qx9AgO4TTYY/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=Qx9AgO4TTYY", "lyrics": ""}, {"id": 12, "ytId": "2oFuIlYt5G0", "title": "Funny Christmas Songs For Adults (1 Hour)", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "63:21 • The Drunken Masterpiece • 2026-12-01", "thumb": "https://i.ytimg.com/vi/2oFuIlYt5G0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=2oFuIlYt5G0", "lyrics": ""}, {"id": 13, "ytId": "A_gd0v4_FHg", "title": "Advent Eaten By Breakfast", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:51 • The Drunken Masterpiece • 2026-12-01", "thumb": "https://i.ytimg.com/vi/A_gd0v4_FHg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=A_gd0v4_FHg", "lyrics": ""}, {"id": 14, "ytId": "sGd_KLaLon0", "title": "Santa Got The Wrong House", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "2:43 • The Drunken Masterpiece • 2026-12-01", "thumb": "https://i.ytimg.com/vi/sGd_KLaLon0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=sGd_KLaLon0", "lyrics": ""}, {"id": 15, "ytId": "KK1jaS4zGlU", "title": "Get Me Out, Rooney", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:24 • The Drunken Masterpiece • 2026-11-30", "thumb": "https://i.ytimg.com/vi/KK1jaS4zGlU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=KK1jaS4zGlU", "lyrics": ""}, {"id": 16, "ytId": "4VzgFav_CHI", "title": "Nothing Costs A Pound", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:27 • The Drunken Masterpiece • 2026-11-29", "thumb": "https://i.ytimg.com/vi/4VzgFav_CHI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=4VzgFav_CHI", "lyrics": ""}, {"id": 17, "ytId": "jEb3obA9834", "title": "Doc's Plutonium", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:45 • The Drunken Masterpiece • 2026-11-26", "thumb": "https://i.ytimg.com/vi/jEb3obA9834/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=jEb3obA9834", "lyrics": ""}, {"id": 18, "ytId": "ZPM4KC6C0X0", "title": "Men Are Dogs", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:15 • The Drunken Masterpiece • 2026-11-26", "thumb": "https://i.ytimg.com/vi/ZPM4KC6C0X0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=ZPM4KC6C0X0", "lyrics": ""}, {"id": 19, "ytId": "kp-avHvU5ko", "title": "Santa Stuck In The Chimney", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:59 • The Drunken Masterpiece • 2026-11-25", "thumb": "https://i.ytimg.com/vi/kp-avHvU5ko/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=kp-avHvU5ko", "lyrics": ""}, {"id": 20, "ytId": "QAlXV7FIPS0", "title": "Rank In The Rain", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:08 • The Drunken Masterpiece • 2026-11-25", "thumb": "https://i.ytimg.com/vi/QAlXV7FIPS0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=QAlXV7FIPS0", "lyrics": ""}, {"id": 21, "ytId": "TqkdUXs1mzU", "title": "Saved His Poo For Carpet", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:43 • The Drunken Masterpiece • 2026-11-21", "thumb": "https://i.ytimg.com/vi/TqkdUXs1mzU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=TqkdUXs1mzU", "lyrics": ""}, {"id": 22, "ytId": "VBmzBJO1xxw", "title": "Blacked Out The Street", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:36 • The Drunken Masterpiece • 2026-11-21", "thumb": "https://i.ytimg.com/vi/VBmzBJO1xxw/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=VBmzBJO1xxw", "lyrics": ""}, {"id": 23, "ytId": "GNLSndB6BtE", "title": "GTA 6 Cuck Simulator – 13 Years Of Waiting", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:22 • The Drunken Masterpiece • 2026-11-19", "thumb": "https://i.ytimg.com/vi/GNLSndB6BtE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=GNLSndB6BtE", "lyrics": ""}, {"id": 24, "ytId": "WEMuK700gYQ", "title": "Calling In Sick Simulator", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:37 • The Drunken Masterpiece • 2026-11-18", "thumb": "https://i.ytimg.com/vi/WEMuK700gYQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=WEMuK700gYQ", "lyrics": ""}, {"id": 25, "ytId": "okJhI_0c7Fk", "title": "£400 Energy Bill Blues", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:19 • The Drunken Masterpiece • 2026-11-18", "thumb": "https://i.ytimg.com/vi/okJhI_0c7Fk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=okJhI_0c7Fk", "lyrics": ""}, {"id": 26, "ytId": "G_B6vmu6sto", "title": "Dobby Humped Mother-In-Law", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:41 • The Drunken Masterpiece • 2026-11-15", "thumb": "https://i.ytimg.com/vi/G_B6vmu6sto/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=G_B6vmu6sto", "lyrics": ""}, {"id": 27, "ytId": "YsxkGnihsi0", "title": "Helen Found The Keys In Her Bra", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:02 • The Drunken Masterpiece • 2026-11-14", "thumb": "https://i.ytimg.com/vi/YsxkGnihsi0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=YsxkGnihsi0", "lyrics": ""}, {"id": 28, "ytId": "BZNGxbeHM2c", "title": "Quit Wine, Locked The Loo", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:24 • The Drunken Masterpiece • 2026-11-13", "thumb": "https://i.ytimg.com/vi/BZNGxbeHM2c/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=BZNGxbeHM2c", "lyrics": ""}, {"id": 29, "ytId": "Lb7kL3m3XII", "title": "All Mum Wants Is Wine", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "4:32 • The Drunken Masterpiece • 2026-11-10", "thumb": "https://i.ytimg.com/vi/Lb7kL3m3XII/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=Lb7kL3m3XII", "lyrics": ""}, {"id": 30, "ytId": "ZTrgXAJt1Fg", "title": "The Stickiest Pub Table in Britain (Funny Song) - Drinking Song", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:05 • The Drunken Masterpiece • 2026-11-08", "thumb": "https://i.ytimg.com/vi/ZTrgXAJt1Fg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=ZTrgXAJt1Fg", "lyrics": "[CHORUS]\nSticky table, get your hands off my skin!\nSticky table, let the evening begin!\nIf I stand up now, my trousers come too—\nSticky table, I'm not shagging you!"}, {"id": 31, "ytId": "h8axWxiYVnw", "title": "Helen Said One Glass", "cat": "Country", "tag": "Country & Builder", "vibe": "2:53 • The Drunken Masterpiece • 2026-11-07", "thumb": "https://i.ytimg.com/vi/h8axWxiYVnw/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=h8axWxiYVnw", "lyrics": ""}, {"id": 32, "ytId": "bHBz_U-Bcvw", "title": "Unflappable Helen", "cat": "Country", "tag": "Country & Builder", "vibe": "4:12 • The Drunken Masterpiece • 2026-11-06", "thumb": "https://i.ytimg.com/vi/bHBz_U-Bcvw/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=bHBz_U-Bcvw", "lyrics": ""}, {"id": 33, "ytId": "Lll9DjFuzjc", "title": "Santa On Roof In October", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:19 • The Drunken Masterpiece • 2026-11-06", "thumb": "https://i.ytimg.com/vi/Lll9DjFuzjc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=Lll9DjFuzjc", "lyrics": ""}, {"id": 34, "ytId": "c8iEySvzhn4", "title": "Christmas Jumper Too Tight 🎄 (Drum & Bass Christmas Song)", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:37 • The Drunken Masterpiece • 2026-11-05", "thumb": "https://i.ytimg.com/vi/c8iEySvzhn4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=c8iEySvzhn4", "lyrics": ""}, {"id": 35, "ytId": "x43HWrOwaOM", "title": "Helen Trips On Nothing", "cat": "Country", "tag": "Country & Builder", "vibe": "4:19 • The Drunken Masterpiece • 2026-11-05", "thumb": "https://i.ytimg.com/vi/x43HWrOwaOM/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=x43HWrOwaOM", "lyrics": ""}, {"id": 36, "ytId": "Iq-qEl3zvMo", "title": "Turkey's Gone Rogue 🦃 (Drum & Bass Christmas Song)", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:48 • The Drunken Masterpiece • 2026-11-04", "thumb": "https://i.ytimg.com/vi/Iq-qEl3zvMo/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=Iq-qEl3zvMo", "lyrics": ""}, {"id": 37, "ytId": "YusxNkYSjkU", "title": "Watching Me Sleep", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:43 • The Drunken Masterpiece • 2026-11-04", "thumb": "https://i.ytimg.com/vi/YusxNkYSjkU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=YusxNkYSjkU", "lyrics": ""}, {"id": 38, "ytId": "e0F9OEMVFOc", "title": "Donkey On Zero Hours", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:20 • The Drunken Masterpiece • 2026-11-01", "thumb": "https://i.ytimg.com/vi/e0F9OEMVFOc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=e0F9OEMVFOc", "lyrics": ""}, {"id": 39, "ytId": "jDpB9_xLb5Y", "title": "Mince Pies Beat The Gym", "cat": "Xmas", "tag": "Rude Xmas", "vibe": "3:02 • The Drunken Masterpiece • 2026-10-31", "thumb": "https://i.ytimg.com/vi/jDpB9_xLb5Y/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #991b1b 0%, #166534 50%, #eab308 100%)", "url": "https://www.youtube.com/watch?v=jDpB9_xLb5Y", "lyrics": ""}, {"id": 40, "ytId": "jlh7HJpyOho", "title": "My Life's On Klarna", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:23 • The Drunken Masterpiece • 2026-10-24", "thumb": "https://i.ytimg.com/vi/jlh7HJpyOho/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=jlh7HJpyOho", "lyrics": ""}, {"id": 41, "ytId": "pgAv6WwhYGU", "title": "He Watched It, Called It Slop", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:22 • The Drunken Masterpiece • 2026-10-21", "thumb": "https://i.ytimg.com/vi/pgAv6WwhYGU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=pgAv6WwhYGU", "lyrics": ""}, {"id": 42, "ytId": "mbC2uG_3pZg", "title": "Waited 9 Years", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:09 • The Drunken Masterpiece • 2026-10-17", "thumb": "https://i.ytimg.com/vi/mbC2uG_3pZg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=mbC2uG_3pZg", "lyrics": ""}, {"id": 43, "ytId": "Y_DhrrOKCl4", "title": "We Graft, They Party", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:03 • The Drunken Masterpiece • 2026-10-16", "thumb": "https://i.ytimg.com/vi/Y_DhrrOKCl4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=Y_DhrrOKCl4", "lyrics": ""}, {"id": 44, "ytId": "SGkiK1OYmIA", "title": "Rumpelstiltskin At 3am", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:54 • The Drunken Masterpiece • 2026-10-11", "thumb": "https://i.ytimg.com/vi/SGkiK1OYmIA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=SGkiK1OYmIA", "lyrics": ""}, {"id": 45, "ytId": "fwxeww9egXA", "title": "Three Likes, One Was Me", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:42 • The Drunken Masterpiece • 2026-10-09", "thumb": "https://i.ytimg.com/vi/fwxeww9egXA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=fwxeww9egXA", "lyrics": ""}, {"id": 46, "ytId": "IkC0yDXlF6I", "title": "Helen's Capri Is A Skip", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:35 • The Drunken Masterpiece • 2026-10-09", "thumb": "https://i.ytimg.com/vi/IkC0yDXlF6I/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=IkC0yDXlF6I", "lyrics": ""}, {"id": 47, "ytId": "nG-WA2w6w_8", "title": "Richard E Grant", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:03 • The Drunken Masterpiece • 2026-10-08", "thumb": "https://i.ytimg.com/vi/nG-WA2w6w_8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=nG-WA2w6w_8", "lyrics": ""}, {"id": 48, "ytId": "vHKp70rhE_g", "title": "Ghost Nuttin", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "2:47 • The Drunken Masterpiece • 2026-10-05", "thumb": "https://i.ytimg.com/vi/vHKp70rhE_g/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=vHKp70rhE_g", "lyrics": ""}, {"id": 49, "ytId": "afb54tKHST4", "title": "Ten Days To A Million", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:17 • The Drunken Masterpiece • 2026-10-04", "thumb": "https://i.ytimg.com/vi/afb54tKHST4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=afb54tKHST4", "lyrics": ""}, {"id": 50, "ytId": "cSTFYBduMng", "title": "God's On Annual Leave", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:12 • The Drunken Masterpiece • 2026-10-04", "thumb": "https://i.ytimg.com/vi/cSTFYBduMng/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=cSTFYBduMng", "lyrics": ""}, {"id": 51, "ytId": "Y4Vqx6SPw4M", "title": "Power Never Clocked In", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "2:57 • The Drunken Masterpiece • 2026-10-03", "thumb": "https://i.ytimg.com/vi/Y4Vqx6SPw4M/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=Y4Vqx6SPw4M", "lyrics": ""}, {"id": 52, "ytId": "tJ_O9CrVifU", "title": "Fell In The Drum Kit", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "4:07 • The Drunken Masterpiece • 2026-10-02", "thumb": "https://i.ytimg.com/vi/tJ_O9CrVifU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=tJ_O9CrVifU", "lyrics": ""}, {"id": 53, "ytId": "U-8zYQ89dR4", "title": "Stuart Swore Off Drink", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:28 • The Drunken Masterpiece • 2026-10-01", "thumb": "https://i.ytimg.com/vi/U-8zYQ89dR4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=U-8zYQ89dR4", "lyrics": ""}, {"id": 54, "ytId": "toeo615aYPQ", "title": "Chickens Pump Chant", "cat": "Country", "tag": "Country & Builder", "vibe": "2:53 • The Drunken Masterpiece • 2026-10-01", "thumb": "https://i.ytimg.com/vi/toeo615aYPQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=toeo615aYPQ", "lyrics": ""}, {"id": 55, "ytId": "WZDfdU-KuzU", "title": "Glitter Faces", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:04 • The Drunken Masterpiece • 2026-09-30", "thumb": "https://i.ytimg.com/vi/WZDfdU-KuzU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=WZDfdU-KuzU", "lyrics": ""}, {"id": 56, "ytId": "tbQ7lozeEMg", "title": "One More After Last Orders", "cat": "Pub", "tag": "Pub Anthem", "vibe": "4:01 • The Drunken Masterpiece • 2026-09-30", "thumb": "https://i.ytimg.com/vi/tbQ7lozeEMg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=tbQ7lozeEMg", "lyrics": ""}, {"id": 57, "ytId": "JulEacBgl3E", "title": "Ben, Learn To Drive", "cat": "Country", "tag": "Country & Builder", "vibe": "3:02 • The Drunken Masterpiece • 2026-09-28", "thumb": "https://i.ytimg.com/vi/JulEacBgl3E/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=JulEacBgl3E", "lyrics": ""}, {"id": 58, "ytId": "9AH2gkgszU4", "title": "Item In Bagging Area", "cat": "Country", "tag": "Country & Builder", "vibe": "4:47 • The Drunken Masterpiece • 2026-09-27", "thumb": "https://i.ytimg.com/vi/9AH2gkgszU4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=9AH2gkgszU4", "lyrics": ""}, {"id": 59, "ytId": "UZWnfjzGDJ0", "title": "Ikea Divorce", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:47 • The Drunken Masterpiece • 2026-09-26", "thumb": "https://i.ytimg.com/vi/UZWnfjzGDJ0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=UZWnfjzGDJ0", "lyrics": ""}, {"id": 60, "ytId": "_OQI1k5QQws", "title": "Helen Lost The Keys", "cat": "Country", "tag": "Country & Builder", "vibe": "3:42 • The Drunken Masterpiece • 2026-09-26", "thumb": "https://i.ytimg.com/vi/_OQI1k5QQws/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=_OQI1k5QQws", "lyrics": ""}, {"id": 61, "ytId": "-dTdL5D7A-Q", "title": "Cheeky Little Fingers", "cat": "Country", "tag": "Country & Builder", "vibe": "2:38 • The Drunken Masterpiece • 2026-09-25", "thumb": "https://i.ytimg.com/vi/-dTdL5D7A-Q/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=-dTdL5D7A-Q", "lyrics": ""}, {"id": 62, "ytId": "yO0GslhhXFQ", "title": "She Already Won", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:22 • The Drunken Masterpiece • 2026-09-24", "thumb": "https://i.ytimg.com/vi/yO0GslhhXFQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=yO0GslhhXFQ", "lyrics": ""}, {"id": 63, "ytId": "PsS8WlLB-OM", "title": "WTF Is This Film?", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:42 • The Drunken Masterpiece • 2026-09-24", "thumb": "https://i.ytimg.com/vi/PsS8WlLB-OM/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=PsS8WlLB-OM", "lyrics": ""}, {"id": 64, "ytId": "w8Ku2qALBoI", "title": "A Load Of Sh*te", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:24 • The Drunken Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/w8Ku2qALBoI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=w8Ku2qALBoI", "lyrics": ""}, {"id": 65, "ytId": "SoO8Ww3JkfQ", "title": "Just A Wee Man", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "2:01 • The Drunken Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/SoO8Ww3JkfQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=SoO8Ww3JkfQ", "lyrics": ""}, {"id": 66, "ytId": "Ghh02sZ1c8c", "title": "Abbey Hangover Records Minger", "cat": "Pub", "tag": "Pub Anthem", "vibe": "2:52 • The Drunken Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/Ghh02sZ1c8c/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=Ghh02sZ1c8c", "lyrics": ""}, {"id": 67, "ytId": "9OCrfopyXLk", "title": "Sparky Left Half A Job", "cat": "Country", "tag": "Country & Builder", "vibe": "4:20 • The Drunken Masterpiece • 2026-09-22", "thumb": "https://i.ytimg.com/vi/9OCrfopyXLk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=9OCrfopyXLk", "lyrics": ""}, {"id": 68, "ytId": "UnvIrkP24UU", "title": "He Thought He Was Hard", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:07 • The Drunken Masterpiece • 2026-09-22", "thumb": "https://i.ytimg.com/vi/UnvIrkP24UU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=UnvIrkP24UU", "lyrics": ""}, {"id": 69, "ytId": "wRUcOKbZ3kE", "title": "Can't Stop Shopping", "cat": "Comedy", "tag": "British Comedy", "vibe": "5:41 • The Drunken Masterpiece • 2026-09-21", "thumb": "https://i.ytimg.com/vi/wRUcOKbZ3kE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=wRUcOKbZ3kE", "lyrics": ""}, {"id": 70, "ytId": "ZcxHFYADwy8", "title": "Prick With Magic Light", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:37 • The Drunken Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/ZcxHFYADwy8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=ZcxHFYADwy8", "lyrics": ""}, {"id": 71, "ytId": "oZFCsHBJUMQ", "title": "Lights Off? Got A Rave", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:54 • The Drunken Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/oZFCsHBJUMQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=oZFCsHBJUMQ", "lyrics": ""}, {"id": 72, "ytId": "soEG6uBdrl8", "title": "Boosting Cars On Estate", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:38 • The Drunken Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/soEG6uBdrl8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=soEG6uBdrl8", "lyrics": ""}, {"id": 73, "ytId": "NWZAMIwDpVU", "title": "Promises Gone By Morning", "cat": "Pub", "tag": "Pub Anthem", "vibe": "4:01 • The Drunken Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/NWZAMIwDpVU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=NWZAMIwDpVU", "lyrics": ""}, {"id": 74, "ytId": "a8wuegz9vpo", "title": "Socks? Got A Warehouse", "cat": "Pub", "tag": "Pub Anthem", "vibe": "4:20 • The Drunken Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/a8wuegz9vpo/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=a8wuegz9vpo", "lyrics": ""}, {"id": 75, "ytId": "3O5Cc5rR880", "title": "Soft Scoop? Spoon 90", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:59 • The Drunken Masterpiece • 2026-09-17", "thumb": "https://i.ytimg.com/vi/3O5Cc5rR880/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=3O5Cc5rR880", "lyrics": ""}, {"id": 76, "ytId": "FVf1ezoZxes", "title": "I Got in the Bath. Everyone Needed a Poo.", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "4:43 • The Drunken Masterpiece • 2026-09-16", "thumb": "https://i.ytimg.com/vi/FVf1ezoZxes/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=FVf1ezoZxes", "lyrics": ""}, {"id": 77, "ytId": "16Hj6AG07YE", "title": "Addicted To Designer", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:31 • The Drunken Masterpiece • 2026-09-13", "thumb": "https://i.ytimg.com/vi/16Hj6AG07YE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=16Hj6AG07YE", "lyrics": ""}, {"id": 78, "ytId": "1oFZBpqkhL8", "title": "One Sip And Mia's Gone", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:02 • The Drunken Masterpiece • 2026-09-12", "thumb": "https://i.ytimg.com/vi/1oFZBpqkhL8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=1oFZBpqkhL8", "lyrics": ""}, {"id": 79, "ytId": "_2GgUCTFH74", "title": "Rich Tue, Liquidated Thu", "cat": "Country", "tag": "Country & Builder", "vibe": "2:25 • The Drunken Masterpiece • 2026-09-11", "thumb": "https://i.ytimg.com/vi/_2GgUCTFH74/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=_2GgUCTFH74", "lyrics": ""}, {"id": 80, "ytId": "RTu5gdypJQ0", "title": "Everyone Says I Look Ill", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:43 • The Drunken Masterpiece • 2026-09-10", "thumb": "https://i.ytimg.com/vi/RTu5gdypJQ0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=RTu5gdypJQ0", "lyrics": ""}, {"id": 81, "ytId": "UrsN5zATKQ8", "title": "Dad Smashes The PS5", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:36 • The Drunken Masterpiece • 2026-09-10", "thumb": "https://i.ytimg.com/vi/UrsN5zATKQ8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=UrsN5zATKQ8", "lyrics": ""}, {"id": 82, "ytId": "oYIEOuDGk7o", "title": "My Car's A Satanic Sh*tbox", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:24 • The Drunken Masterpiece • 2026-09-07", "thumb": "https://i.ytimg.com/vi/oYIEOuDGk7o/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=oYIEOuDGk7o", "lyrics": ""}, {"id": 83, "ytId": "L0o9TEpO784", "title": "Never Prank The Butcher", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:23 • The Drunken Masterpiece • 2026-09-07", "thumb": "https://i.ytimg.com/vi/L0o9TEpO784/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=L0o9TEpO784", "lyrics": ""}, {"id": 84, "ytId": "PVVoXnDDpVA", "title": "Skewered My Nob", "cat": "Country", "tag": "Country & Builder", "vibe": "3:05 • The Drunken Masterpiece • 2026-09-07", "thumb": "https://i.ytimg.com/vi/PVVoXnDDpVA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=PVVoXnDDpVA", "lyrics": ""}, {"id": 85, "ytId": "Z8d9PfnICP4", "title": "Pray For The Potholes", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:35 • The Drunken Masterpiece • 2026-09-06", "thumb": "https://i.ytimg.com/vi/Z8d9PfnICP4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=Z8d9PfnICP4", "lyrics": ""}, {"id": 86, "ytId": "eAVYNx0Ikf8", "title": "Influencer Hogs The Bench", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:02 • The Drunken Masterpiece • 2026-09-06", "thumb": "https://i.ytimg.com/vi/eAVYNx0Ikf8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=eAVYNx0Ikf8", "lyrics": ""}, {"id": 87, "ytId": "tP2uLB7e3I8", "title": "Mind Your Head", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:25 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/tP2uLB7e3I8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=tP2uLB7e3I8", "lyrics": ""}, {"id": 88, "ytId": "AU0Ibzl_iZ0", "title": "In Bed By 8, Loving It", "cat": "Country", "tag": "Country & Builder", "vibe": "4:05 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/AU0Ibzl_iZ0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=AU0Ibzl_iZ0", "lyrics": ""}, {"id": 89, "ytId": "LoivNmrzNdk", "title": "I Ironed, They Didn't", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:40 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/LoivNmrzNdk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=LoivNmrzNdk", "lyrics": ""}, {"id": 90, "ytId": "jVTc7-9TaQY", "title": "Three Abreast, One Bell", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:09 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/jVTc7-9TaQY/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=jVTc7-9TaQY", "lyrics": ""}, {"id": 91, "ytId": "C0rbbysDdD0", "title": "Clip Your Nails First", "cat": "Country", "tag": "Country & Builder", "vibe": "3:22 • The Drunken Masterpiece • 2026-09-05", "thumb": "https://i.ytimg.com/vi/C0rbbysDdD0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=C0rbbysDdD0", "lyrics": ""}, {"id": 92, "ytId": "W5plgAVQMRM", "title": "Helen Hoovered Garden", "cat": "Country", "tag": "Country & Builder", "vibe": "4:10 • The Drunken Masterpiece • 2026-09-03", "thumb": "https://i.ytimg.com/vi/W5plgAVQMRM/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=W5plgAVQMRM", "lyrics": ""}, {"id": 93, "ytId": "WzxLhPh26zI", "title": "Where's All The Dust?", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:27 • The Drunken Masterpiece • 2026-09-03", "thumb": "https://i.ytimg.com/vi/WzxLhPh26zI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=WzxLhPh26zI", "lyrics": ""}, {"id": 94, "ytId": "VLSrHtQFZ-c", "title": "Awake At 3am", "cat": "Pub", "tag": "Pub Anthem", "vibe": "2:03 • The Drunken Masterpiece • 2026-09-03", "thumb": "https://i.ytimg.com/vi/VLSrHtQFZ-c/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=VLSrHtQFZ-c", "lyrics": ""}, {"id": 95, "ytId": "FJTUXRhxXIA", "title": "Beer Instead Of School Shoes", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:12 • The Drunken Masterpiece • 2026-09-02", "thumb": "https://i.ytimg.com/vi/FJTUXRhxXIA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=FJTUXRhxXIA", "lyrics": ""}, {"id": 96, "ytId": "rympj4tETQU", "title": "Manager Never Lifts", "cat": "Country", "tag": "Country & Builder", "vibe": "2:37 • The Drunken Masterpiece • 2026-08-31", "thumb": "https://i.ytimg.com/vi/rympj4tETQU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=rympj4tETQU", "lyrics": ""}, {"id": 97, "ytId": "dCHfLxpgGmY", "title": "One Missing Screw", "cat": "Country", "tag": "Country & Builder", "vibe": "3:22 • The Drunken Masterpiece • 2026-08-31", "thumb": "https://i.ytimg.com/vi/dCHfLxpgGmY/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=dCHfLxpgGmY", "lyrics": ""}, {"id": 98, "ytId": "lcJRf6lzEO0", "title": "Parked Next To Me", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:20 • The Drunken Masterpiece • 2026-08-31", "thumb": "https://i.ytimg.com/vi/lcJRf6lzEO0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=lcJRf6lzEO0", "lyrics": ""}, {"id": 99, "ytId": "w5pdogfMIJY", "title": "Fridge Raid", "cat": "Comedy", "tag": "British Comedy", "vibe": "2:46 • The Drunken Masterpiece • 2026-08-31", "thumb": "https://i.ytimg.com/vi/w5pdogfMIJY/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=w5pdogfMIJY", "lyrics": ""}, {"id": 100, "ytId": "llZJxFKqJJE", "title": "Mower Hit Dog Poo", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:08 • The Drunken Masterpiece • 2026-08-30", "thumb": "https://i.ytimg.com/vi/llZJxFKqJJE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=llZJxFKqJJE", "lyrics": ""}, {"id": 101, "ytId": "S5vuq1Jw6Yc", "title": "Caravan Won't Move", "cat": "Country", "tag": "Country & Builder", "vibe": "3:40 • The Drunken Masterpiece • 2026-08-29", "thumb": "https://i.ytimg.com/vi/S5vuq1Jw6Yc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=S5vuq1Jw6Yc", "lyrics": ""}, {"id": 102, "ytId": "zLuO80Xs7Ww", "title": "Coffee Table Moved", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:45 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/zLuO80Xs7Ww/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=zLuO80Xs7Ww", "lyrics": ""}, {"id": 103, "ytId": "VXSFi3xaKu0", "title": "Kids Wrecked House", "cat": "Country", "tag": "Country & Builder", "vibe": "2:54 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/VXSFi3xaKu0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #365314 0%, #a16207 50%, #78350f 100%)", "url": "https://www.youtube.com/watch?v=VXSFi3xaKu0", "lyrics": ""}, {"id": 104, "ytId": "icxOC6EJdOk", "title": "Harvey Never Goes Home", "cat": "Pub", "tag": "Pub Anthem", "vibe": "2:05 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/icxOC6EJdOk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=icxOC6EJdOk", "lyrics": ""}, {"id": 105, "ytId": "dMMbFaRwy3Q", "title": "Stuart's Still Going 3am", "cat": "Comedy", "tag": "British Comedy", "vibe": "4:18 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/dMMbFaRwy3Q/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=dMMbFaRwy3Q", "lyrics": ""}, {"id": 106, "ytId": "Cits2zU1sr0", "title": "Funny Pub Singalong: Stuart Wants One More", "cat": "Pub", "tag": "Pub Anthem", "vibe": "3:31 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/Cits2zU1sr0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #78350f 0%, #b45309 50%, #f59e0b 100%)", "url": "https://www.youtube.com/watch?v=Cits2zU1sr0", "lyrics": ""}, {"id": 107, "ytId": "pQNlktT8_P8", "title": "Ben's On His Phone", "cat": "Comedy", "tag": "British Comedy", "vibe": "3:07 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/pQNlktT8_P8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #ec4899 100%)", "url": "https://www.youtube.com/watch?v=pQNlktT8_P8", "lyrics": ""}, {"id": 108, "ytId": "q5xhhKrKqC4", "title": "Raptor In The Shower", "cat": "Rock", "tag": "Rock & Roasts", "vibe": "3:42 • The Drunken Masterpiece • 2026-08-28", "thumb": "https://i.ytimg.com/vi/q5xhhKrKqC4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #111827 100%)", "url": "https://www.youtube.com/watch?v=q5xhhKrKqC4", "lyrics": ""}, {"id": 109, "ytId": "4aLl8Nml4wA", "title": "Addiction", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:30 • The Quiet Masterpiece • 2026-12-07", "thumb": "https://i.ytimg.com/vi/4aLl8Nml4wA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=4aLl8Nml4wA", "lyrics": ""}, {"id": 110, "ytId": "DoFcBuWblKk", "title": "Behind the Bedroom Door", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:17 • The Quiet Masterpiece • 2026-12-03", "thumb": "https://i.ytimg.com/vi/DoFcBuWblKk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=DoFcBuWblKk", "lyrics": ""}, {"id": 111, "ytId": "279BaZDMaxE", "title": "He Missed Our Street Again", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:09 • The Quiet Masterpiece • 2026-11-30", "thumb": "https://i.ytimg.com/vi/279BaZDMaxE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=279BaZDMaxE", "lyrics": ""}, {"id": 112, "ytId": "km6q_EwtwSU", "title": "Alone at Christmas", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:08 • The Quiet Masterpiece • 2026-11-27", "thumb": "https://i.ytimg.com/vi/km6q_EwtwSU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=km6q_EwtwSU", "lyrics": ""}, {"id": 113, "ytId": "sMkdsNea4WI", "title": "Made That For My Husband", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:45 • The Quiet Masterpiece • 2026-11-06", "thumb": "https://i.ytimg.com/vi/sMkdsNea4WI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=sMkdsNea4WI", "lyrics": ""}, {"id": 114, "ytId": "pI_jXsd1NhI", "title": "Every Christmas It Saw", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:41 • The Quiet Masterpiece • 2026-10-30", "thumb": "https://i.ytimg.com/vi/pI_jXsd1NhI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=pI_jXsd1NhI", "lyrics": ""}, {"id": 115, "ytId": "V4_z73euW3k", "title": "Fifth In Line – A True Story of Feeling Alone In My Own Family", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:19 • The Quiet Masterpiece • 2026-10-25", "thumb": "https://i.ytimg.com/vi/V4_z73euW3k/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=V4_z73euW3k", "lyrics": ""}, {"id": 116, "ytId": "FIAgufY972o", "title": "The Jumper", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:30 • The Quiet Masterpiece • 2026-10-23", "thumb": "https://i.ytimg.com/vi/FIAgufY972o/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=FIAgufY972o", "lyrics": ""}, {"id": 117, "ytId": "DAmJ5HGmZh8", "title": "Told You I Was Ill", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:33 • The Quiet Masterpiece • 2026-09-30", "thumb": "https://i.ytimg.com/vi/DAmJ5HGmZh8/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=DAmJ5HGmZh8", "lyrics": ""}, {"id": 118, "ytId": "k-WnwnGTLcQ", "title": "Afraid", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:40 • The Quiet Masterpiece • 2026-09-28", "thumb": "https://i.ytimg.com/vi/k-WnwnGTLcQ/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=k-WnwnGTLcQ", "lyrics": ""}, {"id": 119, "ytId": "4eTKeVzar3o", "title": "Last Light On The Road", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "3:03 • The Quiet Masterpiece • 2026-09-26", "thumb": "https://i.ytimg.com/vi/4eTKeVzar3o/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=4eTKeVzar3o", "lyrics": ""}, {"id": 120, "ytId": "pjFka8RCijg", "title": "Writing Your Hurt", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:30 • The Quiet Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/pjFka8RCijg/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=pjFka8RCijg", "lyrics": ""}, {"id": 121, "ytId": "aKAD_1h6dNc", "title": "Blood Relief", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:10 • The Quiet Masterpiece • 2026-09-23", "thumb": "https://i.ytimg.com/vi/aKAD_1h6dNc/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=aKAD_1h6dNc", "lyrics": ""}, {"id": 122, "ytId": "Ad0d3G-_HD0", "title": "Feather Of A Condor", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:24 • The Quiet Masterpiece • 2026-09-22", "thumb": "https://i.ytimg.com/vi/Ad0d3G-_HD0/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=Ad0d3G-_HD0", "lyrics": ""}, {"id": 123, "ytId": "JtvUj-ekIMA", "title": "Fishing", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:30 • The Quiet Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/JtvUj-ekIMA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=JtvUj-ekIMA", "lyrics": ""}, {"id": 124, "ytId": "RuD-dolvx3Y", "title": "His Boots Never Came Home", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:38 • The Quiet Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/RuD-dolvx3Y/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=RuD-dolvx3Y", "lyrics": ""}, {"id": 125, "ytId": "M8-utMH0v48", "title": "One More Day", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:00 • The Quiet Masterpiece • 2026-09-19", "thumb": "https://i.ytimg.com/vi/M8-utMH0v48/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=M8-utMH0v48", "lyrics": ""}, {"id": 126, "ytId": "F1Rsiuzq9Fs", "title": "Cuddles", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:02 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/F1Rsiuzq9Fs/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=F1Rsiuzq9Fs", "lyrics": ""}, {"id": 127, "ytId": "p4lWY4MP_HA", "title": "Horrors of War", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:30 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/p4lWY4MP_HA/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=p4lWY4MP_HA", "lyrics": ""}, {"id": 128, "ytId": "_4eyAYLH9U4", "title": "Before God Set Me Down", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:55 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/_4eyAYLH9U4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=_4eyAYLH9U4", "lyrics": ""}, {"id": 129, "ytId": "wKhr_3fyrjU", "title": "God Found My Place", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:42 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/wKhr_3fyrjU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=wKhr_3fyrjU", "lyrics": ""}, {"id": 130, "ytId": "-buMQ9Xrl7s", "title": "Nurse's Pain", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "3:38 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/-buMQ9Xrl7s/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=-buMQ9Xrl7s", "lyrics": ""}, {"id": 131, "ytId": "hv1OPbL5ixU", "title": "Child's Ghost", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:50 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/hv1OPbL5ixU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=hv1OPbL5ixU", "lyrics": ""}, {"id": 132, "ytId": "-i_kUGsWgCE", "title": "For Helen", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:10 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/-i_kUGsWgCE/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=-i_kUGsWgCE", "lyrics": ""}, {"id": 133, "ytId": "bpUaiu3Mt3s", "title": "The Storm Will Carry Me Home", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "3:45 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/bpUaiu3Mt3s/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=bpUaiu3Mt3s", "lyrics": ""}, {"id": 134, "ytId": "eo3RUjdVJz4", "title": "You Tried to Break Me", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:45 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/eo3RUjdVJz4/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=eo3RUjdVJz4", "lyrics": ""}, {"id": 135, "ytId": "F1OkKEs06Mk", "title": "The Nail", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "4:14 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/F1OkKEs06Mk/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=F1OkKEs06Mk", "lyrics": ""}, {"id": 136, "ytId": "86EgEYKaLZI", "title": "Life Hurts", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "6:56 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/86EgEYKaLZI/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=86EgEYKaLZI", "lyrics": ""}, {"id": 137, "ytId": "TXMnIs9tfzU", "title": "A Father's Struggle", "cat": "Quiet", "tag": "The Quiet Room", "vibe": "5:00 • The Quiet Masterpiece • 2026-09-18", "thumb": "https://i.ytimg.com/vi/TXMnIs9tfzU/hqdefault.jpg", "coverBg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)", "url": "https://www.youtube.com/watch?v=TXMnIs9tfzU", "lyrics": ""}];
 
     // ================= 2. BUILD TOP DOT-MATRIX BLUE LED EQUALIZER =================
     const ledMatrix = document.getElementById("ledMatrix");
@@ -1463,7 +1616,7 @@
         const isPicked = stats.userScore === n;
         btn.textContent = n;
         btn.title = `Rate "${currentTrack.title}" ${n}/10`;
-        btn.className = `w-6 h-6 rounded text-[11px] font-black transition cursor-pointer ${
+        btn.className = `min-w-[36px] min-h-[44px] sm:min-w-[28px] sm:min-h-[28px] rounded text-xs sm:text-[11px] font-black transition cursor-pointer ${
           isPicked
             ? "bg-amber-400 text-stone-950 shadow-[0_0_10px_#fbbf24] scale-110"
             : "bg-slate-900 hover:bg-amber-400/30 text-slate-200 border border-slate-700 hover:border-amber-400/60"
@@ -1475,41 +1628,7 @@
         ? `⭐ ${stats.avg}/10 (${stats.count} ${stats.count === 1 ? "vote" : "votes"}) • Your vote: ${stats.userScore}/10`
         : "Rate this track (saved on this device)";
     }
-    function renderTopRated() {
-      const listEl = document.getElementById("topRatedList");
-      const badgeEl = document.getElementById("totalVotesBadge");
-      if (!listEl) return;
-      const all = loadRatings();
-      let totalVotes = 0;
-      const ranked = TRACKS.map((t) => {
-        const st = getTrackRatingStats(t.id);
-        totalVotes += st.count;
-        return { track: t, avg: st.avg ? Number(st.avg) : 0, count: st.count };
-      }).filter((x) => x.count > 0).sort((a, b) => b.avg - a.avg || b.count - a.count).slice(0, 5);
-
-      if (badgeEl) badgeEl.textContent = `${totalVotes} ${totalVotes === 1 ? "vote" : "votes"}`;
-      if (!ranked.length) {
-        listEl.innerHTML = `<div class="text-slate-400 italic py-2">Rate any song 1–10 on the jukebox to start the pub leaderboard!</div>`;
-        return;
-      }
-      listEl.innerHTML = ranked.map((r, i) => `
-        <button data-rtid="${r.track.id}" class="top-rated-item w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900/75 hover:bg-slate-800 border border-slate-800 hover:border-amber-400/40 text-left transition cursor-pointer">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-amber-400 font-black w-4 shrink-0">#${i + 1}</span>
-            <img src="${r.track.thumb}" alt="${r.track.title}" class="w-7 h-7 rounded object-cover shrink-0 border border-amber-400/40" />
-            <span class="text-slate-100 font-bold truncate">${r.track.title}</span>
-          </div>
-          <span class="shrink-0 font-mono font-black text-amber-300">⭐ ${r.avg.toFixed(1)}</span>
-        </button>
-      `).join("");
-      listEl.querySelectorAll(".top-rated-item").forEach((b) => {
-        b.addEventListener("click", () => {
-          const tr = TRACKS.find((t) => t.id === Number(b.dataset.rtid));
-          if (tr) { beepTouch(); selectTrack(tr, true); }
-        });
-      });
-    }
-
+    
     function renderCarousel() {
       const list = getFilteredTracks();
       coverCarousel.innerHTML = "";
@@ -1557,6 +1676,116 @@
       box.classList.toggle("hidden", !show);
     }
 
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let pendingYtId = null;
+    let songsPlayedCount = 0;
+    let subscribeNudgeShown = false;
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      if (pendingYtId) {
+        const id = pendingYtId;
+        pendingYtId = null;
+        mountOrLoadYouTube(id);
+      }
+    };
+
+    function showPubNudge(text, linkHref, linkLabel) {
+      const box = document.getElementById("pubNudgeToast");
+      const txt = document.getElementById("pubNudgeText");
+      const lnk = document.getElementById("pubNudgeLink");
+      if (!box || !txt || !lnk) return;
+      txt.textContent = text;
+      lnk.href = linkHref;
+      lnk.textContent = linkLabel;
+      box.classList.remove("hidden");
+    }
+
+    function updateMobileMiniPlayer() {
+      const bar = document.getElementById("mobileMiniPlayer");
+      const th = document.getElementById("miniThumb");
+      const ti = document.getElementById("miniTitle");
+      const pp = document.getElementById("miniPlayPauseBtn");
+      if (!bar) return;
+      if (isPlaying || document.getElementById("jukeboxLiveLyrics")?.classList.contains("hidden") === false) {
+        bar.classList.remove("hidden");
+      }
+      if (th) th.src = currentTrack.thumb;
+      if (ti) ti.textContent = currentTrack.title;
+      if (pp) pp.textContent = isPlaying ? "⏸" : "▶";
+    }
+
+    function playNextInQueueOrCatalog() {
+      if (queue.length > 0) {
+        const nextItem = queue.shift();
+        renderQueue();
+        selectTrack(nextItem, true);
+        return;
+      }
+      const list = getFilteredTracks();
+      if (!list.length) return;
+      const idx = list.findIndex((x) => x.id === currentTrack.id);
+      const nextTrack = list[(idx + 1) % list.length];
+      if (nextTrack) selectTrack(nextTrack, true);
+    }
+
+    function playPrevTrack() {
+      const list = getFilteredTracks();
+      if (!list.length) return;
+      const idx = list.findIndex((x) => x.id === currentTrack.id);
+      const prevTrack = list[(idx - 1 + list.length) % list.length];
+      if (prevTrack) selectTrack(prevTrack, true);
+    }
+
+    function mountOrLoadYouTube(ytId) {
+      const ytWrap = document.getElementById("jukeboxYtWrap");
+      if (!ytWrap || !ytId) return;
+      if (ytApiReady && window.YT && window.YT.Player) {
+        if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+          ytPlayer.loadVideoById(ytId);
+          return;
+        }
+        ytWrap.innerHTML = `<div id="ytPlayerHost" class="w-full h-full"></div>`;
+        ytPlayer = new window.YT.Player("ytPlayerHost", {
+          videoId: ytId,
+          width: "100%",
+          height: "100%",
+          playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+          events: {
+            onStateChange: (ev) => {
+              if (ev.data === window.YT.PlayerState.PLAYING) {
+                isPlaying = true;
+                document.getElementById("bigPlayIcon").textContent = "⏸";
+                document.getElementById("bigPlayIcon").classList.remove("ml-1");
+                document.getElementById("screenStatus").textContent = "SPINNING";
+                updateMobileMiniPlayer();
+              } else if (ev.data === window.YT.PlayerState.PAUSED) {
+                isPlaying = false;
+                document.getElementById("bigPlayIcon").textContent = "▶";
+                document.getElementById("bigPlayIcon").classList.add("ml-1");
+                document.getElementById("screenStatus").textContent = "PAUSED";
+                updateMobileMiniPlayer();
+                if (typeof resumePubAmbienceBetweenSongs === "function") resumePubAmbienceBetweenSongs();
+              } else if (ev.data === window.YT.PlayerState.ENDED) {
+                songsPlayedCount += 1;
+                if (songsPlayedCount === 3 && !subscribeNudgeShown) {
+                  subscribeNudgeShown = true;
+                  showPubNudge("Want the next banger first? Subscribe on YouTube!", "https://www.youtube.com/@DrunkenMasterpiece?sub_confirmation=1", "▶ Subscribe on YouTube");
+                } else if (songsPlayedCount === 1) {
+                  showPubNudge("Enjoyed that track? Buy the pub landlord a pint!", "https://buymeacoffee.com/drunkenmasterpiece", "🍺 Buy Me a Pint");
+                }
+                playNextInQueueOrCatalog();
+              }
+            }
+          }
+        });
+      } else {
+        pendingYtId = ytId;
+        ytWrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${currentTrack.title}"></iframe>`;
+      }
+    }
+
     function selectTrack(t, autoPlay = false) {
       currentTrack = t;
       progress = 0;
@@ -1572,54 +1801,65 @@
       const lyricTag = document.getElementById("lyricTag");
       const lyricTitle = document.getElementById("lyricTitle");
       const lyricsBody = document.getElementById("lyricsBody");
+      const toggleLyricsBtn = document.getElementById("toggleLyricsBtn");
+      const hasLyrics = Boolean(t.lyrics && t.lyrics.trim().length > 0);
       if (lyricTag) lyricTag.textContent = t.tag;
       if (lyricTitle) lyricTitle.textContent = t.title;
       if (lyricsBody) {
         lyricsBody.textContent = t.lyrics || "";
-        lyricsBody.classList.toggle("hidden", !t.lyrics);
+        lyricsBody.classList.toggle("hidden", !hasLyrics);
       }
+      if (toggleLyricsBtn) toggleLyricsBtn.classList.toggle("hidden", !hasLyrics);
 
       renderRatingControls();
       renderCarousel();
       if (autoPlay) {
-        const ytWrap = document.getElementById("jukeboxYtWrap");
-        if (ytWrap && t.ytId) {
-          ytWrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(t.ytId)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t.title}"></iframe>`;
-        }
         showJukeboxLyrics(true);
-        // Auto-pause pub crowd audio while a song is playing (comes back on between songs!)
+        mountOrLoadYouTube(t.ytId);
         if (typeof pausePubAmbienceForSong === "function") pausePubAmbienceForSong();
         isPlaying = true;
+        if (credits > 0) {
+          credits = Math.max(0, credits - 1);
+          document.getElementById("creditsNum").textContent = credits;
+        }
         document.getElementById("bigPlayIcon").textContent = "⏸";
         document.getElementById("bigPlayIcon").classList.remove("ml-1");
         document.getElementById("screenStatus").textContent = "SPINNING";
-      } else if (isPlaying) {
-        showJukeboxLyrics(true);
+        updateMobileMiniPlayer();
+      } else {
+        updateMobileMiniPlayer();
       }
     }
 
     function setPlaying(play) {
-      if (play && credits <= 0) {
-        document.getElementById("screenStatus").textContent = "INSERT CREDITS!";
-        return;
+      if (play) {
+        const drawerHidden = document.getElementById("jukeboxLiveLyrics")?.classList.contains("hidden");
+        if (drawerHidden || !ytPlayer) {
+          selectTrack(currentTrack, true);
+          return;
+        }
+        try { ytPlayer.playVideo(); } catch { selectTrack(currentTrack, true); return; }
+        isPlaying = true;
+        if (typeof pausePubAmbienceForSong === "function") pausePubAmbienceForSong();
+        document.getElementById("bigPlayIcon").textContent = "⏸";
+        document.getElementById("bigPlayIcon").classList.remove("ml-1");
+        document.getElementById("screenStatus").textContent = "SPINNING";
+      } else {
+        try { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch {}
+        isPlaying = false;
+        document.getElementById("bigPlayIcon").textContent = "▶";
+        document.getElementById("bigPlayIcon").classList.add("ml-1");
+        document.getElementById("screenStatus").textContent = "PAUSED";
+        if (typeof resumePubAmbienceBetweenSongs === "function") resumePubAmbienceBetweenSongs();
       }
-      if (play && !isPlaying) {
-        credits = Math.max(0, credits - 1);
-        document.getElementById("creditsNum").textContent = credits;
-      }
-      isPlaying = play;
-      document.getElementById("bigPlayIcon").textContent = isPlaying ? "⏸" : "▶";
-      document.getElementById("bigPlayIcon").classList.toggle("ml-1", !isPlaying);
-      document.getElementById("screenStatus").textContent = isPlaying ? "SPINNING" : "PAUSED";
-      if (isPlaying) startPlaybackLoop();
-      else stopPlaybackLoop();
+      updateMobileMiniPlayer();
     }
 
     function renderQueue() {
       const qEl = document.getElementById("queueList");
       document.getElementById("queueCount").textContent = `${queue.length} queued`;
       if (!queue.length) {
-        qEl.innerHTML = `<div class="italic text-slate-500">Click "+ Add to Queue" on any cover</div>`;
+        qEl.innerHTML = `<div class="italic text-slate-500">Select a song and tap "+ Add to Queue"</div>`;
         return;
       }
       qEl.innerHTML = queue.map((t, i) => `
@@ -1637,7 +1877,29 @@
     }
 
     // ================= 5. INTERACTIVE CONTROLS, WHEEL SCROLL & ON-SCREEN KEYBOARD =================
-    document.getElementById("bigPlayBtn").addEventListener("click", () => { beepTouch(); if (!isPlaying) showJukeboxLyrics(true); setPlaying(!isPlaying); });
+    document.getElementById("bigPlayBtn").addEventListener("click", () => { beepTouch(); setPlaying(!isPlaying); });
+    document.getElementById("prevTrackBtn")?.addEventListener("click", () => { beepTouch(); playPrevTrack(); });
+    document.getElementById("nextTrackBtn")?.addEventListener("click", () => { beepTouch(); playNextInQueueOrCatalog(); });
+    document.getElementById("miniPlayPauseBtn")?.addEventListener("click", () => { beepTouch(); setPlaying(!isPlaying); });
+    document.getElementById("miniNextBtn")?.addEventListener("click", () => { beepTouch(); playNextInQueueOrCatalog(); });
+    document.getElementById("miniJumpBtn")?.addEventListener("click", () => { window.scrollTo({ top: 240, behavior: "smooth" }); });
+    document.getElementById("pubNudgeDismiss")?.addEventListener("click", () => { document.getElementById("pubNudgeToast")?.classList.add("hidden"); });
+
+    function shareSongLink(track, btnEl) {
+      const url = `https://drunkenmasterpiece.co.uk/?song=${encodeURIComponent(track.ytId)}`;
+      const text = `🍺 Listen to "${track.title}" on The Drunken Masterpiece Pub Jukebox!`;
+      if (navigator.share) {
+        navigator.share({ title: track.title, text, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).catch(() => {});
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = "✅ Link Copied!";
+          setTimeout(() => { btnEl.textContent = orig; }, 1800);
+        }
+      }
+    }
+    document.getElementById("shareSongBtn")?.addEventListener("click", (e) => { beepTouch(); shareSongLink(currentTrack, e.currentTarget); });
     document.getElementById("playNowScreenBtn").addEventListener("click", () => { beepTouch(); selectTrack(currentTrack, true); });
     document.getElementById("toggleLyricsBtn")?.addEventListener("click", () => {
       beepTouch();
@@ -1646,6 +1908,7 @@
     });
     document.getElementById("closeLyricsBtn")?.addEventListener("click", () => {
       beepTouch();
+      try { if (ytPlayer && ytPlayer.destroy) { ytPlayer.destroy(); ytPlayer = null; } } catch {}
       const w = document.getElementById("jukeboxYtWrap");
       if (w) w.innerHTML = "";
       showJukeboxLyrics(false);
@@ -1705,7 +1968,7 @@
     const searchInput = document.getElementById("searchInput");
     document.getElementById("toggleSearchBtn").addEventListener("click", () => { beepTouch(); searchDrawer.classList.toggle("hidden"); searchInput.focus(); });
     document.getElementById("closeSearchBtn").addEventListener("click", () => { beepTouch(); searchDrawer.classList.add("hidden"); });
-    document.getElementById("clearSearchBtn").addEventListener("click", () => { beepTouch(); searchInput.value = ""; searchQuery = ""; renderCarousel(); });
+    
     searchInput.addEventListener("input", () => { searchQuery = searchInput.value; renderCarousel(); });
 
     const ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
@@ -1760,88 +2023,162 @@
     };
     pubVideoBg.addEventListener("canplay", ensurePubVideoPlaying);
     window.addEventListener("pointerdown", ensurePubVideoPlaying, { once: true });
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { ensurePubVideoPlaying(); } else { pubVideoBg.pause(); }
+    const isMobileOrSaveData = window.matchMedia("(max-width: 767px)").matches || Boolean(navigator.connection && navigator.connection.saveData) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isMobileOrSaveData) {
+      pubVideoBg.src = "./gastropub_loop_web.mp4";
+      pubVideoBg.preload = "auto";
+      ensurePubVideoPlaying();
+    } else {
+      pubVideoBg.pause();
+    }
 
-    // ================= 6. COMMENTS & SUGGESTIONS CHALKBOARD =================
-    const STORAGE_KEY = "drunken_masterpiece_coasters_v6";
-    const DEFAULT_COMMENTS = [];
-    let comments = [];
-    try { comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_COMMENTS; } catch { comments = DEFAULT_COMMENTS; }
+    // ================= 6. PUBLIC MODERATED ROAST REQUEST WALL & CLINK VOTING (SUPABASE) =================
     let activeFilter = "All";
-    const commentsList = document.getElementById("commentsList");
+    let roastSortMode = "top"; // "top" | "new"
+    let approvedRoasts = [];
+    let roastClinksMap = {}; // roastId -> { count, mine }
 
-    function esc(s) { return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
-    function saveComments() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(comments)); } catch {} }
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function loadPublicRoasts() {
+      if (!sb) return;
+      try {
+        const myKey = getVoterKey();
+        const [{ data: rData }, { data: cData }] = await Promise.all([
+          sb.from("roast_requests").select("id, author, category, message, created_at").eq("status", "approved").order("created_at", { ascending: false }).limit(50),
+          sb.from("roast_clinks").select("roast_id, voter_key")
+        ]);
+        approvedRoasts = rData || [];
+        const cmap = {};
+        (cData || []).forEach((row) => {
+          if (!cmap[row.roast_id]) cmap[row.roast_id] = { count: 0, mine: false };
+          cmap[row.roast_id].count += 1;
+          if (row.voter_key === myKey) cmap[row.roast_id].mine = true;
+        });
+        roastClinksMap = cmap;
+        renderComments();
+      } catch {
+        renderComments();
+      }
+    }
+
+    function updateFilterBtns() {
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        const act = b.dataset.filter === activeFilter;
+        b.className = act
+          ? "filter-btn min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-stone-950 cursor-pointer"
+          : "filter-btn min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full text-xs font-bold bg-black/40 text-amber-200 border border-amber-400/35 cursor-pointer";
+      });
+    }
 
     function renderComments() {
+      const commentsList = document.getElementById("commentsList");
+      if (!commentsList) return;
+      let items = activeFilter === "All" ? [...approvedRoasts] : approvedRoasts.filter((c) => c.category === activeFilter);
+      if (roastSortMode === "top") {
+        items.sort((a, b) => (roastClinksMap[b.id]?.count || 0) - (roastClinksMap[a.id]?.count || 0));
+      }
       commentsList.innerHTML = "";
-      const list = activeFilter === "All" ? comments : comments.filter((c) => c.category === activeFilter);
-      list.forEach((c, i) => {
-        const tilt = i % 3 === 0 ? "-1.2deg" : i % 3 === 1 ? "1.1deg" : "-0.5deg";
+      if (!items.length) {
+        commentsList.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-emerald-100/80">🍺 No approved pub coasters in this category yet — submit a roast request or song idea above! Approved ideas appear here for everyone to Clink-vote.</div>`;
+        return;
+      }
+      const tilts = ["-1.2deg", "0.9deg", "-0.6deg", "1.1deg"];
+      items.forEach((c, idx) => {
+        const st = roastClinksMap[c.id] || { count: 0, mine: false };
+        const dt = new Date(c.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
         const card = document.createElement("div");
         card.className = "beer-coaster p-4 flex flex-col justify-between gap-3";
-        card.style.transform = `rotate(${tilt})`;
-        const tagBg = c.category === "Roast Request" ? "bg-rose-800 text-amber-100" : c.category === "Pub Story" ? "bg-amber-800 text-amber-100" : "bg-emerald-900 text-emerald-100";
+        card.style.transform = `rotate(${tilts[idx % tilts.length]})`;
         card.innerHTML = `
           <div>
-            <div class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-rose-500 to-rose-900 border border-amber-200 mx-auto -mt-6 mb-2 shadow"></div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-black text-sm text-stone-900">${esc(c.author)}</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${tagBg}">${esc(c.category)}</span>
+              <span class="font-black text-sm text-stone-900">📌 ${esc(c.author)}</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-900/15 text-amber-950 border border-amber-900/30">${esc(c.category)}</span>
             </div>
-            <p class="text-xs sm:text-sm text-stone-800 leading-relaxed" style="font-family: Georgia, serif;">“${esc(c.message)}”</p>
+            <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">${esc(c.message)}</p>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-dashed border-amber-900/30 text-[11px] text-stone-700 font-semibold">
-            <span>${esc(c.time)}</span>
-            <button data-id="${c.id}" class="pint-btn px-2.5 py-1 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-200 font-bold transition shadow">🍺 Clink (${c.pints})</button>
+            <span>${dt}</span>
+            <button data-id="${c.id}" ${st.mine ? "disabled" : ""} class="pint-btn min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full ${st.mine ? "bg-amber-600 text-stone-950" : "bg-stone-900 hover:bg-stone-800 text-amber-200"} font-bold transition shadow cursor-pointer">
+              🍺 ${st.mine ? "Clinked" : "Clink"} (${st.count})
+            </button>
           </div>
         `;
         commentsList.appendChild(card);
       });
-      document.querySelectorAll(".pint-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          const item = comments.find((c) => c.id === Number(b.dataset.id));
-          if (item) { item.pints++; saveComments(); renderComments(); coinBeep(); }
+
+      commentsList.querySelectorAll(".pint-btn").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const rid = Number(b.dataset.id);
+          if (!sb || !rid || roastClinksMap[rid]?.mine) return;
+          coinBeep();
+          b.disabled = true;
+          try {
+            const { error } = await sb.from("roast_clinks").insert({ roast_id: rid, voter_key: getVoterKey() });
+            if (!error) {
+              if (!roastClinksMap[rid]) roastClinksMap[rid] = { count: 0, mine: false };
+              roastClinksMap[rid].count += 1;
+              roastClinksMap[rid].mine = true;
+              renderComments();
+            }
+          } catch {}
         });
       });
     }
 
-    document.getElementById("commentForm").addEventListener("submit", async (e) => {
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.addEventListener("click", () => { activeFilter = b.dataset.filter; updateFilterBtns(); renderComments(); });
+    });
+    document.getElementById("roastSortToggle")?.addEventListener("click", (e) => {
+      roastSortMode = roastSortMode === "top" ? "new" : "top";
+      e.currentTarget.textContent = roastSortMode === "top" ? "🏆 Sort: Top Voted" : "🕒 Sort: Newest";
+      renderComments();
+    });
+
+    document.getElementById("commentForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const authorEl = document.getElementById("authorInput");
       const catEl = document.getElementById("categoryInput");
       const msgEl = document.getElementById("messageInput");
       const submitBtn = e.target.querySelector('button[type="submit"]');
-      const author = authorEl.value.trim() || "Pub Regular";
-      const category = catEl.value;
-      const message = msgEl.value.trim();
+      const author = (authorEl?.value || "").trim() || "Pub Regular";
+      const category = catEl?.value || "Roast Request";
+      const message = (msgEl?.value || "").trim();
       if (!message) return;
 
+      if (SPAM_LINK_RE.test(author) || SPAM_LINK_RE.test(message)) {
+        if (submitBtn) {
+          submitBtn.textContent = "🚫 No links allowed!";
+          setTimeout(() => { submitBtn.textContent = "Pin Beer Coaster 📌"; }, 2200);
+        }
+        return;
+      }
+
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
+      let savedOk = false;
       try {
-        await fetch("https://formsubmit.co/ajax/thedrunkenmasterpiece@gmail.com", {
+        if (sb) {
+          const { error } = await sb.from("roast_requests").insert({ author, category, message, status: "pending" });
+          if (!error) savedOk = true;
+        }
+        // Also send email notification in background
+        fetch("https://formsubmit.co/ajax/thedrunkenmasterpiece@gmail.com", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            name: author,
-            category: category,
-            message: message,
-            _subject: `[Drunken Masterpiece] ${category} from ${author}`
-          })
-        });
-      } catch {}
-
-      const list = loadComments();
-      list.unshift({ id: Date.now(), author, category, message, pints: 1, time: "Just now • Sent ✓" });
-      saveComments(list);
-      authorEl.value = "";
-      msgEl.value = "";
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "✅ Sent to The Drunken Masterpiece!";
-        setTimeout(() => { submitBtn.textContent = "📌 Pin Coaster & Send"; }, 2600);
+          body: JSON.stringify({ name: author, category, message, _subject: `[Drunken Masterpiece] ${category} from ${author}` })
+        }).catch(() => {});
+        if (authorEl) authorEl.value = "";
+        if (msgEl) msgEl.value = "";
+      } catch {} finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = savedOk ? "✅ Sent for Moderation!" : "✅ Received!";
+          setTimeout(() => { submitBtn.textContent = "Pin Beer Coaster 📌"; }, 2800);
+        }
       }
-      renderComments();
     });
 
     // ================= 6B. BROWSE BY GENRE SECTION =================
@@ -1863,8 +2200,8 @@
       document.querySelectorAll(".tt-tab").forEach((b) => {
         const isAct = b.dataset.cat === catKey;
         b.className = isAct
-          ? "tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-cyan-500 text-slate-950"
-          : "tt-tab shrink-0 px-2.5 py-1 rounded text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700";
+          ? "tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 cursor-pointer"
+          : "tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer";
       });
       renderCarousel();
     }
@@ -2133,6 +2470,7 @@
 
     let activeBarCat = "All";
     let barSearchQuery = "";
+    let barMobileExpanded = false;
 
     function renderMiniBarPreview() {
       if (!miniBarPreview) return;
@@ -2218,7 +2556,13 @@
           el.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-amber-200/70">No drinks or paired songs match "${barSearchQuery}". Try clearing the search!</div>`;
           return;
         }
-        filtered.forEach((d) => el.appendChild(buildDrinkCard(d, fromModal)));
+        const isMob = !fromModal && window.matchMedia("(max-width: 767px)").matches && !barMobileExpanded && !q && activeBarCat === "All";
+        const toShow = isMob ? filtered.slice(0, 4) : filtered;
+        toShow.forEach((d) => el.appendChild(buildDrinkCard(d, fromModal)));
+        if (!fromModal) {
+          const wrap = document.getElementById("barShowMoreWrap");
+          if (wrap) wrap.classList.toggle("hidden", !isMob || filtered.length <= 4);
+        }
       });
 
       document.querySelectorAll(".pour-spin-btn").forEach((b) => {
@@ -2295,7 +2639,7 @@
     });
 
     renderMiniBarPreview();
-    renderTopRated();
+    
     renderGenreSection();
 
     document.getElementById("jumpBar")?.addEventListener("click", openInteractiveBar);
@@ -2445,6 +2789,7 @@
           if (rouletteWinVibe) rouletteWinVibe.textContent = rouletteWinner.vibe;
           if (roulettePlayBtn) roulettePlayBtn.disabled = false;
           if (rouletteQueueBtn) rouletteQueueBtn.disabled = false;
+          if (document.getElementById("rouletteShareBtn")) document.getElementById("rouletteShareBtn").disabled = false;
           coinBeep();
         }
       }
@@ -2575,8 +2920,12 @@
         if (fruitPlayBtn) fruitPlayBtn.disabled = false;
         if (fruitQueueBtn) fruitQueueBtn.disabled = false;
         coinBeep();
-        // Automatically load & spin the winning random track on the jukebox!
-        selectTrack(fruitWinner, true);
+        if (document.getElementById("fruitShareBtn")) document.getElementById("fruitShareBtn").disabled = false;
+        if (!isPlaying) {
+          selectTrack(fruitWinner, true);
+        } else {
+          if (fruitWinVibe) fruitWinVibe.textContent = "🎵 Song playing — click Play On Jukebox or + Queue!";
+        }
       }, 2100);
     }
 
@@ -2949,6 +3298,8 @@
         const lastEl = document.getElementById(p === 0 ? "dartsP1Last" : "dartsP2Last");
         if (lastEl) lastEl.textContent = `CHECKOUT (${dartsVisitSum})!`;
         updateDartsUI(`🏆 GAME SHOT & THE LEG! ${pName} wins the round!`);
+        document.getElementById("dartsShareBtn")?.classList.remove("hidden");
+        showPubNudge(`Nice checkout! Enjoying the pub games? 🍺 Buy Me a Pint!`, "https://buymeacoffee.com/drunkenmasterpiece", "🍺 Buy Me a Pint");
         return;
       }
 
@@ -3448,6 +3799,8 @@
               if (alivePlayers.length <= 1) {
                 pongGameOver = true;
                 updatePongUI(`🏆 ${thrower} WINS THE PARTY! ${drinker} finishes their glass! 🍻`);
+                document.getElementById("pongShareBtn")?.classList.remove("hidden");
+                showPubNudge(`Party champ! Enjoying the pub? 🍺 Buy Me a Pint!`, "https://buymeacoffee.com/drunkenmasterpiece", "🍺 Buy Me a Pint");
               } else {
                 const shotTag = penalty === 2 ? "🔥 BOUNCE SINK! Drink 2!" : "🍺 SINK! Drink 1!";
                 const elimMsg = remaining === 0 ? ` (${drinker} is OUT — finish your glass!)` : ` — ${remaining} cups left!`;
@@ -3927,7 +4280,7 @@
     let pubAmbPausedForSong = false;
     const pubAmbAudio = new Audio("./assets/pub-ambience.mp3");
     pubAmbAudio.loop = true;
-    pubAmbAudio.preload = "auto";
+    pubAmbAudio.preload = "none";
     pubAmbAudio.volume = 0.55;
 
     function pausePubAmbienceForSong() {
@@ -3973,6 +4326,310 @@
     // --- INIT ---
     updateLEDs(false);
     selectTrack(TRACKS[0], false);
+
+    // ================= 10. ADD-ONS: TODAY'S PINT, XMAS COUNTDOWN, RESULT CARDS, PUB QUIZ & DEEP LINKS =================
+    document.getElementById("barShowMoreBtn")?.addEventListener("click", () => {
+      barMobileExpanded = true;
+      renderBarDrinks();
+    });
+
+    // --- A. TODAY'S PINT (DETERMINISTIC DAILY UK TRACK + BAR PAIRING) ---
+    function initTodaysPint() {
+      const pubTracks = getPubComedyTracks();
+      if (!pubTracks.length) return;
+      const ukDateStr = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date()); // YYYY-MM-DD
+      let hash = 0;
+      for (let i = 0; i < ukDateStr.length; i++) hash = ((hash << 5) - hash + ukDateStr.charCodeAt(i)) | 0;
+      const track = pubTracks[Math.abs(hash) % pubTracks.length];
+      const drink = BAR_DRINKS[Math.abs(hash >> 2) % BAR_DRINKS.length] || BAR_DRINKS[0];
+
+      const img = document.getElementById("todaysPintImg");
+      const dtEl = document.getElementById("todaysPintDate");
+      const tiEl = document.getElementById("todaysPintTitle");
+      const drEl = document.getElementById("todaysPintDrink");
+      if (img) img.src = track.thumb;
+      if (dtEl) dtEl.textContent = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short" }).format(new Date());
+      if (tiEl) tiEl.textContent = track.title;
+      if (drEl) drEl.textContent = `Paired Pour: ${drink.name} (${drink.price})`;
+
+      document.getElementById("todaysPintPlayBtn")?.addEventListener("click", () => {
+        coinBeep();
+        selectTrack(track, true);
+        window.scrollTo({ top: 260, behavior: "smooth" });
+      });
+      document.getElementById("todaysPintShareBtn")?.addEventListener("click", (e) => {
+        beepTouch();
+        shareSongLink(track, e.currentTarget);
+      });
+    }
+
+    // --- B. CHRISTMAS COUNTDOWN JUKEBOX (18 XMAS TRACKS) ---
+    function initXmasCountdown() {
+      const xmasTracks = TRACKS.filter((t) => t.cat === "Xmas").slice(0, 18);
+      const grid = document.getElementById("xmasDoorsGrid");
+      const sub = document.getElementById("xmasCountdownSub");
+      const wrap = document.getElementById("xmasDoorsWrap");
+      const toggleBtn = document.getElementById("toggleXmasDrawerBtn");
+      if (!grid || !xmasTracks.length) return;
+
+      const now = new Date();
+      const isDec = now.getMonth() === 11;
+      const dayOfMonth = now.getDate();
+      // Unlock doors up to today's date in December (all 18 unlocked from Dec 18-25+ or outside Dec)
+      const unlockedCount = isDec ? Math.min(xmasTracks.length, dayOfMonth >= 25 ? xmasTracks.length : Math.min(dayOfMonth, xmasTracks.length)) : xmasTracks.length;
+      if (sub) sub.textContent = `${unlockedCount} of ${xmasTracks.length} festive bangers unlocked — tap any open door to play!`;
+
+      grid.innerHTML = "";
+      xmasTracks.forEach((tr, idx) => {
+        const dayNum = idx + 1;
+        const unlocked = dayNum <= unlockedCount;
+        const b = document.createElement("button");
+        b.disabled = !unlocked;
+        b.title = unlocked ? `Day ${dayNum}: ${tr.title}` : `Unlocks Dec ${dayNum}`;
+        b.className = unlocked
+          ? "min-h-[44px] p-1.5 rounded-lg bg-gradient-to-br from-emerald-800/80 to-red-900/80 hover:from-emerald-700 hover:to-red-800 border border-amber-400/60 text-center transition cursor-pointer"
+          : "min-h-[44px] p-1.5 rounded-lg bg-black/50 border border-slate-700 text-slate-500 text-center opacity-60 cursor-not-allowed";
+        b.innerHTML = `<div class="text-[11px] font-black text-amber-300">${unlocked ? "🎄" : "🔒"} ${dayNum}</div><div class="text-[9px] text-white truncate">${unlocked ? esc(tr.title) : "Locked"}</div>`;
+        if (unlocked) {
+          b.addEventListener("click", () => {
+            coinBeep();
+            selectTrack(tr, true);
+            window.scrollTo({ top: 260, behavior: "smooth" });
+          });
+        }
+        grid.appendChild(b);
+      });
+
+      toggleBtn?.addEventListener("click", () => {
+        beepTouch();
+        const isHidden = wrap.classList.toggle("hidden");
+        toggleBtn.textContent = isHidden ? "🎁 Open Doors" : "✕ Hide Doors";
+      });
+    }
+
+    // --- C. SHAREABLE "YOUR ROUND" BRANDED PUB COASTER PNG GENERATOR ---
+    let activeRoundShareUrl = "https://drunkenmasterpiece.co.uk/";
+    function openRoundCard(headline, subline, badgeText, ytId) {
+      const modal = document.getElementById("roundCardModal");
+      const canvas = document.getElementById("roundCardCanvas");
+      if (!modal || !canvas) return;
+      activeRoundShareUrl = ytId ? `https://drunkenmasterpiece.co.uk/?song=${encodeURIComponent(ytId)}` : "https://drunkenmasterpiece.co.uk/";
+
+      const ctx = canvas.getContext("2d");
+      // Rich dark oak & gold pub coaster receipt
+      const bg = ctx.createLinearGradient(0, 0, 800, 420);
+      bg.addColorStop(0, "#1c0f08");
+      bg.addColorStop(0.5, "#0d0805");
+      bg.addColorStop(1, "#1e1209");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 800, 420);
+
+      // Gold double frame
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, 764, 384);
+      ctx.strokeStyle = "rgba(251,191,36,0.35)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 6]);
+      ctx.strokeRect(30, 30, 740, 360);
+      ctx.setLineDash([]);
+
+      // Brand header
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "900 22px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("★ THE DRUNKEN MASTERPIECE • PUB RECEIPT ★", 400, 82);
+
+      // Badge pill
+      ctx.fillStyle = "rgba(251,191,36,0.18)";
+      ctx.fillRect(240, 102, 320, 34);
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "900 15px sans-serif";
+      ctx.fillText(badgeText.toUpperCase(), 400, 125);
+
+      // Main result headline
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 32px Georgia, serif";
+      const hText = headline.length > 40 ? headline.slice(0, 39) + "…" : headline;
+      ctx.fillText(hText, 400, 210);
+
+      // Subline
+      ctx.fillStyle = "#67e8f9";
+      ctx.font = "700 20px sans-serif";
+      const sText = subline.length > 54 ? subline.slice(0, 53) + "…" : subline;
+      ctx.fillText(sText, 400, 260);
+
+      // Footer domain
+      ctx.fillStyle = "#d97706";
+      ctx.font = "800 16px monospace";
+      ctx.fillText("drunkenmasterpiece.co.uk  •  Hangover Records, Bristol", 400, 355);
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    document.getElementById("closeRoundCardBtn")?.addEventListener("click", () => {
+      const m = document.getElementById("roundCardModal");
+      m?.classList.add("hidden"); m?.classList.remove("flex");
+    });
+    document.getElementById("downloadRoundCardBtn")?.addEventListener("click", async () => {
+      const canvas = document.getElementById("roundCardCanvas");
+      if (!canvas) return;
+      const a = document.createElement("a");
+      a.download = "drunken-masterpiece-round.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+    document.getElementById("copyRoundLinkBtn")?.addEventListener("click", (e) => {
+      navigator.clipboard?.writeText(activeRoundShareUrl).catch(() => {});
+      e.currentTarget.textContent = "✅ Copied!";
+      setTimeout(() => { e.currentTarget.textContent = "🔗 Copy Song Link"; }, 1800);
+    });
+
+    document.getElementById("rouletteShareBtn")?.addEventListener("click", () => {
+      if (!rouletteWinner) return;
+      openRoundCard(`The Wheel Picked: ${rouletteWinner.title}`, "Spun on the Drunken Song Roulette!", "🎰 DRUNKEN ROULETTE", rouletteWinner.ytId);
+    });
+    document.getElementById("fruitShareBtn")?.addEventListener("click", () => {
+      if (!fruitWinner) return;
+      openRoundCard(`The Bandit Picked: ${fruitWinner.title}`, document.getElementById("fruitWinBadge")?.textContent || "PUB JACKPOT!", "🍒 PUB FRUIT MACHINE", fruitWinner.ytId);
+    });
+    document.getElementById("dartsShareBtn")?.addEventListener("click", () => {
+      const winner = getDartPlayerName(dartsTurn);
+      openRoundCard(`${winner} Won Pub Darts (${dartsStartScore} → 0)!`, "Game Shot & The Leg at The Drunken Masterpiece", "🎯 PUB DARTS CHAMP", currentTrack?.ytId);
+    });
+    document.getElementById("pongShareBtn")?.addEventListener("click", () => {
+      const winner = getPongPlayerName(pongTurn);
+      openRoundCard(`${winner} Cleared The Beer Pong Table!`, `${pongPlayerCount}-Player House Party (${pongCupCount} Cups)`, "🏓 BEER PONG CHAMP", currentTrack?.ytId);
+    });
+
+    // --- D. PUB QUIZ ("GUESS THE SONG" — 10 ROUNDS, PUB COMEDY TRACKS ONLY) ---
+    let quizRound = 0;
+    let quizScore = 0;
+    let quizAnswer = null;
+    let quizLocked = false;
+    let quizUsedIds = new Set();
+
+    function startQuizRound() {
+      const pool = getPubComedyTracks();
+      if (pool.length < 4) return;
+      quizLocked = false;
+      const avail = pool.filter((t) => !quizUsedIds.has(t.id));
+      const pickPool = avail.length ? avail : pool;
+      quizAnswer = pickPool[Math.floor(Math.random() * pickPool.length)];
+      quizUsedIds.add(quizAnswer.id);
+
+      // Pick 3 distinct decoys
+      const decoys = [];
+      const shuffled = [...pool].filter((t) => t.id !== quizAnswer.id).sort(() => Math.random() - 0.5);
+      for (let i = 0; i < 3 && i < shuffled.length; i++) decoys.push(shuffled[i]);
+      const options = [quizAnswer, ...decoys].sort(() => Math.random() - 0.5);
+
+      document.getElementById("quizScoreBadge").textContent = `Round ${quizRound + 1}/10 · Score ${quizScore}`;
+      const img = document.getElementById("quizCoverImg");
+      if (img) {
+        img.src = quizAnswer.thumb;
+        img.style.filter = "blur(11px) saturate(1.2)";
+        img.style.transform = "scale(1.25)";
+      }
+      document.getElementById("quizMysteryBadge")?.classList.remove("hidden");
+      document.getElementById("quizHintMeta").textContent = `Genre Clue: ${quizAnswer.tag} • ${quizAnswer.vibe.split("•")[0].trim()}`;
+      document.getElementById("quizFeedback")?.classList.add("hidden");
+      document.getElementById("quizPlayFullBtn")?.classList.add("hidden");
+      document.getElementById("quizNextBtn")?.classList.add("hidden");
+      document.getElementById("quizShareBtn")?.classList.add("hidden");
+
+      const optGrid = document.getElementById("quizOptionsGrid");
+      if (!optGrid) return;
+      optGrid.innerHTML = "";
+      options.forEach((opt) => {
+        const b = document.createElement("button");
+        b.className = "min-h-[48px] p-3 rounded-xl bg-black/60 hover:bg-slate-800 border border-cyan-400/40 text-left text-xs sm:text-sm font-bold text-white transition cursor-pointer";
+        b.textContent = opt.title;
+        b.addEventListener("click", () => handleQuizGuess(opt, b));
+        optGrid.appendChild(b);
+      });
+    }
+
+    function handleQuizGuess(picked, btnEl) {
+      if (quizLocked || !quizAnswer) return;
+      quizLocked = true;
+      const correct = picked.id === quizAnswer.id;
+      if (correct) { quizScore += 1; coinBeep(); } else { beepTouch(); }
+
+      // Reveal cover
+      const img = document.getElementById("quizCoverImg");
+      if (img) { img.style.filter = "none"; img.style.transform = "scale(1)"; }
+      document.getElementById("quizMysteryBadge")?.classList.add("hidden");
+
+      document.querySelectorAll("#quizOptionsGrid button").forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === quizAnswer.title) {
+          b.className = "min-h-[48px] p-3 rounded-xl bg-emerald-600/90 border-2 border-emerald-300 text-left text-xs sm:text-sm font-black text-white";
+        } else if (b === btnEl && !correct) {
+          b.className = "min-h-[48px] p-3 rounded-xl bg-rose-700/90 border-2 border-rose-300 text-left text-xs sm:text-sm font-black text-white";
+        }
+      });
+
+      const fb = document.getElementById("quizFeedback");
+      if (fb) {
+        fb.classList.remove("hidden");
+        fb.textContent = correct
+          ? `✅ SPOT ON! "${quizAnswer.title}"! (${quizScore}/${quizRound + 1})`
+          : `❌ Pint penalty! It was "${quizAnswer.title}". (${quizScore}/${quizRound + 1})`;
+      }
+      document.getElementById("quizScoreBadge").textContent = `Round ${quizRound + 1}/10 · Score ${quizScore}`;
+      document.getElementById("quizPlayFullBtn")?.classList.remove("hidden");
+
+      if (quizRound < 9) {
+        document.getElementById("quizNextBtn")?.classList.remove("hidden");
+      } else {
+        document.getElementById("quizShareBtn")?.classList.remove("hidden");
+        if (quizScore >= 7) {
+          showPubNudge(`Pub Quiz legend (${quizScore}/10)! 🍺 Buy Me a Pint!`, "https://buymeacoffee.com/drunkenmasterpiece", "🍺 Buy Me a Pint");
+        }
+      }
+    }
+
+    document.getElementById("quizNextBtn")?.addEventListener("click", () => { quizRound += 1; startQuizRound(); });
+    document.getElementById("quizRestartBtn")?.addEventListener("click", () => { quizRound = 0; quizScore = 0; quizUsedIds.clear(); startQuizRound(); });
+    document.getElementById("quizPlayFullBtn")?.addEventListener("click", () => {
+      if (!quizAnswer) return;
+      coinBeep();
+      selectTrack(quizAnswer, true);
+      window.scrollTo({ top: 260, behavior: "smooth" });
+    });
+    document.getElementById("quizShareBtn")?.addEventListener("click", () => {
+      openRoundCard(`Scored ${quizScore}/10 on the Pub Quiz!`, "Guess The Song — The Drunken Masterpiece", "🧠 PUB QUIZ SCORE", quizAnswer?.ytId);
+    });
+
+    // --- E. DEEP LINK ?song=<ytId> SUPPORT ---
+    function checkSongDeepLink() {
+      try {
+        const songParam = new URLSearchParams(window.location.search).get("song");
+        if (!songParam) return;
+        const found = TRACKS.find((t) => t.ytId === songParam);
+        if (found) {
+          selectTrack(found, false);
+          document.getElementById("jukeboxLiveLyrics")?.classList.remove("hidden");
+          mountOrLoadYouTube(found.ytId);
+          setTimeout(() => window.scrollTo({ top: 260, behavior: "smooth" }), 250);
+        }
+      } catch {}
+    }
+
+    // Hook public roasts into initSupabasePub
+    const _origInitSupabase = initSupabasePub;
+    initSupabasePub = function () {
+      _origInitSupabase();
+      loadPublicRoasts();
+    };
+
+    initTodaysPint();
+    initXmasCountdown();
+    startQuizRound();
+    checkSongDeepLink();
+
     renderQueue();
     renderBarDrinks();
     renderComments();
