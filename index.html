@@ -540,33 +540,91 @@
       body.jukebox-spinning .np-hero-vinyl-disc { animation: none; }
     }
 
-    /* === WURLITZER / TOUCHTUNES NEON BUBBLE SIDE TUBES & CURSOR GLASS GLINT === */
+    /* === HIGH-VOLTAGE BEAT-REACTIVE NEON TUBES & CABINET HALO === */
     @keyframes tubeShimmer {
       0%   { background-position: 0% 0%; }
       100% { background-position: 0% 200%; }
     }
+    @keyframes neonRailH {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    #mainJukeboxChassis {
+      --beat: 0;
+      --neon-a: #00f2ff;
+      --neon-b: #38bdf8;
+      --neon-c: #ffe600;
+      --neon-glow-a: rgba(0, 242, 255, 0.92);
+      --neon-glow-b: rgba(255, 42, 133, 0.65);
+      transition: box-shadow 0.08s ease-out;
+      box-shadow:
+        0 0 calc(16px + var(--beat) * 32px) var(--neon-glow-a),
+        0 0 calc(38px + var(--beat) * 68px) var(--neon-glow-b),
+        0 34px 80px rgba(0, 0, 0, 0.95),
+        inset 0 1px 4px rgba(255, 255, 255, 0.98) !important;
+    }
+    #mainJukeboxChassis[data-eq-theme="gold"] {
+      --neon-a: #ffe600;
+      --neon-b: #ff7b00;
+      --neon-c: #fffbeb;
+      --neon-glow-a: rgba(255, 230, 0, 0.95);
+      --neon-glow-b: rgba(255, 102, 0, 0.72);
+    }
+    #mainJukeboxChassis[data-eq-theme="neon"] {
+      --neon-a: #ff2a85;
+      --neon-b: #00f2ff;
+      --neon-c: #c084fc;
+      --neon-glow-a: rgba(255, 42, 133, 0.95);
+      --neon-glow-b: rgba(0, 242, 255, 0.82);
+    }
     .jb-light-tube {
       position: absolute;
-      top: 18px;
-      bottom: 18px;
-      width: 6px;
+      top: 14px;
+      bottom: 14px;
+      width: 9px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #fbbf24, #38bdf8, #f43f5e, #fbbf24, #38bdf8);
+      background: linear-gradient(180deg, var(--neon-a), var(--neon-b), var(--neon-c), var(--neon-a), var(--neon-b));
       background-size: 100% 200%;
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.85), 0 0 24px rgba(56, 189, 248, 0.55);
-      animation: tubeShimmer 7s linear infinite;
+      box-shadow:
+        0 0 calc(10px + var(--beat) * 18px) #ffffff,
+        0 0 calc(18px + var(--beat) * 34px) var(--neon-glow-a),
+        0 0 calc(34px + var(--beat) * 58px) var(--neon-glow-b);
+      animation: tubeShimmer 4.5s linear infinite;
       pointer-events: none;
       z-index: 28;
-      opacity: 0.72;
-      transition: opacity 0.3s ease, box-shadow 0.3s ease;
+      opacity: calc(0.86 + var(--beat) * 0.14);
+      transform: scaleX(calc(1 + var(--beat) * 0.55));
+      transition: transform 0.06s ease-out, box-shadow 0.07s ease-out, opacity 0.2s ease;
     }
     body.jukebox-spinning .jb-light-tube {
-      animation-duration: 2.2s;
+      animation-duration: 1.35s;
       opacity: 1;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 1), 0 0 34px rgba(56, 189, 248, 0.85);
     }
-    .jb-light-tube-left { left: -3px; }
-    .jb-light-tube-right { right: -3px; }
+    .jb-light-tube-left { left: -5px; }
+    .jb-light-tube-right { right: -5px; }
+
+    /* High-Voltage Top & Bottom Horizontal Neon Rails */
+    .jb-neon-rail {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-a), var(--neon-c), var(--neon-b), var(--neon-a), var(--neon-c));
+      background-size: 200% 100%;
+      box-shadow:
+        0 0 calc(8px + var(--beat) * 14px) #ffffff,
+        0 0 calc(16px + var(--beat) * 28px) var(--neon-glow-a),
+        0 0 calc(28px + var(--beat) * 44px) var(--neon-glow-b);
+      animation: neonRailH 4.2s linear infinite;
+      pointer-events: none;
+      z-index: 28;
+      transform: scaleY(calc(1 + var(--beat) * 0.5));
+      transition: transform 0.06s ease-out, box-shadow 0.07s ease-out;
+    }
+    body.jukebox-spinning .jb-neon-rail { animation-duration: 1.3s; }
+    .jb-neon-rail-top { top: -3px; }
+    .jb-neon-rail-bottom { bottom: -3px; }
 
     /* Interactive cursor-tracking specular glass spot */
     #jbCursorGlint {
@@ -581,7 +639,7 @@
     }
     .tt-chassis:hover #jbCursorGlint { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .jb-light-tube { animation: none; }
+      .jb-light-tube, .jb-neon-rail { animation: none; transform: none; }
       #jbCursorGlint { display: none; }
     }
   </style>
@@ -654,7 +712,9 @@
 
       <!-- LEFT/CENTER: TOUCHTUNES / AMI STYLE DIGITAL JUKEBOX -->
       <div class="lg:col-span-8">
-        <div class="tt-chassis" id="mainJukeboxChassis">
+        <div class="tt-chassis" id="mainJukeboxChassis" data-eq-theme="blue">
+          <div class="jb-neon-rail jb-neon-rail-top" aria-hidden="true"></div>
+          <div class="jb-neon-rail jb-neon-rail-bottom" aria-hidden="true"></div>
           <div class="jb-light-tube jb-light-tube-left" aria-hidden="true"></div>
           <div class="jb-light-tube jb-light-tube-right" aria-hidden="true"></div>
           <div class="tt-inner-glass p-3 sm:p-4">
@@ -852,7 +912,21 @@
                   </button>
                 </div>
                 <div id="jukeboxYtWrap" class="w-full aspect-video max-h-64 rounded-xl overflow-hidden border border-amber-400/40 bg-black shadow-lg"></div>
-                <pre id="lyricsBody" class="hidden text-xs sm:text-sm leading-relaxed text-slate-100/90 whitespace-pre-wrap font-sans max-h-44 overflow-y-auto pr-2 pt-2 border-t border-slate-800"></pre>
+                <!-- Interactive Pub Karaoke Sing-Along Panel -->
+                <div id="karaokePanel" class="hidden pt-2.5 border-t border-amber-400/30 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-300">🎤 Karaoke Sing-Along <span class="text-cyan-200/80 font-normal normal-case">(tap any line to jump!)</span></span>
+                    <div class="flex items-center gap-1.5">
+                      <button id="karaokeSmallerBtn" type="button" aria-label="Smaller lyrics" class="min-h-[34px] px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-black text-white cursor-pointer">A−</button>
+                      <button id="karaokeLargerBtn" type="button" aria-label="Larger lyrics" class="min-h-[34px] px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-black text-white cursor-pointer">A+</button>
+                      <button id="karaokeFullscreenBtn" type="button" class="min-h-[34px] px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-black cursor-pointer">🎤 Big Screen</button>
+                    </div>
+                  </div>
+                  <div id="lyricsBody" class="space-y-1.5 max-h-48 overflow-y-auto pr-2 py-1 text-sm sm:text-base"></div>
+                </div>
+                <div id="karaokeCcHint" class="hidden px-3 py-2 rounded-lg bg-black/55 border border-cyan-500/25 text-[11px] text-cyan-200/85">
+                  🎤 <strong>Sing-along tip:</strong> Tap the <strong>CC</strong> icon inside the video player above for instant live captions on this song!
+                </div>
               </div>
             </div>
 
@@ -2127,8 +2201,10 @@
           : "px-2 py-0.5 rounded-full bg-slate-900/90 border border-cyan-400/45 text-[9px] font-mono font-black uppercase tracking-wider text-cyan-300";
       }
 
-      // Simulated rhythmic bass/mid/treble spectrum curve (since cross-origin YT audio can't expose raw FFT)
-      const beatPulse = active ? (0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(ledPhase * 2.1)), 2)) : 0;
+      // Simulated rhythmic bass/mid/treble spectrum curve driving BOTH the 24-band EQ AND the hard-thumping outer neon tubes!
+      const rawKick = Math.pow(Math.max(0, Math.sin(ledPhase * 2.15)), 3);
+      const beatPulse = active ? (0.48 + 0.52 * rawKick) : 0;
+      let bassSum = 0;
       ledColumns.forEach((dots, c) => {
         const norm = c / (LED_COLS - 1);
         const bassWeight = 1.15 - Math.abs(norm - 0.16) * 1.1;
@@ -2136,8 +2212,8 @@
         let target;
         if (active) {
           const wave = Math.sin(ledPhase * 1.9 + c * 0.55) * 0.5 + 0.5;
-          const jitter = Math.random() * 0.42;
-          target = 1.5 + (wave * 0.65 + jitter * 0.55) * LED_ROWS * Math.max(0.45, Math.max(bassWeight, midWeight)) * beatPulse;
+          const jitter = Math.random() * 0.44;
+          target = 1.6 + (wave * 0.65 + jitter * 0.55) * LED_ROWS * Math.max(0.45, Math.max(bassWeight, midWeight)) * beatPulse;
         } else {
           // Smooth breathing idle wave across the 24 bars!
           target = 1.2 + (Math.sin(ledPhase + c * 0.38) * 0.5 + 0.5) * 2.6;
@@ -2146,6 +2222,7 @@
         ledHeights[c] = target > ledHeights[c]
           ? ledHeights[c] * 0.35 + target * 0.65
           : ledHeights[c] * 0.72 + target * 0.28;
+        if (c < 6) bassSum += ledHeights[c] / LED_ROWS;
         const level = Math.max(1, Math.min(LED_ROWS, Math.round(ledHeights[c])));
 
         // Floating gravity peak-hold cap
@@ -2164,6 +2241,15 @@
           }
         });
       });
+
+      // Push live bass energy straight to the outer neon tubes & cabinet halo!
+      const chassisEl = document.getElementById("mainJukeboxChassis");
+      if (chassisEl) {
+        const beatVal = active
+          ? Math.min(1, Math.max(0, (bassSum / 6) * 1.15 + rawKick * 0.38))
+          : (Math.sin(ledPhase * 0.8) * 0.5 + 0.5) * 0.18;
+        chassisEl.style.setProperty("--beat", beatVal.toFixed(3));
+      }
     }
 
     // Keep the 24-band visualizer alive continuously (smooth ambient idle + high-energy live beat!)
@@ -2183,6 +2269,7 @@
               const dEl = document.getElementById("npDurTime");
               if (cEl) cEl.textContent = fmtAudioSec(cur);
               if (dEl) dEl.textContent = fmtAudioSec(dur);
+              if (typeof syncKaraokeHighlight === "function") syncKaraokeHighlight(cur / dur);
             }
           } catch {}
         }
@@ -2194,6 +2281,8 @@
       btn.addEventListener("click", () => {
         const theme = btn.dataset.eqTheme || "blue";
         if (ledMatrix) ledMatrix.dataset.theme = theme;
+        const ch = document.getElementById("mainJukeboxChassis");
+        if (ch) ch.dataset.eqTheme = theme;
         document.querySelectorAll(".eq-theme-btn").forEach((b) => {
           const on = b.dataset.eqTheme === theme;
           b.style.outline = on ? "2px solid #fff" : "none";
@@ -2606,16 +2695,16 @@
 
       const lyricTag = document.getElementById("lyricTag");
       const lyricTitle = document.getElementById("lyricTitle");
-      const lyricsBody = document.getElementById("lyricsBody");
+      const karaokePanel = document.getElementById("karaokePanel");
+      const karaokeCcHint = document.getElementById("karaokeCcHint");
       const toggleLyricsBtn = document.getElementById("toggleLyricsBtn");
       const hasLyrics = Boolean(t.lyrics && t.lyrics.trim().length > 0);
       if (lyricTag) lyricTag.textContent = t.tag;
       if (lyricTitle) lyricTitle.textContent = t.title;
-      if (lyricsBody) {
-        lyricsBody.textContent = t.lyrics || "";
-        lyricsBody.classList.toggle("hidden", !hasLyrics);
-      }
+      if (karaokePanel) karaokePanel.classList.toggle("hidden", !hasLyrics);
+      if (karaokeCcHint) karaokeCcHint.classList.toggle("hidden", hasLyrics);
       if (toggleLyricsBtn) toggleLyricsBtn.classList.toggle("hidden", !hasLyrics);
+      if (typeof renderKaraokeLyrics === "function") renderKaraokeLyrics(t);
 
       renderRatingControls();
       renderCarousel();
@@ -7555,11 +7644,13 @@
         launchTenConfetti(null, "Welcome to the Pub!");
       }
     }
-    document.getElementById("closeWelcomeModalBtn")?.addEventListener("click", () => {
-      document.getElementById("welcomeRegularModal")?.classList.add("hidden");
-    });
-    document.getElementById("welcomeRegularModal")?.addEventListener("click", (e) => {
-      if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("closeWelcomeModalBtn")?.addEventListener("click", () => {
+        document.getElementById("welcomeRegularModal")?.classList.add("hidden");
+      });
+      document.getElementById("welcomeRegularModal")?.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
+      });
     });
 
     // --- L. JUKEBOX SHUFFLE, REPEAT & INTERACTIVE SEEK BAR ---
@@ -7608,6 +7699,130 @@
       });
     })();
 
+    // --- M. INTERACTIVE PUB KARAOKE SING-ALONG ENGINE ---
+    var karaokeFontScale = karaokeFontScale || 1;
+    var karaokeActiveIdx = (typeof karaokeActiveIdx === "number") ? karaokeActiveIdx : -1;
+    var karaokeLines = Array.isArray(karaokeLines) ? karaokeLines : [];
+
+    function renderKaraokeLyrics(track) {
+      const box = document.getElementById("lyricsBody");
+      const mBox = document.getElementById("karaokeModalLines");
+      const mTitle = document.getElementById("karaokeModalTitle");
+      if (mTitle && track) mTitle.textContent = track.title;
+      karaokeActiveIdx = -1;
+      const raw = (track && track.lyrics) ? track.lyrics.trim() : "";
+      if (!raw) {
+        karaokeLines = [];
+        if (box) box.innerHTML = "";
+        if (mBox) mBox.innerHTML = `<div class="text-lg text-slate-300 py-8">Tap the <strong>CC</strong> icon on the video player for live captions on this song!</div>`;
+        return;
+      }
+      karaokeLines = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      const buildLine = (line, idx, isModal) => {
+        const isHeader = /^\[.*\]$/.test(line);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.kidx = String(idx);
+        btn.textContent = line;
+        if (isHeader) {
+          btn.className = isModal
+            ? "block w-full text-center text-xs sm:text-sm font-black uppercase tracking-[0.2em] text-amber-300/80 pt-3 pb-1 cursor-pointer"
+            : "block w-full text-left text-[10px] font-black uppercase tracking-[0.18em] text-amber-300/80 pt-2 cursor-pointer";
+        } else {
+          btn.className = isModal
+            ? "karaoke-line block w-full text-center px-4 py-2 rounded-xl text-xl sm:text-3xl font-bold text-slate-300/80 hover:text-white transition-all duration-200 cursor-pointer"
+            : "karaoke-line block w-full text-left px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all duration-200 cursor-pointer";
+        }
+        btn.addEventListener("click", () => {
+          const frac = idx / Math.max(1, karaokeLines.length);
+          if (ytPlayer && typeof ytPlayer.getDuration === "function" && typeof ytPlayer.seekTo === "function") {
+            try {
+              const dur = ytPlayer.getDuration() || 0;
+              if (dur > 0) ytPlayer.seekTo(dur * frac, true);
+            } catch {}
+          }
+          highlightKaraokeLine(idx);
+        });
+        return btn;
+      };
+      if (box) {
+        box.innerHTML = "";
+        karaokeLines.forEach((l, idx) => box.appendChild(buildLine(l, idx, false)));
+        box.style.fontSize = `${karaokeFontScale || 1}rem`;
+      }
+      if (mBox) {
+        mBox.innerHTML = "";
+        karaokeLines.forEach((l, idx) => mBox.appendChild(buildLine(l, idx, true)));
+      }
+    }
+
+    function highlightKaraokeLine(idx) {
+      if (idx === karaokeActiveIdx || idx < 0) return;
+      karaokeActiveIdx = idx;
+      document.querySelectorAll("[data-kidx]").forEach((el) => {
+        const isAct = Number(el.dataset.kidx) === idx;
+        const isHeader = /^\[.*\]$/.test(el.textContent || "");
+        if (isHeader) return;
+        const inModal = Boolean(el.closest("#karaokeModalLines"));
+        if (isAct) {
+          el.className = inModal
+            ? "karaoke-line block w-full text-center px-4 py-2.5 rounded-xl text-2xl sm:text-4xl font-black text-amber-300 bg-amber-400/15 border border-amber-400/50 scale-[1.03] shadow-[0_0_24px_rgba(251,191,36,0.45)] transition-all duration-200 cursor-pointer"
+            : "karaoke-line block w-full text-left px-2.5 py-1.5 rounded-lg font-black text-amber-300 bg-amber-400/15 border border-amber-400/45 shadow-[0_0_14px_rgba(251,191,36,0.35)] transition-all duration-200 cursor-pointer";
+          try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch {}
+        } else {
+          el.className = inModal
+            ? "karaoke-line block w-full text-center px-4 py-2 rounded-xl text-xl sm:text-3xl font-bold text-slate-300/75 hover:text-white transition-all duration-200 cursor-pointer"
+            : "karaoke-line block w-full text-left px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all duration-200 cursor-pointer";
+        }
+      });
+    }
+
+    function syncKaraokeHighlight(progress01) {
+      if (!karaokeLines.length) return;
+      const idx = Math.min(karaokeLines.length - 1, Math.max(0, Math.floor(progress01 * karaokeLines.length)));
+      highlightKaraokeLine(idx);
+    }
+
+    document.getElementById("karaokeSmallerBtn")?.addEventListener("click", () => {
+      karaokeFontScale = Math.max(0.8, karaokeFontScale - 0.15);
+      const box = document.getElementById("lyricsBody");
+      if (box) box.style.fontSize = `${karaokeFontScale.toFixed(2)}rem`;
+    });
+    document.getElementById("karaokeLargerBtn")?.addEventListener("click", () => {
+      karaokeFontScale = Math.min(1.65, karaokeFontScale + 0.15);
+      const box = document.getElementById("lyricsBody");
+      if (box) box.style.fontSize = `${karaokeFontScale.toFixed(2)}rem`;
+    });
+    function setKaraokeModalOpen(open) {
+      const m = document.getElementById("karaokeModal");
+      const ytWrap = document.getElementById("jukeboxYtWrap");
+      if (m) m.classList.toggle("hidden", !open);
+      if (ytWrap) {
+        ytWrap.style.visibility = open ? "hidden" : "";
+        ytWrap.style.pointerEvents = open ? "none" : "";
+      }
+      if (open) {
+        const pp = document.getElementById("karaokeModalPlayBtn");
+        if (pp) pp.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+      }
+    }
+    document.getElementById("karaokeFullscreenBtn")?.addEventListener("click", () => {
+      if (!karaokeLines.length) return;
+      setKaraokeModalOpen(true);
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("closeKaraokeModalBtn")?.addEventListener("click", () => {
+        setKaraokeModalOpen(false);
+      });
+      document.getElementById("karaokeModalPlayBtn")?.addEventListener("click", (e) => {
+        setPlaying(!isPlaying);
+        e.currentTarget.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+      });
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setKaraokeModalOpen(false);
+    });
+
     startQuizRound();
     checkSongDeepLink();
 
@@ -7615,6 +7830,23 @@
     renderBarDrinks();
     renderComments();
   </script>
+  <!-- FULL-SCREEN PUB KARAOKE SING-ALONG OVERLAY -->
+  <div id="karaokeModal" role="dialog" aria-modal="true" aria-label="Full-screen Pub Karaoke"
+       class="hidden fixed inset-0 z-[9995] bg-slate-950/95 backdrop-blur-md p-4 sm:p-8 flex flex-col justify-between gap-4">
+    <div class="flex items-center justify-between gap-3 border-b border-amber-400/35 pb-3">
+      <div class="min-w-0">
+        <div class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">🎤 Pub Karaoke Mode • Tap Any Line to Jump</div>
+        <h3 id="karaokeModalTitle" class="text-xl sm:text-3xl font-black text-white truncate" style="font-family: 'Fraunces', Georgia, serif;">Sing Along!</h3>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="karaokeModalPlayBtn" type="button" class="min-h-[44px] px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs sm:text-sm cursor-pointer">⏸ Pause</button>
+        <button id="closeKaraokeModalBtn" type="button" class="min-h-[44px] px-4 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-black text-xs sm:text-sm cursor-pointer">✕ Close</button>
+      </div>
+    </div>
+    <div id="karaokeModalLines" class="flex-1 min-h-0 overflow-y-auto space-y-3 py-4 text-center max-w-4xl mx-auto w-full"></div>
+    <div class="text-center text-xs font-mono text-cyan-200/80">Lines glow gold as the song plays · Press Escape to exit Karaoke</div>
+  </div>
+
   <!-- WELCOME & THANK YOU MODAL FOR NEWLY REGISTERED PUB REGULARS -->
   <div id="welcomeRegularModal" role="dialog" aria-modal="true" aria-label="Welcome to The Drunken Masterpiece"
        class="hidden fixed inset-0 z-[9997] bg-black/85 backdrop-blur-md p-4 flex items-center justify-center">
