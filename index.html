@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/styles.css?v=clean2" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -8043,7 +8043,7 @@
 
     // Lazy-load 142-song timestamped karaoke library without bloating initial HTML
     (function loadKaraokeLibrary() {
-      fetch("assets/lyrics.json?v=2", { cache: "default" })
+      fetch("assets/lyrics.json?v=3", { cache: "default" })
         .then((res) => (res.ok ? res.json() : null))
         .then((map) => {
           if (!map || typeof map !== "object") return;
