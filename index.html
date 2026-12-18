@@ -8641,6 +8641,13 @@
       let qnTimerIv = null;
       let qnTimerPaused = false;
       let qnTimerRemaining = 0;
+      let qnAudioManifest = { intro: false, packs: [] };
+      let qnAudioLoaded = false;
+      let qnPlaySeq = 0;
+      const qnAudio = new Audio();
+      qnAudio.preload = "auto";
+      const qnPad2 = (n) => String(n).padStart(2, "0");
+      const qnHasStudioPack = (packId) => !!(qnAudioManifest && Array.isArray(qnAudioManifest.packs) && qnAudioManifest.packs.includes(Number(packId)));
 
       try {
         const savedTeams = JSON.parse(localStorage.getItem(TEAMS_KEY) || "null");
@@ -8690,8 +8697,58 @@
       }
 
       function stopSpeech() {
+        qnPlaySeq++;
+        try {
+          qnAudio.onplay = null;
+          qnAudio.onended = null;
+          qnAudio.onerror = null;
+          qnAudio.pause();
+          qnAudio.currentTime = 0;
+        } catch {}
         try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch {}
         document.getElementById("qnSpeakingBadge")?.classList.add("hidden");
+      }
+
+      function playQuizClip(relPath, fallbackText, onEnd) {
+        stopSpeech();
+        if (!qnVoiceOn) {
+          if (typeof onEnd === "function") onEnd();
+          return;
+        }
+        if (!relPath) {
+          speakText(fallbackText, onEnd);
+          return;
+        }
+        const seq = qnPlaySeq;
+        const badge = document.getElementById("qnSpeakingBadge");
+        try {
+          qnAudio.playbackRate = qnRate === 0.98 ? 1.0 : qnRate;
+          qnAudio.src = relPath;
+          qnAudio.onplay = () => {
+            if (seq !== qnPlaySeq) return;
+            badge?.classList.remove("hidden");
+          };
+          qnAudio.onended = () => {
+            if (seq !== qnPlaySeq) return;
+            badge?.classList.add("hidden");
+            if (typeof onEnd === "function") onEnd();
+          };
+          qnAudio.onerror = () => {
+            if (seq !== qnPlaySeq) return;
+            badge?.classList.add("hidden");
+            speakText(fallbackText, onEnd);
+          };
+          const pr = qnAudio.play();
+          if (pr && typeof pr.catch === "function") {
+            pr.catch(() => {
+              if (seq !== qnPlaySeq) return;
+              badge?.classList.add("hidden");
+              if (typeof onEnd === "function") onEnd();
+            });
+          }
+        } catch {
+          if (seq === qnPlaySeq) speakText(fallbackText, onEnd);
+        }
       }
 
       function speakText(text, onEnd) {
@@ -8792,6 +8849,7 @@
         const frag = document.createDocumentFragment();
         list.forEach((p) => {
           const done = qnPlayed.includes(p.id);
+          const studio = qnHasStudioPack(p.id);
           const diffCls = p.difficulty === "Easy"
             ? "bg-emerald-500/20 border-emerald-400/45 text-emerald-200"
             : p.difficulty === "Hard"
@@ -8805,6 +8863,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="text-2xl">${escapeHtml(p.emoji || "🧠")}</span>
                 <div class="flex items-center gap-1.5">
+                  ${studio ? `<span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-[9px] font-black uppercase">🎙 Studio Voice</span>` : ""}
                   ${done ? `<span class="px-2 py-0.5 rounded-full bg-emerald-400 text-stone-950 text-[9px] font-black uppercase">✓ Played</span>` : ""}
                   <span class="px-2 py-0.5 rounded-full border text-[9px] font-black uppercase ${diffCls}">${escapeHtml(p.difficulty || "Medium")}</span>
                 </div>
@@ -8823,7 +8882,25 @@
         grid.appendChild(frag);
       }
 
+      function loadStudioAudioManifest() {
+        if (qnAudioLoaded) return Promise.resolve();
+        qnAudioLoaded = true;
+        return fetch("assets/quiz-audio/manifest.json?v=1", { cache: "default" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((m) => {
+            if (m && typeof m === "object") {
+              qnAudioManifest = {
+                intro: !!m.intro,
+                packs: Array.isArray(m.packs) ? m.packs.map(Number) : [],
+              };
+              if (qnPacks) renderPacks();
+            }
+          })
+          .catch(() => {});
+      }
+
       window.qnEnsureLoaded = function () {
+        loadStudioAudioManifest();
         if (qnPacks) { renderPacks(); return; }
         const st = document.getElementById("qnPacksStatus");
         if (st) st.classList.remove("hidden");
@@ -8862,12 +8939,16 @@
           }
         }
         const vh = document.getElementById("qnIntroVoiceHint");
-        if (vh) vh.textContent = qnVoiceOn
-          ? "🎙 British Quizmaster Voice is ON — turn your volume up!"
-          : "🔇 Voice is OFF — questions will display on screen to read aloud.";
+        const isStudio = qnHasStudioPack(pack.id);
+        if (vh) vh.textContent = !qnVoiceOn
+          ? "🔇 Voice is OFF — questions will display on screen to read aloud."
+          : isStudio
+          ? "🎙 Studio Quizmaster Voice is ON — turn your volume up!"
+          : "🎙 British Quizmaster Voice is ON — turn your volume up!";
         showView("qnIntroView");
         syncIntroPaceButtons();
-        speakText(`Are you ready?! Welcome to The Drunken Masterpiece Pub Quiz! Tonight's pack is ${pack.title}. Get your pen and paper ready, number your sheet one to ${pack.questions.length}, put your phones face down, no Googling, and grab a fresh pint. Hit Hell Yeah when you're ready for Question one!`);
+        const introFallback = `Are you ready?! Welcome to The Drunken Masterpiece Pub Quiz! Tonight's pack is ${pack.title}. Get your pen and paper ready, number your sheet one to ${pack.questions.length}, put your phones face down, no Googling, and grab a fresh pint. Hit Hell Yeah when you're ready for Question one!`;
+        playQuizClip(qnAudioManifest.intro && isStudio ? "./assets/quiz-audio/intro.mp3?v=1" : "", introFallback);
       }
 
       function startAutoThinkTimer() {
@@ -8914,7 +8995,10 @@
         if (bar) bar.style.width = "100%";
         const lbl = document.getElementById("qnTimerLabel");
         if (lbl) lbl.textContent = qnVoiceOn ? "Quizmaster is reading the question…" : "Write your answer on paper!";
-        speakText(`Question ${qnIdx + 1}. ${item.q}`, () => {
+        const qClip = qnHasStudioPack(qnActivePack.id)
+          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/q${qnPad2(qnIdx + 1)}.mp3?v=1`
+          : "";
+        playQuizClip(qClip, `Question ${qnIdx + 1}. ${item.q}`, () => {
           if (!document.getElementById("qnPlayView")?.classList.contains("hidden")) {
             startAutoThinkTimer();
           }
@@ -8999,7 +9083,10 @@
           row.appendChild(btns);
           wrap.appendChild(row);
         }
-        speakText(`Question ${qnIdx + 1}. ${item.q}. The answer is: ${item.a}.`);
+        const aClip = qnHasStudioPack(qnActivePack.id)
+          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/a${qnPad2(qnIdx + 1)}.mp3?v=1`
+          : "";
+        playQuizClip(aClip, `Question ${qnIdx + 1}. The answer is: ${item.a}.`);
       }
 
       function showMarkQuestionQuiet() {
@@ -9121,7 +9208,13 @@
       });
       document.getElementById("qnResetSeasonBtn")?.addEventListener("click", () => { qnPlayed = []; savePlayed(); renderPacks(); });
       document.getElementById("qnPrevQBtn")?.addEventListener("click", () => { if (qnIdx > 0) { qnIdx--; showPlayQuestion(); } });
-      document.getElementById("qnRepeatQBtn")?.addEventListener("click", () => { if (qnActivePack) speakText(`Question ${qnIdx + 1}. ${qnActivePack.questions[qnIdx].q}`); });
+      document.getElementById("qnRepeatQBtn")?.addEventListener("click", () => {
+        if (!qnActivePack) return;
+        const qClip = qnHasStudioPack(qnActivePack.id)
+          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/q${qnPad2(qnIdx + 1)}.mp3?v=1`
+          : "";
+        playQuizClip(qClip, `Question ${qnIdx + 1}. ${qnActivePack.questions[qnIdx].q}`);
+      });
       document.getElementById("qnPauseTimerBtn")?.addEventListener("click", (e) => {
         qnTimerPaused = !qnTimerPaused;
         e.currentTarget.textContent = qnTimerPaused ? "▶ Resume Timer" : "⏸ Pause Timer";
@@ -9136,7 +9229,11 @@
       document.getElementById("qnMarkExitBtn")?.addEventListener("click", () => { window.qnStopAll(); showView("qnLobbyView"); renderPacks(); });
       document.getElementById("qnMarkPrevBtn")?.addEventListener("click", () => { if (qnIdx > 0) { qnIdx--; showMarkQuestion(); } });
       document.getElementById("qnMarkRepeatBtn")?.addEventListener("click", () => {
-        if (qnActivePack) speakText(`Question ${qnIdx + 1}. The answer is: ${qnActivePack.questions[qnIdx].a}.`);
+        if (!qnActivePack) return;
+        const aClip = qnHasStudioPack(qnActivePack.id)
+          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/a${qnPad2(qnIdx + 1)}.mp3?v=1`
+          : "";
+        playQuizClip(aClip, `Question ${qnIdx + 1}. The answer is: ${qnActivePack.questions[qnIdx].a}.`);
       });
       document.getElementById("qnMarkNextBtn")?.addEventListener("click", () => {
         if (!qnActivePack) return;
