@@ -59,7 +59,7 @@
     }
     .hero-neon-img {
       width: 100%;
-      max-width: 680px;
+      max-width: 470px;
       margin: 0 auto;
       display: block;
       filter: drop-shadow(0 6px 18px rgba(0,0,0,0.65));
@@ -482,6 +482,108 @@
     .ten-toast-anim {
       animation: tenPop 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* === MODERN CONCERT-GRADE 24-BAR SPECTRUM EQUALIZER & HERO STAGE === */
+    .led-dot {
+      height: 5px !important;
+      border-radius: 2px !important;
+      background: rgba(148, 163, 184, 0.1) !important;
+      transition: background 0.06s linear, box-shadow 0.06s linear !important;
+    }
+    /* Theme: Club Blue */
+    #ledMatrix[data-theme="blue"] .led-dot-low  { background: #0284c7 !important; box-shadow: 0 0 6px rgba(2,132,199,0.75); }
+    #ledMatrix[data-theme="blue"] .led-dot-mid  { background: #38bdf8 !important; box-shadow: 0 0 8px rgba(56,189,248,0.85); }
+    #ledMatrix[data-theme="blue"] .led-dot-high { background: #34d399 !important; box-shadow: 0 0 9px rgba(52,211,153,0.9); }
+    #ledMatrix[data-theme="blue"] .led-dot-peak { background: #fef08a !important; box-shadow: 0 0 11px rgba(254,240,138,1); }
+    /* Theme: Pub Gold */
+    #ledMatrix[data-theme="gold"] .led-dot-low  { background: #b45309 !important; box-shadow: 0 0 6px rgba(180,83,9,0.75); }
+    #ledMatrix[data-theme="gold"] .led-dot-mid  { background: #f59e0b !important; box-shadow: 0 0 8px rgba(245,158,11,0.85); }
+    #ledMatrix[data-theme="gold"] .led-dot-high { background: #facc15 !important; box-shadow: 0 0 9px rgba(250,204,21,0.9); }
+    #ledMatrix[data-theme="gold"] .led-dot-peak { background: #ffffff !important; box-shadow: 0 0 11px rgba(255,255,255,1); }
+    /* Theme: Party Neon */
+    #ledMatrix[data-theme="neon"] .led-dot-low  { background: #7c3aed !important; box-shadow: 0 0 6px rgba(124,58,237,0.8); }
+    #ledMatrix[data-theme="neon"] .led-dot-mid  { background: #ec4899 !important; box-shadow: 0 0 8px rgba(236,72,153,0.85); }
+    #ledMatrix[data-theme="neon"] .led-dot-high { background: #22d3ee !important; box-shadow: 0 0 9px rgba(34,211,238,0.9); }
+    #ledMatrix[data-theme="neon"] .led-dot-peak { background: #fef08a !important; box-shadow: 0 0 12px rgba(254,240,138,1); }
+
+    /* Bigger Hero Vinyl Stage */
+    .np-hero-vinyl-wrap {
+      position: relative;
+      width: 124px;
+      height: 86px;
+      flex-shrink: 0;
+    }
+    .np-hero-vinyl-disc {
+      position: absolute;
+      right: 0;
+      top: 1px;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #fbbf24 0%, #fbbf24 14%, #0f172a 15%, #0f172a 18%, #1e293b 20%, #09090b 24%, #1e293b 32%, #050507 38%, #1f2937 46%, #050507 52%, #111827 76%, #000 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+      transition: transform 0.35s ease;
+    }
+    .np-hero-vinyl-disc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.2) 32deg, transparent 66deg, transparent 180deg, rgba(255,255,255,0.14) 212deg, transparent 246deg);
+    }
+    body.jukebox-spinning .np-hero-vinyl-disc {
+      animation: vinylSpin 2.4s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.jukebox-spinning .np-hero-vinyl-disc { animation: none; }
+    }
+
+    /* === WURLITZER / TOUCHTUNES NEON BUBBLE SIDE TUBES & CURSOR GLASS GLINT === */
+    @keyframes tubeShimmer {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 0% 200%; }
+    }
+    .jb-light-tube {
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fbbf24, #38bdf8, #f43f5e, #fbbf24, #38bdf8);
+      background-size: 100% 200%;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.85), 0 0 24px rgba(56, 189, 248, 0.55);
+      animation: tubeShimmer 7s linear infinite;
+      pointer-events: none;
+      z-index: 28;
+      opacity: 0.72;
+      transition: opacity 0.3s ease, box-shadow 0.3s ease;
+    }
+    body.jukebox-spinning .jb-light-tube {
+      animation-duration: 2.2s;
+      opacity: 1;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 1), 0 0 34px rgba(56, 189, 248, 0.85);
+    }
+    .jb-light-tube-left { left: -3px; }
+    .jb-light-tube-right { right: -3px; }
+
+    /* Interactive cursor-tracking specular glass spot */
+    #jbCursorGlint {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      pointer-events: none;
+      z-index: 24;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 25%), rgba(255, 250, 220, 0.14), rgba(56, 189, 248, 0.06) 35%, transparent 65%);
+    }
+    .tt-chassis:hover #jbCursorGlint { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .jb-light-tube { animation: none; }
+      #jbCursorGlint { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -501,10 +603,10 @@
        style="background: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.03) 0%, rgba(8,4,2,0.42) 100%);"></div>
 
   <!-- MAIN CONTAINER -->
-  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-5 pb-20 space-y-9">
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-20 space-y-6">
 
     <!-- HERO BANNER: PHOTOREALISTIC 3D GLOWING NEON SIGN -->
-    <header class="space-y-3.5 text-center">
+    <header class="space-y-2 text-center">
       <h1 class="sr-only">The Drunken Masterpiece — Funny British Pub &amp; Comedy Songs</h1>
       <div class="hero-neon-wrap max-w-5xl mx-auto">
         <img src="./assets/neon-logo.webp"
@@ -547,58 +649,35 @@
       </nav>
     </header>
 
-    <!-- TODAY'S PINT (DETERMINISTIC DAILY FEATURED TRACK + BAR PAIRING) & CHRISTMAS COUNTDOWN -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      <!-- Today's Pint -->
-      <div id="todaysPintCard" class="lg:col-span-7 rounded-2xl bg-gradient-to-r from-amber-950/90 via-stone-950/92 to-black/95 backdrop-blur-md border-2 border-amber-400/65 p-4 sm:p-5 shadow-[0_0_26px_rgba(245,158,11,0.3)] flex flex-col sm:flex-row items-center gap-4">
-        <img id="todaysPintImg" src="./gastropub_poster.jpg" alt="Today's Pint featured song" class="w-full sm:w-44 aspect-video rounded-xl object-cover shrink-0 border-2 border-amber-400/75 shadow-lg bg-black" />
-        <div class="min-w-0 flex-1 text-center sm:text-left">
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">🍺 Today's Pint • Song of the Day</span>
-            <span id="todaysPintDate" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200"></span>
-          </div>
-          <h2 id="todaysPintTitle" class="text-base sm:text-lg font-black text-white leading-tight mt-1 truncate">Loading today's pint...</h2>
-          <p id="todaysPintDrink" class="text-xs text-cyan-300/90 mt-0.5 truncate"></p>
-          <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <button id="todaysPintPlayBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs shadow transition cursor-pointer">
-              ▶ Play Today's Pint
-            </button>
-            <button id="todaysPintShareBtn" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">
-              🔗 Share
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Christmas Countdown Jukebox (Balanced full-width bottom button, auto-hides Jan 2–Nov 30) -->
-      <div id="xmasCountdownCard" class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-emerald-950/90 via-red-950/85 to-black/95 backdrop-blur-md border-2 border-emerald-400/60 p-4 sm:p-5 shadow-[0_0_24px_rgba(16,185,129,0.25)] flex flex-col justify-between gap-3">
-        <div>
-          <span class="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">🎄 Advent Jukebox • 19 Festive Tracks</span>
-          <h2 class="text-base sm:text-lg font-black text-amber-50 mt-0.5" style="font-family: 'Fraunces', Georgia, serif;">Christmas Countdown</h2>
-          <p id="xmasCountdownSub" class="text-xs text-emerald-100/80 mt-1">Unlock festive bangers up to today's date in December!</p>
-        </div>
-        <button id="toggleXmasDrawerBtn" class="w-full min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500/25 to-red-500/25 hover:from-emerald-500/40 hover:to-red-500/40 border border-emerald-400/55 text-emerald-100 font-black text-xs transition cursor-pointer">
-          🎁 Open Doors
-        </button>
-        <div id="xmasDoorsWrap" class="hidden pt-2 border-t border-emerald-500/25">
-          <div id="xmasDoorsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- MAIN STAGE: MODERN WALL-MOUNTED TOUCHSCREEN DIGITAL JUKEBOX + LYRICS -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
       <!-- LEFT/CENTER: TOUCHTUNES / AMI STYLE DIGITAL JUKEBOX -->
       <div class="lg:col-span-8">
-        <div class="tt-chassis">
+        <div class="tt-chassis" id="mainJukeboxChassis">
+          <div class="jb-light-tube jb-light-tube-left" aria-hidden="true"></div>
+          <div class="jb-light-tube jb-light-tube-right" aria-hidden="true"></div>
           <div class="tt-inner-glass p-3 sm:p-4">
             <div class="tt-glass-glare"></div>
+            <div id="jbCursorGlint" aria-hidden="true"></div>
 
-            <!-- TOP DOT-MATRIX BLUE LED EQUALIZER (Just like TouchTunes!) -->
-            <div id="ledMatrix" class="grid grid-cols-16 gap-1.5 px-2 pt-1 pb-3 relative z-10"
-                 style="grid-template-columns: repeat(16, minmax(0, 1fr));">
-              <!-- Populated by JS: 16 columns x 8 LED dots -->
+            <!-- TOP 24-BAND LIVE SPECTRUM LED EQUALIZER WITH PEAK-HOLD CAPS -->
+            <div class="relative z-10 px-2 pt-0.5 pb-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                <div class="flex items-center gap-2">
+                  <span id="eqLiveDot" class="inline-block w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8]"></span>
+                  <span id="eqModeLabel" class="font-bold uppercase tracking-widest text-cyan-200">24-Band Spectrum · Ambient</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-eq-theme="blue" class="eq-theme-btn px-2 py-0.5 rounded bg-cyan-500/30 border border-cyan-400/70 text-cyan-100 font-bold cursor-pointer">⚡ Blue</button>
+                  <button type="button" data-eq-theme="gold" class="eq-theme-btn px-2 py-0.5 rounded bg-black/50 border border-amber-400/35 text-amber-200 font-bold cursor-pointer">🔥 Gold</button>
+                  <button type="button" data-eq-theme="neon" class="eq-theme-btn px-2 py-0.5 rounded bg-black/50 border border-fuchsia-400/35 text-fuchsia-200 font-bold cursor-pointer">🌈 Neon</button>
+                </div>
+              </div>
+              <div id="ledMatrix" data-theme="blue" class="grid gap-1 sm:gap-1.5"
+                   style="grid-template-columns: repeat(24, minmax(0, 1fr));">
+                <!-- Populated by JS: 24 columns x 10 LED dots -->
+              </div>
             </div>
 
             <!-- INTERACTIVE WIDESCREEN GLASS TOUCHSCREEN -->
@@ -649,78 +728,101 @@
                 <div id="qwertyKeyboard" class="space-y-1.5"></div>
               </div>
 
-              <!-- MAIN SCREEN BODY: LEFT NOW PLAYING + QUEUE | RIGHT SCROLLABLE COVER-FLOW CAROUSEL -->
-              <div class="grid grid-cols-1 md:grid-cols-12 min-h-[245px]">
-                <!-- Left Now Playing & Up Next Queue -->
-                <div class="md:col-span-4 p-3 bg-black/45 border-b md:border-b-0 md:border-r border-cyan-500/20 flex flex-col justify-between gap-2">
-                  <div>
-                    <div class="text-[10px] font-black tracking-widest uppercase text-cyan-400 mb-1.5">NOW PLAYING</div>
-                    <div class="flex items-center gap-2.5">
-                      <div class="np-vinyl-wrap">
-                        <div class="np-vinyl-disc" aria-hidden="true"></div>
-                        <div id="npThumb" class="relative z-10 w-12 h-12 rounded-md shrink-0 overflow-hidden flex items-center justify-center text-xl shadow-lg border border-amber-400/70 bg-black">
-                          <img id="npThumbImg" src="https://i.ytimg.com/vi/Ki5aQva_qP0/mqdefault.jpg" alt="Album Sleeve" class="w-full h-full object-cover" />
+              <!-- WIDESCREEN HERO NOW PLAYING STAGE (BIG SLEEVE + SPINNING VINYL + BLURRED GLOW + LIVE SEEK BAR) -->
+              <div class="relative overflow-hidden border-b border-cyan-500/25 bg-slate-950/90">
+                <!-- Ambient blurred background glow matching current track's album art -->
+                <img id="npBackdropImg" src="https://i.ytimg.com/vi/koHPuCsdYnU/mqdefault.jpg" alt="" aria-hidden="true"
+                     class="absolute inset-0 w-full h-full object-cover opacity-30 scale-125 pointer-events-none transition-all duration-500"
+                     style="filter: blur(28px) saturate(1.45);" />
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-slate-950/70 to-black/85 pointer-events-none"></div>
+
+                <div class="relative z-10 p-3.5 sm:p-4 space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-3.5">
+                    <!-- Big Album Sleeve + Spinning 3D Vinyl -->
+                    <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                      <div class="np-hero-vinyl-wrap">
+                        <div class="np-hero-vinyl-disc" aria-hidden="true"></div>
+                        <div id="npThumb" class="relative z-10 w-[86px] h-[86px] rounded-xl shrink-0 overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.9)] border-2 border-amber-400/80 bg-black">
+                          <img id="npThumbImg" src="https://i.ytimg.com/vi/koHPuCsdYnU/mqdefault.jpg" alt="Album Sleeve" class="w-full h-full object-cover" />
                         </div>
                       </div>
-                      <div class="min-w-0">
-                        <div id="npTitle" class="text-xs font-black text-white leading-tight line-clamp-2">Wasp in the Bush</div>
-                        <div id="npSub" class="text-[10px] text-cyan-300/80 truncate mt-0.5">3:14 • The Drunken Masterpiece</div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span id="npOnAirPill" class="px-2 py-0.5 rounded-full bg-slate-900/90 border border-cyan-400/45 text-[9px] font-mono font-black uppercase tracking-wider text-cyan-300">● READY TO SPIN</span>
+                          <span id="npGenrePill" class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-[9px] font-black uppercase text-amber-200">Pub Anthem</span>
+                        </div>
+                        <h3 id="npTitle" class="text-lg sm:text-2xl font-black text-white leading-tight mt-1 truncate drop-shadow" style="font-family: 'Fraunces', Georgia, serif;">I Only Had Two!</h3>
+                        <div id="npSub" class="text-[11px] font-mono text-cyan-200/85 truncate mt-0.5">The Drunken Masterpiece • 2026-12-18</div>
                       </div>
                     </div>
-                    <!-- Live Progress Bar -->
-                    <div class="mt-2.5 h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                      <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-sky-300 transition-all duration-300"></div>
+
+                    <!-- Transport Deck Quick Modes -->
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <button id="shuffleModeBtn" type="button" aria-label="Toggle shuffle" title="Shuffle playback"
+                              class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer transition">🔀 Shuffle: OFF</button>
+                      <button id="repeatModeBtn" type="button" aria-label="Toggle repeat" title="Repeat current song"
+                              class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer transition">🔁 Repeat: OFF</button>
                     </div>
                   </div>
 
-                  <!-- Queue List -->
-                  <div class="pt-2 border-t border-slate-800">
-                    <div class="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400 mb-1">
-                      <span>Up Next Queue</span>
-                      <span id="queueCount" class="text-cyan-300">0 queued</span>
+                  <!-- Real Interactive Seek / Scrub Progress Bar + Live Timestamps -->
+                  <div class="flex items-center gap-2.5">
+                    <span id="npCurTime" class="text-[10px] font-mono font-bold text-amber-200 w-9 text-right shrink-0">0:00</span>
+                    <div id="progressSeekWrap" role="slider" aria-label="Seek song position" tabindex="0"
+                         class="relative flex-1 h-2.5 rounded-full bg-slate-800/95 border border-cyan-400/30 cursor-pointer overflow-hidden group">
+                      <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-300 shadow-[0_0_12px_rgba(56,189,248,0.85)] transition-all duration-200"></div>
                     </div>
-                    <div id="queueList" class="space-y-1 max-h-20 overflow-y-auto text-[11px] text-slate-300">
-                      <div class="italic text-slate-500">Select a song and tap "+ Add to Queue"</div>
+                    <span id="npDurTime" class="text-[10px] font-mono font-bold text-cyan-200/80 w-9 shrink-0">--:--</span>
+                  </div>
+
+                  <!-- Compact Horizontal Up Next Queue Strip -->
+                  <div class="pt-2 border-t border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="text-[10px] font-black uppercase tracking-wider text-amber-300">Up Next</span>
+                      <span id="queueCount" class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">0 queued</span>
+                    </div>
+                    <div id="queueList" class="flex items-center gap-1.5 min-w-0 flex-1 text-[11px] text-slate-300">
+                      <div class="italic text-slate-400 truncate">Tap +Q on any cover below to stack your party queue!</div>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <!-- Right: Point, Click & Scroll Album Cover-Flow Carousel -->
-                <div class="md:col-span-8 flex flex-col justify-between relative">
-                  <div class="flex items-center justify-between px-3 pt-2.5">
-                    <span class="text-[11px] font-bold text-cyan-200/90">
-                      ← Scroll, Drag or Click Covers →
-                    </span>
-                    <div class="flex items-center gap-1">
-                      <button id="scrollLeftBtn" aria-label="Scroll album covers left" class="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">‹</button>
-                      <button id="scrollRightBtn" aria-label="Scroll album covers right" class="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">›</button>
-                    </div>
+              <!-- FULL-WIDTH SCROLLABLE ALBUM COVER-FLOW CAROUSEL -->
+              <div class="flex flex-col justify-between relative">
+                <div class="flex items-center justify-between px-3 pt-2.5">
+                  <span class="text-[11px] font-bold text-cyan-200/90">
+                    ← Scroll, Drag or Click Covers (Tap <span class="text-cyan-300 font-black">+Q</span> to queue!) →
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button id="scrollLeftBtn" aria-label="Scroll album covers left" class="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">‹</button>
+                    <button id="scrollRightBtn" aria-label="Scroll album covers right" class="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">›</button>
                   </div>
+                </div>
 
-                  <!-- Scrollable Album Strip -->
-                  <div id="coverCarousel" class="cover-carousel">
-                    <!-- Populated by JS -->
+                <!-- Scrollable Album Strip (Full 100% Width!) -->
+                <div id="coverCarousel" class="cover-carousel">
+                  <!-- Populated by JS -->
+                </div>
+
+                <!-- Curved TouchTunes Bottom Control Arc -->
+                <div class="tt-arc-dial px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button id="prevTrackBtn" aria-label="Previous song" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-xs transition cursor-pointer">⏮</button>
+                    <button id="playNowScreenBtn" class="min-h-[44px] sm:min-h-[34px] px-4 py-1 rounded-full bg-gradient-to-r from-cyan-400 to-sky-300 hover:from-cyan-300 hover:to-sky-200 text-slate-950 font-black text-xs shadow-[0_0_14px_rgba(56,189,248,0.55)] transition cursor-pointer">
+                      ▶ Play Selected
+                    </button>
+                    <button id="nextTrackBtn" aria-label="Next song" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-xs transition cursor-pointer">⏭</button>
+                    <button id="addToQueueBtn" class="min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-xs transition cursor-pointer">
+                      + Add to Queue
+                    </button>
+                    <button id="shareSongBtn" class="min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-bold text-xs transition cursor-pointer">
+                      🔗 Share
+                    </button>
                   </div>
-
-                  <!-- Curved TouchTunes Bottom Control Arc -->
-                  <div class="tt-arc-dial px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <button id="prevTrackBtn" aria-label="Previous song" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-xs transition cursor-pointer">⏮</button>
-                      <button id="playNowScreenBtn" class="min-h-[44px] sm:min-h-[34px] px-3.5 py-1 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs shadow transition cursor-pointer">
-                        ▶ Play Selected
-                      </button>
-                      <button id="nextTrackBtn" aria-label="Next song" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-xs transition cursor-pointer">⏭</button>
-                      <button id="addToQueueBtn" class="min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-xs transition cursor-pointer">
-                        + Add to Queue
-                      </button>
-                      <button id="shareSongBtn" class="min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-bold text-xs transition cursor-pointer">
-                        🔗 Share
-                      </button>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      <button id="muteBeatBtn" aria-label="Toggle jukebox button sound effects" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">🔊 UI SFX: ON</button>
-                      <button id="toggleLyricsBtn" class="hidden min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">📜 Lyrics</button>
-                    </div>
+                  <div class="flex items-center gap-1.5">
+                    <button id="muteBeatBtn" aria-label="Toggle jukebox button sound effects" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">🔊 UI SFX: ON</button>
+                    <button id="toggleLyricsBtn" class="hidden min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">📜 Lyrics</button>
                   </div>
                 </div>
               </div>
@@ -881,6 +983,45 @@
                    class="flex-1 min-w-0 min-h-[40px] px-3 py-1 rounded-lg bg-stone-950 border border-amber-400/35 text-xs text-amber-50 placeholder-slate-400 focus:outline-none focus:border-amber-300" />
             <button type="submit" class="min-h-[40px] px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs cursor-pointer shrink-0">Save</button>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TODAY'S PINT (DETERMINISTIC DAILY FEATURED TRACK + BAR PAIRING) & CHRISTMAS COUNTDOWN -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <!-- Today's Pint -->
+      <div id="todaysPintCard" class="lg:col-span-7 rounded-2xl bg-gradient-to-r from-amber-950/90 via-stone-950/92 to-black/95 backdrop-blur-md border-2 border-amber-400/65 p-4 sm:p-5 shadow-[0_0_26px_rgba(245,158,11,0.3)] flex flex-col sm:flex-row items-center gap-4">
+        <img id="todaysPintImg" src="./gastropub_poster.jpg" alt="Today's Pint featured song" class="w-full sm:w-44 aspect-video rounded-xl object-cover shrink-0 border-2 border-amber-400/75 shadow-lg bg-black" />
+        <div class="min-w-0 flex-1 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">🍺 Today's Pint • Song of the Day</span>
+            <span id="todaysPintDate" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200"></span>
+          </div>
+          <h2 id="todaysPintTitle" class="text-base sm:text-lg font-black text-white leading-tight mt-1 truncate">Loading today's pint...</h2>
+          <p id="todaysPintDrink" class="text-xs text-cyan-300/90 mt-0.5 truncate"></p>
+          <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <button id="todaysPintPlayBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs shadow transition cursor-pointer">
+              ▶ Play Today's Pint
+            </button>
+            <button id="todaysPintShareBtn" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">
+              🔗 Share
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Christmas Countdown Jukebox (Balanced full-width bottom button, auto-hides Jan 2–Nov 30) -->
+      <div id="xmasCountdownCard" class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-emerald-950/90 via-red-950/85 to-black/95 backdrop-blur-md border-2 border-emerald-400/60 p-4 sm:p-5 shadow-[0_0_24px_rgba(16,185,129,0.25)] flex flex-col justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">🎄 Advent Jukebox • 19 Festive Tracks</span>
+          <h2 class="text-base sm:text-lg font-black text-amber-50 mt-0.5" style="font-family: 'Fraunces', Georgia, serif;">Christmas Countdown</h2>
+          <p id="xmasCountdownSub" class="text-xs text-emerald-100/80 mt-1">Unlock festive bangers up to today's date in December!</p>
+        </div>
+        <button id="toggleXmasDrawerBtn" class="w-full min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500/25 to-red-500/25 hover:from-emerald-500/40 hover:to-red-500/40 border border-emerald-400/55 text-emerald-100 font-black text-xs transition cursor-pointer">
+          🎁 Open Doors
+        </button>
+        <div id="xmasDoorsWrap" class="hidden pt-2 border-t border-emerald-500/25">
+          <div id="xmasDoorsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
         </div>
       </div>
     </section>
@@ -1936,36 +2077,131 @@
 
     // ================= 2. BUILD TOP DOT-MATRIX BLUE LED EQUALIZER =================
     const ledMatrix = document.getElementById("ledMatrix");
-    const LED_COLS = 16;
-    const LED_ROWS = 8;
+    const LED_COLS = 24;
+    const LED_ROWS = 10;
     const ledColumns = [];
-    for (let c = 0; c < LED_COLS; c++) {
-      const colEl = document.createElement("div");
-      colEl.className = "flex flex-col-reverse gap-1";
-      const dots = [];
-      for (let r = 0; r < LED_ROWS; r++) {
-        const d = document.createElement("div");
-        d.className = "led-dot";
-        colEl.appendChild(d);
-        dots.push(d);
+    const ledPeaks = new Array(LED_COLS).fill(1);
+    const ledHeights = new Array(LED_COLS).fill(1);
+    let ledPhase = 0;
+    let shuffleModeOn = false;
+    let repeatModeOn = false;
+    let liveEqInterval = null;
+
+    if (ledMatrix) {
+      ledMatrix.innerHTML = "";
+      for (let c = 0; c < LED_COLS; c++) {
+        const colEl = document.createElement("div");
+        colEl.className = "flex flex-col-reverse gap-[3px]";
+        const dots = [];
+        for (let r = 0; r < LED_ROWS; r++) {
+          const d = document.createElement("div");
+          d.className = "led-dot";
+          colEl.appendChild(d);
+          dots.push(d);
+        }
+        ledMatrix.appendChild(colEl);
+        ledColumns.push(dots);
       }
-      ledMatrix.appendChild(colEl);
-      ledColumns.push(dots);
+    }
+
+    function fmtAudioSec(sec) {
+      if (!sec || !Number.isFinite(sec) || sec < 0) return "0:00";
+      const s = Math.floor(sec);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
     }
 
     function updateLEDs(active) {
+      ledPhase += active ? 0.34 : 0.08;
+      const eqLabel = document.getElementById("eqModeLabel");
+      const eqDot = document.getElementById("eqLiveDot");
+      const onAir = document.getElementById("npOnAirPill");
+
+      if (eqLabel) eqLabel.textContent = active ? "24-Band Spectrum · LIVE BEAT" : "24-Band Spectrum · Ambient";
+      if (eqDot) eqDot.className = active
+        ? "inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping shadow-[0_0_10px_#fbbf24]"
+        : "inline-block w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8]";
+      if (onAir) {
+        onAir.textContent = active ? "● LIVE ON AIR" : "● READY TO SPIN";
+        onAir.className = active
+          ? "px-2 py-0.5 rounded-full bg-rose-600/35 border border-rose-400/75 text-[9px] font-mono font-black uppercase tracking-wider text-rose-200 animate-pulse"
+          : "px-2 py-0.5 rounded-full bg-slate-900/90 border border-cyan-400/45 text-[9px] font-mono font-black uppercase tracking-wider text-cyan-300";
+      }
+
+      // Simulated rhythmic bass/mid/treble spectrum curve (since cross-origin YT audio can't expose raw FFT)
+      const beatPulse = active ? (0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(ledPhase * 2.1)), 2)) : 0;
       ledColumns.forEach((dots, c) => {
-        const level = active
-          ? Math.max(1, Math.min(LED_ROWS, Math.floor(2 + Math.random() * 7)))
-          : (c % 3 === 0 ? 2 : 1);
+        const norm = c / (LED_COLS - 1);
+        const bassWeight = 1.15 - Math.abs(norm - 0.16) * 1.1;
+        const midWeight = 0.95 - Math.abs(norm - 0.5) * 0.8;
+        let target;
+        if (active) {
+          const wave = Math.sin(ledPhase * 1.9 + c * 0.55) * 0.5 + 0.5;
+          const jitter = Math.random() * 0.42;
+          target = 1.5 + (wave * 0.65 + jitter * 0.55) * LED_ROWS * Math.max(0.45, Math.max(bassWeight, midWeight)) * beatPulse;
+        } else {
+          // Smooth breathing idle wave across the 24 bars!
+          target = 1.2 + (Math.sin(ledPhase + c * 0.38) * 0.5 + 0.5) * 2.6;
+        }
+        // Smooth rise & natural fall
+        ledHeights[c] = target > ledHeights[c]
+          ? ledHeights[c] * 0.35 + target * 0.65
+          : ledHeights[c] * 0.72 + target * 0.28;
+        const level = Math.max(1, Math.min(LED_ROWS, Math.round(ledHeights[c])));
+
+        // Floating gravity peak-hold cap
+        if (level >= ledPeaks[c]) ledPeaks[c] = level;
+        else ledPeaks[c] = Math.max(1, ledPeaks[c] - (active ? 0.22 : 0.1));
+        const peakRow = Math.min(LED_ROWS - 1, Math.round(ledPeaks[c]) - 1);
+
         dots.forEach((d, r) => {
           d.className = "led-dot";
-          if (r < level) {
-            d.classList.add(r === level - 1 && active ? "led-dot-peak" : "led-dot-lit");
+          if (r === peakRow && (active || level > 1)) {
+            d.classList.add("led-dot-peak");
+          } else if (r < level) {
+            if (r >= 7) d.classList.add("led-dot-high");
+            else if (r >= 4) d.classList.add("led-dot-mid");
+            else d.classList.add("led-dot-low");
           }
         });
       });
     }
+
+    // Keep the 24-band visualizer alive continuously (smooth ambient idle + high-energy live beat!)
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      liveEqInterval = setInterval(() => {
+        updateLEDs(isPlaying);
+        // Sync real YouTube time & interactive progress bar while playing!
+        if (isPlaying && ytPlayer && typeof ytPlayer.getCurrentTime === "function" && typeof ytPlayer.getDuration === "function") {
+          try {
+            const cur = ytPlayer.getCurrentTime() || 0;
+            const dur = ytPlayer.getDuration() || 0;
+            if (dur > 0) {
+              const pct = Math.min(100, (cur / dur) * 100);
+              const pb = document.getElementById("progressBar");
+              if (pb) pb.style.width = `${pct.toFixed(1)}%`;
+              const cEl = document.getElementById("npCurTime");
+              const dEl = document.getElementById("npDurTime");
+              if (cEl) cEl.textContent = fmtAudioSec(cur);
+              if (dEl) dEl.textContent = fmtAudioSec(dur);
+            }
+          } catch {}
+        }
+      }, 95);
+    }
+
+    // Wire LED theme buttons
+    document.querySelectorAll(".eq-theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const theme = btn.dataset.eqTheme || "blue";
+        if (ledMatrix) ledMatrix.dataset.theme = theme;
+        document.querySelectorAll(".eq-theme-btn").forEach((b) => {
+          const on = b.dataset.eqTheme === theme;
+          b.style.outline = on ? "2px solid #fff" : "none";
+          b.style.opacity = on ? "1" : "0.72";
+        });
+        beepTouch();
+      });
+    });
 
     // ================= 3. STATE & AUDIO ENGINE =================
     let currentTrack = TRACKS[0];
@@ -2269,6 +2505,10 @@
     }
 
     function playNextInQueueOrCatalog() {
+      if (repeatModeOn && currentTrack) {
+        selectTrack(currentTrack, true);
+        return;
+      }
       if (queue.length > 0) {
         const nextItem = queue.shift();
         renderQueue();
@@ -2277,6 +2517,11 @@
       }
       const list = getFilteredTracks();
       if (!list.length) return;
+      if (shuffleModeOn && list.length > 1) {
+        const pool = list.filter((x) => x.id !== currentTrack.id);
+        selectTrack(pool[Math.floor(Math.random() * pool.length)], true);
+        return;
+      }
       const idx = list.findIndex((x) => x.id === currentTrack.id);
       const nextTrack = list[(idx + 1) % list.length];
       if (nextTrack) selectTrack(nextTrack, true);
@@ -2345,6 +2590,14 @@
       document.getElementById("progressBar").style.width = "0%";
       document.getElementById("npTitle").textContent = t.title;
       document.getElementById("npSub").textContent = t.vibe;
+      const npGenrePill = document.getElementById("npGenrePill");
+      if (npGenrePill) npGenrePill.textContent = t.tag;
+      const npBackdropImg = document.getElementById("npBackdropImg");
+      if (npBackdropImg) npBackdropImg.src = t.thumb;
+      const npCurEl = document.getElementById("npCurTime");
+      const npDurEl = document.getElementById("npDurTime");
+      if (npCurEl) npCurEl.textContent = "0:00";
+      if (npDurEl) npDurEl.textContent = "--:--";
       const npThumbImg = document.getElementById("npThumbImg");
       if (npThumbImg) {
         npThumbImg.src = t.thumb;
@@ -2414,19 +2667,27 @@
       const qEl = document.getElementById("queueList");
       document.getElementById("queueCount").textContent = `${queue.length} queued`;
       if (!queue.length) {
-        qEl.innerHTML = `<div class="italic text-slate-500">Select a song and tap "+ Add to Queue"</div>`;
+        qEl.innerHTML = `<div class="italic text-slate-400 truncate">Tap +Q on any cover below to stack your party queue!</div>`;
         return;
       }
       qEl.innerHTML = queue.map((t, i) => `
-        <div class="flex items-center justify-between gap-1 bg-slate-900/80 px-2 py-1 rounded">
-          <span class="truncate">${i + 1}. ${t.title}</span>
-          <button data-qidx="${i}" class="q-play text-cyan-300 hover:text-white font-bold">▶</button>
+        <div class="shrink-0 flex items-center gap-1.5 bg-slate-900/95 border border-cyan-400/35 px-2.5 py-1 rounded-full text-[11px]">
+          <span class="font-mono text-amber-300 font-black">${i + 1}.</span>
+          <span class="max-w-[140px] truncate text-white font-semibold">${t.title}</span>
+          <button data-qidx="${i}" class="q-play text-cyan-300 hover:text-white font-black cursor-pointer" title="Play now">▶</button>
+          <button data-qdel="${i}" class="q-del text-slate-400 hover:text-rose-300 font-black cursor-pointer" title="Remove">×</button>
         </div>
       `).join("");
       qEl.querySelectorAll(".q-play").forEach((b) => {
         b.addEventListener("click", () => {
           const item = queue.splice(Number(b.dataset.qidx), 1)[0];
           if (item) { selectTrack(item, true); renderQueue(); }
+        });
+      });
+      qEl.querySelectorAll(".q-del").forEach((b) => {
+        b.addEventListener("click", () => {
+          queue.splice(Number(b.dataset.qdel), 1);
+          renderQueue();
         });
       });
     }
@@ -7300,6 +7561,52 @@
     document.getElementById("welcomeRegularModal")?.addEventListener("click", (e) => {
       if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
     });
+
+    // --- L. JUKEBOX SHUFFLE, REPEAT & INTERACTIVE SEEK BAR ---
+    document.getElementById("shuffleModeBtn")?.addEventListener("click", (e) => {
+      shuffleModeOn = !shuffleModeOn;
+      e.currentTarget.textContent = shuffleModeOn ? "🔀 Shuffle: ON" : "🔀 Shuffle: OFF";
+      e.currentTarget.className = shuffleModeOn
+        ? "min-h-[40px] px-3 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs cursor-pointer transition shadow"
+        : "min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer transition";
+      beepTouch();
+    });
+    document.getElementById("repeatModeBtn")?.addEventListener("click", (e) => {
+      repeatModeOn = !repeatModeOn;
+      e.currentTarget.textContent = repeatModeOn ? "🔁 Repeat: ON" : "🔁 Repeat: OFF";
+      e.currentTarget.className = repeatModeOn
+        ? "min-h-[40px] px-3 py-1.5 rounded-xl bg-cyan-400 text-slate-950 font-black text-xs cursor-pointer transition shadow"
+        : "min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer transition";
+      beepTouch();
+    });
+    document.getElementById("progressSeekWrap")?.addEventListener("click", (ev) => {
+      if (!ytPlayer || typeof ytPlayer.getDuration !== "function" || typeof ytPlayer.seekTo !== "function") return;
+      try {
+        const dur = ytPlayer.getDuration() || 0;
+        if (dur <= 0) return;
+        const rect = ev.currentTarget.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+        ytPlayer.seekTo(dur * frac, true);
+        const pb = document.getElementById("progressBar");
+        if (pb) pb.style.width = `${(frac * 100).toFixed(1)}%`;
+        const cEl = document.getElementById("npCurTime");
+        if (cEl) cEl.textContent = fmtAudioSec(dur * frac);
+      } catch {}
+    });
+
+    // Cursor-tracking tempered-glass glint on Jukebox cabinet
+    (function initJukeboxGlint() {
+      const chassis = document.getElementById("mainJukeboxChassis");
+      const glint = document.getElementById("jbCursorGlint");
+      if (!chassis || !glint) return;
+      chassis.addEventListener("pointermove", (ev) => {
+        const rect = chassis.getBoundingClientRect();
+        const px = (((ev.clientX - rect.left) / rect.width) * 100).toFixed(1) + "%";
+        const py = (((ev.clientY - rect.top) / rect.height) * 100).toFixed(1) + "%";
+        glint.style.setProperty("--gx", px);
+        glint.style.setProperty("--gy", py);
+      });
+    })();
 
     startQuizRound();
     checkSongDeepLink();
