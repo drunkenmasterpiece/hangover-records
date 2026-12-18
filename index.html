@@ -1194,18 +1194,18 @@
 
 
 
-    <!-- BRITISH PUB 8-BALL POOL TABLE (NATIVE 60FPS CANVAS ENGINE + NON-STOP JUKEBOX MUSIC) -->
-    <section id="poolSection" class="arcade-panel hidden rounded-2xl bg-gradient-to-br from-emerald-950/92 via-stone-950/92 to-black/95 backdrop-blur-md border-2 border-emerald-400/65 p-5 sm:p-7 shadow-[0_0_34px_rgba(16,185,129,0.26)]">
+    <!-- BRITISH PUB 8-BALL POOL PRO (MINICLIP-STYLE AIM + PULL CUE + SPIN + ROLLING BALLS + NON-STOP MUSIC) -->
+    <section id="poolSection" class="arcade-panel hidden rounded-2xl bg-gradient-to-br from-emerald-950/92 via-stone-950/92 to-black/95 backdrop-blur-md border-2 border-emerald-400/65 p-4 sm:p-6 shadow-[0_0_34px_rgba(16,185,129,0.26)]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-emerald-500/30">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-300">
-            🎱 British Pub Corner • Native 8-Ball Pool • Music Plays Non-Stop
+            🎱 Championship Pub Baize • Pro 8-Ball Pool • Music Plays Non-Stop
           </span>
           <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: Georgia, serif;">
             British Pub 8-Ball Pool
           </h2>
           <p class="text-xs sm:text-sm text-emerald-100/80 mt-1">
-            Play <strong>vs Pub Bot</strong> or <strong>2 Players</strong> right on our green baize table while your choice of Drunken Masterpiece tunes spins!
+            <strong>1) Click/drag the table to aim</strong> your laser sight · <strong>2) Pull back the Cue Power slider &amp; release to strike!</strong>
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1217,7 +1217,7 @@
       </div>
 
       <!-- Built-in Jukebox Music Strip (pick & control songs without leaving the pool table!) -->
-      <div class="mt-4 p-3 sm:p-3.5 rounded-xl bg-black/70 border border-amber-400/45 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="mt-3.5 p-3 rounded-xl bg-black/70 border border-amber-400/45 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
         <div class="flex items-center gap-3 min-w-0">
           <img id="poolNowThumb" src="https://i.ytimg.com/vi/koHPuCsdYnU/hqdefault.jpg" alt="Current jukebox song"
                class="w-11 h-11 rounded-lg object-cover shrink-0 border border-amber-400/65" />
@@ -1239,17 +1239,17 @@
       </div>
 
       <!-- Live Match HUD (Players, Suits & Remaining Balls) -->
-      <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      <div class="mt-3.5 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
         <div id="poolP1Card" class="md:col-span-4 p-3 rounded-xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="text-xs font-black text-amber-200 truncate">🎱 Player 1 (You)</div>
             <div id="poolP1Suit" class="text-[11px] font-bold text-emerald-200">Open Table</div>
           </div>
-          <div id="poolP1Dots" class="flex flex-wrap justify-end gap-1 max-w-[120px]"></div>
+          <div id="poolP1Dots" class="flex flex-wrap justify-end gap-1 max-w-[130px]"></div>
         </div>
 
         <div id="poolCallout" class="md:col-span-4 px-3.5 py-2.5 rounded-xl bg-black/75 border-2 border-emerald-400/60 text-center font-black text-amber-200 text-xs sm:text-sm shadow">
-          🎱 Your Break! Drag back from the cue ball &amp; release to smash the rack!
+          🎱 Aim on the table, then pull the Cue Power slider to shoot!
         </div>
 
         <div id="poolP2Card" class="md:col-span-4 p-3 rounded-xl bg-slate-900/80 border border-slate-700 flex items-center justify-between gap-2">
@@ -1257,28 +1257,63 @@
             <div id="poolP2Label" class="text-xs font-black text-cyan-200 truncate">🤖 Pub Bot</div>
             <div id="poolP2Suit" class="text-[11px] font-bold text-slate-300">Open Table</div>
           </div>
-          <div id="poolP2Dots" class="flex flex-wrap justify-end gap-1 max-w-[120px]"></div>
+          <div id="poolP2Dots" class="flex flex-wrap justify-end gap-1 max-w-[130px]"></div>
         </div>
       </div>
 
-      <!-- Native 60fps Photorealistic Green Baize Pool Table Canvas -->
-      <div class="mt-4 rounded-2xl overflow-hidden border-2 border-amber-500/50 bg-stone-950 p-2 sm:p-3 shadow-[0_12px_40px_rgba(0,0,0,0.85)]">
-        <canvas id="poolCanvas" width="900" height="480"
-                class="w-full h-auto block rounded-xl cursor-crosshair select-none"
+      <!-- Main Table + Pro Control Console -->
+      <div class="mt-3.5 rounded-2xl overflow-hidden border-2 border-amber-500/55 bg-stone-950 p-2 sm:p-3.5 shadow-[0_14px_45px_rgba(0,0,0,0.9)] space-y-3">
+        <!-- HiDPI Championship Pool Table Canvas -->
+        <canvas id="poolCanvas" width="960" height="512"
+                class="w-full h-auto block rounded-xl cursor-crosshair select-none shadow-inner"
                 style="touch-action: none;"></canvas>
 
-        <!-- Power Bar & Controls Tip -->
-        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
-          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-            <span class="text-[11px] font-black uppercase tracking-wider text-amber-300 shrink-0">Cue Power</span>
-            <div class="flex-1 max-w-xs h-3 rounded-full bg-slate-900 border border-amber-400/40 overflow-hidden">
-              <div id="poolPowerBar" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-75"></div>
+        <!-- Pro Shooter Bar: Miniclip-Style Cue Pull Slider + Spin Control + Fine Aim + Smash Break -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center bg-black/75 border border-amber-400/35 rounded-xl p-3">
+          <!-- Dedicated Pull-to-Shoot Cue Power Control (Drag right -> release to fire; slide back to 0 to cancel!) -->
+          <div class="lg:col-span-7 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider">
+              <span class="text-amber-300">🎱 Pull &amp; Release Cue To Shoot</span>
+              <span id="poolPowerPct" class="font-mono text-cyan-200">Drag slider right → release!</span>
             </div>
-            <span id="poolPowerPct" class="text-[11px] font-mono font-black text-amber-200 w-9">0%</span>
+            <div id="poolCueTrack" class="relative h-12 rounded-xl bg-gradient-to-r from-slate-900 via-stone-900 to-rose-950/80 border-2 border-amber-400/50 overflow-hidden cursor-ew-resize select-none" style="touch-action: none;">
+              <div id="poolPowerBar" class="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-emerald-500/80 via-amber-400/85 to-rose-500/90 pointer-events-none"></div>
+              <div id="poolCueThumb" class="absolute inset-y-1 left-1 w-28 sm:w-36 rounded-lg bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 border border-stone-950 shadow-lg flex items-center justify-center text-[11px] font-black text-stone-950 pointer-events-none">
+                PULL CUE ⟶
+              </div>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="poolAutoBreakBtn" type="button" class="min-h-[40px] px-3 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/55 text-amber-200 font-black text-xs cursor-pointer">💥 Smash Break</button>
-            <span class="text-[11px] text-emerald-200/80 font-semibold">Drag back from white ball &amp; release to shoot!</span>
+
+          <!-- Fine Aim Nudge + Cue Spin (Topspin / Backspin) + Quick Break -->
+          <div class="lg:col-span-5 flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
+            <!-- Cue Spin (Follow / Screw-Back) Selector -->
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-400/40">
+              <button id="poolSpinCanvasBtn" type="button" title="Click white ball to set Topspin / Backspin" class="relative w-11 h-11 rounded-full bg-gradient-to-br from-white via-slate-100 to-slate-400 border-2 border-amber-400 shadow-inner cursor-pointer shrink-0">
+                <span id="poolSpinDot" class="absolute w-3 h-3 rounded-full bg-rose-600 border border-white shadow" style="left:50%;top:50%;transform:translate(-50%,-50%);"></span>
+              </button>
+              <div class="leading-tight">
+                <div class="text-[10px] font-black uppercase text-cyan-300">Cue Spin</div>
+                <div id="poolSpinLabel" class="text-[11px] font-bold text-white">Centre</div>
+              </div>
+            </div>
+
+            <!-- Precision Micro-Aim Buttons (great on mobile & desktop!) -->
+            <div class="flex items-center gap-1">
+              <button id="poolAimLeftBtn" type="button" aria-label="Fine aim left" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 font-black text-xs cursor-pointer">↺</button>
+              <button id="poolAimRightBtn" type="button" aria-label="Fine aim right" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 font-black text-xs cursor-pointer">↻</button>
+            </div>
+
+            <button id="poolAutoBreakBtn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs shadow cursor-pointer">
+              💥 Smash Break
+            </button>
+          </div>
+        </div>
+
+        <!-- Potted Balls Wooden Return Tray -->
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-stone-950 via-amber-950/35 to-stone-950 border border-amber-500/25">
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-300/85 shrink-0">🪵 Ball Tray</span>
+          <div id="poolBallTray" class="flex flex-wrap items-center gap-1.5 flex-1 justify-start">
+            <span class="text-[11px] italic text-slate-400">No balls potted yet — smash the break!</span>
           </div>
         </div>
       </div>
@@ -5050,7 +5085,7 @@
 
     initTodaysPint();
     initXmasCountdown();
-    // --- E. BRITISH PUB 8-BALL POOL (NATIVE 60FPS PHYSICS + PUB BOT + 2P + JUKEBOX SYNC) ---
+    // --- E. BRITISH PUB 8-BALL POOL PRO (FELT TEXTURE + ROLLING 3D BALLS + MINICLIP AIM/PULL CUE + SPIN + BOT ANIMATION) ---
     document.getElementById("jumpPool")?.addEventListener("click", () => {
       if (typeof switchArcadeGame === "function") switchArcadeGame("poolSection");
       document.getElementById("gamesArcadeSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -5093,54 +5128,256 @@
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
 
-      const W = 900, H = 480;
-      const RAIL = 42;
-      const LEFT = RAIL, RIGHT = W - RAIL, TOP = RAIL, BOTTOM = H - RAIL;
-      const BALL_R = 13;
-      const POCKET_R = 23;
+      // Logical table dimensions (2x HiDPI retina backing buffer for razor-sharp visuals!)
+      const W = 960, H = 512;
+      const DPR = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = W * DPR;
+      canvas.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      const RAIL = 48;
+      const CUSH = 16;
+      const LEFT = RAIL + CUSH, RIGHT = W - RAIL - CUSH, TOP = RAIL + CUSH, BOTTOM = H - RAIL - CUSH;
+      const BALL_R = 13.5;
+      const POCKET_R = 26;
       const POCKETS = [
-        { x: LEFT + 4, y: TOP + 4 },
-        { x: W / 2, y: TOP - 3 },
-        { x: RIGHT - 4, y: TOP + 4 },
-        { x: LEFT + 4, y: BOTTOM - 4 },
-        { x: W / 2, y: BOTTOM + 3 },
-        { x: RIGHT - 4, y: BOTTOM - 4 }
+        { x: LEFT - 4, y: TOP - 4, corner: true },
+        { x: W / 2, y: TOP - 10, corner: false },
+        { x: RIGHT + 4, y: TOP - 4, corner: true },
+        { x: LEFT - 4, y: BOTTOM + 4, corner: true },
+        { x: W / 2, y: BOTTOM + 10, corner: false },
+        { x: RIGHT + 4, y: BOTTOM + 4, corner: true }
       ];
 
       const BALL_COLORS = {
         0: "#f8fafc",
-        1: "#eab308", 2: "#2563eb", 3: "#dc2626", 4: "#7c3aed",
-        5: "#ea580c", 6: "#16a34a", 7: "#991b1b", 8: "#111827",
-        9: "#eab308", 10: "#2563eb", 11: "#dc2626", 12: "#7c3aed",
-        13: "#ea580c", 14: "#16a34a", 15: "#991b1b"
+        1: "#facc15", 2: "#2563eb", 3: "#dc2626", 4: "#7c3aed",
+        5: "#f97316", 6: "#16a34a", 7: "#881337", 8: "#0f172a",
+        9: "#facc15", 10: "#2563eb", 11: "#dc2626", 12: "#7c3aed",
+        13: "#f97316", 14: "#16a34a", 15: "#881337"
       };
 
+      // Pre-render photorealistic mahogany wood cabinet + woven green tournament baize + angled jaws once off-screen!
+      const tableLayer = document.createElement("canvas");
+      tableLayer.width = W * DPR;
+      tableLayer.height = H * DPR;
+      const tctx = tableLayer.getContext("2d");
+      tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      (function buildTableTexture() {
+        // 1. Deep varnished walnut/mahogany cabinet with subtle wood-grain streaks
+        const woodGrad = tctx.createLinearGradient(0, 0, W, H);
+        woodGrad.addColorStop(0, "#3b1707");
+        woodGrad.addColorStop(0.28, "#6b2a0e");
+        woodGrad.addColorStop(0.5, "#4a1b08");
+        woodGrad.addColorStop(0.75, "#783110");
+        woodGrad.addColorStop(1, "#2c0f04");
+        tctx.fillStyle = woodGrad;
+        tctx.fillRect(0, 0, W, H);
+
+        // Subtle procedural wood grain
+        tctx.strokeStyle = "rgba(0,0,0,0.14)";
+        tctx.lineWidth = 1.2;
+        for (let y = 2; y < H; y += 5) {
+          tctx.beginPath();
+          tctx.moveTo(0, y);
+          tctx.bezierCurveTo(W * 0.3, y + Math.sin(y * 0.1) * 4, W * 0.7, y - Math.cos(y * 0.1) * 4, W, y);
+          tctx.stroke();
+        }
+
+        // Outer gold trim bevel
+        tctx.strokeStyle = "rgba(251,191,36,0.38)";
+        tctx.lineWidth = 2;
+        tctx.strokeRect(3, 3, W - 6, H - 6);
+
+        // Brushed Brass Corner Castings
+        const drawCornerPlate = (cx, cy, sa, ea) => {
+          const g = tctx.createRadialGradient(cx, cy, 8, cx, cy, 48);
+          g.addColorStop(0, "#fef08a");
+          g.addColorStop(0.5, "#d97706");
+          g.addColorStop(1, "#78350f");
+          tctx.fillStyle = g;
+          tctx.beginPath();
+          tctx.arc(cx, cy, 46, sa, ea);
+          tctx.lineTo(cx, cy);
+          tctx.closePath();
+          tctx.fill();
+        };
+        drawCornerPlate(16, 16, 0, Math.PI * 2);
+        drawCornerPlate(W - 16, 16, 0, Math.PI * 2);
+        drawCornerPlate(16, H - 16, 0, Math.PI * 2);
+        drawCornerPlate(W - 16, H - 16, 0, Math.PI * 2);
+        // Side pocket brass plates
+        tctx.fillStyle = "#b45309";
+        tctx.fillRect(W / 2 - 34, 4, 68, 28);
+        tctx.fillRect(W / 2 - 34, H - 32, 68, 28);
+
+        // Inlaid Pearl/Brass Diamond Sights
+        const drawDiamond = (dx, dy) => {
+          tctx.save();
+          tctx.translate(dx, dy);
+          tctx.rotate(Math.PI / 4);
+          tctx.fillStyle = "#fde68a";
+          tctx.fillRect(-3.5, -3.5, 7, 7);
+          tctx.strokeStyle = "#78350f";
+          tctx.lineWidth = 1;
+          tctx.strokeRect(-3.5, -3.5, 7, 7);
+          tctx.restore();
+        };
+        for (let i = 1; i <= 7; i++) {
+          if (i === 4) continue;
+          const sx = LEFT + ((RIGHT - LEFT) * i) / 8;
+          drawDiamond(sx, RAIL * 0.52);
+          drawDiamond(sx, H - RAIL * 0.52);
+        }
+        for (let j = 1; j <= 3; j++) {
+          const sy = TOP + ((BOTTOM - TOP) * j) / 4;
+          drawDiamond(RAIL * 0.52, sy);
+          drawDiamond(W - RAIL * 0.52, sy);
+        }
+
+        // 2. Dark emerald rubber cushions border
+        tctx.fillStyle = "#0b3d20";
+        tctx.fillRect(RAIL, RAIL, W - RAIL * 2, H - RAIL * 2);
+
+        // 3. Tournament Green Baize Playing Surface with dual overhead pub-lamp glow
+        const baize = tctx.createRadialGradient(W * 0.35, H * 0.48, 30, W * 0.5, H * 0.5, W * 0.62);
+        baize.addColorStop(0, "#15803d");
+        baize.addColorStop(0.55, "#116932");
+        baize.addColorStop(1, "#0b4622");
+        tctx.fillStyle = baize;
+        tctx.fillRect(LEFT, TOP, RIGHT - LEFT, BOTTOM - TOP);
+
+        // Second warm lamp pool on right half
+        const lamp2 = tctx.createRadialGradient(W * 0.68, H * 0.5, 10, W * 0.68, H * 0.5, 280);
+        lamp2.addColorStop(0, "rgba(187,247,208,0.12)");
+        lamp2.addColorStop(1, "rgba(0,0,0,0)");
+        tctx.fillStyle = lamp2;
+        tctx.fillRect(LEFT, TOP, RIGHT - LEFT, BOTTOM - TOP);
+
+        // Micro woven felt grain
+        for (let n = 0; n < 3800; n++) {
+          const nx = LEFT + Math.random() * (RIGHT - LEFT);
+          const ny = TOP + Math.random() * (BOTTOM - TOP);
+          tctx.fillStyle = (n % 2 === 0) ? "rgba(255,255,255,0.032)" : "rgba(0,0,0,0.045)";
+          tctx.fillRect(nx, ny, 1.5, 1.5);
+        }
+
+        // Angled 3D Cushion Rail Jaws (6 segments)
+        tctx.fillStyle = "#0e5a2c";
+        // Top-left & Top-right rails
+        tctx.fillRect(LEFT + 22, RAIL, W / 2 - LEFT - 48, CUSH);
+        tctx.fillRect(W / 2 + 26, RAIL, RIGHT - W / 2 - 48, CUSH);
+        // Bottom-left & Bottom-right rails
+        tctx.fillRect(LEFT + 22, BOTTOM, W / 2 - LEFT - 48, CUSH);
+        tctx.fillRect(W / 2 + 26, BOTTOM, RIGHT - W / 2 - 48, CUSH);
+        // Left & Right end rails
+        tctx.fillRect(RAIL, TOP + 22, CUSH, BOTTOM - TOP - 44);
+        tctx.fillRect(RIGHT, TOP + 22, CUSH, BOTTOM - TOP - 44);
+
+        // Cushion inner shadow onto baize
+        const topSh = tctx.createLinearGradient(0, TOP, 0, TOP + 14);
+        topSh.addColorStop(0, "rgba(0,0,0,0.42)"); topSh.addColorStop(1, "rgba(0,0,0,0)");
+        tctx.fillStyle = topSh; tctx.fillRect(LEFT, TOP, RIGHT - LEFT, 14);
+        const botSh = tctx.createLinearGradient(0, BOTTOM - 14, 0, BOTTOM);
+        botSh.addColorStop(0, "rgba(0,0,0,0)"); botSh.addColorStop(1, "rgba(0,0,0,0.42)");
+        tctx.fillStyle = botSh; tctx.fillRect(LEFT, BOTTOM - 14, RIGHT - LEFT, 14);
+        const lSh = tctx.createLinearGradient(LEFT, 0, LEFT + 14, 0);
+        lSh.addColorStop(0, "rgba(0,0,0,0.42)"); lSh.addColorStop(1, "rgba(0,0,0,0)");
+        tctx.fillStyle = lSh; tctx.fillRect(LEFT, TOP, 14, BOTTOM - TOP);
+        const rSh = tctx.createLinearGradient(RIGHT - 14, 0, RIGHT, 0);
+        rSh.addColorStop(0, "rgba(0,0,0,0)"); rSh.addColorStop(1, "rgba(0,0,0,0.42)");
+        tctx.fillStyle = rSh; tctx.fillRect(RIGHT - 14, TOP, 14, BOTTOM - TOP);
+
+        // Subtle Pub Crest Watermark in center baize
+        tctx.save();
+        tctx.fillStyle = "rgba(255,255,255,0.045)";
+        tctx.font = "900 22px Georgia, serif";
+        tctx.textAlign = "center";
+        tctx.textBaseline = "middle";
+        tctx.fillText("THE DRUNKEN MASTERPIECE", W / 2, H / 2);
+        tctx.restore();
+
+        // Baulk line, D-arc & rack spot
+        const baulkX = LEFT + (RIGHT - LEFT) * 0.24;
+        tctx.strokeStyle = "rgba(255,255,255,0.24)";
+        tctx.lineWidth = 1.6;
+        tctx.beginPath(); tctx.moveTo(baulkX, TOP + 2); tctx.lineTo(baulkX, BOTTOM - 2); tctx.stroke();
+        tctx.beginPath(); tctx.arc(baulkX, H / 2, 58, Math.PI * 0.5, Math.PI * 1.5); tctx.stroke();
+        tctx.fillStyle = "rgba(255,255,255,0.38)";
+        tctx.beginPath(); tctx.arc(LEFT + (RIGHT - LEFT) * 0.72, H / 2, 3.8, 0, Math.PI * 2); tctx.fill();
+
+        // Leather-rimmed deep black pockets
+        POCKETS.forEach((p) => {
+          tctx.beginPath();
+          tctx.arc(p.x, p.y, POCKET_R + 4, 0, Math.PI * 2);
+          tctx.fillStyle = "#1c1917";
+          tctx.fill();
+          const pg = tctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, POCKET_R);
+          pg.addColorStop(0, "#000000");
+          pg.addColorStop(0.75, "#09090b");
+          pg.addColorStop(1, "#292524");
+          tctx.beginPath();
+          tctx.arc(p.x, p.y, POCKET_R, 0, Math.PI * 2);
+          tctx.fillStyle = pg;
+          tctx.fill();
+        });
+      })();
+
+      // Game state
       let vsBot = true;
       let balls = [];
-      let turn = 1; // 1 or 2
-      let p1Suit = null; // "solids" | "stripes" | null
-      let p2Suit = null;
+      let sinkingAnims = []; // smooth pocket-drop shrinking animations
+      let pottedOrder = [];
+      let turn = 1;
+      let p1Suit = null, p2Suit = null;
       let gameOver = false;
       let winnerName = "";
       let ballInHand = false;
       let shotInProgress = false;
-      let botThinking = false;
+      let botAnim = null; // { angle, power, phase, progress }
       let pottedThisTurn = [];
       let scratchedThisTurn = false;
+      let firstContactBall = null;
       let isBreakShot = true;
 
-      let dragging = false;
-      let dragCur = { x: 0, y: 0 };
-      let hoverPos = { x: W * 0.65, y: H / 2 };
+      // Miniclip-style split Aim + Cue Power + Spin controls!
+      let aimAngle = 0; // radians
+      let aimDragging = false;
+      let cuePulling = false;
+      let cuePower01 = 0; // 0..1 while pulling cue slider
+      let strikeAnim = 0; // brief forward-stroke follow-through animation
+      let spinX = 0, spinY = 0; // -1..1 (spinY < 0 = Topspin/Follow, spinY > 0 = Backspin/Screw)
+      let hoverPos = { x: LEFT + 200, y: H / 2 };
 
-      function poolClack(vol = 0.08, freq = 620) {
+      // Realistic layered billiard audio SFX
+      function playBreakOrClack(strength01) {
         if (muted) return;
-        playTone(freq + Math.random() * 140, 0.045, "triangle", Math.min(0.14, vol));
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        // Sharp ivory transient click
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1400 + strength01 * 900, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.032);
+        gain.gain.setValueAtTime(Math.min(0.16, 0.035 + strength01 * 0.12), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.04);
       }
-      function poolPocketThud() {
+
+      function playCueStrike(power01) {
         if (muted) return;
-        playTone(130, 0.14, "sine", 0.12);
-        setTimeout(() => playTone(95, 0.12, "triangle", 0.09), 50);
+        playTone(220 + power01 * 180, 0.055, "sine", 0.08 + power01 * 0.06);
+        playBreakOrClack(0.3 + power01 * 0.5);
+      }
+
+      function playPocketDrop() {
+        if (muted) return;
+        playTone(125, 0.14, "sine", 0.12);
+        setTimeout(() => playTone(82, 0.15, "triangle", 0.09), 65);
       }
 
       function setCallout(msg) {
@@ -5157,6 +5394,19 @@
       function remainingInSuit(suit) {
         if (!suit) return 7;
         return balls.filter((b) => !b.potted && getSuit(b.num) === suit).length;
+      }
+
+      function updateBallTray() {
+        const tray = document.getElementById("poolBallTray");
+        if (!tray) return;
+        if (!pottedOrder.length) {
+          tray.innerHTML = `<span class="text-[11px] italic text-slate-400">No balls potted yet — smash the break!</span>`;
+          return;
+        }
+        tray.innerHTML = pottedOrder.map((n) => {
+          const isStripe = n >= 9 && n <= 15;
+          return `<span class="w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-black shadow border ${isStripe ? "border-white text-stone-950" : "border-white/50 text-white"}" style="background:${isStripe ? `linear-gradient(180deg, #fff 20%, ${BALL_COLORS[n]} 20%, ${BALL_COLORS[n]} 80%, #fff 80%)` : BALL_COLORS[n]}">${n}</span>`;
+        }).join("");
       }
 
       function updatePoolHUD() {
@@ -5198,42 +5448,57 @@
         };
         renderDots(p1Dots, p1Suit);
         renderDots(p2Dots, p2Suit);
+        updateBallTray();
 
         if (shareBtn) shareBtn.classList.toggle("hidden", !gameOver);
         if (breakBtn) breakBtn.classList.toggle("hidden", !isBreakShot || gameOver);
       }
 
+      function updateCueSliderUI(p01) {
+        const bar = document.getElementById("poolPowerBar");
+        const thumb = document.getElementById("poolCueThumb");
+        const pct = document.getElementById("poolPowerPct");
+        const track = document.getElementById("poolCueTrack");
+        if (bar) bar.style.width = `${Math.round(p01 * 100)}%`;
+        if (thumb && track) {
+          const maxLeft = Math.max(0, track.clientWidth - thumb.clientWidth - 8);
+          thumb.style.left = `${4 + maxLeft * p01}px`;
+          thumb.textContent = p01 > 0.04 ? `${Math.round(p01 * 100)}% POWER` : "PULL CUE ⟶";
+        }
+        if (pct) pct.textContent = p01 > 0.04 ? `${Math.round(p01 * 100)}% — Release to shoot!` : "Drag slider right → release!";
+      }
+
       function rackBalls() {
         balls = [];
+        sinkingAnims = [];
+        pottedOrder = [];
         // Cue ball at baulk spot
-        balls.push({ num: 0, x: LEFT + (RIGHT - LEFT) * 0.24, y: H / 2, vx: 0, vy: 0, potted: false });
+        balls.push({ num: 0, x: LEFT + (RIGHT - LEFT) * 0.24, y: H / 2, vx: 0, vy: 0, rollX: 0, rollY: 0, potted: false });
 
-        // Standard 15-ball triangle rack with 8-ball in center, solid & stripe in back corners
         const order = [1, 9, 2, 10, 8, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15];
         const apexX = LEFT + (RIGHT - LEFT) * 0.72;
         const apexY = H / 2;
-        const dx = BALL_R * 1.76;
-        const dy = BALL_R * 2.04;
+        const dx = BALL_R * 1.75;
+        const dy = BALL_R * 2.02;
         let k = 0;
         for (let row = 0; row < 5; row++) {
           for (let col = 0; col <= row; col++) {
             const bx = apexX + row * dx;
             const by = apexY - (row * dy) / 2 + col * dy;
-            balls.push({ num: order[k++], x: bx, y: by, vx: 0, vy: 0, potted: false });
+            balls.push({ num: order[k++], x: bx, y: by, vx: 0, vy: 0, rollX: Math.random() * 6, rollY: Math.random() * 6, potted: false });
           }
         }
         turn = 1;
-        p1Suit = null;
-        p2Suit = null;
-        gameOver = false;
-        winnerName = "";
-        ballInHand = false;
-        shotInProgress = false;
-        botThinking = false;
-        pottedThisTurn = [];
-        scratchedThisTurn = false;
+        p1Suit = null; p2Suit = null;
+        gameOver = false; winnerName = "";
+        ballInHand = false; shotInProgress = false; botAnim = null;
+        pottedThisTurn = []; scratchedThisTurn = false; firstContactBall = null;
         isBreakShot = true;
-        setCallout("🎱 Your Break! Drag back from the white ball & release (or hit Smash Break)!");
+        aimAngle = 0;
+        cuePower01 = 0;
+        spinX = 0; spinY = 0;
+        updateCueSliderUI(0);
+        setCallout("🎱 Aim on the table, then pull the Cue Power slider (or hit Smash Break)!");
         updatePoolHUD();
         drawPool();
       }
@@ -5241,20 +5506,26 @@
       function getCueBall() { return balls[0]; }
 
       function anyMoving() {
-        return balls.some((b) => !b.potted && (Math.abs(b.vx) > 0.04 || Math.abs(b.vy) > 0.04));
+        return sinkingAnims.length > 0 || balls.some((b) => !b.potted && (Math.abs(b.vx) > 0.05 || Math.abs(b.vy) > 0.05));
       }
 
-      function strikeCue(angle, power01) {
+      function strikeCue(angle, power01, appliedSpinY = spinY) {
         const cue = getCueBall();
         if (!cue || cue.potted || shotInProgress || gameOver) return;
-        const speed = 3.2 + Math.min(1, Math.max(0.08, power01)) * 21.5;
+        const clamped = Math.min(1, Math.max(0.08, power01));
+        const speed = 3.8 + clamped * 23.5;
         cue.vx = Math.cos(angle) * speed;
         cue.vy = Math.sin(angle) * speed;
+        cue.shotSpinY = appliedSpinY; // negative = follow topspin, positive = draw backspin
+        cue.shotAngle = angle;
         shotInProgress = true;
         isBreakShot = false;
         pottedThisTurn = [];
         scratchedThisTurn = false;
-        poolClack(0.11, 520 + power01 * 200);
+        firstContactBall = null;
+        cuePower01 = 0;
+        updateCueSliderUI(0);
+        playCueStrike(clamped);
         updatePoolHUD();
         requestAnimationFrame(stepPhysics);
       }
@@ -5270,6 +5541,23 @@
         return true;
       }
 
+      function autoAimBestTarget() {
+        const cue = getCueBall();
+        if (!cue || cue.potted) return;
+        const suit = turn === 1 ? p1Suit : p2Suit;
+        let targets = balls.filter((b) => {
+          if (b.num === 0 || b.potted) return false;
+          if (!suit) return b.num !== 8;
+          if (remainingInSuit(suit) === 0) return b.num === 8;
+          return getSuit(b.num) === suit;
+        });
+        if (!targets.length) targets = balls.filter((b) => b.num !== 0 && !b.potted);
+        if (targets.length) {
+          targets.sort((a, b) => Math.hypot(a.x - cue.x, a.y - cue.y) - Math.hypot(b.x - cue.x, b.y - cue.y));
+          aimAngle = Math.atan2(targets[0].y - cue.y, targets[0].x - cue.x);
+        }
+      }
+
       function resolveTurn() {
         shotInProgress = false;
         const curPlayer = turn;
@@ -5281,7 +5569,6 @@
         const solidsPotted = pottedThisTurn.filter((n) => getSuit(n) === "solids");
         const stripesPotted = pottedThisTurn.filter((n) => getSuit(n) === "stripes");
 
-        // 8-ball potted check
         if (eightPotted) {
           const clearedOwn = curSuit && remainingInSuit(curSuit) === 0;
           if (clearedOwn && !scratchedThisTurn) {
@@ -5290,7 +5577,7 @@
             setCallout(`🏆 ${curName} SANK THE 8-BALL & WON THE FRAME!`);
             coinBeep();
             if (curPlayer === 1) {
-              showPubNudge("🎱 Nice win on the baize! Fancy buying a pint?", "https://buymeacoffee.com/drunkenmasterpiece", "🍺 Buy Me a Pint");
+              showPubNudge("🎱 Belter of a frame! Fancy buying a pint?", "https://buymeacoffee.com/drunkenmasterpiece", "🍺 Buy Me a Pint");
             }
           } else {
             gameOver = true;
@@ -5303,7 +5590,6 @@
           return;
         }
 
-        // Assign suits on first legal pot
         let keptTurn = false;
         if (!scratchedThisTurn && (solidsPotted.length || stripesPotted.length)) {
           if (!p1Suit && !p2Suit) {
@@ -5311,12 +5597,12 @@
             if (curPlayer === 1) { p1Suit = claimed; p2Suit = claimed === "solids" ? "stripes" : "solids"; }
             else { p2Suit = claimed; p1Suit = claimed === "solids" ? "stripes" : "solids"; }
             keptTurn = true;
-            setCallout(`🎯 ${curName} potted ${claimed.toUpperCase()} — Shoot again!`);
+            setCallout(`🎯 ${curName} claimed ${claimed.toUpperCase()} — Shoot again!`);
           } else {
             const ownPotted = curSuit === "solids" ? solidsPotted.length : stripesPotted.length;
             if (ownPotted > 0) {
               keptTurn = true;
-              setCallout(`🔥 Lovely pot by ${curName}! Shoot again!`);
+              setCallout(`🔥 Cracker of a pot by ${curName}! Shoot again!`);
             }
           }
         }
@@ -5325,16 +5611,15 @@
           turn = curPlayer === 1 ? 2 : 1;
           const nextName = turn === 1 ? "Player 1" : (vsBot ? "Pub Bot" : "Player 2");
           if (turn === 2 && vsBot) {
-            // Auto-place cue ball for bot
             let placed = false;
-            for (let tries = 0; tries < 20 && !placed; tries++) {
-              placed = placeCueSafely(LEFT + 140 + Math.random() * 140, TOP + 90 + Math.random() * (BOTTOM - TOP - 180));
+            for (let tries = 0; tries < 25 && !placed; tries++) {
+              placed = placeCueSafely(LEFT + 130 + Math.random() * 160, TOP + 80 + Math.random() * (BOTTOM - TOP - 160));
             }
             if (!placed) { const c = getCueBall(); c.x = LEFT + 180; c.y = H / 2; c.potted = false; ballInHand = false; }
-            setCallout(`💥 Scratch! ${nextName} takes ball-in-hand...`);
+            setCallout(`💥 Scratch! ${nextName} places the white ball...`);
           } else {
             ballInHand = true;
-            setCallout(`💥 Scratch! ${nextName}: click/tap on the baize to place the white ball!`);
+            setCallout(`💥 In-off! ${nextName}: click/tap the baize to place the white ball!`);
           }
         } else if (!keptTurn) {
           turn = curPlayer === 1 ? 2 : 1;
@@ -5342,6 +5627,9 @@
           setCallout(`🎱 ${nextName}'s turn!`);
         }
 
+        if (!gameOver && !(vsBot && turn === 2) && !ballInHand) {
+          autoAimBestTarget();
+        }
         updatePoolHUD();
         drawPool();
 
@@ -5351,92 +5639,129 @@
       }
 
       function triggerBotShot() {
-        if (botThinking || gameOver || turn !== 2) return;
-        botThinking = true;
-        setCallout("🤖 Pub Bot is lining up a shot...");
-        setTimeout(() => {
-          botThinking = false;
-          if (gameOver || turn !== 2) return;
-          const cue = getCueBall();
-          if (cue.potted) placeCueSafely(LEFT + 180, H / 2);
+        if (botAnim || gameOver || turn !== 2) return;
+        const cue = getCueBall();
+        if (cue.potted) placeCueSafely(LEFT + 180, H / 2);
 
-          // Pick legal target balls
-          let targets = balls.filter((b) => {
-            if (b.num === 0 || b.potted) return false;
-            if (!p2Suit) return b.num !== 8;
-            if (remainingInSuit(p2Suit) === 0) return b.num === 8;
-            return getSuit(b.num) === p2Suit;
-          });
-          if (!targets.length) targets = balls.filter((b) => b.num !== 0 && !b.potted);
+        let targets = balls.filter((b) => {
+          if (b.num === 0 || b.potted) return false;
+          if (!p2Suit) return b.num !== 8;
+          if (remainingInSuit(p2Suit) === 0) return b.num === 8;
+          return getSuit(b.num) === p2Suit;
+        });
+        if (!targets.length) targets = balls.filter((b) => b.num !== 0 && !b.potted);
 
-          // Score each (target, pocket) ghost-ball shot for alignment
-          let bestShot = null;
-          let bestScore = -1e9;
-          targets.forEach((tb) => {
-            POCKETS.forEach((pk) => {
-              const tpDx = pk.x - tb.x, tpDy = pk.y - tb.y;
-              const tpDist = Math.hypot(tpDx, tpDy) || 1;
-              // Ghost ball position directly behind target ball away from pocket
-              const gx = tb.x - (tpDx / tpDist) * (BALL_R * 2);
-              const gy = tb.y - (tpDy / tpDist) * (BALL_R * 2);
-              const cgDx = gx - cue.x, cgDy = gy - cue.y;
-              const cgDist = Math.hypot(cgDx, cgDy) || 1;
-              // Dot product (1 = dead straight, <= 0 = impossible back-cut)
-              const dot = ((cgDx / cgDist) * (tpDx / tpDist)) + ((cgDy / cgDist) * (tpDy / tpDist));
-              if (dot < 0.25) return;
-              const score = dot * 320 - tpDist * 0.35 - cgDist * 0.2;
-              if (score > bestScore) {
-                bestScore = score;
-                bestShot = { angle: Math.atan2(cgDy, cgDx), power: Math.min(0.88, Math.max(0.35, (cgDist + tpDist) / 760)) };
+        let bestShot = null;
+        let bestScore = -1e9;
+        targets.forEach((tb) => {
+          POCKETS.forEach((pk) => {
+            const tpDx = pk.x - tb.x, tpDy = pk.y - tb.y;
+            const tpDist = Math.hypot(tpDx, tpDy) || 1;
+            const gx = tb.x - (tpDx / tpDist) * (BALL_R * 2);
+            const gy = tb.y - (tpDy / tpDist) * (BALL_R * 2);
+            const cgDx = gx - cue.x, cgDy = gy - cue.y;
+            const cgDist = Math.hypot(cgDx, cgDy) || 1;
+            const dot = ((cgDx / cgDist) * (tpDx / tpDist)) + ((cgDy / cgDist) * (tpDy / tpDist));
+            if (dot < 0.28) return;
+            // Penalize if another ball blocks the path from cue -> ghost ball
+            let blocked = false;
+            for (let i = 1; i < balls.length; i++) {
+              const ob = balls[i];
+              if (ob.potted || ob === tb) continue;
+              const ocx = ob.x - cue.x, ocy = ob.y - cue.y;
+              const proj = ocx * (cgDx / cgDist) + ocy * (cgDy / cgDist);
+              if (proj > 0 && proj < cgDist) {
+                const perp = Math.abs(ocx * (-cgDy / cgDist) + ocy * (cgDx / cgDist));
+                if (perp < BALL_R * 1.95) { blocked = true; break; }
               }
-            });
+            }
+            const score = dot * 340 - tpDist * 0.35 - cgDist * 0.22 - (blocked ? 260 : 0);
+            if (score > bestScore) {
+              bestScore = score;
+              bestShot = { angle: Math.atan2(cgDy, cgDx), power: Math.min(0.82, Math.max(0.32, (cgDist + tpDist) / 780)) };
+            }
           });
+        });
 
-          if (!bestShot && targets.length) {
-            const tb = targets[0];
-            bestShot = { angle: Math.atan2(tb.y - cue.y, tb.x - cue.x), power: 0.55 };
+        if (!bestShot && targets.length) {
+          const tb = targets[0];
+          bestShot = { angle: Math.atan2(tb.y - cue.y, tb.x - cue.x), power: 0.5 };
+        }
+        if (!bestShot) return;
+
+        // Visible animated Bot cue aiming & smooth pullback so you watch the Bot play!
+        const finalAngle = bestShot.angle + (Math.random() - 0.5) * 0.055;
+        botAnim = { angle: finalAngle, power: bestShot.power, progress: 0 };
+        setCallout("🤖 Pub Bot is chalking up & lining up a shot...");
+        const runBotAnim = () => {
+          if (!botAnim || gameOver || turn !== 2) { botAnim = null; return; }
+          botAnim.progress += 0.032;
+          drawPool();
+          if (botAnim.progress < 1) {
+            requestAnimationFrame(runBotAnim);
+          } else {
+            const shot = botAnim;
+            botAnim = null;
+            strikeCue(shot.angle, shot.power, 0);
           }
-          if (bestShot) {
-            // Slight natural human-like pub wobble (+/- 2.2 degrees)
-            const wobble = (Math.random() - 0.5) * 0.075;
-            strikeCue(bestShot.angle + wobble, bestShot.power);
-          }
-        }, 900);
+        };
+        requestAnimationFrame(runBotAnim);
       }
 
       function stepPhysics() {
         if (!shotInProgress) return;
-        const SUBSTEPS = 4;
+        const SUBSTEPS = 5;
         for (let step = 0; step < SUBSTEPS; step++) {
-          // 1. Move & cushion bounces
           for (let i = 0; i < balls.length; i++) {
             const b = balls[i];
             if (b.potted) continue;
-            b.x += b.vx / SUBSTEPS;
-            b.y += b.vy / SUBSTEPS;
+            const dvx = b.vx / SUBSTEPS, dvy = b.vy / SUBSTEPS;
+            b.x += dvx;
+            b.y += dvy;
+            // Track true rolling orientation for 3D-looking number/stripe rotation!
+            b.rollX = (b.rollX || 0) + dvx / BALL_R;
+            b.rollY = (b.rollY || 0) + dvy / BALL_R;
 
-            // Check pockets first
+            // Check pocket capture (generous pub-table pocket funnel!)
             let sunk = false;
             for (let p = 0; p < POCKETS.length; p++) {
-              if (Math.hypot(b.x - POCKETS[p].x, b.y - POCKETS[p].y) < POCKET_R) {
+              const pk = POCKETS[p];
+              const d = Math.hypot(b.x - pk.x, b.y - pk.y);
+              if (d < POCKET_R + 2) {
                 b.potted = true; b.vx = 0; b.vy = 0;
-                poolPocketThud();
+                sinkingAnims.push({ num: b.num, x: b.x, y: b.y, px: pk.x, py: pk.y, t: 0 });
+                playPocketDrop();
                 if (b.num === 0) scratchedThisTurn = true;
-                else pottedThisTurn.push(b.num);
+                else {
+                  pottedThisTurn.push(b.num);
+                  pottedOrder.push(b.num);
+                }
                 sunk = true;
                 break;
               }
             }
             if (sunk) continue;
 
-            // Cushion rails
-            if (b.x - BALL_R < LEFT) { b.x = LEFT + BALL_R; b.vx = Math.abs(b.vx) * 0.84; poolClack(0.03, 340); }
-            if (b.x + BALL_R > RIGHT) { b.x = RIGHT - BALL_R; b.vx = -Math.abs(b.vx) * 0.84; poolClack(0.03, 340); }
-            if (b.y - BALL_R < TOP) { b.y = TOP + BALL_R; b.vy = Math.abs(b.vy) * 0.84; poolClack(0.03, 340); }
-            if (b.y + BALL_R > BOTTOM) { b.y = BOTTOM - BALL_R; b.vy = -Math.abs(b.vy) * 0.84; poolClack(0.03, 340); }
+            // Cushion rails (only bounce where not entering a pocket mouth!)
+            const nearSidePocket = Math.abs(b.x - W / 2) < POCKET_R * 0.85;
+            const nearCornerX = (b.x < LEFT + 18 || b.x > RIGHT - 18);
+            const nearCornerY = (b.y < TOP + 18 || b.y > BOTTOM - 18);
+
+            if (b.x - BALL_R < LEFT && !nearCornerY) {
+              b.x = LEFT + BALL_R; b.vx = Math.abs(b.vx) * 0.8; playBreakOrClack(Math.min(0.6, Math.abs(b.vx) / 20));
+            }
+            if (b.x + BALL_R > RIGHT && !nearCornerY) {
+              b.x = RIGHT - BALL_R; b.vx = -Math.abs(b.vx) * 0.8; playBreakOrClack(Math.min(0.6, Math.abs(b.vx) / 20));
+            }
+            if (b.y - BALL_R < TOP && !nearSidePocket && !nearCornerX) {
+              b.y = TOP + BALL_R; b.vy = Math.abs(b.vy) * 0.8; playBreakOrClack(Math.min(0.6, Math.abs(b.vy) / 20));
+            }
+            if (b.y + BALL_R > BOTTOM && !nearSidePocket && !nearCornerX) {
+              b.y = BOTTOM - BALL_R; b.vy = -Math.abs(b.vy) * 0.8; playBreakOrClack(Math.min(0.6, Math.abs(b.vy) / 20));
+            }
           }
 
-          // 2. Elastic ball-to-ball collisions
+          // Elastic ball-to-ball collisions
           for (let i = 0; i < balls.length; i++) {
             const a = balls[i];
             if (a.potted) continue;
@@ -5458,20 +5783,42 @@
                   const imp = relVel * 0.96;
                   a.vx -= imp * nx; a.vy -= imp * ny;
                   b.vx += imp * nx; b.vy += imp * ny;
-                  if (step === 0 && relVel > 1.2) poolClack(Math.min(0.11, relVel * 0.012), 680);
+
+                  // Apply Topspin (Follow) / Backspin (Screw-Back) on Cue Ball's first object-ball contact!
+                  if (a.num === 0 && !firstContactBall) {
+                    firstContactBall = b.num;
+                    if (a.shotSpinY) {
+                      const spinForce = -a.shotSpinY * Math.min(7.5, imp * 0.55);
+                      a.vx += Math.cos(a.shotAngle || 0) * spinForce;
+                      a.vy += Math.sin(a.shotAngle || 0) * spinForce;
+                    }
+                  }
+                  if (step === 0 && relVel > 0.8) playBreakOrClack(Math.min(1, relVel / 18));
                 }
               }
             }
           }
         }
 
-        // 3. Felt rolling friction
+        // Snappy realistic felt rolling drag (exponential + linear stop so balls settle crisply in ~2.5-4s!)
         for (let i = 0; i < balls.length; i++) {
           const b = balls[i];
           if (b.potted) continue;
-          b.vx *= 0.986;
-          b.vy *= 0.986;
-          if (Math.hypot(b.vx, b.vy) < 0.07) { b.vx = 0; b.vy = 0; }
+          const spd = Math.hypot(b.vx, b.vy);
+          if (spd < 0.14) {
+            b.vx = 0; b.vy = 0;
+          } else {
+            const decel = Math.max(0, spd * 0.982 - 0.045);
+            const scale = decel / spd;
+            b.vx *= scale;
+            b.vy *= scale;
+          }
+        }
+
+        // Advance pocket-drop shrinking animations
+        for (let s = sinkingAnims.length - 1; s >= 0; s--) {
+          sinkingAnims[s].t += 0.12;
+          if (sinkingAnims[s].t >= 1) sinkingAnims.splice(s, 1);
         }
 
         drawPool();
@@ -5482,157 +5829,76 @@
         }
       }
 
-      function drawBall(b) {
-        if (b.potted) return;
+      function drawBall(b, scale = 1) {
         const { x, y, num } = b;
-        // Drop shadow on baize
+        const r = BALL_R * scale;
+        if (r <= 1) return;
+
         ctx.save();
+        // Soft directional drop shadow on green baize
         ctx.beginPath();
-        ctx.arc(x + 2.5, y + 3.5, BALL_R, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(0,0,0,0.42)";
+        ctx.arc(x + 2.5 * scale, y + 3.5 * scale, r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0,0,0,${0.42 * scale})`;
         ctx.fill();
 
-        // Clip ball sphere
+        // Clip sphere
         ctx.beginPath();
-        ctx.arc(x, y, BALL_R, 0, Math.PI * 2);
+        ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.clip();
 
         const baseColor = BALL_COLORS[num] || "#f8fafc";
+        const rxOff = Math.sin(b.rollX || 0) * r * 0.36;
+        const ryOff = Math.sin(b.rollY || 0) * r * 0.36;
+
         if (num >= 9 && num <= 15) {
-          // Stripe ball: ivory base + coloured equatorial band
           ctx.fillStyle = "#f8fafc";
-          ctx.fillRect(x - BALL_R, y - BALL_R, BALL_R * 2, BALL_R * 2);
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
           ctx.fillStyle = baseColor;
-          ctx.fillRect(x - BALL_R, y - BALL_R * 0.56, BALL_R * 2, BALL_R * 1.12);
+          ctx.fillRect(x - r, y - r * 0.56 + ryOff * 0.5, r * 2, r * 1.12);
         } else {
           ctx.fillStyle = baseColor;
-          ctx.fillRect(x - BALL_R, y - BALL_R, BALL_R * 2, BALL_R * 2);
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
         }
 
-        // Number medallion
-        if (num > 0) {
+        // Number medallion shifts gently with roll for 3D tumbling feel
+        if (num > 0 && scale > 0.55) {
+          const mx = x + rxOff * 0.7;
+          const my = y + ryOff * 0.7;
           ctx.beginPath();
-          ctx.arc(x, y, BALL_R * 0.48, 0, Math.PI * 2);
+          ctx.arc(mx, my, r * 0.45, 0, Math.PI * 2);
           ctx.fillStyle = "#ffffff";
           ctx.fill();
           ctx.fillStyle = "#0f172a";
-          ctx.font = "900 9px system-ui, sans-serif";
+          ctx.font = `900 ${Math.max(7, Math.round(9.5 * scale))}px system-ui, sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(String(num), x, y + 0.5);
+          ctx.fillText(String(num), mx, my + 0.5);
         }
 
-        // 3D glossy sphere lighting + specular dot
-        const shade = ctx.createRadialGradient(x - 4, y - 4, 1.5, x, y, BALL_R);
-        shade.addColorStop(0, "rgba(255,255,255,0.48)");
-        shade.addColorStop(0.45, "rgba(255,255,255,0.04)");
-        shade.addColorStop(1, "rgba(0,0,0,0.45)");
+        // Glossy 3D sphere shading + crisp top-left overhead pub-lamp reflection
+        const shade = ctx.createRadialGradient(x - r * 0.34, y - r * 0.34, r * 0.08, x, y, r);
+        shade.addColorStop(0, "rgba(255,255,255,0.62)");
+        shade.addColorStop(0.28, "rgba(255,255,255,0.12)");
+        shade.addColorStop(0.75, "rgba(0,0,0,0.08)");
+        shade.addColorStop(1, "rgba(0,0,0,0.52)");
         ctx.fillStyle = shade;
-        ctx.fillRect(x - BALL_R, y - BALL_R, BALL_R * 2, BALL_R * 2);
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
         ctx.restore();
       }
 
-      function drawPool() {
-        // 1. Rich Mahogany Oak Wood Frame
-        const wood = ctx.createLinearGradient(0, 0, W, H);
-        wood.addColorStop(0, "#451a03");
-        wood.addColorStop(0.5, "#78350f");
-        wood.addColorStop(1, "#3b1506");
-        ctx.fillStyle = wood;
-        ctx.fillRect(0, 0, W, H);
+      function drawCueAndAim(cue, angle, power01, showGuide) {
+        const rx = Math.cos(angle), ry = Math.sin(angle);
 
-        // Inner wood rail bevel
-        ctx.strokeStyle = "#b45309";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(LEFT - 4, TOP - 4, RIGHT - LEFT + 8, BOTTOM - TOP + 8);
-
-        // Brass diamond sights along top & bottom rails
-        ctx.fillStyle = "#fbbf24";
-        for (let i = 1; i <= 7; i++) {
-          if (i === 4) continue;
-          const sx = LEFT + ((RIGHT - LEFT) * i) / 8;
-          ctx.beginPath(); ctx.arc(sx, TOP / 2, 3, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(sx, H - TOP / 2, 3, 0, Math.PI * 2); ctx.fill();
-        }
-
-        // 2. Green Tournament Pub Baize with overhead pub-lamp spotlight
-        const baize = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * 0.62);
-        baize.addColorStop(0, "#15803d");
-        baize.addColorStop(0.65, "#166534");
-        baize.addColorStop(1, "#0f4c27");
-        ctx.fillStyle = baize;
-        ctx.fillRect(LEFT, TOP, RIGHT - LEFT, BOTTOM - TOP);
-
-        // Inner rail shadow
-        ctx.strokeStyle = "rgba(0,0,0,0.45)";
-        ctx.lineWidth = 6;
-        ctx.strokeRect(LEFT + 3, TOP + 3, RIGHT - LEFT - 6, BOTTOM - TOP - 6);
-
-        // Baulk line & D-arc + foot spot
-        const baulkX = LEFT + (RIGHT - LEFT) * 0.24;
-        ctx.strokeStyle = "rgba(255,255,255,0.22)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(baulkX, TOP + 4); ctx.lineTo(baulkX, BOTTOM - 4); ctx.stroke();
-        ctx.beginPath(); ctx.arc(baulkX, H / 2, 56, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
-        ctx.fillStyle = "rgba(255,255,255,0.3)";
-        ctx.beginPath(); ctx.arc(LEFT + (RIGHT - LEFT) * 0.72, H / 2, 3.5, 0, Math.PI * 2); ctx.fill();
-
-        // 3. Brass Corner Plates & Dark Leather Pockets
-        POCKETS.forEach((p) => {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, POCKET_R + 4, 0, Math.PI * 2);
-          ctx.fillStyle = "#b45309";
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, POCKET_R, 0, Math.PI * 2);
-          ctx.fillStyle = "#050507";
-          ctx.fill();
-        });
-
-        // 4. Draw all balls
-        for (let i = 1; i < balls.length; i++) drawBall(balls[i]);
-        drawBall(balls[0]);
-
-        // 5. Ball-in-hand placement ghost
-        if (ballInHand && !gameOver) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(hoverPos.x, hoverPos.y, BALL_R, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(255,255,255,0.55)";
-          ctx.fill();
-          ctx.strokeStyle = "#fbbf24";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.restore();
-          return;
-        }
-
-        // 6. Aim Line + Wooden Cue Stick when player can shoot
-        const cue = getCueBall();
-        const playerCanAim = !shotInProgress && !gameOver && !botThinking && !(vsBot && turn === 2) && cue && !cue.potted;
-        if (playerCanAim) {
-          let aimAngle, power01;
-          if (dragging) {
-            const dx = cue.x - dragCur.x;
-            const dy = cue.y - dragCur.y;
-            const dist = Math.hypot(dx, dy);
-            aimAngle = Math.atan2(dy, dx);
-            power01 = Math.min(1, dist / 180);
-          } else {
-            aimAngle = Math.atan2(hoverPos.y - cue.y, hoverPos.x - cue.x);
-            power01 = 0;
-          }
-
-          // Update Power Bar UI
-          const pBar = document.getElementById("poolPowerBar");
-          const pPct = document.getElementById("poolPowerPct");
-          if (pBar) pBar.style.width = `${Math.round(power01 * 100)}%`;
-          if (pPct) pPct.textContent = `${Math.round(power01 * 100)}%`;
-
-          // Dotted aim guide ray (find first ball or rail hit)
-          const rx = Math.cos(aimAngle), ry = Math.sin(aimAngle);
-          let minT = 460;
+        if (showGuide) {
+          // Cast ray to find first object ball or rail hit
+          let minT = 760;
           let hitBall = null;
+          // Rail boundary distance
+          if (rx > 0.001) minT = Math.min(minT, (RIGHT - BALL_R - cue.x) / rx);
+          if (rx < -0.001) minT = Math.min(minT, (LEFT + BALL_R - cue.x) / rx);
+          if (ry > 0.001) minT = Math.min(minT, (BOTTOM - BALL_R - cue.y) / ry);
+          if (ry < -0.001) minT = Math.min(minT, (TOP + BALL_R - cue.y) / ry);
+
           for (let i = 1; i < balls.length; i++) {
             const tb = balls[i];
             if (tb.potted) continue;
@@ -5650,47 +5916,134 @@
           const endX = cue.x + rx * minT;
           const endY = cue.y + ry * minT;
 
-          ctx.save();
-          ctx.setLineDash([6, 6]);
-          ctx.strokeStyle = dragging ? "rgba(251,191,36,0.9)" : "rgba(255,255,255,0.45)";
-          ctx.lineWidth = dragging ? 2.5 : 1.5;
-          ctx.beginPath(); ctx.moveTo(cue.x, cue.y); ctx.lineTo(endX, endY); ctx.stroke();
-
-          if (hitBall) {
-            // Ghost cue circle at contact + short target deflection line
-            ctx.setLineDash([]);
-            ctx.beginPath(); ctx.arc(endX, endY, BALL_R, 0, Math.PI * 2);
-            ctx.strokeStyle = "rgba(251,191,36,0.85)"; ctx.lineWidth = 1.5; ctx.stroke();
-            const dAngle = Math.atan2(hitBall.y - endY, hitBall.x - endX);
-            ctx.beginPath();
-            ctx.moveTo(hitBall.x, hitBall.y);
-            ctx.lineTo(hitBall.x + Math.cos(dAngle) * 72, hitBall.y + Math.sin(dAngle) * 72);
-            ctx.strokeStyle = "rgba(56,189,248,0.85)"; ctx.lineWidth = 2; ctx.stroke();
+          // Check if target ball is legal (green/gold aim) or opponent ball (red warning!)
+          const curSuit = turn === 1 ? p1Suit : p2Suit;
+          let isFoulTarget = false;
+          if (hitBall && curSuit) {
+            if (remainingInSuit(curSuit) === 0) isFoulTarget = hitBall.num !== 8;
+            else isFoulTarget = getSuit(hitBall.num) !== curSuit;
           }
 
-          // Wooden Pub Cue Stick pulled back behind the cue ball
-          const pullback = 18 + power01 * 72;
-          const stickLen = 210;
-          const tipX = cue.x - rx * pullback;
-          const tipY = cue.y - ry * pullback;
-          const buttX = cue.x - rx * (pullback + stickLen);
-          const buttY = cue.y - ry * (pullback + stickLen);
+          ctx.save();
+          // Main cue aim line
+          ctx.strokeStyle = isFoulTarget ? "rgba(244,63,94,0.85)" : "rgba(255,255,255,0.82)";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([7, 5]);
+          ctx.beginPath(); ctx.moveTo(cue.x, cue.y); ctx.lineTo(endX, endY); ctx.stroke();
 
+          // Ghost cue impact circle
           ctx.setLineDash([]);
-          // Stick shadow
-          ctx.strokeStyle = "rgba(0,0,0,0.45)";
-          ctx.lineWidth = 8; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(tipX + 3, tipY + 5); ctx.lineTo(buttX + 3, buttY + 5); ctx.stroke();
-          // Maple shaft -> dark rosewood butt gradient
-          const cueGrad = ctx.createLinearGradient(tipX, tipY, buttX, buttY);
-          cueGrad.addColorStop(0, "#38bdf8");   // Blue chalked tip
-          cueGrad.addColorStop(0.04, "#fef3c7"); // Maple shaft
-          cueGrad.addColorStop(0.65, "#d97706");
-          cueGrad.addColorStop(1, "#451a03");    // Rosewood grip
-          ctx.strokeStyle = cueGrad;
-          ctx.lineWidth = 6.5;
-          ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(buttX, buttY); ctx.stroke();
+          ctx.beginPath(); ctx.arc(endX, endY, BALL_R, 0, Math.PI * 2);
+          ctx.strokeStyle = isFoulTarget ? "rgba(244,63,94,0.9)" : "rgba(251,191,36,0.95)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          if (hitBall && !isFoulTarget) {
+            // Exact object-ball trajectory line (bright gold!)
+            const objAngle = Math.atan2(hitBall.y - endY, hitBall.x - endX);
+            ctx.strokeStyle = "rgba(251,191,36,0.95)";
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(hitBall.x, hitBall.y);
+            ctx.lineTo(hitBall.x + Math.cos(objAngle) * 140, hitBall.y + Math.sin(objAngle) * 140);
+            ctx.stroke();
+
+            // Cue-ball tangent deflection line (subtle cyan!)
+            const dot = Math.cos(angle) * Math.cos(objAngle) + Math.sin(angle) * Math.sin(objAngle);
+            const cross = Math.cos(angle) * Math.sin(objAngle) - Math.sin(angle) * Math.cos(objAngle);
+            const tangAngle = objAngle + (cross >= 0 ? -Math.PI / 2 : Math.PI / 2);
+            const tangLen = Math.max(22, (1 - Math.abs(dot)) * 95);
+            ctx.strokeStyle = "rgba(56,189,248,0.75)";
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(endX, endY);
+            ctx.lineTo(endX + Math.cos(tangAngle) * tangLen, endY + Math.sin(tangAngle) * tangLen);
+            ctx.stroke();
+          }
           ctx.restore();
+        }
+
+        // Tapered Ash & Rosewood British Pub Cue Stick
+        const pullback = 20 + power01 * 92;
+        const stickLen = 250;
+        const tipX = cue.x - rx * pullback;
+        const tipY = cue.y - ry * pullback;
+        const buttX = cue.x - rx * (pullback + stickLen);
+        const buttY = cue.y - ry * (pullback + stickLen);
+        const perpX = -ry, perpY = rx;
+
+        ctx.save();
+        // Drop shadow
+        ctx.fillStyle = "rgba(0,0,0,0.4)";
+        ctx.beginPath();
+        ctx.moveTo(tipX + 4 + perpX * 2.5, tipY + 6 + perpY * 2.5);
+        ctx.lineTo(buttX + 4 + perpX * 6, buttY + 6 + perpY * 6);
+        ctx.lineTo(buttX + 4 - perpX * 6, buttY + 6 - perpY * 6);
+        ctx.lineTo(tipX + 4 - perpX * 2.5, tipY + 6 - perpY * 2.5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cue shaft -> brass ferrule -> rosewood butt
+        const cueGrad = ctx.createLinearGradient(tipX, tipY, buttX, buttY);
+        cueGrad.addColorStop(0, "#38bdf8");    // Blue chalk tip
+        cueGrad.addColorStop(0.025, "#fbbf24"); // Brass ferrule
+        cueGrad.addColorStop(0.045, "#fef3c7"); // Pale ash shaft
+        cueGrad.addColorStop(0.58, "#d97706");
+        cueGrad.addColorStop(0.62, "#1c1917");  // Ebony splice
+        cueGrad.addColorStop(1, "#451a03");     // Rosewood butt
+        ctx.fillStyle = cueGrad;
+        ctx.beginPath();
+        ctx.moveTo(tipX + perpX * 2.3, tipY + perpY * 2.3);
+        ctx.lineTo(buttX + perpX * 5.8, buttY + perpY * 5.8);
+        ctx.lineTo(buttX - perpX * 5.8, buttY - perpY * 5.8);
+        ctx.lineTo(tipX - perpX * 2.3, tipY - perpY * 2.3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawPool() {
+        // 1. Blit pre-rendered photorealistic pub table texture
+        ctx.drawImage(tableLayer, 0, 0, W, H);
+
+        // 2. Smoothly sinking pocket-drop animations
+        sinkingAnims.forEach((sa) => {
+          const curX = sa.x + (sa.px - sa.x) * sa.t;
+          const curY = sa.y + (sa.py - sa.y) * sa.t;
+          drawBall({ num: sa.num, x: curX, y: curY, rollX: 0, rollY: 0 }, Math.max(0.15, 1 - sa.t * 0.78));
+        });
+
+        // 3. Draw all active balls
+        for (let i = 1; i < balls.length; i++) if (!balls[i].potted) drawBall(balls[i]);
+        if (balls[0] && !balls[0].potted) drawBall(balls[0]);
+
+        // 4. Ball-in-hand placement preview
+        if (ballInHand && !gameOver) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(hoverPos.x, hoverPos.y, BALL_R, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,255,255,0.6)";
+          ctx.fill();
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+
+        const cue = getCueBall();
+        if (!cue || cue.potted || shotInProgress || gameOver) return;
+
+        // 5. Pub Bot animated cue pullback
+        if (botAnim) {
+          const pAnim = botAnim.progress < 0.75 ? (botAnim.progress / 0.75) * botAnim.power : botAnim.power * (1 - (botAnim.progress - 0.75) / 0.25);
+          drawCueAndAim(cue, botAnim.angle, Math.max(0, pAnim), false);
+          return;
+        }
+
+        // 6. Human player crystal-clear Miniclip-style aim + live cue pullback
+        if (!(vsBot && turn === 2)) {
+          drawCueAndAim(cue, aimAngle, cuePower01, true);
         }
       }
 
@@ -5706,20 +6059,23 @@
         };
       }
 
+      // Table interactions: click/drag ANYWHERE on the table to aim smoothly!
       canvas.addEventListener("pointerdown", (ev) => {
-        if (shotInProgress || gameOver || botThinking || (vsBot && turn === 2)) return;
+        if (shotInProgress || gameOver || botAnim || (vsBot && turn === 2)) return;
         const pt = getCanvasPoint(ev);
         hoverPos = pt;
         if (ballInHand) {
           if (placeCueSafely(pt.x, pt.y)) {
             beepTouch();
-            setCallout("🎱 Cue ball placed! Drag back & release to shoot!");
+            autoAimBestTarget();
+            setCallout("🎱 Cue ball placed! Aim on the table, then pull the Cue slider!");
             drawPool();
           }
           return;
         }
-        dragging = true;
-        dragCur = pt;
+        aimDragging = true;
+        const cue = getCueBall();
+        aimAngle = Math.atan2(pt.y - cue.y, pt.x - cue.x);
         canvas.setPointerCapture?.(ev.pointerId);
         drawPool();
       });
@@ -5727,31 +6083,99 @@
       canvas.addEventListener("pointermove", (ev) => {
         const pt = getCanvasPoint(ev);
         hoverPos = pt;
-        if (dragging) dragCur = pt;
-        if (!shotInProgress) drawPool();
+        if (ballInHand) { drawPool(); return; }
+        if (aimDragging && !shotInProgress && !botAnim) {
+          const cue = getCueBall();
+          aimAngle = Math.atan2(pt.y - cue.y, pt.x - cue.x);
+          drawPool();
+        }
       });
 
-      function releaseShot() {
-        if (!dragging) return;
-        dragging = false;
-        const cue = getCueBall();
-        const dx = cue.x - dragCur.x;
-        const dy = cue.y - dragCur.y;
-        const dist = Math.hypot(dx, dy);
-        const pBar = document.getElementById("poolPowerBar");
-        const pPct = document.getElementById("poolPowerPct");
-        if (pBar) pBar.style.width = "0%";
-        if (pPct) pPct.textContent = "0%";
-        if (dist < 14) { drawPool(); return; }
-        strikeCue(Math.atan2(dy, dx), Math.min(1, dist / 180));
+      canvas.addEventListener("pointerup", () => { aimDragging = false; });
+      canvas.addEventListener("pointercancel", () => { aimDragging = false; });
+
+      // Mouse wheel fine-aim adjustment when hovering over the table
+      canvas.addEventListener("wheel", (ev) => {
+        if (shotInProgress || gameOver || botAnim || (vsBot && turn === 2)) return;
+        ev.preventDefault();
+        aimAngle += (ev.deltaY > 0 ? 1 : -1) * 0.012;
+        drawPool();
+      }, { passive: false });
+
+      // Dedicated Miniclip-Style Pull-to-Shoot Cue Power Track
+      const cueTrack = document.getElementById("poolCueTrack");
+      if (cueTrack) {
+        const computePull = (ev) => {
+          const rect = cueTrack.getBoundingClientRect();
+          const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+          return Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
+        };
+        cueTrack.addEventListener("pointerdown", (ev) => {
+          if (shotInProgress || gameOver || botAnim || ballInHand || (vsBot && turn === 2)) return;
+          cuePulling = true;
+          cuePower01 = computePull(ev);
+          cueTrack.setPointerCapture?.(ev.pointerId);
+          updateCueSliderUI(cuePower01);
+          drawPool();
+        });
+        cueTrack.addEventListener("pointermove", (ev) => {
+          if (!cuePulling) return;
+          cuePower01 = computePull(ev);
+          updateCueSliderUI(cuePower01);
+          drawPool();
+        });
+        const releaseCuePull = () => {
+          if (!cuePulling) return;
+          cuePulling = false;
+          const p = cuePower01;
+          cuePower01 = 0;
+          updateCueSliderUI(0);
+          if (p >= 0.06) {
+            strikeCue(aimAngle, p, spinY);
+          } else {
+            drawPool();
+          }
+        };
+        cueTrack.addEventListener("pointerup", releaseCuePull);
+        cueTrack.addEventListener("pointercancel", () => { cuePulling = false; cuePower01 = 0; updateCueSliderUI(0); drawPool(); });
       }
 
-      canvas.addEventListener("pointerup", releaseShot);
-      canvas.addEventListener("pointercancel", () => { dragging = false; drawPool(); });
+      // Cue Spin (Topspin / Backspin) Widget
+      const spinBtn = document.getElementById("poolSpinCanvasBtn");
+      const spinDot = document.getElementById("poolSpinDot");
+      const spinLbl = document.getElementById("poolSpinLabel");
+      spinBtn?.addEventListener("click", (ev) => {
+        const rect = spinBtn.getBoundingClientRect();
+        const nx = Math.max(-0.7, Math.min(0.7, ((ev.clientX - rect.left) / rect.width - 0.5) * 2));
+        const ny = Math.max(-0.7, Math.min(0.7, ((ev.clientY - rect.top) / rect.height - 0.5) * 2));
+        // Snap near centre
+        if (Math.hypot(nx, ny) < 0.22) { spinX = 0; spinY = 0; }
+        else { spinX = nx; spinY = ny; }
+        if (spinDot) {
+          spinDot.style.left = `${50 + spinX * 36}%`;
+          spinDot.style.top = `${50 + spinY * 36}%`;
+        }
+        if (spinLbl) {
+          if (spinY < -0.25) spinLbl.textContent = "Topspin (Follow)";
+          else if (spinY > 0.25) spinLbl.textContent = "Backspin (Screw)";
+          else spinLbl.textContent = "Centre";
+        }
+        beepTouch();
+      });
+
+      // Micro-aim buttons (hold or tap for razor-sharp cuts!)
+      document.getElementById("poolAimLeftBtn")?.addEventListener("click", () => {
+        if (shotInProgress || gameOver || botAnim) return;
+        aimAngle -= 0.018; drawPool();
+      });
+      document.getElementById("poolAimRightBtn")?.addEventListener("click", () => {
+        if (shotInProgress || gameOver || botAnim) return;
+        aimAngle += 0.018; drawPool();
+      });
 
       document.getElementById("poolAutoBreakBtn")?.addEventListener("click", () => {
         if (!isBreakShot || shotInProgress || gameOver) return;
-        strikeCue((Math.random() - 0.5) * 0.04, 0.96);
+        strikeCue((Math.random() - 0.5) * 0.035, 0.98, -0.25);
       });
 
       document.getElementById("poolModeBotBtn")?.addEventListener("click", () => {
@@ -5770,7 +6194,7 @@
       });
       document.getElementById("poolResetBtn")?.addEventListener("click", () => { beepTouch(); rackBalls(); });
       document.getElementById("poolShareBtn")?.addEventListener("click", () => {
-        openRoundCard(`${winnerName || "Player 1"} Won 8-Ball Pub Pool! 🎱`, `Soundtrack: ${currentTrack?.title || "The Drunken Masterpiece"}`, "🎱 PUB POOL WINNER", currentTrack?.ytId);
+        openRoundCard(`${winnerName || "Player 1"} Won British Pub 8-Ball Pool! 🎱`, `Soundtrack: ${currentTrack?.title || "The Drunken Masterpiece"}`, "🎱 PUB POOL WINNER", currentTrack?.ytId);
       });
 
       rackBalls();
