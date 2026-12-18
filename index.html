@@ -308,6 +308,7 @@
 
   <!-- LAYER 2: LIVE-ACTION .MP4 PUB VIDEO BACKGROUND -->
   <video id="pubVideoBg" src="./gastropub_loop_web.mp4" poster="./gastropub_poster.jpg" autoplay muted loop playsinline preload="auto"
+         style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.95;pointer-events:none;"
          class="fixed inset-0 w-full h-full object-cover z-0 opacity-95 transition-opacity duration-500 pointer-events-none"></video>
 
   <!-- LAYER 3: INTERACTIVE LIVE PUB AMBIENCE CANVAS (Warm bokeh, floating notes, click-to-clink sparkles!) -->
@@ -330,6 +331,10 @@
         <a href="https://www.youtube.com/@DrunkenMasterpiece" target="_blank" rel="noopener noreferrer"
            class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-stone-950 font-black text-xs sm:text-sm shadow-lg transition">
           ▶ Visit YouTube Channel
+        </a>
+        <a href="https://buymeacoffee.com/drunkenmasterpiece" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-full bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-stone-950 font-black text-xs sm:text-sm shadow-[0_0_18px_rgba(251,191,36,0.55)] transition">
+          🍺 Buy Me a Pint
         </a>
         <button id="jumpBar"
                 class="px-4 py-2 rounded-full bg-amber-950/90 hover:bg-amber-900 border border-amber-400/60 text-amber-200 font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer">
