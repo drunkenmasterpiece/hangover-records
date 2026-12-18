@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=stagepov" />
+  <link rel="stylesheet" href="./assets/styles.css?v=kmobile" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -534,32 +534,31 @@
       box-shadow: 0 0 34px rgba(251, 191, 36, 0.55);
       animation: puddleSpread 2.65s ease-out forwards;
     }
-    /* True word-by-word sweeping Pub Karaoke typography (Fraunces serif) */
+    /* Mobile-safe 60fps word-by-word sweeping Pub Karaoke typography (Fraunces serif) */
     .karaoke-lyric-font {
       font-family: 'Fraunces', Georgia, serif;
       letter-spacing: -0.01em;
     }
+    #lyricsBody, #karaokeModalLines {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
     .karaoke-line .kword {
-      display: inline-block;
-      margin-right: 0.26em;
-      transition: color 0.12s ease, text-shadow 0.12s ease, transform 0.12s ease;
+      display: inline;
+      margin-right: 0.25em;
     }
     .karaoke-line .kword:last-child { margin-right: 0; }
-    .karaoke-line.kl-past .kword { color: rgba(251, 191, 36, 0.55); }
-    .karaoke-line.kl-todo .kword { color: rgba(226, 232, 240, 0.42); }
-    .karaoke-line.kl-todo:hover .kword,
-    .karaoke-line.kl-past:hover .kword { color: rgba(255, 255, 255, 0.9); }
+    .karaoke-line.kl-past .kword { color: rgba(251, 191, 36, 0.58); }
+    .karaoke-line.kl-todo .kword { color: rgba(226, 232, 240, 0.45); }
     .karaoke-line.kl-active .kword.kw-sung {
       color: #fbbf24;
-      text-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
     }
     .karaoke-line.kl-active .kword.kw-now {
       color: #fffbeb;
-      text-shadow: 0 0 18px rgba(253, 224, 71, 0.95), 0 0 34px rgba(245, 158, 11, 0.75);
-      transform: scale(1.07);
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.85);
     }
     .karaoke-line.kl-active .kword.kw-todo {
-      color: rgba(255, 255, 255, 0.52);
+      color: rgba(255, 255, 255, 0.55);
     }
     #confettiCanvas {
       position: fixed;
@@ -7942,15 +7941,23 @@
     var karaokeModalScale = karaokeModalScale || 1;
     var karaokeActiveWordIdx = (typeof karaokeActiveWordIdx === "number") ? karaokeActiveWordIdx : -1;
 
+    var karaokeInlineEls = [];
+    var karaokeModalEls = [];
+    var karaokeModalOpen = false;
+    var karaokeLastSyncTs = 0;
+    var karaokePrevWord = -1;
+
     function buildWordSpans(parent, text) {
       const parts = String(text || "").split(/\s+/).filter(Boolean);
+      const frag = document.createDocumentFragment();
       parts.forEach((w, wi) => {
         const sp = document.createElement("span");
         sp.className = "kword kw-todo";
-        sp.dataset.widx = String(wi);
         sp.textContent = w;
-        parent.appendChild(sp);
+        frag.appendChild(sp);
+        if (wi < parts.length - 1) frag.appendChild(document.createTextNode(" "));
       });
+      parent.appendChild(frag);
       return parts.length;
     }
 
@@ -7964,7 +7971,9 @@
       if (mTag && track) mTag.textContent = track.tag || "Pub Karaoke";
       if (mThumb && track) { mThumb.src = track.thumb; mThumb.alt = track.title; }
       karaokeActiveIdx = -1;
-      karaokeActiveWordIdx = -1;
+      karaokePrevWord = -1;
+      karaokeInlineEls = [];
+      karaokeModalEls = [];
       updateKaraokePanelsForTrack(track);
 
       const timed = (window.DM_LYRICS_MAP && track && window.DM_LYRICS_MAP[track.ytId]) || null;
@@ -7990,16 +7999,15 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.kidx = String(idx);
-        if (typeof tSec === "number") btn.dataset.ksec = String(tSec);
         if (isHeader) {
           btn.textContent = line;
           btn.className = isModal
             ? "block w-full text-center text-xs sm:text-sm font-black uppercase tracking-[0.22em] text-amber-300/75 pt-4 pb-1 cursor-pointer"
             : "block w-full text-left text-[10px] font-black uppercase tracking-[0.18em] text-amber-300/75 pt-2 cursor-pointer";
         } else if (karaokeIsTimed && !isModal) {
-          btn.className = "karaoke-line karaoke-lyric-font kl-todo flex items-baseline justify-between gap-3 w-full text-left px-3 py-1.5 rounded-xl font-semibold hover:bg-white/5 transition-all duration-200 cursor-pointer";
+          btn.className = "karaoke-line karaoke-lyric-font kl-todo flex items-baseline justify-between gap-3 w-full text-left px-3 py-1.5 rounded-xl font-semibold cursor-pointer leading-snug";
           const txtWrap = document.createElement("span");
-          txtWrap.className = "min-w-0 flex-1 leading-snug";
+          txtWrap.className = "min-w-0 flex-1";
           buildWordSpans(txtWrap, line);
           const timeSpan = document.createElement("span");
           timeSpan.className = "shrink-0 text-[10px] font-mono text-cyan-300/55";
@@ -8008,8 +8016,8 @@
           btn.appendChild(timeSpan);
         } else {
           btn.className = isModal
-            ? "karaoke-line karaoke-lyric-font kl-todo block w-full text-center px-5 py-2.5 rounded-2xl text-2xl sm:text-4xl lg:text-5xl font-semibold leading-tight transition-all duration-200 cursor-pointer"
-            : "karaoke-line karaoke-lyric-font kl-todo block w-full text-left px-3 py-1.5 rounded-xl font-semibold leading-snug hover:bg-white/5 transition-all duration-200 cursor-pointer";
+            ? "karaoke-line karaoke-lyric-font kl-todo block w-full text-center px-4 py-2 rounded-2xl text-2xl sm:text-4xl lg:text-5xl font-semibold cursor-pointer leading-tight"
+            : "karaoke-line karaoke-lyric-font kl-todo block w-full text-left px-3 py-1.5 rounded-xl font-semibold cursor-pointer leading-snug";
           buildWordSpans(btn, line);
         }
         btn.addEventListener("click", () => {
@@ -8028,89 +8036,131 @@
         });
         return btn;
       };
+
       if (box) {
+        const frag = document.createDocumentFragment();
+        karaokeLines.forEach((l, idx) => {
+          const el = buildLine(l, idx, false, karaokeIsTimed ? karaokeTimedEntries[idx].t : undefined);
+          karaokeInlineEls.push(el);
+          frag.appendChild(el);
+        });
         box.innerHTML = "";
-        karaokeLines.forEach((l, idx) => box.appendChild(buildLine(l, idx, false, karaokeIsTimed ? karaokeTimedEntries[idx].t : undefined)));
+        box.appendChild(frag);
         box.style.fontSize = `${(karaokeFontScale || 1) * 1.05}rem`;
+        box.scrollTop = 0;
       }
       if (mBox) {
+        const frag = document.createDocumentFragment();
+        karaokeLines.forEach((l, idx) => {
+          const el = buildLine(l, idx, true, karaokeIsTimed ? karaokeTimedEntries[idx].t : undefined);
+          karaokeModalEls.push(el);
+          frag.appendChild(el);
+        });
         mBox.innerHTML = "";
-        karaokeLines.forEach((l, idx) => mBox.appendChild(buildLine(l, idx, true, karaokeIsTimed ? karaokeTimedEntries[idx].t : undefined)));
+        mBox.appendChild(frag);
         mBox.style.fontSize = `${karaokeModalScale || 1}em`;
+        mBox.scrollTop = 0;
       }
     }
 
-    function paintKaraokeWords(lineEl, wordFrac) {
+    function setLineStateClass(el, state, inModal) {
+      const layoutCls = (karaokeIsTimed && !inModal)
+        ? "flex items-baseline justify-between gap-3 w-full text-left"
+        : "block w-full";
+      if (state === "active") {
+        el.className = inModal
+          ? `karaoke-line karaoke-lyric-font kl-active ${layoutCls} text-center px-4 py-2.5 rounded-2xl text-2xl sm:text-4xl lg:text-5xl font-black bg-amber-400/15 border border-amber-400/50 cursor-pointer leading-tight`
+          : `karaoke-line karaoke-lyric-font kl-active ${layoutCls} px-3 py-2 rounded-xl font-black bg-amber-400/15 border border-amber-400/45 cursor-pointer leading-snug`;
+      } else {
+        const sCls = state === "past" ? "kl-past" : "kl-todo";
+        el.className = inModal
+          ? `karaoke-line karaoke-lyric-font ${sCls} ${layoutCls} text-center px-4 py-2 rounded-2xl text-2xl sm:text-4xl lg:text-5xl font-semibold cursor-pointer leading-tight`
+          : `karaoke-line karaoke-lyric-font ${sCls} ${layoutCls} px-3 py-1.5 rounded-xl font-semibold cursor-pointer leading-snug`;
+      }
+    }
+
+    function paintKaraokeWords(lineEl, wordFrac, forceAll) {
+      if (!lineEl) return;
       const words = lineEl.querySelectorAll(".kword");
       if (!words.length) return;
       const curWi = Math.min(words.length - 1, Math.max(0, Math.floor(wordFrac * words.length)));
-      words.forEach((sp, wi) => {
-        if (wi < curWi) {
-          sp.className = "kword kw-sung";
-        } else if (wi === curWi) {
-          sp.className = "kword kw-now";
-        } else {
-          sp.className = "kword kw-todo";
+      if (!forceAll && curWi === karaokePrevWord) return;
+      if (forceAll || curWi < karaokePrevWord) {
+        for (let wi = 0; wi < words.length; wi++) {
+          const want = wi < curWi ? "kword kw-sung" : (wi === curWi ? "kword kw-now" : "kword kw-todo");
+          if (words[wi].className !== want) words[wi].className = want;
         }
-      });
+      } else {
+        // Fast O(1) incremental sweep — only touch the words between prev and current!
+        const start = Math.max(0, karaokePrevWord);
+        for (let wi = start; wi < curWi; wi++) {
+          words[wi].className = "kword kw-sung";
+        }
+        words[curWi].className = "kword kw-now";
+      }
+      return curWi;
+    }
+
+    function scrollActiveLineIntoBox(el, scroller) {
+      if (!el || !scroller || scroller.scrollHeight <= scroller.clientHeight) return;
+      const targetTop = (el.offsetTop - scroller.offsetTop) - (scroller.clientHeight / 2) + (el.clientHeight / 2);
+      const clamped = Math.max(0, targetTop);
+      if (Math.abs(scroller.scrollTop - clamped) < 8) return;
+      scroller.scrollTop = clamped;
     }
 
     function highlightKaraokeLine(idx, wordFrac = 0) {
       if (idx < 0) return;
-      const lineChanged = idx !== karaokeActiveIdx;
-      const wordStep = Math.floor(Math.max(0, Math.min(0.999, wordFrac)) * 40);
-      if (!lineChanged && wordStep === karaokeActiveWordIdx) return;
-      karaokeActiveIdx = idx;
-      karaokeActiveWordIdx = wordStep;
+      const prevIdx = karaokeActiveIdx;
+      const lineChanged = idx !== prevIdx;
+      const targetList = karaokeModalOpen ? karaokeModalEls : karaokeInlineEls;
+      const activeEl = targetList[idx];
+      if (!activeEl) return;
 
-      document.querySelectorAll("[data-kidx]").forEach((el) => {
-        const kidx = Number(el.dataset.kidx);
-        const isHeader = !karaokeIsTimed && /^\[.*\]$/.test(el.textContent || "");
-        if (isHeader) return;
-        const inModal = Boolean(el.closest("#karaokeModalLines"));
-        const isAct = kidx === idx;
-        const isPast = kidx < idx;
-
-        if (lineChanged) {
-          const layoutCls = (karaokeIsTimed && !inModal) ? "flex items-baseline justify-between gap-3 w-full text-left" : "block w-full";
-          if (isAct) {
-            el.className = inModal
-              ? `karaoke-line karaoke-lyric-font kl-active ${layoutCls} text-center px-5 py-3 rounded-2xl text-2xl sm:text-4xl lg:text-5xl font-black bg-amber-400/12 border border-amber-400/45 scale-[1.03] shadow-[0_0_32px_rgba(251,191,36,0.3)] transition-all duration-200 cursor-pointer leading-tight`
-              : `karaoke-line karaoke-lyric-font kl-active ${layoutCls} px-3 py-2 rounded-xl font-black bg-amber-400/12 border border-amber-400/40 shadow-[0_0_18px_rgba(251,191,36,0.28)] transition-all duration-200 cursor-pointer leading-snug`;
-            try {
-              const scroller = inModal
-                ? document.getElementById("karaokeModalLines")
-                : document.getElementById("lyricsBody");
-              const modalClosed = inModal && document.getElementById("karaokeModal")?.classList.contains("hidden");
-              if (scroller && !modalClosed && scroller.scrollHeight > scroller.clientHeight) {
-                const targetTop = (el.offsetTop - scroller.offsetTop) - (scroller.clientHeight / 2) + (el.clientHeight / 2);
-                scroller.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
-              }
-            } catch {}
-          } else {
-            const stateCls = isPast ? "kl-past" : "kl-todo";
-            el.className = inModal
-              ? `karaoke-line karaoke-lyric-font ${stateCls} ${layoutCls} text-center px-5 py-2.5 rounded-2xl text-2xl sm:text-4xl lg:text-5xl font-semibold transition-all duration-200 cursor-pointer leading-tight`
-              : `karaoke-line karaoke-lyric-font ${stateCls} ${layoutCls} px-3 py-1.5 rounded-xl font-semibold hover:bg-white/5 transition-all duration-200 cursor-pointer leading-snug`;
+      if (lineChanged) {
+        // Reset previous active line cleanly in O(1)
+        if (prevIdx >= 0 && targetList[prevIdx]) {
+          setLineStateClass(targetList[prevIdx], prevIdx < idx ? "past" : "todo", karaokeModalOpen);
+        }
+        // Only sweep other lines on big jumps (like user clicking far ahead)
+        if (prevIdx < 0 || Math.abs(idx - prevIdx) > 1) {
+          for (let i = 0; i < targetList.length; i++) {
+            if (i === idx) continue;
+            setLineStateClass(targetList[i], i < idx ? "past" : "todo", karaokeModalOpen);
           }
         }
-        if (isAct) paintKaraokeWords(el, wordFrac);
-      });
+        setLineStateClass(activeEl, "active", karaokeModalOpen);
+        karaokeActiveIdx = idx;
+        karaokePrevWord = -1;
+        const scroller = karaokeModalOpen
+          ? document.getElementById("karaokeModalLines")
+          : document.getElementById("lyricsBody");
+        scrollActiveLineIntoBox(activeEl, scroller);
+      }
+
+      const nextWi = paintKaraokeWords(activeEl, wordFrac, lineChanged);
+      if (typeof nextWi === "number") karaokePrevWord = nextWi;
     }
 
     function syncKaraokeHighlight(progress01, curSec) {
       if (!karaokeLines.length) return;
-      // Update Big Screen modal progress bar too
-      const mBar = document.getElementById("karaokeModalBar");
-      const mCur = document.getElementById("karaokeModalCur");
-      const mDur = document.getElementById("karaokeModalDur");
-      if (mBar && typeof progress01 === "number") mBar.style.width = `${Math.min(100, Math.max(0, progress01 * 100)).toFixed(1)}%`;
-      if (mCur && typeof curSec === "number") mCur.textContent = fmtKaraokeTime(curSec);
-      if (mDur && ytPlayer && typeof ytPlayer.getDuration === "function") {
-        try {
-          const d = ytPlayer.getDuration() || 0;
-          if (d > 0) mDur.textContent = fmtKaraokeTime(d);
-        } catch {}
+      const now = performance.now ? performance.now() : Date.now();
+      if (now - karaokeLastSyncTs < 120) return;
+      karaokeLastSyncTs = now;
+
+      // Update Big Screen modal progress bar only when modal is open
+      if (karaokeModalOpen) {
+        const mBar = document.getElementById("karaokeModalBar");
+        const mCur = document.getElementById("karaokeModalCur");
+        const mDur = document.getElementById("karaokeModalDur");
+        if (mBar && typeof progress01 === "number") mBar.style.width = `${Math.min(100, Math.max(0, progress01 * 100)).toFixed(1)}%`;
+        if (mCur && typeof curSec === "number") mCur.textContent = fmtKaraokeTime(curSec);
+        if (mDur && ytPlayer && typeof ytPlayer.getDuration === "function") {
+          try {
+            const d = ytPlayer.getDuration() || 0;
+            if (d > 0) mDur.textContent = fmtKaraokeTime(d);
+          } catch {}
+        }
       }
 
       if (karaokeIsTimed && typeof curSec === "number" && karaokeTimedEntries.length) {
@@ -8174,6 +8224,7 @@
       if (box) box.style.fontSize = `${karaokeFontScale.toFixed(2)}rem`;
     });
     function setKaraokeModalOpen(open) {
+      karaokeModalOpen = open;
       const m = document.getElementById("karaokeModal");
       const ytWrap = document.getElementById("jukeboxYtWrap");
       if (m) m.classList.toggle("hidden", !open);
@@ -8183,6 +8234,16 @@
         if (bg && !bg.getAttribute("src")) bg.src = "./assets/karaoke-stage-pov.webp";
         const pp = document.getElementById("karaokeModalPlayBtn");
         if (pp) pp.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+        // Sync active line smoothly when switching between inline & Big Screen
+        const prev = karaokeActiveIdx;
+        karaokeActiveIdx = -1;
+        karaokePrevWord = -1;
+        if (prev >= 0 && karaokeModalEls[prev]) highlightKaraokeLine(prev, 0);
+      } else {
+        const prev = karaokeActiveIdx;
+        karaokeActiveIdx = -1;
+        karaokePrevWord = -1;
+        if (prev >= 0 && karaokeInlineEls[prev]) highlightKaraokeLine(prev, 0);
       }
     }
     document.getElementById("karaokeFullscreenBtn")?.addEventListener("click", () => {
@@ -8230,8 +8291,8 @@
   <!-- FULL-SCREEN POV PUB KARAOKE SING-ALONG STAGE -->
   <div id="karaokeModal" role="dialog" aria-modal="true" aria-label="Full-screen Pub Karaoke"
        class="hidden fixed inset-0 z-[9995] bg-[#060911] p-3 sm:p-6 flex flex-col justify-between gap-3 overflow-hidden">
-    <img id="karaokeModalBg" alt="" aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full object-cover object-bottom opacity-95" />
-    <div class="pointer-events-none fixed inset-0 bg-gradient-to-b from-black/75 via-black/30 to-black/72" aria-hidden="true"></div>
+    <img id="karaokeModalBg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom opacity-95" />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-black/72" aria-hidden="true"></div>
 
     <div class="relative z-10 flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl bg-black/60 border border-amber-400/35 shadow-xl">
       <div class="flex items-center gap-3 min-w-0">
