@@ -331,6 +331,23 @@
       }
       #pubVideoBg, #livePubFX { display: none !important; }
     }
+
+    /* TV Party Mode & Smart TV Remote D-pad Focus Rings */
+    body.tv-mode *:focus,
+    #tvPartyOverlay button:focus,
+    #tvPartyOverlay button:focus-visible {
+      outline: 4px solid #fbbf24 !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.7), 0 0 24px rgba(251, 191, 36, 0.85) !important;
+      position: relative;
+      z-index: 20;
+    }
+    @media (min-width: 1600px) {
+      button:focus-visible, a:focus-visible, select:focus-visible {
+        outline: 3px solid #fbbf24;
+        outline-offset: 2px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -369,6 +386,10 @@
         <button id="playBangerCta"
                 class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-500 hover:from-amber-200 hover:to-orange-400 text-stone-950 font-black text-xs sm:text-sm shadow-[0_0_24px_rgba(251,191,36,0.75)] transition cursor-pointer">
           ▶ Play a Banger
+        </button>
+        <button id="openTvModeBtn"
+                class="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 hover:from-cyan-300 hover:to-indigo-400 text-slate-950 font-black text-xs sm:text-sm shadow-[0_0_22px_rgba(56,189,248,0.7)] transition cursor-pointer">
+          📺 TV Party Mode
         </button>
         <a href="https://www.youtube.com/@DrunkenMasterpiece" target="_blank" rel="noopener noreferrer"
            class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-stone-950 font-black text-xs sm:text-sm shadow-lg transition">
@@ -1558,6 +1579,75 @@
        class="mt-2.5 inline-flex items-center justify-center w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 font-black text-xs shadow transition">
       🍺 Buy Me a Pint
     </a>
+  </div>
+
+  <!-- FULL-SCREEN 16:9 SMART TV PARTY MODE OVERLAY (D-PAD REMOTE FRIENDLY + NON-STOP JUKEBOX) -->
+  <div id="tvPartyOverlay" role="dialog" aria-modal="true" aria-label="TV Party Mode Jukebox"
+       class="hidden fixed inset-0 z-50 bg-slate-950 text-amber-50 flex flex-col overflow-hidden">
+    <!-- Top TV Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-black/90 border-b-2 border-amber-400/60 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="px-3 py-1 rounded-full bg-amber-400 text-stone-950 font-black text-xs sm:text-sm tracking-wider shrink-0">📺 TV PARTY MODE</span>
+        <span class="text-sm sm:text-lg font-black text-amber-100 truncate" style="font-family: Georgia, serif;">The Drunken Masterpiece — Endless Pub Jukebox</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden lg:inline text-xs font-mono text-cyan-200/80 mr-2">Remote: Arrows + OK · Ch+/Ch- Next/Prev · Back to Exit</span>
+        <button id="tvFullscreenBtn" type="button" class="min-h-[48px] px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border-2 border-cyan-400/60 text-cyan-200 font-black text-xs sm:text-sm cursor-pointer">
+          ⛶ Fullscreen
+        </button>
+        <button id="tvExitBtn" type="button" class="min-h-[48px] px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 border-2 border-rose-300/70 text-white font-black text-xs sm:text-sm cursor-pointer">
+          ✖ Exit TV Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 16:9 Cinema Stage + Sofa-Readable Right Song Rail -->
+    <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-5 overflow-y-auto lg:overflow-hidden">
+      <!-- Left: Huge 16:9 Music Video Cinema + Big Remote Transport Controls -->
+      <div class="lg:col-span-8 flex flex-col gap-3 min-h-0">
+        <div class="w-full aspect-video max-h-[64vh] bg-black rounded-2xl overflow-hidden border-2 border-amber-400/75 shadow-[0_0_40px_rgba(245,158,11,0.35)] relative">
+          <div id="tvYtPlayerWrap" class="w-full h-full"></div>
+        </div>
+
+        <!-- Giant Sofa-Readable Now Playing + Big Remote Buttons -->
+        <div class="rounded-2xl bg-stone-950/95 border-2 border-amber-400/55 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="tvNowCat" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[11px] font-black uppercase">Pub</span>
+              <span id="tvAutoplayStatus" class="text-xs font-mono font-bold text-emerald-300">● NON-STOP AUTO-NEXT ON</span>
+            </div>
+            <h2 id="tvNowTitle" class="text-xl sm:text-2xl lg:text-3xl font-black text-white mt-1 truncate">I Only Had Two!</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="tvPrevBtn" type="button" class="min-w-[56px] min-h-[52px] px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border-2 border-cyan-400/50 text-cyan-200 font-black text-base cursor-pointer">⏮ Prev</button>
+            <button id="tvPlayPauseBtn" type="button" class="min-w-[110px] min-h-[52px] px-5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-base shadow cursor-pointer">⏸ Pause</button>
+            <button id="tvNextBtn" type="button" class="min-w-[56px] min-h-[52px] px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border-2 border-cyan-400/50 text-cyan-200 font-black text-base cursor-pointer">⏭ Next</button>
+            <button id="tvShuffleBtn" type="button" class="min-h-[52px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-2 border-emerald-300/60 text-white font-black text-sm cursor-pointer">🎲 Random</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sofa-Readable Genre Filter + Big Song Tiles -->
+      <div class="lg:col-span-4 flex flex-col min-h-0 rounded-2xl bg-slate-900/95 border-2 border-cyan-400/45 p-3.5 gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-300">🎵 Pick Next Tune</span>
+          <span id="tvListCount" class="text-xs font-mono text-cyan-200">115 Party Tracks</span>
+        </div>
+
+        <div id="tvGenreBar" class="flex flex-wrap gap-1.5">
+          <button type="button" data-tv-cat="Party" class="tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs cursor-pointer">🔥 Pub Party</button>
+          <button type="button" data-tv-cat="Pub" class="tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs cursor-pointer">🍺 Pub</button>
+          <button type="button" data-tv-cat="Comedy" class="tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs cursor-pointer">😂 Comedy</button>
+          <button type="button" data-tv-cat="Rock" class="tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs cursor-pointer">🎸 Rock</button>
+          <button type="button" data-tv-cat="Country" class="tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs cursor-pointer">🤠 Country</button>
+          <button type="button" data-tv-cat="Xmas" class="tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs cursor-pointer">🎄 Xmas</button>
+          <button type="button" data-tv-cat="Quiet" class="tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-200 font-bold text-xs cursor-pointer">🌙 Quiet</button>
+        </div>
+
+        <div id="tvTrackList" class="flex-1 min-h-[260px] overflow-y-auto space-y-2 pr-1"></div>
+      </div>
+    </div>
   </div>
 
   <!-- SHAREABLE "YOUR ROUND" RESULT CARD MODAL -->
@@ -5063,6 +5153,220 @@
         switchArcadeGame(btn.dataset.arcadeTab);
       });
     });
+
+    // --- G. SMART TV PARTY MODE (LIVING-ROOM 16:9 JUKEBOX + TV REMOTE SHORTCUTS) ---
+    let tvModeOpen = false;
+    let tvActiveCat = "Party";
+    let tvYtPlayer = null;
+    let tvPlaying = false;
+
+    function getTvTracks() {
+      if (tvActiveCat === "Party") return TRACKS.filter((t) => t.cat !== "Quiet");
+      return TRACKS.filter((t) => t.cat === tvActiveCat);
+    }
+
+    function renderTvTrackList() {
+      const listEl = document.getElementById("tvTrackList");
+      const cntEl = document.getElementById("tvListCount");
+      if (!listEl) return;
+      const items = getTvTracks();
+      if (cntEl) cntEl.textContent = `${items.length} ${tvActiveCat === "Party" ? "Party" : tvActiveCat} Tracks`;
+      listEl.innerHTML = "";
+      items.forEach((tr) => {
+        const active = currentTrack && tr.id === currentTrack.id;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = active
+          ? "w-full min-h-[60px] p-2 rounded-xl bg-amber-400/25 border-2 border-amber-400 text-left flex items-center gap-3 cursor-pointer"
+          : "w-full min-h-[60px] p-2 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-left flex items-center gap-3 cursor-pointer";
+        b.innerHTML = `
+          <img src="${tr.thumb}" alt="" loading="lazy" class="w-12 h-12 rounded-lg object-cover shrink-0 border border-amber-400/40" />
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-black ${active ? "text-amber-300" : "text-white"} truncate">${esc(tr.title)}</div>
+            <div class="text-[11px] font-bold text-cyan-200/80 truncate">${esc(tr.tag)}</div>
+          </div>
+          ${active ? `<span class="text-xs font-black text-amber-300 shrink-0">▶</span>` : ""}
+        `;
+        b.addEventListener("click", () => {
+          coinBeep();
+          playTrackInTvMode(tr);
+        });
+        listEl.appendChild(b);
+      });
+    }
+
+    function playTrackInTvMode(tr) {
+      if (!tr) return;
+      currentTrack = tr;
+      const titleEl = document.getElementById("tvNowTitle");
+      const catEl = document.getElementById("tvNowCat");
+      const ppBtn = document.getElementById("tvPlayPauseBtn");
+      if (titleEl) titleEl.textContent = tr.title;
+      if (catEl) catEl.textContent = tr.tag;
+      if (ppBtn) ppBtn.textContent = "⏸ Pause";
+      tvPlaying = true;
+      renderTvTrackList();
+      updateMobileMiniPlayer();
+
+      const wrap = document.getElementById("tvYtPlayerWrap");
+      if (!wrap) return;
+      if (window.YT && window.YT.Player) ytApiReady = true;
+      if (ytApiReady && window.YT && window.YT.Player) {
+        if (tvYtPlayer && typeof tvYtPlayer.loadVideoById === "function") {
+          tvYtPlayer.loadVideoById(tr.ytId);
+          return;
+        }
+        wrap.innerHTML = `<div id="tvYtInner" class="w-full h-full"></div>`;
+        tvYtPlayer = new window.YT.Player("tvYtInner", {
+          videoId: tr.ytId,
+          width: "100%",
+          height: "100%",
+          playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+          events: {
+            onStateChange: (ev) => {
+              if (ev.data === window.YT.PlayerState.PLAYING) {
+                tvPlaying = true;
+                if (ppBtn) ppBtn.textContent = "⏸ Pause";
+              } else if (ev.data === window.YT.PlayerState.PAUSED) {
+                tvPlaying = false;
+                if (ppBtn) ppBtn.textContent = "▶ Play";
+              } else if (ev.data === window.YT.PlayerState.ENDED && tvModeOpen) {
+                playNextTvTrack();
+              }
+            }
+          }
+        });
+      } else {
+        wrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(tr.ytId)}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="TV Party Jukebox Player"></iframe>`;
+      }
+    }
+
+    function playNextTvTrack() {
+      const items = getTvTracks();
+      if (!items.length) return;
+      const idx = items.findIndex((t) => currentTrack && t.id === currentTrack.id);
+      const next = items[(idx + 1) % items.length];
+      playTrackInTvMode(next);
+    }
+
+    function playPrevTvTrack() {
+      const items = getTvTracks();
+      if (!items.length) return;
+      const idx = items.findIndex((t) => currentTrack && t.id === currentTrack.id);
+      const prev = items[(idx - 1 + items.length) % items.length];
+      playTrackInTvMode(prev);
+    }
+
+    function openTvPartyMode() {
+      const overlay = document.getElementById("tvPartyOverlay");
+      if (!overlay) return;
+      tvModeOpen = true;
+      document.body.classList.add("tv-mode");
+      document.body.style.overflow = "hidden";
+      // Pause regular jukebox, quiz clip, crowd ambience, and background video to save TV RAM & prevent double audio!
+      if (isPlaying) setPlaying(false);
+      if (typeof stopQuizClip === "function") stopQuizClip();
+      if (typeof pausePubAmbienceForSong === "function") pausePubAmbienceForSong();
+      try { if (pubVideoBg && !pubVideoBg.paused) pubVideoBg.pause(); } catch {}
+      document.getElementById("mobileMiniPlayer")?.classList.add("hidden");
+
+      overlay.classList.remove("hidden");
+      const startTrack = (currentTrack && currentTrack.cat !== "Quiet") ? currentTrack : (getTvTracks()[0] || TRACKS[0]);
+      playTrackInTvMode(startTrack);
+      setTimeout(() => document.getElementById("tvNextBtn")?.focus(), 80);
+    }
+
+    function closeTvPartyMode() {
+      const overlay = document.getElementById("tvPartyOverlay");
+      if (!overlay) return;
+      tvModeOpen = false;
+      tvPlaying = false;
+      document.body.classList.remove("tv-mode");
+      document.body.style.overflow = "";
+      try { if (tvYtPlayer && tvYtPlayer.destroy) tvYtPlayer.destroy(); } catch {}
+      tvYtPlayer = null;
+      const wrap = document.getElementById("tvYtPlayerWrap");
+      if (wrap) wrap.innerHTML = "";
+      overlay.classList.add("hidden");
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
+      try { if (!isMobileOrSaveData && pubVideoBg && pubVideoBg.paused) pubVideoBg.play().catch(() => {}); } catch {}
+      document.getElementById("openTvModeBtn")?.focus();
+    }
+
+    document.getElementById("openTvModeBtn")?.addEventListener("click", () => { coinBeep(); openTvPartyMode(); });
+    document.getElementById("tvExitBtn")?.addEventListener("click", () => { beepTouch(); closeTvPartyMode(); });
+    document.getElementById("tvNextBtn")?.addEventListener("click", () => { beepTouch(); playNextTvTrack(); });
+    document.getElementById("tvPrevBtn")?.addEventListener("click", () => { beepTouch(); playPrevTvTrack(); });
+    document.getElementById("tvShuffleBtn")?.addEventListener("click", () => {
+      const items = getTvTracks();
+      if (!items.length) return;
+      coinBeep();
+      playTrackInTvMode(items[Math.floor(Math.random() * items.length)]);
+    });
+    document.getElementById("tvPlayPauseBtn")?.addEventListener("click", () => {
+      beepTouch();
+      if (tvYtPlayer && typeof tvYtPlayer.getPlayerState === "function") {
+        if (tvPlaying) { tvYtPlayer.pauseVideo(); tvPlaying = false; document.getElementById("tvPlayPauseBtn").textContent = "▶ Play"; }
+        else { tvYtPlayer.playVideo(); tvPlaying = true; document.getElementById("tvPlayPauseBtn").textContent = "⏸ Pause"; }
+      } else {
+        playTrackInTvMode(currentTrack || getTvTracks()[0]);
+      }
+    });
+    document.getElementById("tvFullscreenBtn")?.addEventListener("click", () => {
+      const el = document.getElementById("tvPartyOverlay");
+      if (!el) return;
+      if (document.fullscreenElement) { try { document.exitFullscreen(); } catch {} }
+      else if (el.requestFullscreen) { try { el.requestFullscreen(); } catch {} }
+    });
+    document.querySelectorAll("#tvGenreBar .tv-cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        beepTouch();
+        tvActiveCat = btn.dataset.tvCat || "Party";
+        document.querySelectorAll("#tvGenreBar .tv-cat-btn").forEach((b) => {
+          const on = b.dataset.tvCat === tvActiveCat;
+          b.className = on
+            ? "tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs cursor-pointer"
+            : "tv-cat-btn min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-100 font-bold text-xs cursor-pointer";
+        });
+        renderTvTrackList();
+      });
+    });
+
+    // Global Smart TV Remote & Media Key Shortcuts
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      const typing = tag === "input" || tag === "textarea" || tag === "select";
+      if (typing) return;
+
+      if (tvModeOpen) {
+        if (e.key === "Escape" || e.key === "BrowserBack" || e.key === "GoBack" || e.keyCode === 10009 || e.keyCode === 461) {
+          e.preventDefault();
+          closeTvPartyMode();
+          return;
+        }
+        if (e.key === "MediaTrackNext" || e.key === "ChannelUp" || e.key === "PageDown") {
+          e.preventDefault();
+          playNextTvTrack();
+          return;
+        }
+        if (e.key === "MediaTrackPrevious" || e.key === "ChannelDown" || e.key === "PageUp") {
+          e.preventDefault();
+          playPrevTvTrack();
+          return;
+        }
+        if (e.key === "MediaPlayPause") {
+          e.preventDefault();
+          document.getElementById("tvPlayPauseBtn")?.click();
+          return;
+        }
+      }
+    });
+
+    // Auto-enable big TV focus rings & pause heavy bg video on detected Smart TV browsers
+    if (/SmartTV|SMART-TV|Tizen|Web0S|WebOS|BRAVIA|AFTB|AFTT|AFTS|AFTM|CrKey|VIDAA|HbbTV|NetCast/i.test(navigator.userAgent)) {
+      document.body.classList.add("tv-mode");
+      try { if (pubVideoBg) pubVideoBg.pause(); } catch {}
+    }
 
     startQuizRound();
     checkSongDeepLink();
