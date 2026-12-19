@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=mobilenav" />
+  <link rel="stylesheet" href="./assets/styles.css?v=speak1" />
   <link rel="stylesheet" href="./assets/jukeboxes.css?v=1" />
   <script>
     (function () {
@@ -1866,6 +1866,7 @@
                                placeholder="🔍 Search 144 songs…"
                                class="w-full min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-xs sm:text-sm text-white placeholder-cyan-200/55 focus:outline-none focus:border-amber-400" />
                       </div>
+                      <button type="button" data-speak-target="searchInput" aria-label="Speak song name" class="dm-speak-btn min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl bg-rose-950/90 hover:bg-rose-900 border border-rose-400/55 text-xs font-black text-rose-100 cursor-pointer shrink-0">🎤</button>
                       <button id="clearSearchBtn" aria-label="Clear search" class="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">Clear</button>
                       <button id="toggleSearchBtn" aria-label="Toggle on-screen keyboard" class="hidden sm:inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/35 text-xs font-bold text-amber-300 cursor-pointer">⌨ Keys</button>
                     </div>
@@ -2277,6 +2278,7 @@
                  placeholder="Add anything else (e.g. Tequila, Irn-Bru, Baileys, Mango, Chilli…)"
                  class="flex-1 min-h-[40px] px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-fuchsia-400/45 text-xs sm:text-sm text-white placeholder-fuchsia-200/50 focus:outline-none focus:border-amber-400" />
           <div class="flex gap-2 shrink-0">
+            <button type="button" data-speak-target="cupboardCustomInput" aria-label="Speak ingredients" class="dm-speak-btn min-h-[40px] px-3 py-1.5 rounded-xl bg-rose-950/90 hover:bg-rose-900 border border-rose-400/55 text-rose-100 font-black text-xs cursor-pointer">🎤</button>
             <button id="cupboardAddCustomBtn" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-purple-900 hover:bg-purple-800 border border-purple-400/60 text-purple-100 font-black text-xs cursor-pointer">+ Add</button>
             <button id="cupboardInventBtn" type="button" class="min-h-[40px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-fuchsia-400 hover:from-amber-300 hover:to-fuchsia-300 text-stone-950 font-black text-xs shadow cursor-pointer">🧪 Invent My Drink!</button>
           </div>
@@ -3241,14 +3243,19 @@
 
           <form id="ridForm" class="flex flex-col sm:flex-row gap-2.5">
             <input id="ridInput" type="text" autocomplete="off" spellcheck="false" maxlength="80"
-                   placeholder="Type your answer…"
+                   placeholder="Type or tap Speak…"
                    class="flex-1 min-h-[48px] px-4 rounded-xl bg-black/80 border border-amber-400/45 text-amber-50 placeholder-slate-400 text-sm sm:text-base font-bold focus:outline-none focus:border-amber-300" />
+            <button type="button" data-speak-target="ridInput" data-speak-label="🎤 Speak" aria-label="Speak your riddle answer"
+                    class="dm-speak-btn min-h-[48px] px-4 py-2.5 rounded-xl bg-rose-950/90 hover:bg-rose-900 border-2 border-rose-400/70 text-rose-100 font-black text-sm cursor-pointer shrink-0 whitespace-nowrap">
+              🎤 Speak
+            </button>
             <button id="ridSubmitBtn" type="submit"
                     class="min-h-[48px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-sm shadow-lg cursor-pointer shrink-0">
               Submit Answer →
             </button>
           </form>
-          <p class="text-[11px] text-slate-400">Capital letters and words like "the" don't matter.</p>
+          <p id="dmSpeakStatus" class="hidden rounded-lg bg-slate-900/90 border border-rose-400/45 px-3 py-1.5 text-[11px] font-bold text-rose-200"></p>
+          <p class="text-[11px] text-slate-400">Capital letters and words like "the" don't matter. On Smart TVs, tap the 🎤 button on screen (not the remote's hardware mic button).</p>
 
           <div id="ridFeedback" class="hidden rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black text-center"></div>
 
@@ -12791,9 +12798,10 @@
 
         <!-- Search + Sort -->
         <div class="flex flex-col sm:flex-row gap-2">
-          <div class="relative flex-1">
+          <div class="relative flex-1 flex gap-1.5">
             <input id="plSearchInput" type="search" placeholder="🔍 Search title, genre, or lyric words…"
                    class="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-black/80 border border-cyan-400/45 text-sm text-white placeholder-cyan-200/55 focus:outline-none focus:border-amber-400" />
+            <button type="button" data-speak-target="plSearchInput" aria-label="Speak playlist search" class="dm-speak-btn min-h-[42px] px-3 rounded-xl bg-rose-950/90 hover:bg-rose-900 border border-rose-400/55 text-rose-100 font-black text-sm cursor-pointer shrink-0">🎤</button>
           </div>
           <select id="plSortSelect" aria-label="Sort full playlist"
                   class="min-h-[42px] px-3 py-2 rounded-xl bg-black/85 border border-amber-400/45 text-amber-100 text-xs sm:text-sm font-bold cursor-pointer focus:outline-none">
@@ -14346,7 +14354,106 @@
       });
     })();
   </script>
-  <script src="./assets/jukeboxes.js?v=2"></script>
+  <script>
+    (function initVoiceSpeakButtons() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let activeRec = null;
+      let activeBtn = null;
+
+      function showNote(msg, inputEl) {
+        const note = document.getElementById("dmSpeakStatus");
+        if (note && inputEl?.id === "ridInput") {
+          note.textContent = msg;
+          note.classList.remove("hidden");
+          clearTimeout(note._t);
+          note._t = setTimeout(() => note.classList.add("hidden"), 4500);
+          return;
+        }
+        try {
+          let toast = document.getElementById("dmSpeakToast");
+          if (!toast) {
+            toast = document.createElement("div");
+            toast.id = "dmSpeakToast";
+            toast.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-[9999] max-w-[90vw] px-4 py-2.5 rounded-2xl bg-slate-950/95 border-2 border-rose-400/80 text-rose-100 text-xs font-black shadow-2xl text-center";
+            document.body.appendChild(toast);
+          }
+          toast.textContent = msg;
+          toast.classList.remove("hidden");
+          clearTimeout(toast._t);
+          toast._t = setTimeout(() => toast.classList.add("hidden"), 4200);
+        } catch {}
+      }
+
+      function resetBtn(btn) {
+        if (!btn) return;
+        btn.textContent = btn.dataset.speakLabel || "🎤";
+        btn.classList.remove("bg-rose-600", "animate-pulse", "ring-2", "ring-rose-300");
+        btn.classList.add("bg-rose-950/90");
+      }
+
+      function stopActive() {
+        if (activeRec) { try { activeRec.stop(); } catch {} activeRec = null; }
+        if (activeBtn) { resetBtn(activeBtn); activeBtn = null; }
+      }
+
+      document.querySelectorAll(".dm-speak-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.speakTarget);
+          if (!target) return;
+          if (activeBtn === btn) { stopActive(); return; }
+          stopActive();
+
+          if (!SR) {
+            target.focus();
+            showNote("Voice dictation isn't built into this TV browser — tap the box and use the keyboard's 🎤 mic icon instead!", target);
+            return;
+          }
+
+          try {
+            const rec = new SR();
+            rec.lang = "en-GB";
+            rec.interimResults = true;
+            rec.maxAlternatives = 1;
+            activeRec = rec;
+            activeBtn = btn;
+            btn.textContent = btn.dataset.speakLabel ? "🔴 Listening…" : "🔴";
+            btn.classList.remove("bg-rose-950/90");
+            btn.classList.add("bg-rose-600", "animate-pulse", "ring-2", "ring-rose-300");
+            showNote("🎤 Listening… speak your answer clearly!", target);
+
+            rec.onresult = (ev) => {
+              let transcript = "";
+              for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                transcript += ev.results[i][0].transcript;
+              }
+              const cleaned = transcript.trim().replace(/[.!?]+$/, "");
+              if (cleaned) {
+                target.value = cleaned;
+                target.dispatchEvent(new Event("input", { bubbles: true }));
+              }
+            };
+            rec.onerror = (ev) => {
+              if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+                showNote("Mic permission blocked — allow microphone access in your browser, or use the on-screen keyboard 🎤 mic!", target);
+              } else if (ev.error !== "aborted") {
+                showNote("Didn't catch that — tap 🎤 Speak to try again!", target);
+              }
+              stopActive();
+            };
+            rec.onend = () => {
+              if (activeRec === rec) stopActive();
+              target.focus();
+            };
+            rec.start();
+          } catch {
+            stopActive();
+            showNote("Couldn't start mic — tap the box and use the keyboard's 🎤 mic icon!", target);
+          }
+        });
+      });
+    })();
+  </script>
+  <script src="./assets/jukeboxes.js?v=3"></script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 </body>
 </html>
