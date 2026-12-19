@@ -24,7 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=20cabs" />
+  <link rel="stylesheet" href="./assets/styles.css?v=machines1" />
+  <link rel="stylesheet" href="./assets/jukeboxes.css?v=1" />
   <script>
     (function () {
       try {
@@ -1741,7 +1742,7 @@
         </button>
         <button id="openThemesBtn" type="button"
                 class="min-h-[44px] px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500/85 via-purple-500/85 to-cyan-500/85 hover:from-fuchsia-400 hover:to-cyan-400 text-white font-black text-xs sm:text-sm shadow-[0_0_20px_rgba(192,132,252,0.55)] transition cursor-pointer">
-          🎨 20 Worlds &amp; Skins
+          🎨 Worlds &amp; Jukeboxes
         </button>
       </div>
 
@@ -1760,6 +1761,9 @@
 
     <!-- MAIN STAGE: FULL-WIDTH MODERN TOUCHSCREEN DIGITAL JUKEBOX + AFTER EFFECTS -->
     <section class="space-y-5">
+
+      <!-- STANDALONE PHOTOREAL INTERACTIVE JUKEBOX MACHINE STAGE (Wurlitzer, Gramophone, Boombox, CD Tower, DJ Rig, Steampunk, Holo Orb & more!) -->
+      <div id="dmMachineStage" class="hidden w-full"></div>
 
       <!-- FULL-WIDTH PHOTOREAL 3D NSM-STYLE DIGITAL JUKEBOX -->
       <div id="jbWallWrap" class="w-full relative">
@@ -1971,7 +1975,7 @@
                         + Queue
                       </button>
                       <button id="toggleLyricsBtn" class="hidden min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">📜 Lyrics</button>
-                      <button id="jbKaraokeQuickBtn" type="button" class="dm-karaoke-glow min-h-[42px] sm:min-h-[38px] px-3.5 py-1 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border-2 border-emerald-400 text-emerald-200 font-black text-xs transition cursor-pointer">🎤 Karaoke</button>
+                      <button id="jbKaraokeQuickBtn" type="button" class="dm-karaoke-glow min-h-[42px] sm:min-h-[38px] px-2.5 sm:px-3.5 py-1 whitespace-nowrap rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border-2 border-emerald-400 text-emerald-200 font-black text-[11px] sm:text-xs transition cursor-pointer">🎤 Karaoke</button>
                       <button id="shareSongBtn" class="min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/45 text-amber-200 font-bold text-xs transition cursor-pointer">
                         🔗 Share
                       </button>
@@ -13587,12 +13591,14 @@
         </div>
       </div>
 
-      <div class="shrink-0 flex items-center gap-2">
-        <button type="button" data-theme-tab="worlds" class="dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-fuchsia-500 text-white font-black text-xs sm:text-sm cursor-pointer">🌌 20 Worlds (Backgrounds)</button>
-        <button type="button" data-theme-tab="skins" class="dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm cursor-pointer">🎛 20 Jukebox Skins</button>
+      <div class="shrink-0 flex flex-wrap items-center gap-2">
+        <button type="button" data-theme-tab="machines" class="dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-fuchsia-500 text-white font-black text-xs sm:text-sm cursor-pointer">🎰 10 Real Jukeboxes</button>
+        <button type="button" data-theme-tab="worlds" class="dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm cursor-pointer">🌌 20 Worlds</button>
+        <button type="button" data-theme-tab="skins" class="dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm cursor-pointer">🎛 20 Frame Styles</button>
       </div>
 
-      <div id="dmWorldsGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pr-1 pb-6"></div>
+      <div id="dmMachinesGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pr-1 pb-6"></div>
+      <div id="dmWorldsGrid" class="hidden flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pr-1 pb-6"></div>
       <div id="dmSkinsGrid" class="hidden flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 pr-1 pb-6"></div>
     </div>
   </div>
@@ -13750,6 +13756,7 @@
 
       const modal = document.getElementById("dmThemesModal");
       document.getElementById("openThemesBtn")?.addEventListener("click", () => {
+        window.DM_JUKEBOXES?.renderPicker();
         renderWorlds();
         renderSkins();
         modal?.classList.remove("hidden");
@@ -13763,6 +13770,7 @@
       document.querySelectorAll(".dm-theme-tab").forEach((b) => {
         b.addEventListener("click", () => {
           const tab = b.dataset.themeTab;
+          document.getElementById("dmMachinesGrid")?.classList.toggle("hidden", tab !== "machines");
           document.getElementById("dmWorldsGrid")?.classList.toggle("hidden", tab !== "worlds");
           document.getElementById("dmSkinsGrid")?.classList.toggle("hidden", tab !== "skins");
           document.querySelectorAll(".dm-theme-tab").forEach((x) => {
@@ -14197,6 +14205,7 @@
       }
     })();
   </script>
+  <script src="./assets/jukeboxes.js?v=1"></script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 </body>
 </html>

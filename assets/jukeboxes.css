@@ -1,0 +1,330 @@
+/* The Drunken Masterpiece — Real Photoreal Standalone Interactive Jukebox Machines
+ * Uses the exact approved ultra-photoreal machine renders + live 60fps animated overlays
+ * + dead-simple era-matched interactive controls underneath. Music never pauses on swap!
+ */
+
+#dmMachineStage {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dmj-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid var(--dmj-accent, rgba(251,191,36,0.65));
+  background: #07060a;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.88), 0 0 38px var(--dmj-glow, rgba(251,191,36,0.28));
+}
+
+.dmj-photo-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 62vh;
+  overflow: hidden;
+  background: #050408;
+  cursor: pointer;
+}
+.dmj-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.dmj-photo-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.02) 32%, rgba(0,0,0,0.05) 68%, rgba(0,0,0,0.88) 100%);
+  pointer-events: none;
+}
+
+/* Top corner machine badge */
+.dmj-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(5,5,10,0.78);
+  border: 1px solid var(--dmj-accent, #fbbf24);
+  color: #fef3c7;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.dmj-switch-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(134,25,143,0.92);
+  border: 1.5px solid rgba(240,171,252,0.9);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(192,132,252,0.55);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.dmj-switch-pill:hover { filter: brightness(1.15); transform: scale(1.04); }
+
+/* Floating Now-Playing bar resting cleanly along bottom edge of photo */
+.dmj-photo-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(5,7,14,0.82);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+}
+.dmj-hud-cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid var(--dmj-accent, #fbbf24);
+  flex-shrink: 0;
+}
+
+/* ====== LIVE ANIMATED HARDWARE OVERLAYS ====== */
+@keyframes dmjSpin { to { transform: rotate(360deg); } }
+@keyframes dmjSpinRev { to { transform: rotate(-360deg); } }
+@keyframes dmjRise {
+  0%   { transform: translateY(100%) scale(0.45); opacity: 0; }
+  20%  { opacity: 0.95; }
+  85%  { opacity: 0.85; }
+  100% { transform: translateY(-100%) scale(1.15); opacity: 0; }
+}
+@keyframes dmjPulseRing {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.35; }
+  50%      { transform: translate(-50%, -50%) scale(1.1);  opacity: 0.85; }
+}
+@keyframes dmjGlowPulse {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 0.72; }
+}
+@keyframes dmjFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50%      { transform: translate(-50%, -50%) translateY(-8px); }
+}
+@keyframes dmjEqBar {
+  0%, 100% { transform: scaleY(0.22); }
+  50%      { transform: scaleY(1); }
+}
+
+.dmj-paused .dmj-anim { animation-play-state: paused !important; }
+html.dm-tv-lite .dmj-anim { animation: none !important; opacity: 0.45; }
+
+.dmj-ov-vinyl {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid rgba(253,224,71,0.85);
+  box-shadow: 0 0 22px rgba(251,191,36,0.55);
+  pointer-events: none;
+  z-index: 6;
+}
+.dmj-ov-vinyl img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: dmjSpin 3.2s linear infinite;
+}
+.dmj-ov-tube {
+  position: absolute;
+  width: 2.2%;
+  height: 36%;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+.dmj-ov-bubble {
+  position: absolute;
+  left: 22%;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff, rgba(255,255,255,0.2));
+  animation: dmjRise 2.4s linear infinite;
+}
+.dmj-ov-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 2.5px solid var(--dmj-accent, #22d3ee);
+  box-shadow: 0 0 20px var(--dmj-accent, #22d3ee), inset 0 0 14px var(--dmj-accent, #22d3ee);
+  pointer-events: none;
+  z-index: 6;
+  animation: dmjPulseRing 1.3s ease-in-out infinite;
+}
+.dmj-ov-beam {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: screen;
+  animation: dmjGlowPulse 1.6s ease-in-out infinite;
+}
+.dmj-ov-eq {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  pointer-events: none;
+  z-index: 6;
+  mix-blend-mode: screen;
+}
+.dmj-ov-eq span {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px;
+  transform-origin: bottom center;
+  animation: dmjEqBar 0.55s ease-in-out infinite;
+}
+.dmj-ov-orb {
+  position: absolute;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid rgba(165,243,252,0.92);
+  box-shadow: 0 0 36px rgba(34,211,238,0.8), inset 0 0 18px rgba(255,255,255,0.5);
+  pointer-events: none;
+  z-index: 7;
+  animation: dmjFloat 3.4s ease-in-out infinite;
+}
+.dmj-ov-orb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; }
+
+.dmj-ov-reel {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 2px dashed rgba(248,250,252,0.85);
+  pointer-events: none;
+  z-index: 7;
+  animation: dmjSpin 1.8s linear infinite;
+}
+
+/* ====== ERA-MATCHED INTERACTIVE CONTROL CONSOLE BELOW PHOTO ====== */
+.dmj-console {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--dmj-console-bg, linear-gradient(180deg, rgba(10,12,20,0.98), rgba(4,6,12,0.99)));
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.dmj-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.dmj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.dmj-btn:hover { filter: brightness(1.14); transform: translateY(-1px); }
+.dmj-btn:active { transform: translateY(1px) scale(0.97); }
+.dmj-prog-wrap {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  overflow: hidden;
+  width: 100%;
+}
+.dmj-prog-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.2s linear;
+}
+.dmj-song-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 6px;
+  max-height: 215px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.dmj-song-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.dmj-song-item:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.dmj-song-code {
+  font-family: ui-monospace, monospace;
+  font-weight: 900;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.dmj-song-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dmj-search {
+  width: 100%;
+  max-width: 280px;
+  min-height: 36px;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+@media (max-width: 639px) {
+  .dmj-photo-stage { aspect-ratio: 16 / 10; }
+  .dmj-photo-hud { padding: 7px 10px; gap: 8px; }
+  .dmj-hud-cover { width: 40px; height: 40px; }
+  .dmj-badge { font-size: 9px; padding: 4px 8px; }
+  .dmj-switch-pill { font-size: 10px; padding: 4px 9px; min-height: 32px; }
+  .dmj-song-list { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); max-height: 185px; }
+}
