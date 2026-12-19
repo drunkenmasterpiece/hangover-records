@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=vizmob" />
+  <link rel="stylesheet" href="./assets/styles.css?v=worlds20" />
   <script>
     (function () {
       try {
@@ -1601,6 +1601,34 @@
     }
 
     /* === SMART TV / LOW-RAM AUTO-LITE MODE (ZERO FREEZE ON SAMSUNG TIZEN, LG WEBOS, HISENSE, FIRE STICK!) === */
+    /* === 20 WORLDS (ANIMATED KEN BURNS PHOTOREAL BACKGROUNDS) & 20 JUKEBOX SKINS === */
+    @keyframes dmWorldDrift {
+      0%   { transform: scale(1.04) translate3d(0, 0, 0); }
+      50%  { transform: scale(1.11) translate3d(-1.6%, -1.2%, 0); }
+      100% { transform: scale(1.04) translate3d(1.2%, 0.8%, 0); }
+    }
+    .dm-world-drift {
+      animation: dmWorldDrift 28s ease-in-out infinite alternate;
+    }
+    #jbSkinHueLayer {
+      position: relative;
+    }
+    #mainJukeboxChassis.tt-chassis {
+      filter:
+        hue-rotate(var(--jb-skin-hue, 0deg))
+        saturate(var(--jb-skin-sat, 1))
+        brightness(var(--jb-skin-bri, 1))
+        drop-shadow(0 0 18px var(--jb-skin-glow, rgba(52,211,153,0.52)))
+        drop-shadow(0 0 38px var(--jb-skin-glow2, rgba(14,165,233,0.34)))
+        drop-shadow(0 36px 76px rgba(0,0,0,0.92));
+    }
+    #mainJukeboxChassis .tt-inner-glass {
+      filter: hue-rotate(calc(var(--jb-skin-hue, 0deg) * -1));
+    }
+    html.dm-tv-lite .dm-world-drift { animation: none !important; transform: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .dm-world-drift { animation: none !important; transform: none !important; }
+    }
     html.dm-tv-lite #pubVideoBg,
     html.dm-tv-lite #livePubFX,
     html.dm-tv-lite #jbCursorGlint,
@@ -1710,6 +1738,10 @@
         <button id="tvLiteToggleBtn" type="button"
                 class="min-h-[44px] px-3.5 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-emerald-400/55 text-emerald-200 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
           ⚡ TV Lite: OFF
+        </button>
+        <button id="openThemesBtn" type="button"
+                class="min-h-[44px] px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500/85 via-purple-500/85 to-cyan-500/85 hover:from-fuchsia-400 hover:to-cyan-400 text-white font-black text-xs sm:text-sm shadow-[0_0_20px_rgba(192,132,252,0.55)] transition cursor-pointer">
+          🎨 20 Worlds &amp; Skins
         </button>
       </div>
 
@@ -13061,6 +13093,219 @@
       document.getElementById("mqExitBtn")?.addEventListener("click", () => { stopClip(); showView("mqLobbyView"); renderPacks(); });
       document.getElementById("mqMarkExitBtn")?.addEventListener("click", () => { stopClip(); showView("mqLobbyView"); renderPacks(); });
       document.getElementById("mqPlayAgainBtn")?.addEventListener("click", () => { stopClip(); showView("mqLobbyView"); renderPacks(); });
+    })();
+  </script>
+  <!-- 20 WORLDS (ANIMATED PHOTOREAL BACKGROUNDS) & 20 JUKEBOX SKINS PICKER MODAL -->
+  <div id="dmThemesModal" role="dialog" aria-modal="true" aria-label="20 Worlds and 20 Jukebox Skins"
+       class="hidden fixed inset-0 z-[9985] bg-slate-950/92 backdrop-blur-xl flex flex-col p-3 sm:p-6">
+    <div class="flex flex-col w-full h-full max-w-[1280px] mx-auto gap-3 overflow-hidden">
+      <div class="shrink-0 rounded-2xl bg-slate-900/95 border-2 border-fuchsia-400/55 p-4 flex flex-wrap items-center justify-between gap-2 shadow-[0_0_32px_rgba(192,132,252,0.28)]">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-[0.22em] text-fuchsia-300">🎨 Customise Your Pub</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white leading-tight" style="font-family: 'Fraunces', Georgia, serif;">
+            20 Worlds &amp; 20 Jukebox Skins
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="themesSurpriseBtn" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs cursor-pointer">🎲 Surprise Me</button>
+          <button id="themesResetBtn" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer">↺ Reset</button>
+          <button id="closeThemesModalBtn" type="button" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs cursor-pointer">✕ Close</button>
+        </div>
+      </div>
+
+      <div class="shrink-0 flex items-center gap-2">
+        <button type="button" data-theme-tab="worlds" class="dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-fuchsia-500 text-white font-black text-xs sm:text-sm cursor-pointer">🌌 20 Worlds (Backgrounds)</button>
+        <button type="button" data-theme-tab="skins" class="dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm cursor-pointer">🎛 20 Jukebox Skins</button>
+      </div>
+
+      <div id="dmWorldsGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pr-1 pb-6"></div>
+      <div id="dmSkinsGrid" class="hidden flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 pr-1 pb-6"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initWorldsAndSkins() {
+      // 20 photoreal worlds (supports optional MP4 loop URL later via `mp4` field — auto-skipped on Smart TV Lite!)
+      const WORLDS = [
+        { id: "pub",       name: "Classic British Pub",   emoji: "🍺", img: "./assets/pub-bg.webp",          mp4: "./gastropub_loop_web.mp4" },
+        { id: "spaceship", name: "Starship Bridge",       emoji: "🚀", img: "./assets/bgs/spaceship.webp",   mp4: "" },
+        { id: "cyberpunk", name: "Cyberpunk Neon Alley",  emoji: "🌆", img: "./assets/bgs/cyberpunk.webp",   mp4: "" },
+        { id: "fireplace", name: "Cozy Log Fireplace",    emoji: "🔥", img: "./assets/bgs/fireplace.webp",   mp4: "" },
+        { id: "aurora",    name: "Northern Lights Cabin", emoji: "🌌", img: "./assets/bgs/aurora.webp",      mp4: "" },
+        { id: "xmas",      name: "Christmas Chalet Pub",  emoji: "🎄", img: "./assets/bgs/xmas.webp",        mp4: "" },
+        { id: "submarine", name: "Deep-Sea Submarine",    emoji: "🤿", img: "./assets/bgs/submarine.webp",   mp4: "" },
+        { id: "synthwave", name: "80s Synthwave Highway", emoji: "🌴", img: "./assets/bgs/synthwave.webp",   mp4: "" },
+        { id: "haunted",   name: "Haunted Candle Tavern", emoji: "🕯️", img: "./assets/bgs/haunted.webp",     mp4: "" },
+        { id: "tropical",  name: "Tropical Tiki Sunset",  emoji: "🏝️", img: "./assets/bgs/tropical.webp",    mp4: "" },
+        { id: "festival",  name: "Festival Mainstage",    emoji: "🎆", img: "./assets/bgs/festival.webp",    mp4: "" },
+        { id: "rooftop",   name: "Rainy City Rooftop",    emoji: "🌧️", img: "./assets/bgs/rooftop.webp",     mp4: "" },
+        { id: "nebula",    name: "Deep Space Nebula",     emoji: "🪐", img: "./assets/bgs/nebula.webp",      mp4: "" },
+        { id: "irish",     name: "Emerald Irish Snug",    emoji: "🍀", img: "./assets/bgs/irish.webp",       mp4: "" },
+        { id: "steampunk", name: "Steampunk Airship",     emoji: "⚙️", img: "./assets/bgs/steampunk.webp",   mp4: "" },
+        { id: "lava",      name: "Volcanic Lava Lounge",  emoji: "🌋", img: "./assets/bgs/lava.webp",        mp4: "" },
+        { id: "vip",       name: "Gold VIP Club",         emoji: "👑", img: "./assets/bgs/vip.webp",         mp4: "" },
+        { id: "disco",     name: "70s Mirror Disco",      emoji: "🪩", img: "./assets/bgs/disco.webp",       mp4: "" },
+        { id: "roadhouse", name: "Desert Roadhouse",      emoji: "🤠", img: "./assets/bgs/roadhouse.webp",   mp4: "" },
+        { id: "noir",      name: "1940s Jazz Noir",       emoji: "🎷", img: "./assets/bgs/noir.webp",        mp4: "" }
+      ];
+
+      // 20 instant 0-KB CSS Jukebox Cabinet Skins (rotates the photoreal LED bezel colour while keeping inner screens true-colour!)
+      const SKINS = [
+        { id: "emerald",  name: "NSM Emerald",       hue: 0,    sat: 1.0,  bri: 1.0,  sw: "linear-gradient(135deg,#34d399,#38bdf8)" },
+        { id: "cobalt",   name: "Electric Cobalt",   hue: 32,   sat: 1.15, bri: 1.02, sw: "linear-gradient(135deg,#38bdf8,#6366f1)" },
+        { id: "royal",    name: "Royal Indigo",      hue: 72,   sat: 1.2,  bri: 1.02, sw: "linear-gradient(135deg,#6366f1,#a855f7)" },
+        { id: "violet",   name: "Neon Violet",       hue: 108,  sat: 1.25, bri: 1.05, sw: "linear-gradient(135deg,#a855f7,#ec4899)" },
+        { id: "cyber",    name: "Cyberpunk Pink",    hue: 145,  sat: 1.35, bri: 1.05, sw: "linear-gradient(135deg,#ec4899,#22d3ee)" },
+        { id: "cherry",   name: "Cherry Wurlitzer",  hue: 185,  sat: 1.35, bri: 1.02, sw: "linear-gradient(135deg,#f43f5e,#fb7185)" },
+        { id: "lava",     name: "Molten Lava",       hue: 210,  sat: 1.4,  bri: 1.04, sw: "linear-gradient(135deg,#ef4444,#f97316)" },
+        { id: "sunset",   name: "Bristol Sunset",    hue: 228,  sat: 1.32, bri: 1.06, sw: "linear-gradient(135deg,#f97316,#facc15)" },
+        { id: "gold",     name: "VIP Gold Lounge",   hue: 245,  sat: 1.28, bri: 1.1,  sw: "linear-gradient(135deg,#eab308,#fef08a)" },
+        { id: "champagne",name: "Champagne Chrome",  hue: 252,  sat: 0.72, bri: 1.16, sw: "linear-gradient(135deg,#fef3c7,#cbd5e1)" },
+        { id: "toxic",    name: "Toxic Acid Lime",   hue: 288,  sat: 1.42, bri: 1.08, sw: "linear-gradient(135deg,#84cc16,#22c55e)" },
+        { id: "matrix",   name: "Laser Matrix",      hue: 318,  sat: 1.45, bri: 1.0,  sw: "linear-gradient(135deg,#10b981,#065f46)" },
+        { id: "arctic",   name: "Arctic Ice",        hue: 18,   sat: 0.85, bri: 1.15, sw: "linear-gradient(135deg,#e0f2fe,#38bdf8)" },
+        { id: "rosegold", name: "Rose Gold Fizz",    hue: 168,  sat: 0.88, bri: 1.1,  sw: "linear-gradient(135deg,#fda4af,#fcd34d)" },
+        { id: "copper",   name: "Steampunk Copper",  hue: 222,  sat: 0.92, bri: 0.96, sw: "linear-gradient(135deg,#b45309,#f59e0b)" },
+        { id: "irish",    name: "Emerald Snug",      hue: 335,  sat: 1.25, bri: 0.95, sw: "linear-gradient(135deg,#059669,#fde047)" },
+        { id: "disco",    name: "Mirror Disco",      hue: 0,    sat: 0.08, bri: 1.24, sw: "linear-gradient(135deg,#f8fafc,#64748b)" },
+        { id: "stealth",  name: "Stealth Carbon",    hue: 0,    sat: 0.3,  bri: 0.78, sw: "linear-gradient(135deg,#334155,#0f172a)" },
+        { id: "festive",  name: "Festive Xmas",      hue: 196,  sat: 1.2,  bri: 1.05, sw: "linear-gradient(135deg,#dc2626,#16a34a)" },
+        { id: "synth",    name: "80s Synthwave",     hue: 128,  sat: 1.4,  bri: 1.06, sw: "linear-gradient(135deg,#c084fc,#fb7185)" }
+      ];
+
+      let curWorld = "pub";
+      let curSkin = "emerald";
+      try {
+        curWorld = localStorage.getItem("dm_world") || "pub";
+        curSkin = localStorage.getItem("dm_skin") || "emerald";
+      } catch {}
+
+      function applyWorld(id, save) {
+        const w = WORLDS.find((x) => x.id === id) || WORLDS[0];
+        curWorld = w.id;
+        if (save) try { localStorage.setItem("dm_world", w.id); } catch {}
+        const img = document.getElementById("pubPhotoBg");
+        const vid = document.getElementById("pubVideoBg");
+        if (img) {
+          img.src = w.img;
+          img.alt = w.name;
+          img.classList.toggle("dm-world-drift", w.id !== "pub" && !window.__DM_TV_LITE__);
+        }
+        if (vid) {
+          const allowVid = !window.__DM_TV_LITE__ && !window.matchMedia("(max-width: 767px)").matches && w.mp4;
+          if (allowVid) {
+            if (!vid.src.endsWith(w.mp4.replace("./", ""))) vid.src = w.mp4;
+            vid.style.opacity = w.id === "pub" ? "0.95" : "0.9";
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+            vid.style.opacity = "0";
+          }
+        }
+        renderWorlds();
+      }
+
+      function applySkin(id, save) {
+        const s = SKINS.find((x) => x.id === id) || SKINS[0];
+        curSkin = s.id;
+        if (save) try { localStorage.setItem("dm_skin", s.id); } catch {}
+        const ch = document.getElementById("mainJukeboxChassis");
+        if (ch) {
+          ch.style.setProperty("--jb-skin-hue", `${s.hue}deg`);
+          ch.style.setProperty("--jb-skin-sat", String(s.sat));
+          ch.style.setProperty("--jb-skin-bri", String(s.bri));
+        }
+        renderSkins();
+      }
+
+      function renderWorlds() {
+        const grid = document.getElementById("dmWorldsGrid");
+        if (!grid) return;
+        grid.innerHTML = WORLDS.map((w) => {
+          const on = w.id === curWorld;
+          return `
+            <button type="button" data-pick-world="${w.id}" class="group relative rounded-2xl overflow-hidden border-2 ${on ? "border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.55)]" : "border-white/15 hover:border-cyan-300"} bg-black text-left transition cursor-pointer">
+              <img src="${w.img}" alt="${w.name}" loading="lazy" class="w-full aspect-video object-cover group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-1">
+                <span class="text-xs font-black text-white truncate">${w.emoji} ${w.name}</span>
+                ${on ? `<span class="shrink-0 px-1.5 py-0.5 rounded bg-amber-400 text-stone-950 text-[9px] font-black">ON</span>` : ""}
+              </div>
+            </button>
+          `;
+        }).join("");
+        grid.querySelectorAll("[data-pick-world]").forEach((b) => {
+          b.addEventListener("click", () => {
+            applyWorld(b.dataset.pickWorld, true);
+            if (typeof beepTouch === "function") beepTouch();
+          });
+        });
+      }
+
+      function renderSkins() {
+        const grid = document.getElementById("dmSkinsGrid");
+        if (!grid) return;
+        grid.innerHTML = SKINS.map((s) => {
+          const on = s.id === curSkin;
+          return `
+            <button type="button" data-pick-skin="${s.id}" class="rounded-2xl overflow-hidden border-2 ${on ? "border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.5)]" : "border-white/15 hover:border-cyan-300"} bg-slate-900 text-left transition cursor-pointer">
+              <div class="h-14 w-full" style="background:${s.sw}"></div>
+              <div class="p-2.5 flex items-center justify-between gap-1">
+                <span class="text-xs font-black text-white truncate">${s.name}</span>
+                ${on ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-stone-950 text-[9px] font-black">ON</span>` : ""}
+              </div>
+            </button>
+          `;
+        }).join("");
+        grid.querySelectorAll("[data-pick-skin]").forEach((b) => {
+          b.addEventListener("click", () => {
+            applySkin(b.dataset.pickSkin, true);
+            if (typeof beepTouch === "function") beepTouch();
+          });
+        });
+      }
+
+      const modal = document.getElementById("dmThemesModal");
+      document.getElementById("openThemesBtn")?.addEventListener("click", () => {
+        renderWorlds();
+        renderSkins();
+        modal?.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      });
+      const closeModal = () => { modal?.classList.add("hidden"); document.body.style.overflow = ""; };
+      document.getElementById("closeThemesModalBtn")?.addEventListener("click", closeModal);
+      modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) closeModal(); });
+
+      document.querySelectorAll(".dm-theme-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          const tab = b.dataset.themeTab;
+          document.getElementById("dmWorldsGrid")?.classList.toggle("hidden", tab !== "worlds");
+          document.getElementById("dmSkinsGrid")?.classList.toggle("hidden", tab !== "skins");
+          document.querySelectorAll(".dm-theme-tab").forEach((x) => {
+            const on = x.dataset.themeTab === tab;
+            x.className = on
+              ? "dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-fuchsia-500 text-white font-black text-xs sm:text-sm cursor-pointer"
+              : "dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm cursor-pointer";
+          });
+        });
+      });
+
+      document.getElementById("themesSurpriseBtn")?.addEventListener("click", () => {
+        const w = WORLDS[Math.floor(Math.random() * WORLDS.length)];
+        const s = SKINS[Math.floor(Math.random() * SKINS.length)];
+        applyWorld(w.id, true);
+        applySkin(s.id, true);
+        if (typeof beepTouch === "function") beepTouch();
+      });
+      document.getElementById("themesResetBtn")?.addEventListener("click", () => {
+        applyWorld("pub", true);
+        applySkin("emerald", true);
+      });
+
+      // Apply saved visitor vibe on load
+      applyWorld(curWorld, false);
+      applySkin(curSkin, false);
     })();
   </script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
