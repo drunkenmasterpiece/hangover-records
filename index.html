@@ -14219,6 +14219,133 @@
       }
     })();
   </script>
+  <script>
+    (function initMobileBackGuard() {
+      // Keeps phone Back-swipe / Back button INSIDE the site when any popup or game panel is open!
+      const MODAL_CLOSE_MAP = {
+        dmPlaylistModal: "closePlaylistModalBtn",
+        dmThemesModal: "closeThemesModalBtn",
+        karaokeModal: "closeKaraokeModalBtn",
+        tvPartyOverlay: "tvExitBtn",
+        photoLightboxModal: "closePhotoLightboxBtn",
+        welcomeRegularModal: "closeWelcomeModalBtn",
+        profileWallModal: "closeProfileWallBtn",
+        bmInspectModal: "closeBmInspectBtn",
+        dmRecipeVideoModal: "dmRecipeVideoClose",
+        interactiveBarModal: "closeInteractiveBarBtn"
+      };
+      const ARCADE_IDS = ["dartsSection", "pongSection", "poolSection", "quizSection", "quizNightSection", "musicQuizSection", "riddleSection"];
+      const modalStack = [];
+      let suppressNextPop = false;
+      let closingViaPop = false;
+
+      function isVisible(el) {
+        return !!(el && !el.classList.contains("hidden"));
+      }
+      function pushGuard(key) {
+        try { history.pushState({ dmBack: key }, "", location.href); } catch {}
+      }
+      function popOwnGuard() {
+        try {
+          if (history.state && history.state.dmBack) {
+            suppressNextPop = true;
+            history.back();
+          }
+        } catch {}
+      }
+      function closeModalEl(id) {
+        const btn = document.getElementById(MODAL_CLOSE_MAP[id]);
+        if (btn) btn.click();
+        else {
+          const el = document.getElementById(id);
+          if (el) { el.classList.add("hidden"); document.body.style.overflow = ""; }
+        }
+      }
+
+      // Watch every modal dialog open/close automatically (zero coupling to existing click handlers!)
+      Object.keys(MODAL_CLOSE_MAP).forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let wasOpen = isVisible(el);
+        const mo = new MutationObserver(() => {
+          const open = isVisible(el);
+          if (open === wasOpen) return;
+          wasOpen = open;
+          if (open) {
+            if (!modalStack.includes(id)) modalStack.push(id);
+            pushGuard("modal:" + id);
+          } else {
+            const idx = modalStack.lastIndexOf(id);
+            if (idx >= 0) modalStack.splice(idx, 1);
+            if (!closingViaPop) popOwnGuard();
+          }
+        });
+        mo.observe(el, { attributes: true, attributeFilter: ["class"] });
+      });
+
+      // Also guard open Arcade Game panels (Pool, Beer Pong, Darts, Quizzes, Riddles)
+      let openArcadeId = null;
+      let arcadeGuardPushed = false;
+      ARCADE_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const mo = new MutationObserver(() => {
+          const anyOpen = ARCADE_IDS.find((x) => isVisible(document.getElementById(x))) || null;
+          if (anyOpen && !arcadeGuardPushed) {
+            arcadeGuardPushed = true;
+            openArcadeId = anyOpen;
+            pushGuard("arcade:" + anyOpen);
+          } else if (anyOpen) {
+            openArcadeId = anyOpen;
+          } else if (!anyOpen && arcadeGuardPushed) {
+            arcadeGuardPushed = false;
+            openArcadeId = null;
+            if (!closingViaPop && !modalStack.length) popOwnGuard();
+          }
+        });
+        mo.observe(el, { attributes: true, attributeFilter: ["class"] });
+      });
+
+      // Handle phone edge-swipe Back / hardware Back button
+      window.addEventListener("popstate", () => {
+        if (suppressNextPop) {
+          suppressNextPop = false;
+          return;
+        }
+        if (modalStack.length > 0) {
+          const topId = modalStack[modalStack.length - 1];
+          closingViaPop = true;
+          try { closeModalEl(topId); } finally {
+            setTimeout(() => { closingViaPop = false; }, 60);
+          }
+          return;
+        }
+        // Fallback: if any modal is visible even if not tracked in stack, close it!
+        for (const id of Object.keys(MODAL_CLOSE_MAP).reverse()) {
+          if (isVisible(document.getElementById(id))) {
+            closingViaPop = true;
+            try { closeModalEl(id); } finally {
+              setTimeout(() => { closingViaPop = false; }, 60);
+            }
+            return;
+          }
+        }
+        // If an Arcade game panel is open, collapse it back to the pub homepage!
+        if (openArcadeId) {
+          const aid = openArcadeId;
+          closingViaPop = true;
+          try {
+            if (typeof switchArcadeGame === "function") switchArcadeGame(aid);
+            else document.getElementById(aid)?.classList.add("hidden");
+            openArcadeId = null;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } finally {
+            setTimeout(() => { closingViaPop = false; }, 60);
+          }
+        }
+      });
+    })();
+  </script>
   <script src="./assets/jukeboxes.js?v=2"></script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 </body>
