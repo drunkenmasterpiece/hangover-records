@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=3dgames" />
+  <link rel="stylesheet" href="./assets/styles.css?v=20cabs" />
   <script>
     (function () {
       try {
@@ -1615,15 +1615,15 @@
     }
     #mainJukeboxChassis.tt-chassis {
       filter:
-        hue-rotate(var(--jb-skin-hue, 0deg))
-        saturate(var(--jb-skin-sat, 1))
-        brightness(var(--jb-skin-bri, 1))
-        drop-shadow(0 0 18px var(--jb-skin-glow, rgba(52,211,153,0.52)))
-        drop-shadow(0 0 38px var(--jb-skin-glow2, rgba(14,165,233,0.34)))
+        drop-shadow(0 0 22px var(--jb-skin-glow, rgba(52,211,153,0.52)))
+        drop-shadow(0 0 44px var(--jb-skin-glow2, rgba(14,165,233,0.34)))
         drop-shadow(0 36px 76px rgba(0,0,0,0.92));
     }
-    #mainJukeboxChassis .tt-inner-glass {
-      filter: hue-rotate(calc(var(--jb-skin-hue, 0deg) * -1));
+    @media (min-width: 1024px) {
+      #mainJukeboxChassis.tt-chassis {
+        border-width: 60px 72px 58px 72px;
+        border-image-width: 60px 72px 58px 72px;
+      }
     }
     html.dm-tv-lite .dm-world-drift { animation: none !important; transform: none !important; }
     @media (prefers-reduced-motion: reduce) {
@@ -13624,28 +13624,28 @@
         { id: "noir",      name: "1940s Jazz Noir",       emoji: "🎷", img: "./assets/bgs/noir.webp",        mp4: `${R2_BG_BASE}/noir.mp4` }
       ];
 
-      // 20 instant 0-KB CSS Jukebox Cabinet Skins (rotates the photoreal LED bezel colour while keeping inner screens true-colour!)
+      // 20 REAL BESPOKE PHOTOREAL 3D JUKEBOX CABINETS (each swaps the entire physical frame — 1-tap instant!)
       const SKINS = [
-        { id: "emerald",  name: "NSM Emerald",       hue: 0,    sat: 1.0,  bri: 1.0,  sw: "linear-gradient(135deg,#34d399,#38bdf8)" },
-        { id: "cobalt",   name: "Electric Cobalt",   hue: 32,   sat: 1.15, bri: 1.02, sw: "linear-gradient(135deg,#38bdf8,#6366f1)" },
-        { id: "royal",    name: "Royal Indigo",      hue: 72,   sat: 1.2,  bri: 1.02, sw: "linear-gradient(135deg,#6366f1,#a855f7)" },
-        { id: "violet",   name: "Neon Violet",       hue: 108,  sat: 1.25, bri: 1.05, sw: "linear-gradient(135deg,#a855f7,#ec4899)" },
-        { id: "cyber",    name: "Cyberpunk Pink",    hue: 145,  sat: 1.35, bri: 1.05, sw: "linear-gradient(135deg,#ec4899,#22d3ee)" },
-        { id: "cherry",   name: "Cherry Wurlitzer",  hue: 185,  sat: 1.35, bri: 1.02, sw: "linear-gradient(135deg,#f43f5e,#fb7185)" },
-        { id: "lava",     name: "Molten Lava",       hue: 210,  sat: 1.4,  bri: 1.04, sw: "linear-gradient(135deg,#ef4444,#f97316)" },
-        { id: "sunset",   name: "Bristol Sunset",    hue: 228,  sat: 1.32, bri: 1.06, sw: "linear-gradient(135deg,#f97316,#facc15)" },
-        { id: "gold",     name: "VIP Gold Lounge",   hue: 245,  sat: 1.28, bri: 1.1,  sw: "linear-gradient(135deg,#eab308,#fef08a)" },
-        { id: "champagne",name: "Champagne Chrome",  hue: 252,  sat: 0.72, bri: 1.16, sw: "linear-gradient(135deg,#fef3c7,#cbd5e1)" },
-        { id: "toxic",    name: "Toxic Acid Lime",   hue: 288,  sat: 1.42, bri: 1.08, sw: "linear-gradient(135deg,#84cc16,#22c55e)" },
-        { id: "matrix",   name: "Laser Matrix",      hue: 318,  sat: 1.45, bri: 1.0,  sw: "linear-gradient(135deg,#10b981,#065f46)" },
-        { id: "arctic",   name: "Arctic Ice",        hue: 18,   sat: 0.85, bri: 1.15, sw: "linear-gradient(135deg,#e0f2fe,#38bdf8)" },
-        { id: "rosegold", name: "Rose Gold Fizz",    hue: 168,  sat: 0.88, bri: 1.1,  sw: "linear-gradient(135deg,#fda4af,#fcd34d)" },
-        { id: "copper",   name: "Steampunk Copper",  hue: 222,  sat: 0.92, bri: 0.96, sw: "linear-gradient(135deg,#b45309,#f59e0b)" },
-        { id: "irish",    name: "Emerald Snug",      hue: 335,  sat: 1.25, bri: 0.95, sw: "linear-gradient(135deg,#059669,#fde047)" },
-        { id: "disco",    name: "Mirror Disco",      hue: 0,    sat: 0.08, bri: 1.24, sw: "linear-gradient(135deg,#f8fafc,#64748b)" },
-        { id: "stealth",  name: "Stealth Carbon",    hue: 0,    sat: 0.3,  bri: 0.78, sw: "linear-gradient(135deg,#334155,#0f172a)" },
-        { id: "festive",  name: "Festive Xmas",      hue: 196,  sat: 1.2,  bri: 1.05, sw: "linear-gradient(135deg,#dc2626,#16a34a)" },
-        { id: "synth",    name: "80s Synthwave",     hue: 128,  sat: 1.4,  bri: 1.06, sw: "linear-gradient(135deg,#c084fc,#fb7185)" }
+        { id: "emerald",     name: "NSM Emerald Classic",    frame: "./assets/jukebox-frame.webp",      thumb: "./assets/frames/emerald_thumb.webp",     glow: "rgba(52,211,153,0.55)",  glow2: "rgba(14,165,233,0.36)" },
+        { id: "vinyl",       name: "1950s Vinyl Wurlitzer",  frame: "./assets/frames/vinyl.webp",       thumb: "./assets/frames/vinyl_thumb.webp",       glow: "rgba(244,63,94,0.55)",   glow2: "rgba(251,191,36,0.36)" },
+        { id: "masterpiece", name: "Futuristic Masterpiece", frame: "./assets/frames/masterpiece.webp", thumb: "./assets/frames/masterpiece_thumb.webp", glow: "rgba(34,211,238,0.55)",  glow2: "rgba(245,158,11,0.35)" },
+        { id: "steampunk",   name: "Steampunk Clockwork",    frame: "./assets/frames/steampunk.webp",   thumb: "./assets/frames/steampunk_thumb.webp",   glow: "rgba(245,158,11,0.55)",  glow2: "rgba(180,83,9,0.40)" },
+        { id: "deco",        name: "Art Deco Gold Palace",   frame: "./assets/frames/deco.webp",        thumb: "./assets/frames/deco_thumb.webp",        glow: "rgba(250,204,21,0.52)",  glow2: "rgba(217,119,6,0.35)" },
+        { id: "rockabilly",  name: "Rockabilly Hot-Rod",     frame: "./assets/frames/rockabilly.webp",  thumb: "./assets/frames/rockabilly_thumb.webp",  glow: "rgba(239,68,68,0.58)",   glow2: "rgba(248,250,252,0.28)" },
+        { id: "victorian",   name: "Victorian Gramophone",   frame: "./assets/frames/victorian.webp",   thumb: "./assets/frames/victorian_thumb.webp",   glow: "rgba(217,119,6,0.52)",   glow2: "rgba(120,53,15,0.42)" },
+        { id: "cyberpunk",   name: "Cyberpunk Neon Rig",     frame: "./assets/frames/cyberpunk.webp",   thumb: "./assets/frames/cyberpunk_thumb.webp",   glow: "rgba(236,72,153,0.58)",  glow2: "rgba(34,211,238,0.42)" },
+        { id: "lava",        name: "Molten Obsidian Forge",  frame: "./assets/frames/lava.webp",        thumb: "./assets/frames/lava_thumb.webp",        glow: "rgba(249,115,22,0.62)",  glow2: "rgba(220,38,38,0.42)" },
+        { id: "submarine",   name: "Deep-Sea Submarine",     frame: "./assets/frames/submarine.webp",   thumb: "./assets/frames/submarine_thumb.webp",   glow: "rgba(20,184,166,0.55)",  glow2: "rgba(180,83,9,0.34)" },
+        { id: "synth",       name: "80s Synthwave Deck",     frame: "./assets/frames/synth.webp",       thumb: "./assets/frames/synth_thumb.webp",       glow: "rgba(192,132,252,0.58)", glow2: "rgba(244,114,182,0.40)" },
+        { id: "crystal",     name: "Arctic Ice Cathedral",   frame: "./assets/frames/crystal.webp",     thumb: "./assets/frames/crystal_thumb.webp",     glow: "rgba(56,189,248,0.62)",  glow2: "rgba(224,242,254,0.38)" },
+        { id: "tiki",        name: "Tropical Bamboo Tiki",   frame: "./assets/frames/tiki.webp",        thumb: "./assets/frames/tiki_thumb.webp",        glow: "rgba(251,191,36,0.54)",  glow2: "rgba(217,119,6,0.36)" },
+        { id: "pirate",      name: "Shipwreck Galleon",      frame: "./assets/frames/pirate.webp",      thumb: "./assets/frames/pirate_thumb.webp",      glow: "rgba(245,158,11,0.50)",  glow2: "rgba(120,53,15,0.42)" },
+        { id: "gothic",      name: "Gothic Cathedral",       frame: "./assets/frames/gothic.webp",      thumb: "./assets/frames/gothic_thumb.webp",      glow: "rgba(225,29,72,0.56)",   glow2: "rgba(88,28,135,0.36)" },
+        { id: "disco",       name: "70s Mirrorball Disco",   frame: "./assets/frames/disco.webp",       thumb: "./assets/frames/disco_thumb.webp",       glow: "rgba(248,250,252,0.52)", glow2: "rgba(253,224,71,0.32)" },
+        { id: "vip",         name: "Gold & Marble VIP",      frame: "./assets/frames/vip.webp",         thumb: "./assets/frames/vip_thumb.webp",         glow: "rgba(250,204,21,0.56)",  glow2: "rgba(248,250,252,0.30)" },
+        { id: "irish",       name: "Irish Whiskey Barrel",   frame: "./assets/frames/irish.webp",       thumb: "./assets/frames/irish_thumb.webp",       glow: "rgba(16,185,129,0.56)",  glow2: "rgba(245,158,11,0.32)" },
+        { id: "festive",     name: "Festive Xmas Mantle",    frame: "./assets/frames/festive.webp",     thumb: "./assets/frames/festive_thumb.webp",     glow: "rgba(220,38,38,0.52)",   glow2: "rgba(22,163,74,0.42)" },
+        { id: "space",       name: "Orbital Starbridge",     frame: "./assets/frames/space.webp",       thumb: "./assets/frames/space_thumb.webp",       glow: "rgba(56,189,248,0.58)",  glow2: "rgba(226,232,240,0.35)" }
       ];
 
       let curWorld = "pub";
@@ -13691,9 +13691,9 @@
         if (save) try { localStorage.setItem("dm_skin", s.id); } catch {}
         const ch = document.getElementById("mainJukeboxChassis");
         if (ch) {
-          ch.style.setProperty("--jb-skin-hue", `${s.hue}deg`);
-          ch.style.setProperty("--jb-skin-sat", String(s.sat));
-          ch.style.setProperty("--jb-skin-bri", String(s.bri));
+          ch.style.borderImageSource = `url('${s.frame}')`;
+          ch.style.setProperty("--jb-skin-glow", s.glow);
+          ch.style.setProperty("--jb-skin-glow2", s.glow2);
         }
         renderSkins();
       }
@@ -13729,11 +13729,13 @@
         grid.innerHTML = SKINS.map((s) => {
           const on = s.id === curSkin;
           return `
-            <button type="button" data-pick-skin="${s.id}" class="rounded-2xl overflow-hidden border-2 ${on ? "border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.5)]" : "border-white/15 hover:border-cyan-300"} bg-slate-900 text-left transition cursor-pointer">
-              <div class="h-14 w-full" style="background:${s.sw}"></div>
-              <div class="p-2.5 flex items-center justify-between gap-1">
-                <span class="text-xs font-black text-white truncate">${s.name}</span>
-                ${on ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-stone-950 text-[9px] font-black">ON</span>` : ""}
+            <button type="button" data-pick-skin="${s.id}" class="group relative rounded-2xl overflow-hidden border-2 ${on ? "border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.55)]" : "border-white/15 hover:border-cyan-300"} bg-black text-left transition cursor-pointer">
+              <div class="w-full aspect-video bg-black flex items-center justify-center overflow-hidden p-1">
+                <img src="${s.thumb}" alt="${s.name}" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition duration-300" />
+              </div>
+              <div class="px-2.5 py-2 bg-slate-950/95 border-t border-white/10 flex items-center justify-between gap-1">
+                <span class="text-[11px] font-black text-white truncate">${s.name}</span>
+                ${on ? `<span class="shrink-0 px-1.5 py-0.5 rounded bg-amber-400 text-stone-950 text-[9px] font-black">ON</span>` : ""}
               </div>
             </button>
           `;
