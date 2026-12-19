@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=quiz10s" />
+  <link rel="stylesheet" href="./assets/styles.css?v=3dgames" />
   <script>
     (function () {
       try {
@@ -2493,6 +2493,10 @@
             <button id="pong6CupsBtn" class="px-2.5 py-1.5 bg-rose-500 text-white transition cursor-pointer">6 Cups</button>
             <button id="pong10CupsBtn" class="px-2.5 py-1.5 text-rose-200 hover:bg-rose-900/50 transition cursor-pointer">10 Cups</button>
           </div>
+          <button id="pong3dToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-black transition cursor-pointer">🧊 3D Pro</button>
+          <button id="pong3dBotBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/45 text-cyan-200 text-xs font-bold transition cursor-pointer">👥 Pass &amp; Play</button>
+          <button id="pong3dCamBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-100 text-xs font-bold transition cursor-pointer">🎥 View</button>
+          <button id="pongFsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-100 text-xs font-bold transition cursor-pointer">⛶ Full</button>
           <button id="pongShareBtn" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-black transition cursor-pointer">🍻 Share Round</button>
           <button id="pongResetBtn" class="px-3 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/60 text-amber-100 text-xs font-black transition cursor-pointer">
             ↻ Re-Rack
@@ -2503,7 +2507,8 @@
       <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <!-- 3D Perspective Beer Pong Table Canvas -->
         <div class="lg:col-span-7 flex flex-col items-center">
-          <div class="w-full max-w-[560px] rounded-2xl overflow-hidden border-2 border-amber-400/65 shadow-[0_0_40px_rgba(0,0,0,0.9)] bg-black relative">
+          <div id="pongTableFrame" class="w-full max-w-[680px] rounded-2xl overflow-hidden border-2 border-amber-400/65 shadow-[0_0_40px_rgba(0,0,0,0.9)] bg-black relative">
+            <div id="pong3dHost" class="hidden w-full"></div>
             <canvas id="pongCanvas" width="560" height="420"
                     class="w-full h-auto block cursor-grab active:cursor-grabbing select-none touch-none"></canvas>
           </div>
@@ -2557,6 +2562,9 @@
           <button id="poolMode2PBtn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs cursor-pointer">👥 2 Players</button>
           <button id="poolSipRulesBtn" type="button" class="min-h-[44px] px-3 py-2 rounded-xl bg-rose-950/90 hover:bg-rose-900 border border-rose-400/55 text-rose-200 font-bold text-xs cursor-pointer">🍻 Sip Rules: ON</button>
           <button id="poolEasyAimBtn" type="button" class="min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/45 text-cyan-200 font-bold text-xs cursor-pointer">🎯 Aim: Normal</button>
+          <button id="pool3dToggleBtn" type="button" class="min-h-[44px] px-3 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black text-xs cursor-pointer">🧊 3D Pro</button>
+          <button id="pool3dCamBtn" type="button" class="min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs cursor-pointer">🎥 3D / Top</button>
+          <button id="poolFsBtn" type="button" class="min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs cursor-pointer">⛶ Full</button>
           <button id="poolResetBtn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/55 text-emerald-200 font-black text-xs cursor-pointer">↺ Re-Rack</button>
           <button id="poolShareBtn" type="button" class="hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 font-black text-xs shadow cursor-pointer">🍻 Share Round</button>
         </div>
@@ -2609,10 +2617,13 @@
 
       <!-- Main Table + Pro Control Console -->
       <div class="mt-3.5 rounded-2xl overflow-hidden border-2 border-amber-500/55 bg-stone-950 p-2 sm:p-3.5 shadow-[0_14px_45px_rgba(0,0,0,0.9)] space-y-3">
-        <!-- HiDPI Championship Pool Table Canvas -->
-        <canvas id="poolCanvas" width="960" height="512"
-                class="w-full h-auto block rounded-xl cursor-crosshair select-none shadow-inner"
-                style="touch-action: none;"></canvas>
+        <!-- HiDPI Championship Pool Table Canvas (True 3D WebGL + Lightweight 2D fallback) -->
+        <div id="poolTableFrame" class="w-full rounded-xl overflow-hidden bg-black relative">
+          <div id="pool3dHost" class="hidden w-full"></div>
+          <canvas id="poolCanvas" width="960" height="512"
+                  class="w-full h-auto block rounded-xl cursor-crosshair select-none shadow-inner"
+                  style="touch-action: none;"></canvas>
+        </div>
 
         <!-- Pro Shooter Bar: Miniclip-Style Cue Pull Slider + Spin Control + Fine Aim + Smash Break -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center bg-black/75 border border-amber-400/35 rounded-xl p-3">
@@ -9510,6 +9521,12 @@
       if ((collapsing || targetId !== "musicQuizSection") && typeof mqStopAll === "function") {
         mqStopAll();
       }
+      if ((collapsing || targetId !== "poolSection") && window.dmSetPool3DActive) {
+        window.dmSetPool3DActive(false);
+      }
+      if ((collapsing || targetId !== "pongSection") && window.dmSetPong3DActive) {
+        window.dmSetPong3DActive(false);
+      }
       if (collapsing) {
         panels.forEach((p) => p.classList.add("hidden"));
         document.querySelectorAll("#arcadeTabBar .arcade-tab").forEach((btn) => {
@@ -9530,6 +9547,12 @@
       }
       if (targetId === "riddleSection" && typeof ridEnsureLoaded === "function") {
         ridEnsureLoaded();
+      }
+      if (targetId === "poolSection" && typeof window.dmOnOpenPool === "function") {
+        setTimeout(window.dmOnOpenPool, 40);
+      }
+      if (targetId === "pongSection" && typeof window.dmOnOpenPong === "function") {
+        setTimeout(window.dmOnOpenPong, 40);
       }
       panels.forEach((p) => {
         p.classList.toggle("hidden", p.id !== targetId);
@@ -13789,6 +13812,268 @@
       document.getElementById("dmRecipeVideoClose")?.addEventListener("click", close);
       modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("hidden")) close(); });
+    })();
+  </script>
+  <script>
+    (function init3DArcadeBridge() {
+      const loaded = {};
+      function loadScriptOnce(src) {
+        if (loaded[src]) return loaded[src];
+        loaded[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error("Failed to load " + src));
+          document.head.appendChild(s);
+        });
+        return loaded[src];
+      }
+
+      function canUse3D() {
+        if (window.__DM_TV_LITE__ || document.documentElement.classList.contains("dm-tv-lite")) return false;
+        try {
+          const c = document.createElement("canvas");
+          return !!(c.getContext("webgl2") || c.getContext("webgl") || c.getContext("experimental-webgl"));
+        } catch { return false; }
+      }
+
+      function toggleFullscreen(el) {
+        if (!el) return;
+        if (document.fullscreenElement) document.exitFullscreen?.();
+        else el.requestFullscreen?.().catch(() => {});
+      }
+
+      // ===== 3D 8-BALL POOL =====
+      let pool3dOn = false;
+      let poolWant3D = canUse3D();
+      let poolMode = "bot";
+      let poolSpinX = 0, poolSpinY = 0;
+      const poolHost = document.getElementById("pool3dHost");
+      const poolCanvas2d = document.getElementById("poolCanvas");
+      const poolToggleBtn = document.getElementById("pool3dToggleBtn");
+      const poolCamBtn = document.getElementById("pool3dCamBtn");
+      const poolFsBtn = document.getElementById("poolFsBtn");
+
+      function syncPoolUI() {
+        if (poolToggleBtn) {
+          poolToggleBtn.textContent = pool3dOn ? "🧊 3D Pro: ON" : "📋 2D Mode";
+          poolToggleBtn.className = pool3dOn
+            ? "min-h-[44px] px-3 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black text-xs cursor-pointer"
+            : "min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-200 font-bold text-xs cursor-pointer";
+        }
+        if (poolCamBtn) poolCamBtn.classList.toggle("hidden", !pool3dOn);
+      }
+
+      async function setPool3DActive(active) {
+        if (!poolHost || !poolCanvas2d) return;
+        if (!active) {
+          pool3dOn = false;
+          window.DM_POOL_3D?.unmount();
+          poolHost.classList.add("hidden");
+          poolCanvas2d.classList.remove("hidden");
+          syncPoolUI();
+          return;
+        }
+        if (!canUse3D()) {
+          poolWant3D = false;
+          syncPoolUI();
+          return;
+        }
+        try {
+          poolHost.classList.remove("hidden");
+          poolCanvas2d.classList.add("hidden");
+          if (!window.DM_POOL_3D?.isMounted()) {
+            poolHost.innerHTML = `<div class="py-20 text-center text-sm font-black text-amber-200">🎱 Loading True 3D Pub Pool Table…</div>`;
+            await loadScriptOnce("./assets/vendor/three.min.js");
+            await loadScriptOnce("./assets/games/pool3d.js?v=1");
+            window.DM_POOL_3D.mount(poolHost);
+            window.DM_POOL_3D.setMode(poolMode);
+          }
+          pool3dOn = true;
+        } catch (err) {
+          pool3dOn = false;
+          poolHost.classList.add("hidden");
+          poolCanvas2d.classList.remove("hidden");
+        }
+        syncPoolUI();
+      }
+      window.dmSetPool3DActive = setPool3DActive;
+      window.dmOnOpenPool = () => { if (poolWant3D) setPool3DActive(true); else syncPoolUI(); };
+
+      poolToggleBtn?.addEventListener("click", () => {
+        poolWant3D = !pool3dOn;
+        setPool3DActive(poolWant3D);
+      });
+      poolCamBtn?.addEventListener("click", () => {
+        if (!pool3dOn || !window.DM_POOL_3D) return;
+        const m = window.DM_POOL_3D.toggleCamera();
+        poolCamBtn.textContent = m === "top" ? "🎥 Top View" : "🎥 3D View";
+      });
+      poolFsBtn?.addEventListener("click", () => toggleFullscreen(document.getElementById("poolTableFrame")));
+
+      // Capture-phase bridge so existing Pool buttons drive 3D seamlessly when 3D is active!
+      const poolIntercept = (id, fn) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("click", (e) => {
+          if (!pool3dOn || !window.DM_POOL_3D?.isMounted()) return;
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          fn(el);
+        }, true);
+      };
+      poolIntercept("poolModeBotBtn", (el) => {
+        poolMode = "bot";
+        window.DM_POOL_3D.setMode("bot");
+        el.className = "min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs cursor-pointer";
+        const b2 = document.getElementById("poolMode2PBtn");
+        if (b2) b2.className = "min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs cursor-pointer";
+      });
+      poolIntercept("poolMode2PBtn", (el) => {
+        poolMode = "2p";
+        window.DM_POOL_3D.setMode("2p");
+        el.className = "min-h-[44px] px-3.5 py-2 rounded-xl bg-cyan-400 text-stone-950 font-black text-xs cursor-pointer";
+        const b1 = document.getElementById("poolModeBotBtn");
+        if (b1) b1.className = "min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs cursor-pointer";
+      });
+      poolIntercept("poolSipRulesBtn", (el) => {
+        const on = window.DM_POOL_3D.toggleSip();
+        el.textContent = on ? "🍻 Sip Rules: ON" : "🍻 Sip Rules: OFF";
+      });
+      poolIntercept("poolEasyAimBtn", (el) => {
+        const on = window.DM_POOL_3D.toggleAim();
+        el.textContent = on ? "🎯 Aim: Easy Pro" : "🎯 Aim: Normal";
+      });
+      poolIntercept("poolResetBtn", () => window.DM_POOL_3D.reset());
+      poolIntercept("poolAimLeftBtn", () => window.DM_POOL_3D.nudgeAim(-0.032));
+      poolIntercept("poolAimRightBtn", () => window.DM_POOL_3D.nudgeAim(0.032));
+      poolIntercept("poolAutoBreakBtn", () => window.DM_POOL_3D.smashBreak());
+      poolIntercept("poolSpinCanvasBtn", () => {
+        const presets = [[0, 0, "Centre"], [0, 0.85, "Topspin"], [0, -0.85, "Backspin"], [-0.85, 0, "Left Spin"], [0.85, 0, "Right Spin"]];
+        const idx = (presets.findIndex((p) => p[0] === poolSpinX && p[1] === poolSpinY) + 1) % presets.length;
+        const [sx, sy, lbl] = presets[idx];
+        poolSpinX = sx; poolSpinY = sy;
+        window.DM_POOL_3D.setSpin(sx, sy);
+        const dot = document.getElementById("poolSpinDot");
+        if (dot) { dot.style.left = `${50 + sx * 28}%`; dot.style.top = `${50 - sy * 28}%`; }
+        const lb = document.getElementById("poolSpinLabel");
+        if (lb) lb.textContent = lbl;
+      });
+
+      // ===== 3D BEER PONG =====
+      let pong3dOn = false;
+      let pongWant3D = canUse3D();
+      const pongHost = document.getElementById("pong3dHost");
+      const pongCanvas2d = document.getElementById("pongCanvas");
+      const pongToggleBtn = document.getElementById("pong3dToggleBtn");
+      const pongBotBtn = document.getElementById("pong3dBotBtn");
+      const pongCamBtn = document.getElementById("pong3dCamBtn");
+      const pongFsBtn = document.getElementById("pongFsBtn");
+
+      function syncPongUI() {
+        if (pongToggleBtn) {
+          pongToggleBtn.textContent = pong3dOn ? "🧊 3D Pro: ON" : "📋 2D Mode";
+          pongToggleBtn.className = pong3dOn
+            ? "px-2.5 py-1.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-black transition cursor-pointer"
+            : "px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-200 text-xs font-bold transition cursor-pointer";
+        }
+        if (pongBotBtn) pongBotBtn.classList.toggle("hidden", !pong3dOn);
+        if (pongCamBtn) pongCamBtn.classList.toggle("hidden", !pong3dOn);
+      }
+
+      async function setPong3DActive(active) {
+        if (!pongHost || !pongCanvas2d) return;
+        if (!active) {
+          pong3dOn = false;
+          window.DM_PONG_3D?.unmount();
+          pongHost.classList.add("hidden");
+          pongCanvas2d.classList.remove("hidden");
+          syncPongUI();
+          return;
+        }
+        if (!canUse3D()) {
+          pongWant3D = false;
+          syncPongUI();
+          return;
+        }
+        try {
+          pongHost.classList.remove("hidden");
+          pongCanvas2d.classList.add("hidden");
+          if (!window.DM_PONG_3D?.isMounted()) {
+            pongHost.innerHTML = `<div class="py-20 text-center text-sm font-black text-amber-200">🏓 Loading True 3D Pub Beer Pong…</div>`;
+            await loadScriptOnce("./assets/vendor/three.min.js");
+            await loadScriptOnce("./assets/games/pong3d.js?v=1");
+            window.DM_PONG_3D.mount(pongHost);
+          }
+          pong3dOn = true;
+        } catch (err) {
+          pong3dOn = false;
+          pongHost.classList.add("hidden");
+          pongCanvas2d.classList.remove("hidden");
+        }
+        syncPongUI();
+      }
+      window.dmSetPong3DActive = setPong3DActive;
+      window.dmOnOpenPong = () => { if (pongWant3D) setPong3DActive(true); else syncPongUI(); };
+
+      pongToggleBtn?.addEventListener("click", () => {
+        pongWant3D = !pong3dOn;
+        setPong3DActive(pongWant3D);
+      });
+      pongBotBtn?.addEventListener("click", () => {
+        if (!pong3dOn || !window.DM_PONG_3D) return;
+        window.DM_PONG_3D.toggleBot();
+      });
+      pongCamBtn?.addEventListener("click", () => {
+        if (!pong3dOn || !window.DM_PONG_3D) return;
+        const high = window.DM_PONG_3D.toggleCamera();
+        pongCamBtn.textContent = high ? "🎥 High Angle" : "🎥 Eye-Level";
+      });
+      pongFsBtn?.addEventListener("click", () => toggleFullscreen(document.getElementById("pongTableFrame")));
+
+      // Capture-phase bridge for Beer Pong controls
+      document.querySelectorAll(".pong-pcount-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (!pong3dOn || !window.DM_PONG_3D?.isMounted()) return;
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          const n = Number(btn.dataset.pcount || 2);
+          document.querySelectorAll(".pong-pcount-btn").forEach((b) => {
+            const on = b === btn;
+            b.className = on
+              ? "pong-pcount-btn px-2.5 py-1.5 bg-amber-400 text-stone-950 transition cursor-pointer"
+              : "pong-pcount-btn px-2.5 py-1.5 text-amber-200 hover:bg-amber-900/50 transition cursor-pointer";
+          });
+          window.DM_PONG_3D.setPlayers(n);
+        }, true);
+      });
+      const pongIntercept = (id, fn) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("click", (e) => {
+          if (!pong3dOn || !window.DM_PONG_3D?.isMounted()) return;
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          fn(el);
+        }, true);
+      };
+      pongIntercept("pong6CupsBtn", (el) => {
+        window.DM_PONG_3D.setCups(6);
+        el.className = "px-2.5 py-1.5 bg-rose-500 text-white transition cursor-pointer";
+        const b10 = document.getElementById("pong10CupsBtn");
+        if (b10) b10.className = "px-2.5 py-1.5 text-rose-200 hover:bg-rose-900/50 transition cursor-pointer";
+      });
+      pongIntercept("pong10CupsBtn", (el) => {
+        window.DM_PONG_3D.setCups(10);
+        el.className = "px-2.5 py-1.5 bg-rose-500 text-white transition cursor-pointer";
+        const b6 = document.getElementById("pong6CupsBtn");
+        if (b6) b6.className = "px-2.5 py-1.5 text-rose-200 hover:bg-rose-900/50 transition cursor-pointer";
+      });
+      pongIntercept("pongResetBtn", () => window.DM_PONG_3D.reset());
+
+      syncPoolUI();
+      syncPongUI();
     })();
   </script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
