@@ -189,6 +189,14 @@
   let curMachine = "nsm-3wing";
   let searchTerm = "";
   let flipPage = 0;
+  let eraFilter = "all"; // all | vintage | retro | future
+
+  function getEraGroup(era) {
+    const y = Number(era) || 2026;
+    if (y <= 1968) return "vintage";
+    if (y <= 2001) return "retro";
+    return "future";
+  }
 
   try {
     const saved = localStorage.getItem("dm_machine");
@@ -491,12 +499,28 @@
   function renderPicker() {
     const grid = document.getElementById("dmMachinesGrid");
     if (!grid) return;
-    grid.innerHTML = MACHINES.map((m) => {
+    const filtered = eraFilter === "all" ? MACHINES : MACHINES.filter((m) => getEraGroup(m.era) === eraFilter);
+    const filterBar = document.getElementById("dmMachinesEraBar");
+    if (filterBar) {
+      filterBar.innerHTML = [
+        ["all", "All (20)"],
+        ["vintage", "🕰️ Vintage"],
+        ["retro", "📻 Retro 80s–00s"],
+        ["future", "🚀 Futuristic"]
+      ].map(([id, lbl]) => {
+        const on = eraFilter === id;
+        return `<button type="button" data-era-pick="${id}" class="shrink-0 min-h-[34px] px-3 py-1 rounded-full text-[11px] font-black transition cursor-pointer ${on ? "bg-amber-400 text-stone-950" : "bg-slate-900 border border-white/15 text-amber-100 hover:border-amber-300"}">${lbl}</button>`;
+      }).join("");
+      filterBar.querySelectorAll("[data-era-pick]").forEach((b) => {
+        b.addEventListener("click", () => { eraFilter = b.dataset.eraPick; renderPicker(); });
+      });
+    }
+    grid.innerHTML = filtered.map((m) => {
       const on = m.id === curMachine;
       return `
         <button type="button" data-pick-machine="${m.id}" class="group block w-full rounded-2xl overflow-hidden border-2 ${on ? "border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.55)]" : "border-white/15 hover:border-cyan-300"} bg-slate-950 text-left transition cursor-pointer" style="align-self:start;">
           <div class="relative w-full aspect-video bg-black overflow-hidden">
-            <img src="${m.thumb}" alt="${esc(m.name)}" loading="lazy" class="w-full h-full object-cover block group-hover:scale-105 transition duration-300" />
+            <img src="${m.thumb}" alt="${esc(m.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover block group-hover:scale-105 transition duration-300" />
             <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/80 border border-white/20 text-[9px] font-mono font-black text-amber-200">${m.era}</span>
             ${on ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-amber-400 text-stone-950 text-[9px] font-black">ON</span>` : ""}
           </div>

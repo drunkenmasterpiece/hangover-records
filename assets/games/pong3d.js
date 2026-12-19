@@ -421,13 +421,14 @@
       s.players = [];
       for (let i = 0; i < s.playerCount; i++) {
         const isBot = s.vsBot && i === 1 && s.playerCount === 2;
+        const custom = s.customNames && s.customNames[i];
         const pos = makeCupPositions(s.cupCount);
         const cups = pos.map((p, idx) => ({
           id: idx, x: p.x, z: p.z, alive: true, wobble: 0, sinkT: 0, mesh: makeSoloCupGroup()
         }));
         s.players.push({
-          name: isBot ? "Pub Bot" : PLAYERS_DEF[i].label,
-          emoji: isBot ? "🤖" : PLAYERS_DEF[i].emoji,
+          name: isBot ? "Pub Bot" : (custom?.name || PLAYERS_DEF[i].label),
+          emoji: isBot ? "🤖" : (custom?.emoji || PLAYERS_DEF[i].emoji),
           color: PLAYERS_DEF[i].color,
           isBot,
           cups,
@@ -854,6 +855,16 @@
       state.camHigh = !state.camHigh;
       state.camTargetPos.set(0, state.camHigh ? 1.85 : 1.08, HALF_L + (state.camHigh ? 1.05 : 0.88));
       return state.camHigh;
+    },
+    setPlayerNames: (arr) => {
+      if (!state || !Array.isArray(arr)) return;
+      state.customNames = arr;
+      state.players.forEach((p, i) => {
+        if (p.isBot) return;
+        if (arr[i]?.name) p.name = arr[i].name;
+        if (arr[i]?.emoji) p.emoji = arr[i].emoji;
+      });
+      state.updateUI();
     }
   };
 })();
