@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=r2loops" />
+  <link rel="stylesheet" href="./assets/styles.css?v=drinklab" />
   <script>
     (function () {
       try {
@@ -2253,6 +2253,17 @@
           </div>
         </div>
         <div id="cupboardChips" class="flex flex-wrap gap-1.5"></div>
+        <!-- CUSTOM INGREDIENT INPUT + DRINKS LAB INVENTOR -->
+        <div class="pt-2.5 border-t border-emerald-400/25 flex flex-col sm:flex-row gap-2">
+          <input id="cupboardCustomInput" type="text" maxlength="120"
+                 placeholder="Add anything else (e.g. Tequila, Irn-Bru, Baileys, Mango, Chilli…)"
+                 class="flex-1 min-h-[40px] px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-fuchsia-400/45 text-xs sm:text-sm text-white placeholder-fuchsia-200/50 focus:outline-none focus:border-amber-400" />
+          <div class="flex gap-2 shrink-0">
+            <button id="cupboardAddCustomBtn" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-purple-900 hover:bg-purple-800 border border-purple-400/60 text-purple-100 font-black text-xs cursor-pointer">+ Add</button>
+            <button id="cupboardInventBtn" type="button" class="min-h-[40px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-fuchsia-400 hover:from-amber-300 hover:to-fuchsia-300 text-stone-950 font-black text-xs shadow cursor-pointer">🧪 Invent My Drink!</button>
+          </div>
+        </div>
+        <div id="cupboardInventedCard" class="hidden rounded-2xl bg-gradient-to-br from-purple-950/90 via-slate-950/95 to-emerald-950/85 border-2 border-amber-400/75 p-4 space-y-3 shadow-[0_0_28px_rgba(251,191,36,0.28)]"></div>
       </div>
 
       <!-- Bar Category Tabs & Search -->
@@ -5623,19 +5634,30 @@
     let barMobileExpanded = false;
     let cupboardReadyOnly = false;
     let cupboardSet = new Set();
+    let customCupboardItems = [];
     let expandedRecipeName = null;
     try {
       const svCup = JSON.parse(localStorage.getItem("dm_cupboard") || "[]");
       if (Array.isArray(svCup)) svCup.forEach((x) => cupboardSet.add(x));
+      const svCust = JSON.parse(localStorage.getItem("dm_cupboard_custom") || "[]");
+      if (Array.isArray(svCust)) customCupboardItems = svCust.filter((x) => typeof x === "string" && x.trim()).slice(0, 20);
     } catch {}
 
     function renderCupboardChips() {
       const wrap = document.getElementById("cupboardChips");
       if (!wrap) return;
-      wrap.innerHTML = CUPBOARD_ITEMS.map((item) => {
+      const baseHtml = CUPBOARD_ITEMS.map((item) => {
         const on = cupboardSet.has(item);
         return `<button type="button" data-cup-item="${escapeHtml(item)}" class="min-h-[30px] px-2.5 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${on ? "bg-emerald-400 text-slate-950 font-black shadow-[0_0_10px_rgba(52,211,153,0.55)]" : "bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200"}">${on ? "✓ " : "+ "}${escapeHtml(item)}</button>`;
       }).join("");
+      const custHtml = customCupboardItems.map((item) => {
+        const on = cupboardSet.has(item);
+        return `<span class="inline-flex items-center rounded-full overflow-hidden border ${on ? "border-fuchsia-300 bg-fuchsia-500 text-slate-950 shadow-[0_0_10px_rgba(232,121,249,0.5)]" : "border-fuchsia-400/45 bg-purple-950/90 text-fuchsia-100"}">
+          <button type="button" data-cup-item="${escapeHtml(item)}" class="min-h-[30px] pl-2.5 pr-1.5 py-1 text-[11px] font-black cursor-pointer">${on ? "✓ " : "+ "}${escapeHtml(item)}</button>
+          <button type="button" data-cup-del="${escapeHtml(item)}" aria-label="Remove ${escapeHtml(item)}" class="min-h-[30px] pr-2 pl-1 py-1 text-[11px] font-black opacity-75 hover:opacity-100 cursor-pointer">×</button>
+        </span>`;
+      }).join("");
+      wrap.innerHTML = baseHtml + custHtml;
       wrap.querySelectorAll("[data-cup-item]").forEach((b) => {
         b.addEventListener("click", () => {
           const k = b.dataset.cupItem;
@@ -5646,14 +5668,194 @@
           renderBarDrinks();
         });
       });
-      document.getElementById("cupboardClearBtn")?.classList.toggle("hidden", cupboardSet.size === 0);
+      wrap.querySelectorAll("[data-cup-del]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const k = b.dataset.cupDel;
+          customCupboardItems = customCupboardItems.filter((x) => x !== k);
+          cupboardSet.delete(k);
+          try {
+            localStorage.setItem("dm_cupboard_custom", JSON.stringify(customCupboardItems));
+            localStorage.setItem("dm_cupboard", JSON.stringify([...cupboardSet]));
+          } catch {}
+          renderCupboardChips();
+          renderBarDrinks();
+        });
+      });
+      document.getElementById("cupboardClearBtn")?.classList.toggle("hidden", cupboardSet.size === 0 && customCupboardItems.length === 0);
       document.getElementById("cupboardReadyOnlyBtn")?.classList.toggle("hidden", cupboardSet.size === 0);
     }
 
+    function addCustomCupboardFromInput() {
+      const inp = document.getElementById("cupboardCustomInput");
+      if (!inp) return;
+      const raw = inp.value.trim();
+      if (!raw) return;
+      const parts = raw.split(/[,;&\n]+/).map((s) => s.trim().slice(0, 32)).filter(Boolean);
+      let added = 0;
+      parts.forEach((p) => {
+        const nice = p.charAt(0).toUpperCase() + p.slice(1);
+        const matchBase = CUPBOARD_ITEMS.find((x) => x.toLowerCase() === nice.toLowerCase());
+        if (matchBase) {
+          cupboardSet.add(matchBase);
+          added++;
+          return;
+        }
+        const matchCust = customCupboardItems.find((x) => x.toLowerCase() === nice.toLowerCase());
+        if (matchCust) {
+          cupboardSet.add(matchCust);
+          return;
+        }
+        if (customCupboardItems.length < 20) {
+          customCupboardItems.push(nice);
+          cupboardSet.add(nice);
+          added++;
+        }
+      });
+      inp.value = "";
+      try {
+        localStorage.setItem("dm_cupboard_custom", JSON.stringify(customCupboardItems));
+        localStorage.setItem("dm_cupboard", JSON.stringify([...cupboardSet]));
+      } catch {}
+      renderCupboardChips();
+      renderBarDrinks();
+      return added;
+    }
+
+    const CLASSIC_LAB_RECIPES = [
+      { name: "Classic Margarita", need: ["tequila", "lime"], glass: "Salt-rimmed coupe or rocks", steps: ["Rub lime round the rim and dip in salt.", "Shake 50ml tequila, 25ml triple sec (or sugar syrup) & 25ml lime hard with ice.", "Strain into the glass and garnish with a lime wheel."], vid: "how to make classic margarita cocktail" },
+      { name: "Tequila Sunrise", need: ["tequila", "orange"], glass: "Tall highball + ice", steps: ["Fill a tall glass with ice, add 50ml tequila & 120ml orange juice.", "Slowly pour 15ml grenadine down the inside so it sinks into a sunrise gradient."], vid: "how to make tequila sunrise cocktail" },
+      { name: "Cosmopolitan", need: ["vodka", "cranberry"], glass: "Chilled martini glass", steps: ["Shake 40ml vodka, 20ml triple sec, 30ml cranberry juice & 15ml lime with ice.", "Double-strain into a chilled martini glass with an orange peel twist."], vid: "how to make cosmopolitan cocktail" },
+      { name: "Moscow Mule", need: ["vodka", "ginger"], glass: "Copper mug or highball + ice", steps: ["Fill with ice, add 50ml vodka & 15ml lime juice.", "Top with 120ml chilled ginger beer and stir gently."], vid: "how to make moscow mule cocktail" },
+      { name: "Cuba Libre (Rum & Coke)", need: ["rum", "cola"], glass: "Tall highball + ice", steps: ["Fill a tall glass with ice, squeeze half a lime in and drop the shell in.", "Pour 50ml rum and top with cold cola."], vid: "how to make cuba libre rum and coke" },
+      { name: "Whisky Sour", need: ["whisky", "lemon"], glass: "Rocks glass + ice", steps: ["Shake 50ml whisky, 25ml lemon juice & 15ml sugar syrup hard with ice.", "Strain over fresh ice and garnish with a lemon slice or cherry."], vid: "how to make classic whisky sour cocktail" },
+      { name: "Tom Collins", need: ["gin", "lemon", "soda"], glass: "Tall highball + ice", steps: ["Shake 50ml gin, 25ml lemon juice & 15ml sugar syrup with ice.", "Strain into an ice-filled tall glass and top with soda water."], vid: "how to make tom collins cocktail" },
+      { name: "Aperol Spritz", need: ["aperol", "prosecco"], glass: "Large wine glass + ice", steps: ["Fill a wine glass with big ice cubes.", "Pour 90ml prosecco, 60ml Aperol & a 30ml splash of soda — stir gently with an orange slice."], vid: "how to make aperol spritz cocktail" },
+      { name: "Bellini", need: ["prosecco", "peach"], glass: "Chilled champagne flute", steps: ["Pour 40ml smooth peach purée or nectar into a chilled flute.", "Top slowly with 100ml ice-cold prosecco and stir gently."], vid: "how to make bellini cocktail" },
+      { name: "Negroni", need: ["gin", "campari"], glass: "Rocks glass + big ice cube", steps: ["Combine equal parts (30ml each) gin, Campari & sweet vermouth over ice.", "Stir slowly for 20 seconds and garnish with an orange peel twist."], vid: "how to make negroni cocktail" },
+      { name: "Irish Coffee", need: ["whisky", "coffee"], glass: "Heatproof handled glass", steps: ["Warm the glass with hot water, empty it, then dissolve 1–2 tsp brown sugar in hot coffee.", "Stir in 40ml Irish whisky and float softly whipped cream over the back of a spoon."], vid: "how to make authentic irish coffee" },
+      { name: "Mudslide", need: ["baileys", "vodka"], glass: "Rocks or coupe + ice", steps: ["Shake 30ml vodka, 30ml coffee liqueur & 30ml Baileys Irish Cream with ice.", "Strain into a chilled glass (chocolate drizzle optional!)."], vid: "how to make mudslide cocktail" },
+      { name: "Piña Colada", need: ["rum", "pineapple", "coconut"], glass: "Hurricane / highball + ice", steps: ["Shake or blend 50ml white rum, 90ml pineapple juice & 40ml coconut cream with ice.", "Pour into a chilled glass and garnish with pineapple."], vid: "how to make pina colada cocktail" },
+      { name: "Paloma", need: ["tequila", "grapefruit"], glass: "Tall highball + ice", steps: ["Rim glass with salt and fill with ice.", "Add 50ml tequila, 15ml lime juice and top with grapefruit soda."], vid: "how to make paloma cocktail" }
+    ];
+
+    const SPIRIT_RE = /\b(vodka|gin|rum|whisky|whiskey|scotch|bourbon|tequila|brandy|cognac|absinthe|baileys|jager|jäger|sambuca|amaretto|cointreau|triple sec|malibu|aperol|campari|vermouth|prosecco|champagne|wine|beer|lager|stout|ipa|cider|liqueur|schnapps|mezcal|soju|sake|midori|archers|pimms|pimm|kahlua|disaronno)\b/i;
+    const MIXER_RE = /\b(cola|coke|pepsi|tonic|lemonade|soda|sprite|fanta|irn|bru|ginger|juice|cranberry|orange|pineapple|apple|mango|passion|grapefruit|energy|red bull|monster|coffee|espresso|tea|milk|cream|coconut|water|tonic|vimto|ribena|lucozade|squash|cordial|nectar|peach|prosecco)\b/i;
+
+    function measureFor(item) {
+      const s = item.toLowerCase();
+      if (/\b(tabasco|hot sauce|worcester|bitters|chilli|chili|pepper|salt|nutmeg|cinnamon|spice|mint|basil|cucumber|celery|olive|cherry|ice)\b/.test(s)) return `Pinch / garnish of ${item}`;
+      if (/\b(lemon|lime)\b/.test(s)) return `20ml fresh ${item} juice (or wedge)`;
+      if (/\b(sugar|honey|syrup|grenadine|maple)\b/.test(s)) return `15ml (or 2 tsp) ${item}`;
+      if (SPIRIT_RE.test(s)) {
+        if (/\b(beer|lager|stout|ipa|cider|prosecco|champagne|wine)\b/.test(s)) return `120ml chilled ${item}`;
+        return `50ml ${item}`;
+      }
+      if (MIXER_RE.test(s)) return `120ml chilled ${item}`;
+      return `1 cheeky splash / dash of ${item}`;
+    }
+
+    function inventDrink(seedOffset) {
+      const card = document.getElementById("cupboardInventedCard");
+      if (!card) return;
+      addCustomCupboardFromInput();
+      const picked = [...cupboardSet];
+      if (!picked.length) {
+        card.classList.remove("hidden");
+        card.innerHTML = `<div class="text-xs font-bold text-amber-200">Tap at least 1–2 bottles/mixers above — or type anything weird in the box — then hit <strong>🧪 Invent My Drink!</strong></div>`;
+        return;
+      }
+
+      const lowerJoin = picked.join(" ").toLowerCase();
+      // 1. Check real classic cocktail matches first!
+      const classicHit = CLASSIC_LAB_RECIPES.find((r) => r.need.every((kw) => lowerJoin.includes(kw)));
+      const spiritCount = picked.filter((x) => SPIRIT_RE.test(x)).length;
+      const wildItem = picked.find((x) => !CUPBOARD_ITEMS.includes(x)) || picked[picked.length - 1];
+
+      const DM_ADJ = ["Midnight", "Wonky", "Last-Bus", "£1.99", "Cheeky", "Bristol", "Shed-Find", "Two-Pint", "Hangover", "Emergency", "Banned-In-Swindon", "Sunday-Morning", "Dave's", "Helen's"];
+      const DM_NOUN = ["Regret", "Elixir", "Disaster", "Concoction", "Rocket Fuel", "Reviver", "Masterpiece", "Bad Decision", "Special", "Potion", "Goblin Punch", "Nightcap"];
+      const DM_FORECAST = spiritCount === 0
+        ? "😇 Sober Driver Approved (0% ABV)"
+        : spiritCount === 1
+        ? "🟢 Sensible Pub Pour — You'll make it home"
+        : spiritCount === 2
+        ? "🟡 Lively Night — Might text your ex"
+        : "🔴 Call In Sick Tomorrow — Good luck mate!";
+      const DM_GLASS = spiritCount >= 3 ? "Big pint glass + lots of ice" : picked.some((x) => /prosecco|champagne|wine/i.test(x)) ? "Large chilled wine glass" : "Tall highball packed with ice";
+
+      const useClassic = classicHit && !seedOffset;
+      const seed = Math.abs(picked.join("|").split("").reduce((a, c) => a + c.charCodeAt(0), 0) + (seedOffset || 0) * 7);
+      const shortWild = wildItem.replace(/\s*\(.*?\)/g, "").split("/")[0].trim();
+      const drinkName = useClassic
+        ? classicHit.name
+        : `The ${DM_ADJ[seed % DM_ADJ.length]} ${shortWild} ${DM_NOUN[(seed * 3) % DM_NOUN.length]}`;
+      const badgeText = useClassic ? "✨ REAL CLASSIC MATCH!" : "🧪 DRUNKEN MASTERPIECE ORIGINAL";
+      const badgeCls = useClassic ? "bg-emerald-400 text-slate-950" : "bg-fuchsia-400 text-slate-950";
+
+      const ingList = picked.map((p) => measureFor(p));
+      const steps = useClassic
+        ? classicHit.steps
+        : [
+            `Pack a ${DM_GLASS.toLowerCase()} right to the brim with fresh ice.`,
+            `Pour in ${picked.slice(0, 2).join(" + ")}${picked.length > 2 ? ` followed by ${picked.slice(2).join(", ")}` : ""}.`,
+            `Give it a confident swirl (or shake in a lidded jar if it's got juice/cream), taste cautiously, and name it after whoever's brave enough to finish it!`
+          ];
+      const vidUrl = useClassic
+        ? `https://www.youtube.com/results?search_query=${encodeURIComponent(classicHit.vid)}`
+        : `https://www.youtube.com/results?search_query=${encodeURIComponent("how to make " + picked.slice(0, 3).join(" ") + " cocktail")}`;
+      const copyText = `${drinkName}\nGlass: ${useClassic ? classicHit.glass : DM_GLASS}\nIngredients:\n- ${ingList.join("\n- ")}\nSteps:\n${steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n(Made with The Drunken Masterpiece Drinks Lab)`;
+
+      card.classList.remove("hidden");
+      card.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${badgeCls}">${badgeText}</span>
+            <h4 class="text-xl sm:text-2xl font-black text-amber-200 leading-tight" style="font-family: 'Fraunces', Georgia, serif;">${escapeHtml(drinkName)}</h4>
+            <div class="text-[11px] font-bold text-cyan-200">🥃 ${escapeHtml(useClassic ? classicHit.glass : DM_GLASS)} &nbsp;•&nbsp; ${DM_FORECAST}</div>
+          </div>
+          <button id="cupInventCloseBtn" type="button" class="px-2.5 py-1 rounded-lg bg-black/60 border border-slate-600 text-slate-300 text-xs font-bold cursor-pointer">✕</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl bg-black/55 border border-white/10 p-3 space-y-1">
+            <div class="text-[10px] font-black uppercase tracking-wider text-emerald-300">Ingredients</div>
+            <ul class="list-disc list-inside text-amber-50 space-y-0.5">${ingList.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+          </div>
+          <div class="rounded-xl bg-black/55 border border-white/10 p-3 space-y-1">
+            <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">How To Make It</div>
+            <ol class="list-decimal list-inside text-emerald-100 space-y-0.5">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap gap-2">
+            <button id="cupInventRemixBtn" type="button" class="min-h-[36px] px-3 py-1 rounded-xl bg-purple-900 hover:bg-purple-800 border border-purple-400/60 text-purple-100 font-black text-xs cursor-pointer">🎲 Re-Mix Unique Name</button>
+            <button id="cupInventCopyBtn" type="button" class="min-h-[36px] px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/50 text-cyan-200 font-bold text-xs cursor-pointer">📋 Copy Recipe</button>
+            <a href="${vidUrl}" target="_blank" rel="noopener noreferrer" class="min-h-[36px] inline-flex items-center px-3 py-1 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-400/55 text-rose-200 font-bold text-xs">▶ Similar Videos</a>
+          </div>
+          <span class="text-[10px] text-slate-400">Drink responsibly — food &amp; drink ingredients only!</span>
+        </div>
+      `;
+
+      document.getElementById("cupInventCloseBtn")?.addEventListener("click", () => card.classList.add("hidden"));
+      document.getElementById("cupInventRemixBtn")?.addEventListener("click", () => inventDrink((seedOffset || 0) + Math.floor(Math.random() * 50) + 1));
+      document.getElementById("cupInventCopyBtn")?.addEventListener("click", (e) => {
+        navigator.clipboard?.writeText(copyText).then(() => {
+          e.currentTarget.textContent = "✅ Copied!";
+          setTimeout(() => { e.currentTarget.textContent = "📋 Copy Recipe"; }, 1600);
+        }).catch(() => {});
+      });
+      if (typeof beepTouch === "function") beepTouch();
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.getElementById("cupboardAddCustomBtn")?.addEventListener("click", () => { addCustomCupboardFromInput(); if (typeof beepTouch === "function") beepTouch(); });
+    document.getElementById("cupboardCustomInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inventDrink(0); } });
+    document.getElementById("cupboardInventBtn")?.addEventListener("click", () => inventDrink(0));
+
     document.getElementById("cupboardClearBtn")?.addEventListener("click", () => {
       cupboardSet.clear();
+      customCupboardItems = [];
       cupboardReadyOnly = false;
-      try { localStorage.removeItem("dm_cupboard"); } catch {}
+      try { localStorage.removeItem("dm_cupboard"); localStorage.removeItem("dm_cupboard_custom"); } catch {}
+      document.getElementById("cupboardInventedCard")?.classList.add("hidden");
       renderCupboardChips();
       renderBarDrinks();
     });
