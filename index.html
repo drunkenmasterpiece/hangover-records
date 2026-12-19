@@ -228,6 +228,106 @@
       box-shadow: 0 0 22px rgba(56,189,248,0.85), 0 0 38px rgba(2,132,199,0.55) !important;
     }
 
+    /* === IMPOSSIBLE RIDDLES: ZOOM-IN & BREAK-THROUGH PORTAL EFFECT === */
+    #dmRiddlePortal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+    .dm-rp-backdrop {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), rgba(244,63,94,0.85) 0%, rgba(136,19,55,0.82) 22%, rgba(9,9,11,0.94) 58%, rgba(2,6,23,0.97) 100%);
+      animation: dmRpBackdrop 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes dmRpBackdrop {
+      0%   { opacity: 0; }
+      30%  { opacity: 0.96; }
+      44%  { opacity: 1; filter: brightness(1.45); }
+      100% { opacity: 0; filter: brightness(1); }
+    }
+    .dm-rp-tab {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      font-weight: 900;
+      font-size: 0.875rem;
+      color: #fff1f2;
+      background: linear-gradient(180deg, rgba(225,29,72,0.96), rgba(136,19,55,0.98));
+      border: 2px solid #fda4af;
+      box-shadow: 0 0 28px rgba(244,63,94,0.95), 0 0 70px rgba(225,29,72,0.8), inset 0 0 18px rgba(255,228,230,0.45);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      white-space: nowrap;
+      animation: dmRpTabZoom 0.42s cubic-bezier(0.55, 0.02, 0.9, 0.45) forwards;
+    }
+    @keyframes dmRpTabZoom {
+      0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      68%  { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(5.8); opacity: 1; filter: brightness(1.35); }
+      100% { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(16); opacity: 0; filter: brightness(2.2); }
+    }
+    .dm-rp-ring {
+      position: fixed;
+      width: 140px;
+      height: 140px;
+      border-radius: 9999px;
+      border: 4px solid rgba(251,113,133,0.95);
+      box-shadow: 0 0 36px rgba(244,63,94,0.95), inset 0 0 24px rgba(254,205,211,0.55);
+      transform: translate(-50%, -50%) scale(0.15);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: dmRpRing 0.56s cubic-bezier(0.16, 1, 0.3, 1) var(--rd, 0.12s) forwards;
+    }
+    @keyframes dmRpRing {
+      0%   { transform: translate(-50%, -50%) scale(0.18); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(13); opacity: 0; border-width: 1px; }
+    }
+    .dm-rp-flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,241,242,0.95) 0%, rgba(251,113,133,0.72) 28%, rgba(225,29,72,0.22) 60%, transparent 82%);
+      opacity: 0;
+      animation: dmRpFlash 0.42s ease-out 0.28s forwards;
+    }
+    @keyframes dmRpFlash {
+      0%   { opacity: 0; transform: scale(0.6); }
+      25%  { opacity: 0.92; transform: scale(1.1); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+    .dm-rp-shard {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: var(--sw, 90px);
+      height: var(--sh, 64px);
+      background: linear-gradient(135deg, rgba(255,228,230,0.85), rgba(244,63,94,0.72) 48%, rgba(76,5,25,0.85));
+      clip-path: polygon(50% 0%, 100% 62%, 22% 100%, 0% 38%);
+      opacity: 0;
+      filter: drop-shadow(0 0 12px rgba(251,113,133,0.9));
+      transform: translate(-50%, -50%) rotate(var(--sa, 0deg)) scale(0.15);
+      will-change: transform, opacity;
+      animation: dmRpShard 0.52s cubic-bezier(0.16, 0.84, 0.32, 1) 0.28s forwards;
+    }
+    @keyframes dmRpShard {
+      0%   { opacity: 0.95; transform: translate(-50%, -50%) rotate(var(--sa, 0deg)) scale(0.35); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 260px)), calc(-50% + var(--ty, -180px))) rotate(calc(var(--sa, 0deg) + var(--sr, 110deg))) scale(1.45); }
+    }
+    .dm-riddle-breakthrough {
+      transform-origin: center top;
+      animation: dmRiddleBurstIn 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes dmRiddleBurstIn {
+      0%   { opacity: 0; transform: scale(0.84) translateY(18px); filter: brightness(1.55) saturate(1.3); box-shadow: 0 0 80px rgba(244,63,94,0.85); }
+      55%  { opacity: 1; transform: scale(1.018) translateY(-2px); filter: brightness(1.12); box-shadow: 0 0 54px rgba(244,63,94,0.45); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+    }
+
     .album-card {
       scroll-snap-align: center;
       flex: 0 0 134px;
@@ -959,7 +1059,7 @@
     }
     .tt-chassis:hover #jbCursorGlint { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .jb-light-tube, .jb-neon-rail, .jb-afterfx-aurora, .jb-glass-sheen::after, .dm-projector-beam, .dm-karaoke-glow, #arcadeTabBar .arcade-tab[data-arcade-tab="riddleSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="dartsSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="quizNightSection"] { animation: none; transform: none; }
+      .jb-light-tube, .jb-neon-rail, .jb-afterfx-aurora, .jb-glass-sheen::after, .dm-projector-beam, .dm-karaoke-glow, .dm-riddle-breakthrough, #arcadeTabBar .arcade-tab[data-arcade-tab="riddleSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="dartsSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="quizNightSection"] { animation: none; transform: none; }
       #jbCursorGlint { display: none; }
     }
   </style>
@@ -7292,10 +7392,108 @@
       });
     }
 
+    let dmRiddlePortalBusy = false;
+    function launchRiddleBreakthrough(sourceBtn, onOpen) {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced || !sourceBtn) {
+        onOpen();
+        return;
+      }
+      if (dmRiddlePortalBusy) return;
+      dmRiddlePortalBusy = true;
+      if (typeof ridEnsureLoaded === "function") ridEnsureLoaded();
+
+      const rect = sourceBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const vx = window.innerWidth / 2;
+      const vy = window.innerHeight / 2;
+
+      const old = document.getElementById("dmRiddlePortal");
+      if (old) old.remove();
+
+      const portal = document.createElement("div");
+      portal.id = "dmRiddlePortal";
+      portal.setAttribute("aria-hidden", "true");
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "dm-rp-backdrop";
+      backdrop.style.setProperty("--rx", cx + "px");
+      backdrop.style.setProperty("--ry", cy + "px");
+      portal.appendChild(backdrop);
+
+      [0.08, 0.22].forEach((delay) => {
+        const ring = document.createElement("div");
+        ring.className = "dm-rp-ring";
+        ring.style.left = vx + "px";
+        ring.style.top = vy + "px";
+        ring.style.setProperty("--rd", delay + "s");
+        portal.appendChild(ring);
+      });
+
+      const clone = document.createElement("div");
+      clone.className = "dm-rp-tab";
+      clone.textContent = sourceBtn.textContent.trim();
+      clone.style.left = rect.left + "px";
+      clone.style.top = rect.top + "px";
+      clone.style.width = rect.width + "px";
+      clone.style.height = rect.height + "px";
+      clone.style.setProperty("--dx", (vx - cx) + "px");
+      clone.style.setProperty("--dy", (vy - cy) + "px");
+      portal.appendChild(clone);
+
+      const flash = document.createElement("div");
+      flash.className = "dm-rp-flash";
+      portal.appendChild(flash);
+
+      const shardCount = 12;
+      const maxDist = Math.max(window.innerWidth, window.innerHeight) * 0.62;
+      for (let i = 0; i < shardCount; i++) {
+        const angle = (Math.PI * 2 * i) / shardCount + ((i % 2 ? 0.14 : -0.14));
+        const dist = maxDist * (0.65 + (i % 3) * 0.22);
+        const shard = document.createElement("div");
+        shard.className = "dm-rp-shard";
+        shard.style.setProperty("--sw", (56 + (i % 4) * 26) + "px");
+        shard.style.setProperty("--sh", (42 + ((i + 1) % 3) * 22) + "px");
+        shard.style.setProperty("--sa", Math.round((angle * 180) / Math.PI) + "deg");
+        shard.style.setProperty("--tx", Math.round(Math.cos(angle) * dist) + "px");
+        shard.style.setProperty("--ty", Math.round(Math.sin(angle) * dist) + "px");
+        shard.style.setProperty("--sr", (i % 2 ? 125 : -135) + "deg");
+        portal.appendChild(shard);
+      }
+
+      document.body.appendChild(portal);
+
+      setTimeout(() => {
+        onOpen();
+        const section = document.getElementById("riddleSection");
+        if (section) {
+          section.classList.remove("dm-riddle-breakthrough");
+          void section.offsetWidth;
+          section.classList.add("dm-riddle-breakthrough");
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 300);
+
+      setTimeout(() => {
+        portal.remove();
+        const section = document.getElementById("riddleSection");
+        if (section) section.classList.remove("dm-riddle-breakthrough");
+        dmRiddlePortalBusy = false;
+      }, 880);
+    }
+
     document.querySelectorAll("#arcadeTabBar .arcade-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         beepTouch();
-        switchArcadeGame(btn.dataset.arcadeTab);
+        const targetId = btn.dataset.arcadeTab;
+        const targetEl = document.getElementById(targetId);
+        const openingRiddle = targetId === "riddleSection" && targetEl && targetEl.classList.contains("hidden");
+        if (openingRiddle) {
+          launchRiddleBreakthrough(btn, () => switchArcadeGame(targetId));
+        } else {
+          switchArcadeGame(targetId);
+        }
       });
     });
 
