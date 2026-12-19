@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=mqbar" />
+  <link rel="stylesheet" href="./assets/styles.css?v=modadmin" />
   <script>
     (function () {
       try {
@@ -1721,6 +1721,7 @@
         <button id="jumpPhotoWall" class="shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-black/60 hover:bg-emerald-950 border border-emerald-400/35 text-emerald-200 font-bold text-[11px] sm:text-xs transition cursor-pointer">📸 Photo Wall</button>
         <button id="jumpChalkboard" class="shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-black/60 hover:bg-slate-800 border border-cyan-400/35 text-cyan-200 font-bold text-[11px] sm:text-xs transition cursor-pointer">🍺 Roasts</button>
         <button id="openProfileWallBtn" type="button" class="shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/25 to-orange-500/25 hover:from-amber-400/40 hover:to-orange-400/40 border border-amber-400/65 text-amber-200 font-black text-[11px] sm:text-xs transition cursor-pointer shadow">🍻 My Wall (<span id="heroMatCount">0</span>/150)</button>
+        <button id="modAdminHeroPill" type="button" class="hidden shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-rose-600 hover:bg-rose-500 border border-rose-300 text-white font-black text-[11px] sm:text-xs transition cursor-pointer shadow-[0_0_16px_rgba(244,63,94,0.75)]">🛡️ Admin (<span id="modAdminHeroCount">0</span>)</button>
         <a href="https://www.youtube.com/@DrunkenMasterpiece" target="_blank" rel="noopener noreferrer" class="shrink-0 min-h-[38px] inline-flex items-center px-3 py-1 rounded-full bg-black/60 hover:bg-rose-900 border border-rose-500/45 text-rose-200 font-bold text-[11px] sm:text-xs transition">▶ YouTube</a>
       </nav>
     </header>
@@ -3219,6 +3220,18 @@
         <div id="photoWallAuthBadge" class="px-3.5 py-2 rounded-xl bg-black/60 border border-amber-400/45 text-xs font-bold text-amber-200 shrink-0">
           🔒 Sign in or register to post a photo
         </div>
+      </div>
+
+      <!-- PRIVATE MODERATOR / ADMIN QUEUE (ONLY VISIBLE WHEN SIGNED IN AS AN AUTHORISED MODERATOR — ENFORCED BY SUPABASE RLS!) -->
+      <div id="modAdminPanel" class="hidden mt-4 rounded-2xl bg-slate-950/92 border-2 border-emerald-400/70 p-4 sm:p-5 shadow-[0_0_32px_rgba(16,185,129,0.28)] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-emerald-400/25">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-300">🛡️ Private Moderator Queue</span>
+            <h3 class="text-lg sm:text-xl font-black text-white leading-tight">Pending Photos &amp; Roasts <span id="modPendingBadge" class="ml-1.5 text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/60 text-emerald-200">0 pending</span></h3>
+          </div>
+          <button id="modRefreshBtn" type="button" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-400/45 text-emerald-200 font-bold text-xs cursor-pointer">🔄 Refresh</button>
+        </div>
+        <div id="modQueueList" class="space-y-3 text-xs"></div>
       </div>
 
       <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -6863,13 +6876,151 @@
         if (badge) badge.textContent = "🍺 Signed in — ready to submit a pint photo!";
         if (emailEl) emailEl.textContent = `🍺 ${currentPubUser.email}`;
         loadMyPendingPhotos();
+        checkAndLoadModQueue();
       } else {
         authBox?.classList.remove("hidden");
         uploadBox?.classList.add("hidden");
         pendingWrap?.classList.add("hidden");
+        document.getElementById("modAdminPanel")?.classList.add("hidden");
+        document.getElementById("modAdminHeroPill")?.classList.add("hidden");
         if (badge) badge.textContent = "🔒 Sign in or register to post a photo";
       }
     }
+
+    async function checkAndLoadModQueue() {
+      const panel = document.getElementById("modAdminPanel");
+      const heroPill = document.getElementById("modAdminHeroPill");
+      const heroCount = document.getElementById("modAdminHeroCount");
+      const badgeEl = document.getElementById("modPendingBadge");
+      const listEl = document.getElementById("modQueueList");
+      if (!sb || !currentPubUser || !panel || !listEl) return;
+      try {
+        const { data: isMod, error: modErr } = await sb.rpc("is_pub_moderator");
+        if (modErr || !isMod) {
+          panel.classList.add("hidden");
+          heroPill?.classList.add("hidden");
+          return;
+        }
+        panel.classList.remove("hidden");
+        const [pRes, rRes] = await Promise.all([
+          sb.from("pub_photos")
+            .select("id, display_name, drink_name, caption, image_path, created_at")
+            .eq("status", "pending")
+            .order("created_at", { ascending: false })
+            .limit(40),
+          sb.from("roast_requests")
+            .select("id, author, category, message, created_at")
+            .eq("status", "pending")
+            .order("created_at", { ascending: false })
+            .limit(40)
+        ]);
+        const pRows = (!pRes.error && Array.isArray(pRes.data)) ? pRes.data : [];
+        const rRows = (!rRes.error && Array.isArray(rRes.data)) ? rRes.data : [];
+        const total = pRows.length + rRows.length;
+
+        if (badgeEl) badgeEl.textContent = `${total} pending`;
+        if (heroCount) heroCount.textContent = String(total);
+        if (heroPill) {
+          heroPill.classList.toggle("hidden", false);
+          heroPill.className = total > 0
+            ? "shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-rose-600 hover:bg-rose-500 border border-rose-300 text-white font-black text-[11px] sm:text-xs transition cursor-pointer shadow-[0_0_16px_rgba(244,63,94,0.75)]"
+            : "shrink-0 min-h-[38px] px-3 py-1 rounded-full bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-400/60 text-emerald-200 font-black text-[11px] sm:text-xs transition cursor-pointer";
+        }
+
+        if (!total) {
+          listEl.innerHTML = `<div class="rounded-xl bg-black/50 border border-emerald-400/25 p-4 text-center text-emerald-200/85 font-bold">✅ All caught up — no pending photos or roasts waiting!</div>`;
+          return;
+        }
+
+        const photoCards = pRows.map((p) => {
+          const { data: pubUrl } = sb.storage.from("pub-photos").getPublicUrl(p.image_path);
+          const safeUrl = (pubUrl && typeof pubUrl.publicUrl === "string" && pubUrl.publicUrl.startsWith(SUPABASE_URL + "/storage/v1/object/public/pub-photos/"))
+            ? escapeHtml(pubUrl.publicUrl) : "./gastropub_poster.jpg";
+          const dt = new Date(p.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+          return `
+            <div class="rounded-2xl bg-black/65 border border-amber-400/45 p-3 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 w-full sm:w-36 aspect-[4/3] rounded-xl overflow-hidden bg-black border border-white/15">
+                <img src="${safeUrl}" alt="Pending pub photo" class="w-full h-full object-cover" />
+              </a>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[10px] font-black uppercase">📸 Photo #${p.id}</span>
+                  <span class="font-mono text-[10px] text-slate-400">${dt}</span>
+                </div>
+                <div class="text-sm font-black text-white">🍺 ${escapeHtml(p.display_name || "Regular")}</div>
+                <div class="text-xs text-cyan-200">Drink: <strong>${escapeHtml(p.drink_name || "—")}</strong></div>
+                <div class="text-xs text-amber-100/90">${escapeHtml(p.caption || "—")}</div>
+              </div>
+              <div class="flex sm:flex-col gap-2 w-full sm:w-32 shrink-0">
+                <button type="button" data-mod-act="approve" data-mod-tbl="pub_photos" data-mod-id="${p.id}" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer">✅ Approve</button>
+                <button type="button" data-mod-act="delete" data-mod-tbl="pub_photos" data-mod-id="${p.id}" data-mod-path="${escapeHtml(p.image_path || "")}" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-rose-950 hover:bg-rose-800 border border-rose-400/60 text-rose-200 font-black text-xs cursor-pointer">🗑 Reject</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const roastCards = rRows.map((r) => {
+          const dt = new Date(r.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+          return `
+            <div class="rounded-2xl bg-black/65 border border-rose-400/45 p-3 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-black uppercase">🔥 Roast #${r.id} · ${escapeHtml(r.category || "Roast")}</span>
+                  <span class="font-mono text-[10px] text-slate-400">${dt}</span>
+                </div>
+                <div class="text-sm font-black text-white">👤 ${escapeHtml(r.author || "Anonymous")}</div>
+                <div class="text-xs text-amber-100/95">${escapeHtml(r.message || "")}</div>
+              </div>
+              <div class="flex sm:flex-col gap-2 w-full sm:w-32 shrink-0">
+                <button type="button" data-mod-act="approve" data-mod-tbl="roast_requests" data-mod-id="${r.id}" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer">✅ Approve</button>
+                <button type="button" data-mod-act="delete" data-mod-tbl="roast_requests" data-mod-id="${r.id}" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-rose-950 hover:bg-rose-800 border border-rose-400/60 text-rose-200 font-black text-xs cursor-pointer">🗑 Reject</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        listEl.innerHTML = photoCards + roastCards;
+
+        listEl.querySelectorAll("[data-mod-act]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const act = btn.dataset.modAct;
+            const tbl = btn.dataset.modTbl;
+            const id = Number(btn.dataset.modId);
+            const path = btn.dataset.modPath || "";
+            btn.disabled = true;
+            btn.textContent = "Working…";
+            try {
+              if (act === "approve") {
+                const { error } = await sb.from(tbl).update({ status: "approved" }).eq("id", id);
+                if (error) throw error;
+              } else {
+                const { error } = await sb.from(tbl).delete().eq("id", id);
+                if (error) throw error;
+                if (tbl === "pub_photos" && path) {
+                  try { await sb.storage.from("pub-photos").remove([path]); } catch {}
+                }
+              }
+              if (tbl === "pub_photos") loadApprovedPhotos();
+              if (tbl === "roast_requests" && typeof loadPublicRoasts === "function") loadPublicRoasts();
+              await checkAndLoadModQueue();
+            } catch (err) {
+              btn.disabled = false;
+              btn.textContent = act === "approve" ? "✅ Approve" : "🗑 Reject";
+              alert(`Could not update item: ${err?.message || "Please try again."}`);
+            }
+          });
+        });
+      } catch {
+        panel.classList.add("hidden");
+        heroPill?.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("modRefreshBtn")?.addEventListener("click", checkAndLoadModQueue);
+    document.getElementById("modAdminHeroPill")?.addEventListener("click", () => {
+      document.getElementById("modAdminPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      checkAndLoadModQueue();
+    });
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -7199,6 +7350,7 @@
         document.getElementById("pubPhotoForm").reset();
         document.getElementById("photoFilePreview")?.classList.add("hidden");
         loadMyPendingPhotos();
+        checkAndLoadModQueue();
       } catch (err) {
         statusEl.className = "text-xs font-bold text-rose-300";
         statusEl.textContent = `❌ Upload failed: ${err.message || "Please try again."}`;
