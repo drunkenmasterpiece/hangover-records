@@ -9956,9 +9956,27 @@
         stopTimer();
       };
 
+      function pauseMusicForQuiz() {
+        try { if (typeof stopQuizClip === "function") stopQuizClip(); } catch {}
+        try { if (typeof setPlaying === "function") setPlaying(false); } catch {}
+        try { if (typeof ytPlayer !== "undefined" && ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo(); } catch {}
+        try { if (typeof tvYtPlayer !== "undefined" && tvYtPlayer && typeof tvYtPlayer.pauseVideo === "function") tvYtPlayer.pauseVideo(); } catch {}
+        try { if (typeof pubAmbAudio !== "undefined" && pubAmbAudio && !pubAmbAudio.paused) pubAmbAudio.pause(); } catch {}
+        try { document.getElementById("mobileMiniPlayer")?.classList.add("hidden"); } catch {}
+      }
+
       function showView(which) {
         ["qnLobbyView", "qnIntroView", "qnPlayView", "qnMarkView", "qnPodiumView"].forEach((id) => {
           document.getElementById(id)?.classList.toggle("hidden", id !== which);
+        });
+        if (which !== "qnLobbyView") pauseMusicForQuiz();
+        // Keep viewport anchored cleanly at top of Quiz Night (fixes jumping to page bottom on phones when tall pack grid collapses!)
+        requestAnimationFrame(() => {
+          const sec = document.getElementById("quizNightSection") || document.getElementById("gamesArcadeSection");
+          if (sec) {
+            const topY = Math.max(0, sec.getBoundingClientRect().top + window.pageYOffset - 12);
+            try { window.scrollTo({ top: topY, behavior: "auto" }); } catch { window.scrollTo(0, topY); }
+          }
         });
       }
 
@@ -10083,6 +10101,7 @@
 
       function startPack(pack) {
         if (!pack || !pack.questions || !pack.questions.length) return;
+        pauseMusicForQuiz();
         stopTimer();
         stopSpeech();
         qnActivePack = pack;
