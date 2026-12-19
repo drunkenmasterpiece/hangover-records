@@ -93,6 +93,96 @@
       consoleBg: "linear-gradient(180deg,#0f172a,#020617)",
       stripStyle: "background:rgba(15,23,42,0.88);color:#e0f2fe;border:1px solid rgba(56,189,248,0.55);",
       codeStyle: "background:#38bdf8;color:#020617;"
+    },
+    {
+      id: "ami1961", era: "1961", name: "Ami Continental Radar",
+      desc: "Space-age turquoise radar dome, chrome fins & vinyl canopy",
+      img: "./assets/machines/ami1961.webp", thumb: "./assets/machines/ami1961_thumb.webp",
+      accent: "#2dd4bf", glow: "rgba(45,212,191,0.48)", text: "#042f2e",
+      consoleBg: "linear-gradient(180deg,#083344,#04151f)",
+      stripStyle: "background:rgba(17,94,89,0.82);color:#ccfbf1;border:1px solid rgba(94,234,212,0.55);",
+      codeStyle: "background:#2dd4bf;color:#042f2e;"
+    },
+    {
+      id: "rockola1962", era: "1962", name: "Rock-Ola Tempo Stereo",
+      desc: "Wide chrome grille with twin red/blue neon pilasters",
+      img: "./assets/machines/rockola1962.webp", thumb: "./assets/machines/rockola1962_thumb.webp",
+      accent: "#fb7185", glow: "rgba(251,113,133,0.48)", text: "#09090b",
+      consoleBg: "linear-gradient(180deg,#1e1b4b,#09090b)",
+      stripStyle: "background:rgba(30,27,75,0.88);color:#ffe4e6;border:1px solid rgba(251,113,133,0.55);",
+      codeStyle: "background:#f43f5e;color:#ffffff;"
+    },
+    {
+      id: "arcade1987", era: "1987", name: "Neon Synth Arcade",
+      desc: "Retro CRT cabinet, pink/cyan neon trim & arcade joystick",
+      img: "./assets/machines/arcade1987.webp", thumb: "./assets/machines/arcade1987_thumb.webp",
+      accent: "#f472b6", glow: "rgba(244,114,182,0.52)", text: "#09090b",
+      consoleBg: "linear-gradient(180deg,#3b0764,#09090b)",
+      stripStyle: "background:rgba(59,7,100,0.85);color:#fce7f3;border:1px solid rgba(244,114,182,0.58);",
+      codeStyle: "background:#ec4899;color:#ffffff;"
+    },
+    {
+      id: "minidisc2001", era: "2001", name: "Y2K Ice-Blue MiniDisc",
+      desc: "Frosted translucent chrome deck, spinning MiniDisc & amber LCD",
+      img: "./assets/machines/minidisc2001.webp", thumb: "./assets/machines/minidisc2001_thumb.webp",
+      accent: "#7dd3fc", glow: "rgba(125,211,252,0.52)", text: "#020617",
+      consoleBg: "linear-gradient(180deg,#1e293b,#020617)",
+      stripStyle: "background:rgba(30,41,59,0.9);color:#e0f2fe;border:1px solid rgba(125,211,252,0.6);",
+      codeStyle: "background:#38bdf8;color:#020617;"
+    },
+    {
+      id: "synthpiano", era: "2020", name: "Studio Grand Synth",
+      desc: "Glossy black & walnut console with backlit cyan keys & screen",
+      img: "./assets/machines/synthpiano.webp", thumb: "./assets/machines/synthpiano_thumb.webp",
+      accent: "#38bdf8", glow: "rgba(56,189,248,0.46)", text: "#020617",
+      consoleBg: "linear-gradient(180deg,#18181b,#020617)",
+      stripStyle: "background:rgba(24,24,27,0.92);color:#e0f2fe;border:1px solid rgba(56,189,248,0.5);",
+      codeStyle: "background:#0ea5e9;color:#020617;"
+    },
+    {
+      id: "cathedral", era: "1840", name: "Gothic Cathedral Organ",
+      desc: "Carved dark stone, crimson stained-glass rose & brass pipes",
+      img: "./assets/machines/cathedral.webp", thumb: "./assets/machines/cathedral_thumb.webp",
+      accent: "#fb7185", glow: "rgba(225,29,72,0.48)", text: "#ffffff",
+      consoleBg: "linear-gradient(180deg,#2d0812,#09090b)",
+      stripStyle: "background:rgba(76,5,25,0.86);color:#ffe4e6;border:1px solid rgba(251,113,133,0.5);",
+      codeStyle: "background:#e11d48;color:#ffffff;"
+    },
+    {
+      id: "tiki1968", era: "1968", name: "Tropical Bamboo Tiki",
+      desc: "Bamboo canopy, carved totems, amber lanterns & vinyl window",
+      img: "./assets/machines/tiki1968.webp", thumb: "./assets/machines/tiki1968_thumb.webp",
+      accent: "#fbbf24", glow: "rgba(251,191,36,0.48)", text: "#1c1917",
+      consoleBg: "linear-gradient(180deg,#451a03,#062a1f)",
+      stripStyle: "background:rgba(69,26,3,0.9);color:#fef3c7;border:1px solid #f59e0b;",
+      codeStyle: "background:#f59e0b;color:#1c1917;"
+    },
+    {
+      id: "pirate1720", era: "1720", name: "Pirate Ship's Wheel",
+      desc: "Oak sea chest, gleaming brass wheel & compass rose",
+      img: "./assets/machines/pirate1720.webp", thumb: "./assets/machines/pirate1720_thumb.webp",
+      accent: "#f59e0b", glow: "rgba(245,158,11,0.46)", text: "#1c1917",
+      consoleBg: "linear-gradient(180deg,#292524,#0c0a09)",
+      stripStyle: "background:rgba(41,37,36,0.92);color:#fde68a;border:1px solid #d97706;",
+      codeStyle: "background:#d97706;color:#1c1917;"
+    },
+    {
+      id: "lavaforge", era: "2035", name: "Molten Obsidian Forge",
+      desc: "Volcanic basalt monolith with levitating fiery plasma orb",
+      img: "./assets/machines/lavaforge.webp", thumb: "./assets/machines/lavaforge_thumb.webp",
+      accent: "#fb923c", glow: "rgba(249,115,22,0.58)", text: "#09090b",
+      consoleBg: "linear-gradient(180deg,#431407,#09090b)",
+      stripStyle: "background:rgba(67,20,7,0.9);color:#ffedd5;border:1px solid #f97316;",
+      codeStyle: "background:#ea580c;color:#ffffff;"
+    },
+    {
+      id: "cyberdeck", era: "2077", name: "Cyberpunk Cyberdeck",
+      desc: "Gunmetal hacker rig, neon conduits & floating hex radar",
+      img: "./assets/machines/cyberdeck.webp", thumb: "./assets/machines/cyberdeck_thumb.webp",
+      accent: "#22d3ee", glow: "rgba(236,72,153,0.54)", text: "#020617",
+      consoleBg: "linear-gradient(180deg,#1e1b4b,#020617)",
+      stripStyle: "background:rgba(15,23,42,0.92);color:#cffafe;border:1px solid rgba(236,72,153,0.58);",
+      codeStyle: "background:#ec4899;color:#ffffff;"
     }
   ];
 
@@ -194,6 +284,69 @@
         <div class="dmj-ov-orb dmj-anim" style="left:50%;top:24%;width:10%;aspect-ratio:1;border-color:#7dd3fc;">
           <img src="${esc(cur.thumb)}" alt="" />
         </div>`;
+    }
+    if (id === "ami1961") {
+      return `
+        <div class="dmj-ov-beam dmj-anim" style="left:41%;top:12%;width:18%;height:26%;background:radial-gradient(circle,rgba(45,212,191,0.52),transparent 70%);"></div>
+        <div class="dmj-ov-vinyl dmj-anim" style="left:49.5%;top:29%;width:8.5%;aspect-ratio:1;">
+          <img class="dmj-anim" src="${esc(cur.thumb)}" alt="" />
+        </div>`;
+    }
+    if (id === "rockola1962") {
+      return `
+        <div class="dmj-ov-beam dmj-anim" style="left:36%;top:36%;width:6%;height:42%;background:linear-gradient(180deg,rgba(244,63,94,0.72),rgba(244,63,94,0.18));"></div>
+        <div class="dmj-ov-beam dmj-anim" style="left:58%;top:36%;width:6%;height:42%;background:linear-gradient(180deg,rgba(56,189,248,0.72),rgba(56,189,248,0.18));animation-delay:0.4s;"></div>`;
+    }
+    if (id === "arcade1987") {
+      const bars = Array.from({ length: 10 }, (_, i) =>
+        `<span class="dmj-anim" style="background:linear-gradient(180deg,#f472b6,#38bdf8);animation-delay:${(i * 0.09).toFixed(2)}s;"></span>`
+      ).join("");
+      return `<div class="dmj-ov-eq" style="left:50%;top:32%;width:16%;height:10%;">${bars}</div>`;
+    }
+    if (id === "minidisc2001") {
+      return `
+        <div class="dmj-ov-vinyl dmj-anim" style="left:36%;top:43%;width:11%;aspect-ratio:1;border-color:rgba(125,211,252,0.9);">
+          <img class="dmj-anim" src="${esc(cur.thumb)}" alt="" />
+        </div>
+        <div class="dmj-ov-beam dmj-anim" style="left:50%;top:30%;width:24%;height:10%;background:radial-gradient(ellipse,rgba(251,191,36,0.58),transparent 72%);"></div>`;
+    }
+    if (id === "synthpiano") {
+      const bars = Array.from({ length: 12 }, (_, i) =>
+        `<span class="dmj-anim" style="background:linear-gradient(180deg,#38bdf8,#fde047);animation-delay:${(i * 0.08).toFixed(2)}s;"></span>`
+      ).join("");
+      return `<div class="dmj-ov-eq" style="left:50%;top:28%;width:24%;height:9%;">${bars}</div>`;
+    }
+    if (id === "cathedral") {
+      return `
+        <div class="dmj-ov-ring dmj-anim" style="left:50%;top:42%;width:13%;aspect-ratio:1;border-color:rgba(251,113,133,0.75);"></div>
+        <div class="dmj-ov-beam dmj-anim" style="left:41%;top:26%;width:18%;height:32%;background:radial-gradient(circle,rgba(225,29,72,0.52),transparent 70%);"></div>`;
+    }
+    if (id === "tiki1968") {
+      return `
+        <div class="dmj-ov-vinyl dmj-anim" style="left:50%;top:38%;width:9.5%;aspect-ratio:1;">
+          <img class="dmj-anim" src="${esc(cur.thumb)}" alt="" />
+        </div>
+        <div class="dmj-ov-beam dmj-anim" style="left:36%;top:24%;width:28%;height:18%;background:radial-gradient(ellipse,rgba(251,191,36,0.45),transparent 72%);"></div>`;
+    }
+    if (id === "pirate1720") {
+      return `
+        <div class="dmj-ov-reel dmj-anim" style="left:50%;top:36%;width:13%;aspect-ratio:1;border-color:rgba(251,191,36,0.85);"></div>
+        <div class="dmj-ov-beam dmj-anim" style="left:42%;top:28%;width:16%;height:18%;background:radial-gradient(circle,rgba(245,158,11,0.55),transparent 70%);"></div>`;
+    }
+    if (id === "lavaforge") {
+      return `
+        <div class="dmj-ov-orb dmj-anim" style="left:50%;top:37%;width:9.5%;aspect-ratio:1;border-color:#fb923c;box-shadow:0 0 42px rgba(249,115,22,0.9);">
+          <img src="${esc(cur.thumb)}" alt="" />
+        </div>
+        <div class="dmj-ov-beam dmj-anim" style="left:40%;top:22%;width:20%;height:42%;background:radial-gradient(circle,rgba(234,88,12,0.58),transparent 70%);"></div>`;
+    }
+    if (id === "cyberdeck") {
+      const bars = Array.from({ length: 12 }, (_, i) =>
+        `<span class="dmj-anim" style="background:linear-gradient(180deg,#ec4899,#22d3ee);animation-delay:${(i * 0.07).toFixed(2)}s;"></span>`
+      ).join("");
+      return `
+        <div class="dmj-ov-eq" style="left:50%;top:22%;width:22%;height:9%;">${bars}</div>
+        <div class="dmj-ov-ring dmj-anim" style="left:52%;top:22%;width:14%;aspect-ratio:1;border-color:rgba(236,72,153,0.75);"></div>`;
     }
     return "";
   }
