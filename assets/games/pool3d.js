@@ -333,37 +333,34 @@
       scene.add(bm);
     });
 
-    // Outer dark leather pocket jaws + brass accent corners (never block the pocket hole!)
+    // Outer horseshoe leather pocket jaws + brass trim using explicit world-space XZ arcs (100% outer edge!)
+    const pocketArcRanges = [
+      [Math.PI * 0.65, Math.PI * 1.85],  // 0: top-left (-X, -Z) wraps outside corner
+      [Math.PI * 1.0,  Math.PI * 2.0],   // 1: top-middle (-Z) wraps back outer edge
+      [Math.PI * 1.15, Math.PI * 2.35],  // 2: top-right (+X, -Z) wraps outside corner
+      [Math.PI * 0.15, Math.PI * 1.35],  // 3: bottom-left (-X, +Z) wraps outside corner
+      [Math.PI * 0.0,  Math.PI * 1.0],   // 4: bottom-middle (+Z) wraps front outer edge
+      [Math.PI * -0.35, Math.PI * 0.85]  // 5: bottom-right (+X, +Z) wraps outside corner
+    ];
     POCKETS.forEach((p, idx) => {
-      const isCorner = idx !== 1 && idx !== 4;
       // Open black drop well sitting cleanly in the pocket opening
       const well = new THREE.Mesh(new THREE.CylinderGeometry(p.r * 1.02, p.r * 0.88, 0.09, 24), pocketWellMat);
       well.position.set(p.x, -0.02, p.z);
       scene.add(well);
-      // Outer horseshoe leather rim wrapped cleanly around the outer back edge of each pocket
-      const leatherRing = new THREE.Mesh(
-        new THREE.TorusGeometry(p.r + 0.012, 0.018, 10, 24, isCorner ? Math.PI * 1.25 : Math.PI),
-        leatherMat
-      );
-      // In XY plane rotated +90deg around X: angle 0 = +X, PI/2 = +Z (front), PI = -X, 3PI/2 = -Z (back)
-      leatherRing.rotation.x = Math.PI / 2;
-      if (idx === 0) leatherRing.rotation.z = Math.PI * 0.875;      // top-left: wraps -X & -Z
-      else if (idx === 2) leatherRing.rotation.z = Math.PI * 1.375; // top-right: wraps +X & -Z
-      else if (idx === 3) leatherRing.rotation.z = Math.PI * 0.375; // bottom-left: wraps -X & +Z
-      else if (idx === 5) leatherRing.rotation.z = -Math.PI * 0.125; // bottom-right: wraps +X & +Z
-      else if (idx === 1) leatherRing.rotation.z = Math.PI;           // top-side: wraps -Z
-      else if (idx === 4) leatherRing.rotation.z = 0;                 // bottom-side: wraps +Z
-      leatherRing.position.set(p.x, 0.048, p.z);
-      scene.add(leatherRing);
-      // Thin shiny brass outer collar accent
-      const brassTrim = new THREE.Mesh(
-        new THREE.TorusGeometry(p.r + 0.026, 0.008, 8, 24, isCorner ? Math.PI * 1.3 : Math.PI),
-        brassMat
-      );
-      brassTrim.rotation.x = Math.PI / 2;
-      brassTrim.rotation.z = leatherRing.rotation.z;
-      brassTrim.position.set(p.x, 0.056, p.z);
-      scene.add(brassTrim);
+
+      const [a0, a1] = pocketArcRanges[idx];
+      const makeArc = (rad, yPos, tubeR, mat) => {
+        const pts = [];
+        for (let i = 0; i <= 16; i++) {
+          const a = a0 + ((a1 - a0) * i) / 16;
+          pts.push(new THREE.Vector3(p.x + Math.cos(a) * rad, yPos, p.z + Math.sin(a) * rad));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, tubeR, 8, false), mat);
+        scene.add(mesh);
+      };
+      makeArc(p.r + 0.015, 0.048, 0.018, leatherMat);
+      makeArc(p.r + 0.030, 0.056, 0.008, brassMat);
     });
 
     // Inlaid diamond rail sights
