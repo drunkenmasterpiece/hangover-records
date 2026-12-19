@@ -14028,7 +14028,7 @@
           if (!window.DM_PONG_3D?.isMounted()) {
             pongHost.innerHTML = `<div class="py-20 text-center text-sm font-black text-amber-200">🏓 Loading True 3D Pub Beer Pong…</div>`;
             await loadScriptOnce("./assets/vendor/three.min.js");
-            await loadScriptOnce("./assets/games/pong3d.js?v=2");
+            await loadScriptOnce("./assets/games/pong3d.js?v=3");
             window.DM_PONG_3D.mount(pongHost);
           }
           pong3dOn = true;

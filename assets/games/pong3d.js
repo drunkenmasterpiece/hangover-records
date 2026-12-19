@@ -852,7 +852,7 @@
     toggleCamera: () => {
       if (!state) return false;
       state.camHigh = !state.camHigh;
-      s.camTargetPos.set(0, state.camHigh ? 1.85 : 1.08, HALF_L + (state.camHigh ? 1.05 : 0.88));
+      state.camTargetPos.set(0, state.camHigh ? 1.85 : 1.08, HALF_L + (state.camHigh ? 1.05 : 0.88));
       return state.camHigh;
     }
   };
