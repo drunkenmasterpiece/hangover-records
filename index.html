@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=worlds20" />
+  <link rel="stylesheet" href="./assets/styles.css?v=r2loops" />
   <script>
     (function () {
       try {
@@ -13125,28 +13125,29 @@
 
   <script>
     (function initWorldsAndSkins() {
-      // 20 photoreal worlds (supports optional MP4 loop URL later via `mp4` field — auto-skipped on Smart TV Lite!)
+      // 20 photoreal worlds wired to live Cloudflare R2 seamless HD loops (auto-skipped on phones & Smart TV Lite!)
+      const R2_BG_BASE = "https://pub-116ec1b38b544cdbaaa4a8536ce87fc6.r2.dev";
       const WORLDS = [
         { id: "pub",       name: "Classic British Pub",   emoji: "🍺", img: "./assets/pub-bg.webp",          mp4: "./gastropub_loop_web.mp4" },
-        { id: "spaceship", name: "Starship Bridge",       emoji: "🚀", img: "./assets/bgs/spaceship.webp",   mp4: "" },
-        { id: "cyberpunk", name: "Cyberpunk Neon Alley",  emoji: "🌆", img: "./assets/bgs/cyberpunk.webp",   mp4: "" },
-        { id: "fireplace", name: "Cozy Log Fireplace",    emoji: "🔥", img: "./assets/bgs/fireplace.webp",   mp4: "" },
-        { id: "aurora",    name: "Northern Lights Cabin", emoji: "🌌", img: "./assets/bgs/aurora.webp",      mp4: "" },
-        { id: "xmas",      name: "Christmas Chalet Pub",  emoji: "🎄", img: "./assets/bgs/xmas.webp",        mp4: "" },
-        { id: "submarine", name: "Deep-Sea Submarine",    emoji: "🤿", img: "./assets/bgs/submarine.webp",   mp4: "" },
-        { id: "synthwave", name: "80s Synthwave Highway", emoji: "🌴", img: "./assets/bgs/synthwave.webp",   mp4: "" },
-        { id: "haunted",   name: "Haunted Candle Tavern", emoji: "🕯️", img: "./assets/bgs/haunted.webp",     mp4: "" },
-        { id: "tropical",  name: "Tropical Tiki Sunset",  emoji: "🏝️", img: "./assets/bgs/tropical.webp",    mp4: "" },
-        { id: "festival",  name: "Festival Mainstage",    emoji: "🎆", img: "./assets/bgs/festival.webp",    mp4: "" },
-        { id: "rooftop",   name: "Rainy City Rooftop",    emoji: "🌧️", img: "./assets/bgs/rooftop.webp",     mp4: "" },
-        { id: "nebula",    name: "Deep Space Nebula",     emoji: "🪐", img: "./assets/bgs/nebula.webp",      mp4: "" },
-        { id: "irish",     name: "Emerald Irish Snug",    emoji: "🍀", img: "./assets/bgs/irish.webp",       mp4: "" },
-        { id: "steampunk", name: "Steampunk Airship",     emoji: "⚙️", img: "./assets/bgs/steampunk.webp",   mp4: "" },
-        { id: "lava",      name: "Volcanic Lava Lounge",  emoji: "🌋", img: "./assets/bgs/lava.webp",        mp4: "" },
-        { id: "vip",       name: "Gold VIP Club",         emoji: "👑", img: "./assets/bgs/vip.webp",         mp4: "" },
-        { id: "disco",     name: "70s Mirror Disco",      emoji: "🪩", img: "./assets/bgs/disco.webp",       mp4: "" },
-        { id: "roadhouse", name: "Desert Roadhouse",      emoji: "🤠", img: "./assets/bgs/roadhouse.webp",   mp4: "" },
-        { id: "noir",      name: "1940s Jazz Noir",       emoji: "🎷", img: "./assets/bgs/noir.webp",        mp4: "" }
+        { id: "spaceship", name: "Starship Bridge",       emoji: "🚀", img: "./assets/bgs/spaceship.webp",   mp4: `${R2_BG_BASE}/spaceship.mp4` },
+        { id: "cyberpunk", name: "Cyberpunk Neon Alley",  emoji: "🌆", img: "./assets/bgs/cyberpunk.webp",   mp4: `${R2_BG_BASE}/cyberpunk.mp4` },
+        { id: "fireplace", name: "Cozy Log Fireplace",    emoji: "🔥", img: "./assets/bgs/fireplace.webp",   mp4: `${R2_BG_BASE}/fireplace.mp4` },
+        { id: "aurora",    name: "Northern Lights Cabin", emoji: "🌌", img: "./assets/bgs/aurora.webp",      mp4: `${R2_BG_BASE}/aurora.mp4` },
+        { id: "xmas",      name: "Christmas Chalet Pub",  emoji: "🎄", img: "./assets/bgs/xmas.webp",        mp4: `${R2_BG_BASE}/xmas.mp4` },
+        { id: "submarine", name: "Deep-Sea Submarine",    emoji: "🤿", img: "./assets/bgs/submarine.webp",   mp4: `${R2_BG_BASE}/submarine.mp4` },
+        { id: "synthwave", name: "80s Synthwave Highway", emoji: "🌴", img: "./assets/bgs/synthwave.webp",   mp4: `${R2_BG_BASE}/synthwave.mp4` },
+        { id: "haunted",   name: "Haunted Candle Tavern", emoji: "🕯️", img: "./assets/bgs/haunted.webp",     mp4: `${R2_BG_BASE}/haunted.mp4` },
+        { id: "tropical",  name: "Tropical Tiki Sunset",  emoji: "🏝️", img: "./assets/bgs/tropical.webp",    mp4: `${R2_BG_BASE}/tropical.mp4` },
+        { id: "festival",  name: "Festival Mainstage",    emoji: "🎆", img: "./assets/bgs/festival.webp",    mp4: `${R2_BG_BASE}/festival.mp4` },
+        { id: "rooftop",   name: "Rainy City Rooftop",    emoji: "🌧️", img: "./assets/bgs/rooftop.webp",     mp4: `${R2_BG_BASE}/rooftop.mp4` },
+        { id: "nebula",    name: "Deep Space Nebula",     emoji: "🪐", img: "./assets/bgs/nebula.webp",      mp4: `${R2_BG_BASE}/nebula.mp4` },
+        { id: "irish",     name: "Emerald Irish Snug",    emoji: "🍀", img: "./assets/bgs/irish.webp",       mp4: `${R2_BG_BASE}/irish.mp4` },
+        { id: "steampunk", name: "Steampunk Airship",     emoji: "⚙️", img: "./assets/bgs/steampunk.webp",   mp4: `${R2_BG_BASE}/steampunk.mp4` },
+        { id: "lava",      name: "Volcanic Lava Lounge",  emoji: "🌋", img: "./assets/bgs/lava.webp",        mp4: `${R2_BG_BASE}/lava.mp4` },
+        { id: "vip",       name: "Gold VIP Club",         emoji: "👑", img: "./assets/bgs/vip.webp",         mp4: `${R2_BG_BASE}/vip.mp4` },
+        { id: "disco",     name: "70s Mirror Disco",      emoji: "🪩", img: "./assets/bgs/disco.webp",       mp4: `${R2_BG_BASE}/disco.mp4` },
+        { id: "roadhouse", name: "Desert Roadhouse",      emoji: "🤠", img: "./assets/bgs/roadhouse.webp",   mp4: `${R2_BG_BASE}/roadhouse.mp4` },
+        { id: "noir",      name: "1940s Jazz Noir",       emoji: "🎷", img: "./assets/bgs/noir.webp",        mp4: `${R2_BG_BASE}/noir.mp4` }
       ];
 
       // 20 instant 0-KB CSS Jukebox Cabinet Skins (rotates the photoreal LED bezel colour while keeping inner screens true-colour!)
@@ -13194,8 +13195,13 @@
         if (vid) {
           const allowVid = !window.__DM_TV_LITE__ && !window.matchMedia("(max-width: 767px)").matches && w.mp4;
           if (allowVid) {
-            if (!vid.src.endsWith(w.mp4.replace("./", ""))) vid.src = w.mp4;
-            vid.style.opacity = w.id === "pub" ? "0.95" : "0.9";
+            const want = w.mp4.startsWith("http") ? w.mp4 : w.mp4.replace("./", "");
+            if (!vid.src.endsWith(want)) {
+              vid.poster = w.img;
+              vid.src = w.mp4;
+              vid.load();
+            }
+            vid.style.opacity = w.id === "pub" ? "0.95" : "0.92";
             vid.play().catch(() => {});
           } else {
             vid.pause();
@@ -13227,6 +13233,7 @@
             <button type="button" data-pick-world="${w.id}" class="group relative rounded-2xl overflow-hidden border-2 ${on ? "border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.55)]" : "border-white/15 hover:border-cyan-300"} bg-black text-left transition cursor-pointer">
               <img src="${w.img}" alt="${w.name}" loading="lazy" class="w-full aspect-video object-cover group-hover:scale-105 transition duration-300" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              <div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/75 border border-cyan-400/50 text-cyan-200 text-[9px] font-black uppercase">▶ Loop</div>
               <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-1">
                 <span class="text-xs font-black text-white truncate">${w.emoji} ${w.name}</span>
                 ${on ? `<span class="shrink-0 px-1.5 py-0.5 rounded bg-amber-400 text-stone-950 text-[9px] font-black">ON</span>` : ""}
