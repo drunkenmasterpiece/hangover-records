@@ -864,7 +864,9 @@
         if (arr[i]?.name) p.name = arr[i].name;
         if (arr[i]?.emoji) p.emoji = arr[i].emoji;
       });
-      state.updateUI();
+      const cur = state.players[state.turn];
+      const msg = (state.phase === "aim" && cur) ? `🏓 ${cur.emoji} ${cur.name}'s Throw — Drag back from the ball & lob!` : undefined;
+      state.updateUI(msg);
     }
   };
 })();

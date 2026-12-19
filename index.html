@@ -1755,7 +1755,7 @@
         </button>
       </div>
       <!-- Compact Utility Strip -->
-      <div class="flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar px-1">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 px-1">
         <button id="openTvModeBtn"
                 class="shrink-0 min-h-[36px] px-3 py-1 rounded-full bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-400/55 text-cyan-200 font-bold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap">
           📺 TV Party
@@ -14128,7 +14128,7 @@
           if (!window.DM_PONG_3D?.isMounted()) {
             pongHost.innerHTML = `<div class="py-20 text-center text-sm font-black text-amber-200">🏓 Loading True 3D Pub Beer Pong…</div>`;
             await loadScriptOnce("./assets/vendor/three.min.js");
-            await loadScriptOnce("./assets/games/pong3d.js?v=4");
+            await loadScriptOnce("./assets/games/pong3d.js?v=5");
             window.DM_PONG_3D.mount(pongHost);
           }
           pong3dOn = true;
