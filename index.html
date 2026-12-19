@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=recvid2" />
+  <link rel="stylesheet" href="./assets/styles.css?v=quiz10s" />
   <script>
     (function () {
       try {
@@ -2676,7 +2676,7 @@
             Guess The Song — Pub Quiz
           </h2>
           <p class="text-xs sm:text-sm text-cyan-100/80 mt-1">
-            Can you name the Drunken Masterpiece track from a <strong>blurred cover &amp; 5-second clip</strong>? Tap Play to hear a 5-second snippet, then pick the right song out of 4!
+            Can you name the Drunken Masterpiece track from a <strong>blurred cover &amp; 10-second clip</strong>? Tap Play to hear a 10-second snippet, then pick the right song out of 4!
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -2686,24 +2686,24 @@
       </div>
 
       <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <!-- Blurred Mystery Cover + Pre-cued 5-Second Audio Player -->
+        <!-- Blurred Mystery Cover + Pre-cued 10-Second Audio Player -->
         <div class="lg:col-span-5 flex flex-col items-center">
           <div class="w-64 h-64 rounded-2xl overflow-hidden border-2 border-cyan-400/70 shadow-[0_0_28px_rgba(56,189,248,0.35)] bg-black relative">
             <!-- Blurred album sleeve masks player (z-10); unblurs cleanly after guessing -->
             <img id="quizCoverImg" src="./gastropub_poster.jpg" alt="Mystery song sleeve"
                  class="absolute inset-0 w-full h-full object-cover z-10 transition-all duration-500"
                  style="filter: blur(18px); transform: scale(1.14);" />
-            <!-- Clickable Mystery Card + 5s Clip Progress (z-20) -->
-            <div id="quizMysteryBadge" role="button" tabindex="0" aria-label="Play 5-second mystery clip"
+            <!-- Clickable Mystery Card + 10s Clip Progress (z-20) -->
+            <div id="quizMysteryBadge" role="button" tabindex="0" aria-label="Play 10-second mystery clip"
                  class="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 bg-black/45 text-center gap-2.5 cursor-pointer select-none">
-              <span class="px-3 py-1 rounded-full bg-black/80 border border-amber-400/70 text-amber-300 text-[11px] font-black tracking-wider">🎵 MYSTERY 5s CLIP</span>
+              <span class="px-3 py-1 rounded-full bg-black/80 border border-amber-400/70 text-amber-300 text-[11px] font-black tracking-wider">🎵 MYSTERY 10s CLIP</span>
               <button id="quizPlayClipBtn" type="button" class="min-h-[48px] px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs sm:text-sm shadow-[0_0_22px_rgba(251,191,36,0.75)] transition cursor-pointer">
-                🔊 Play 5s Clip
+                🔊 Play 10s Clip
               </button>
               <div class="w-40 h-2 rounded-full bg-slate-800 overflow-hidden border border-cyan-400/35">
                 <div id="quizClipBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-100"></div>
               </div>
-              <span id="quizClipTimer" class="text-[11px] font-mono font-bold text-cyan-200">Tap to hear 5 seconds!</span>
+              <span id="quizClipTimer" class="text-[11px] font-mono font-bold text-cyan-200">Tap to hear 10 seconds!</span>
             </div>
           </div>
           <div id="quizHintMeta" class="mt-2.5 text-xs font-bold text-cyan-200/85 text-center"></div>
@@ -2995,17 +2995,17 @@
       </div>
     </section>
 
-    <!-- 5-SECOND AUDIO MUSIC QUIZ (30 PACKS x 30 TRACKS — PEN & PAPER, ZERO OPERA!) -->
+    <!-- 10-SECOND AUDIO MUSIC QUIZ (30 PACKS x 30 TRACKS — PEN & PAPER, ZERO OPERA!) -->
     <section id="musicQuizSection" class="arcade-panel hidden rounded-2xl border-2 border-purple-400/75 p-4 sm:p-6 shadow-[0_0_38px_rgba(168,85,247,0.22)] space-y-5 scroll-mt-4"
              style="background: linear-gradient(160deg, rgba(24,8,48,0.96) 0%, rgba(10,6,22,0.98) 60%, rgba(4,4,12,0.98) 100%);">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-purple-400/30">
         <div>
-          <span class="text-[11px] font-black uppercase tracking-[0.22em] text-purple-300">🎧 5-Second Audio Music Quiz • Zero Opera</span>
+          <span class="text-[11px] font-black uppercase tracking-[0.22em] text-purple-300">🎧 10-Second Audio Music Quiz • Zero Opera</span>
           <h3 class="text-2xl sm:text-3xl font-black text-white mt-0.5" style="font-family: 'Fraunces', Georgia, serif;">
             30 Music Packs • Guess Artist &amp; Song
           </h3>
           <p class="text-xs sm:text-sm text-purple-100/80 mt-0.5">
-            Hear <strong>5 seconds</strong> of each track — write <strong>Artist + Song</strong> (<em>"close enough"</em> counts if the table agrees!). Live 30s previews via Deezer / Apple Music.
+            Hear <strong>10 seconds</strong> of each track — write <strong>Artist + Song</strong> (<em>"close enough"</em> counts if the table agrees!). Live 30s previews via Deezer / Apple Music.
           </p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -3052,7 +3052,7 @@
         </div>
         <div class="max-w-lg mx-auto space-y-2 text-sm text-purple-100/90">
           <div class="text-lg font-black text-white">✍️ Grab Pen &amp; Paper — Number 1 to 30!</div>
-          <p>Each track plays for <strong>5 seconds</strong>. Write the <strong>Artist</strong> and <strong>Song Name</strong> (<strong>1 pt each = 60 pts max</strong>). <em>"Close enough" counts if your table agrees!</em></p>
+          <p>Each track plays for <strong>10 seconds</strong>. Write the <strong>Artist</strong> and <strong>Song Name</strong> (<strong>1 pt each = 60 pts max</strong>). <em>"Close enough" counts if your table agrees!</em></p>
         </div>
         <div id="mqIntroTeamPills" class="flex flex-wrap justify-center gap-2"></div>
         <div class="flex flex-wrap justify-center gap-2 pt-1">
@@ -3078,7 +3078,7 @@
                style="background: radial-gradient(circle at center, #fbbf24 0%, #78350f 16%, #111827 18%, #020617 44%, #1e1b4b 46%, #020617 72%, #312e81 74%, #020617 100%);">
             <span class="text-3xl sm:text-4xl drop-shadow">🎧</span>
           </div>
-          <div id="mqClipStatus" class="text-sm font-black text-amber-200">Tap Play 5s Clip when everyone has pens ready!</div>
+          <div id="mqClipStatus" class="text-sm font-black text-amber-200">Tap Play 10s Clip when everyone has pens ready!</div>
           <div class="w-full max-w-md h-3 rounded-full bg-slate-900 border border-purple-400/35 overflow-hidden">
             <div id="mqClipBar" class="h-full w-0 bg-gradient-to-r from-purple-400 via-fuchsia-400 to-amber-300 transition-all duration-100"></div>
           </div>
@@ -3086,8 +3086,8 @@
         </div>
 
         <div class="flex flex-wrap justify-center gap-2">
-          <button id="mqPlay5Btn" type="button" class="min-h-[48px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-black text-sm shadow-lg cursor-pointer">▶ Play 5s Clip</button>
-          <button id="mqPlay10Btn" type="button" class="min-h-[48px] px-4 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-400/60 text-indigo-200 font-bold text-xs cursor-pointer">✨ 10s Hint</button>
+          <button id="mqPlay5Btn" type="button" class="min-h-[48px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-black text-sm shadow-lg cursor-pointer">▶ Play 10s Clip</button>
+          <button id="mqPlay10Btn" type="button" class="min-h-[48px] px-4 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-400/60 text-indigo-200 font-bold text-xs cursor-pointer">✨ 20s Hint</button>
         </div>
 
         <div class="flex flex-wrap justify-center items-center gap-2 pt-3 border-t border-white/10">
@@ -8182,13 +8182,13 @@
       const bar = document.getElementById("quizClipBar");
       const btn = document.getElementById("quizPlayClipBtn");
       if (bar) bar.style.width = "0%";
-      if (btn && !quizLocked) btn.textContent = "🔁 Replay 5s Clip";
+      if (btn && !quizLocked) btn.textContent = "🔁 Replay 10s Clip";
     }
 
     function playQuiz5sClip() {
       if (!quizAnswer || quizLocked) return;
       stopQuizClip();
-      // Pause main jukebox & crowd ambience so the 5s mystery clip plays cleanly!
+      // Pause main jukebox & crowd ambience so the 10s mystery clip plays cleanly!
       if (isPlaying) setPlaying(false);
       if (typeof pausePubAmbienceForSong === "function") pausePubAmbienceForSong();
 
@@ -8199,17 +8199,17 @@
       if (!hostWrap) return;
 
       quizClipActive = true;
-      if (btn) btn.textContent = "🔊 Playing 5s Clip...";
-      if (timerEl) timerEl.textContent = "Starting 5s mystery clip...";
+      if (btn) btn.textContent = "🔊 Playing 10s Clip...";
+      if (timerEl) timerEl.textContent = "Starting 10s mystery clip...";
 
       // Mount direct YouTube embed SYNCHRONOUSLY inside user click gesture so unmuted audio plays immediately!
-      const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(quizAnswer.ytId)}?autoplay=1&mute=0&controls=0&rel=0&playsinline=1&start=${quizClipStartSec}&end=${quizClipStartSec + 6}`;
-      hostWrap.innerHTML = `<iframe id="quizAudioFrame" width="1" height="1" style="width:1px;height:1px;border:0;" src="${embedUrl}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Mystery 5-second audio clip"></iframe>`;
+      const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(quizAnswer.ytId)}?autoplay=1&mute=0&controls=0&rel=0&playsinline=1&start=${quizClipStartSec}&end=${quizClipStartSec + 11}`;
+      hostWrap.innerHTML = `<iframe id="quizAudioFrame" width="1" height="1" style="width:1px;height:1px;border:0;" src="${embedUrl}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Mystery 10-second audio clip"></iframe>`;
 
-      // Brief 800ms buffer grace, then count down a full 5.0 seconds of audio and cleanly stop!
+      // Brief 800ms buffer grace, then count down a full 10.0 seconds of audio and cleanly stop!
       quizClipStartTimeout = setTimeout(() => {
         if (!quizClipActive) return;
-        const durMs = 5000;
+        const durMs = 10000;
         const t0 = performance.now();
         quizClipInterval = setInterval(() => {
           const elapsed = performance.now() - t0;
@@ -8254,10 +8254,10 @@
       }
       document.getElementById("quizMysteryBadge")?.classList.remove("hidden");
       const btn = document.getElementById("quizPlayClipBtn");
-      if (btn) btn.textContent = "🔊 Play 5s Clip";
+      if (btn) btn.textContent = "🔊 Play 10s Clip";
       const timerEl = document.getElementById("quizClipTimer");
-      if (timerEl) timerEl.textContent = "Tap to hear 5 seconds!";
-      document.getElementById("quizHintMeta").textContent = `Genre Clue: ${quizAnswer.tag} • Blurred cover + 5-second clip!`;
+      if (timerEl) timerEl.textContent = "Tap to hear 10 seconds!";
+      document.getElementById("quizHintMeta").textContent = `Genre Clue: ${quizAnswer.tag} • Blurred cover + 10-second clip!`;
       document.getElementById("quizFeedback")?.classList.add("hidden");
       document.getElementById("quizPlayFullBtn")?.classList.add("hidden");
       document.getElementById("quizNextBtn")?.classList.add("hidden");
@@ -13379,13 +13379,13 @@
                 playSnippet(fresh, seconds, full, trackObj, true);
               } else {
                 disc?.classList.remove("mq-vinyl-spin");
-                if (st) st.textContent = "Tap ▶ Play 5s Clip to retry audio.";
+                if (st) st.textContent = "Tap ▶ Play 10s Clip to retry audio.";
               }
             });
             return;
           }
           disc?.classList.remove("mq-vinyl-spin");
-          if (st) st.textContent = "Tap ▶ Play 5s Clip to start audio on this device.";
+          if (st) st.textContent = "Tap ▶ Play 10s Clip to start audio on this device.";
         });
         mqAudio.onended = () => {
           if (seq !== mqPlaySeq) return;
@@ -13401,10 +13401,10 @@
         document.getElementById("mqPlayCounter").textContent = `Clip ${mqIdx + 1} / ${total}`;
         document.getElementById("mqTimerLabel").textContent = `Write down #${mqIdx + 1}: Artist & Song Name`;
         document.getElementById("mqClipBar").style.width = "0%";
-        document.getElementById("mqClipStatus").textContent = autoPlay ? "🎵 Playing 5s clip…" : "Tap ▶ Play 5s Clip to listen!";
+        document.getElementById("mqClipStatus").textContent = autoPlay ? "🎵 Playing 10s clip…" : "Tap ▶ Play 10s Clip to listen!";
         document.getElementById("mqNextBtn").textContent = mqIdx + 1 < total ? "Next Clip →" : "Reveal Answers →";
         showView("mqPlayView");
-        if (autoPlay) playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 5, false, mqActivePack.tracks[mqIdx], false);
+        if (autoPlay) playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 10, false, mqActivePack.tracks[mqIdx], false);
       }
 
       function showMarkView() {
@@ -13508,8 +13508,8 @@
       });
       document.getElementById("mqBackLobbyBtn")?.addEventListener("click", () => { stopClip(); showView("mqLobbyView"); renderPacks(); });
       document.getElementById("mqHellYeahBtn")?.addEventListener("click", () => showPlayClip(true));
-      document.getElementById("mqPlay5Btn")?.addEventListener("click", () => mqActivePack && playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 5, false, mqActivePack.tracks[mqIdx], false));
-      document.getElementById("mqPlay10Btn")?.addEventListener("click", () => mqActivePack && playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 10, false, mqActivePack.tracks[mqIdx], false));
+      document.getElementById("mqPlay5Btn")?.addEventListener("click", () => mqActivePack && playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 10, false, mqActivePack.tracks[mqIdx], false));
+      document.getElementById("mqPlay10Btn")?.addEventListener("click", () => mqActivePack && playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 20, false, mqActivePack.tracks[mqIdx], false));
       document.getElementById("mqPrevBtn")?.addEventListener("click", () => { if (mqIdx > 0) { mqIdx--; showPlayClip(false); } });
       document.getElementById("mqNextBtn")?.addEventListener("click", () => {
         if (!mqActivePack) return;
