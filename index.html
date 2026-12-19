@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=nsm3way" />
+  <link rel="stylesheet" href="./assets/styles.css?v=nsm3way2" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -467,9 +467,9 @@
       .jb-wing[data-pos="right"] { transform: translate3d(81%, 0, -100px) rotateY(-18deg) scale(0.88); }
     }
     @media (max-width: 639px) {
-      .jb-wing { width: 95%; }
-      .jb-wing[data-pos="left"]  { transform: translate3d(-96%, 0, -55px) rotateY(14deg) scale(0.92); opacity: 0.52; }
-      .jb-wing[data-pos="right"] { transform: translate3d(96%, 0, -55px) rotateY(-14deg) scale(0.92); opacity: 0.52; }
+      .jb-wing { width: 97%; }
+      .jb-wing[data-pos="left"]  { transform: translate3d(-98%, 0, -55px) rotateY(14deg) scale(0.92); opacity: 0.52; }
+      .jb-wing[data-pos="right"] { transform: translate3d(98%, 0, -55px) rotateY(-14deg) scale(0.92); opacity: 0.52; }
     }
 
     .album-card {
@@ -1488,18 +1488,18 @@
             </div>
 
             <!-- 3-WAY ANGLED FULL-WIDTH JUKEBOX COCKPIT NAVIGATION -->
-            <div id="jbTriptychNav" class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-1.5 sm:px-2 pb-2">
-              <div class="flex items-center gap-1.5">
+            <div id="jbTriptychNav" class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-1 sm:px-2 pb-2">
+              <div class="flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 w-full sm:w-auto flex-nowrap overflow-x-auto no-scrollbar">
                 <button id="jbWingPrevBtn" type="button" aria-label="Swing previous jukebox screen to centre"
-                        class="min-w-[38px] min-h-[38px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/50 text-cyan-200 text-base font-black transition cursor-pointer">‹</button>
+                        class="shrink-0 min-w-[34px] min-h-[34px] sm:min-w-[38px] sm:min-h-[38px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/50 text-cyan-200 text-base font-black transition cursor-pointer">‹</button>
                 <button type="button" data-jb-wing-btn="0" aria-pressed="false"
-                        class="jb-wing-pill min-h-[38px] px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 text-xs font-black transition cursor-pointer">🔍 Browse</button>
+                        class="jb-wing-pill shrink-0 whitespace-nowrap min-h-[34px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 text-[11px] sm:text-xs font-black transition cursor-pointer">🔍 Browse</button>
                 <button type="button" data-jb-wing-btn="1" aria-pressed="true"
-                        class="jb-wing-pill min-h-[38px] px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 text-xs font-black transition cursor-pointer">▶ Now Playing</button>
+                        class="jb-wing-pill shrink-0 whitespace-nowrap min-h-[34px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 text-[11px] sm:text-xs font-black transition cursor-pointer">▶ <span class="hidden sm:inline">Now </span>Playing</button>
                 <button type="button" data-jb-wing-btn="2" aria-pressed="false"
-                        class="jb-wing-pill min-h-[38px] px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 text-xs font-black transition cursor-pointer">🎟 Queue &amp; Credits</button>
+                        class="jb-wing-pill shrink-0 whitespace-nowrap min-h-[34px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 text-[11px] sm:text-xs font-black transition cursor-pointer">🎟 Queue<span class="hidden sm:inline"> &amp; Credits</span></button>
                 <button id="jbWingNextBtn" type="button" aria-label="Swing next jukebox screen to centre"
-                        class="min-w-[38px] min-h-[38px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/50 text-cyan-200 text-base font-black transition cursor-pointer">›</button>
+                        class="shrink-0 min-w-[34px] min-h-[34px] sm:min-w-[38px] sm:min-h-[38px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/50 text-cyan-200 text-base font-black transition cursor-pointer">›</button>
               </div>
               <span class="hidden md:inline text-[10px] font-mono uppercase tracking-wider text-cyan-200/75">⇄ Swipe, drag, or tap either side screen</span>
             </div>
