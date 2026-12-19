@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=jbmobile" />
+  <link rel="stylesheet" href="./assets/styles.css?v=karaokeglow" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -172,6 +172,13 @@
     }
     .cover-carousel::-webkit-scrollbar { display: none; }
     .cover-carousel.hidden { display: none !important; }
+    @keyframes dmKaraokeGlow {
+      0%, 100% { box-shadow: 0 0 8px rgba(52,211,153,0.65), 0 0 18px rgba(16,185,129,0.4), inset 0 0 6px rgba(52,211,153,0.2); }
+      50%      { box-shadow: 0 0 14px rgba(110,231,183,0.95), 0 0 28px rgba(16,185,129,0.7), inset 0 0 10px rgba(110,231,183,0.32); }
+    }
+    .dm-karaoke-glow {
+      animation: dmKaraokeGlow 2.2s ease-in-out infinite;
+    }
 
     .album-card {
       scroll-snap-align: center;
@@ -1024,7 +1031,7 @@
                     + Queue
                   </button>
                   <button id="toggleLyricsBtn" class="hidden min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">📜 Lyrics</button>
-                  <button id="jbKaraokeQuickBtn" type="button" class="min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/55 text-amber-200 font-bold text-xs transition cursor-pointer">🎤 Sing</button>
+                  <button id="jbKaraokeQuickBtn" type="button" class="dm-karaoke-glow min-h-[42px] sm:min-h-[38px] px-3.5 py-1 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border-2 border-emerald-400 text-emerald-200 font-black text-xs transition cursor-pointer">🎤 Karaoke</button>
                   <button id="shareSongBtn" class="min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/45 text-amber-200 font-bold text-xs transition cursor-pointer">
                     🔗 Share
                   </button>
