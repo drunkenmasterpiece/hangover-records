@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=vizwave" />
+  <link rel="stylesheet" href="./assets/styles.css?v=plshatter" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -1402,8 +1402,110 @@
       20%  { opacity: 1; }
       100% { transform: translateX(-110%); opacity: 0; }
     }
+    /* === SHOW FULL PLAYLIST: 3D SCREEN SHATTER BREAK-APART TRANSITION === */
+    @keyframes dmPlBtnGlow {
+      0%, 100% { box-shadow: 0 0 8px rgba(56,189,248,0.55), 0 0 18px rgba(251,191,36,0.28); }
+      50%      { box-shadow: 0 0 14px rgba(125,211,252,0.9), 0 0 28px rgba(251,191,36,0.52); }
+    }
+    .dm-pl-btn-glow {
+      animation: dmPlBtnGlow 2.4s ease-in-out infinite;
+    }
+    #dmPlaylistShatter {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+    .dm-pl-tile {
+      position: fixed;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(56,189,248,0.24) 28%, rgba(16,185,129,0.26) 56%, rgba(2,6,23,0.92) 100%);
+      border: 1.5px solid rgba(165,243,252,0.85);
+      box-shadow: 0 0 20px rgba(56,189,248,0.6), inset 0 0 18px rgba(255,255,255,0.18);
+      backface-visibility: visible;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      animation: dmPlTileFly 0.72s cubic-bezier(0.22, 0.9, 0.3, 1) var(--td, 0s) forwards;
+    }
+    @keyframes dmPlTileFly {
+      0%   { opacity: 0.96; transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+      22%  { opacity: 1;    filter: brightness(1.55); transform: translate3d(calc(var(--tx) * 0.14), calc(var(--ty) * 0.14), 60px) rotateX(calc(var(--rx) * 0.2)) rotateY(calc(var(--ry) * 0.2)) rotateZ(calc(var(--rz) * 0.15)) scale(1.03); }
+      100% { opacity: 0;    filter: brightness(1.2);  transform: translate3d(var(--tx), var(--ty), 380px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(0.58); }
+    }
+    .dm-pl-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.82) 0%, rgba(56,189,248,0.42) 32%, rgba(16,185,129,0.18) 60%, transparent 82%);
+      animation: dmPlFlash 0.45s ease-out forwards;
+    }
+    @keyframes dmPlFlash {
+      0%   { opacity: 0.95; transform: scale(0.75); }
+      100% { opacity: 0;    transform: scale(1.35); }
+    }
+    @keyframes dmPlModalIn {
+      0%   { opacity: 0; transform: scale(0.92) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .dm-pl-modal-enter {
+      animation: dmPlModalIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    /* Luxury animated aurora backdrop & holographic row hover FX inside Full Playlist */
+    #dmPlaylistModal::before {
+      content: "";
+      position: fixed;
+      inset: -15%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 45% 42% at 15% 22%, rgba(52,211,153,0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 48% 44% at 85% 18%, rgba(56,189,248,0.24) 0%, transparent 70%),
+        radial-gradient(ellipse 42% 38% at 72% 86%, rgba(244,63,94,0.18) 0%, transparent 72%),
+        radial-gradient(ellipse 46% 40% at 24% 84%, rgba(251,191,36,0.18) 0%, transparent 70%);
+      filter: blur(42px);
+      animation: dmPlAurora 14s ease-in-out infinite alternate;
+    }
+    @keyframes dmPlAurora {
+      0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+      50%  { transform: translate3d(2.5%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-1.5%, 2.5%, 0) scale(1.02); }
+    }
+    .dm-pl-row {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(15,23,42,0.88), rgba(6,10,22,0.92));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .dm-pl-row::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(112deg, transparent 22%, rgba(255,255,255,0.09) 46%, rgba(56,189,248,0.12) 52%, transparent 68%);
+      transform: translateX(-85%);
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .dm-pl-row:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125,211,252,0.58) !important;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65), 0 0 24px rgba(56,189,248,0.22);
+    }
+    .dm-pl-row:hover::after {
+      opacity: 1;
+      transform: translateX(85%);
+    }
+    @keyframes dmPlRowIn {
+      0%   { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dm-pl-row-anim {
+      animation: dmPlRowIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
     @media (prefers-reduced-motion: reduce) {
-      #mainJukeboxChassis.tt-chassis, #mainJukeboxChassis.dm-jb-pulse { animation: none !important; }
+      #mainJukeboxChassis.tt-chassis, #mainJukeboxChassis.dm-jb-pulse, .dm-pl-btn-glow, .dm-pl-modal-enter, #dmPlaylistModal::before, .dm-pl-row-anim { animation: none !important; }
       .jb-light-tube, .jb-neon-rail, .jb-afterfx-aurora, .jb-glass-sheen::after, .dm-projector-beam, .dm-karaoke-glow, .dm-riddle-breakthrough, .jb-wing, #arcadeTabBar .arcade-tab[data-arcade-tab="riddleSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="dartsSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="quizNightSection"] { animation: none; transition: none; }
       #jbCursorGlint { display: none; }
     }
@@ -1691,6 +1793,8 @@
                         🔗 Share
                       </button>
                       <button id="muteBeatBtn" aria-label="Toggle jukebox button sound effects" class="min-h-[42px] sm:min-h-[38px] px-2.5 py-1 rounded-xl bg-slate-900/90 border border-slate-600 text-[11px] font-bold text-slate-200 cursor-pointer">🔊 SFX: ON</button>
+                      <button id="openFullPlaylistBtn" type="button" class="dm-pl-btn-glow min-h-[42px] sm:min-h-[38px] px-3.5 py-1 rounded-xl bg-gradient-to-r from-cyan-950/95 via-sky-950/95 to-indigo-950/95 hover:from-cyan-900 hover:to-indigo-900 border-2 border-cyan-300/85 text-cyan-100 font-black text-xs transition cursor-pointer">📋 Show Full Playlist</button>
+                      <button id="openLittleEarsBtn" type="button" class="min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-400/75 text-emerald-200 font-bold text-xs transition cursor-pointer">👶 Little Ears</button>
                     </div>
                   </div>
 
@@ -3212,7 +3316,7 @@
       const eqDot = document.getElementById("eqLiveDot");
       const onAir = document.getElementById("npOnAirPill");
 
-      if (eqLabel) eqLabel.textContent = active ? "24-Band Spectrum · LIVE BEAT" : "24-Band Spectrum · Ambient";
+      if (eqLabel) eqLabel.textContent = active ? "Live Visualizer · LIVE ON AIR" : "Live Visualizer · Ambient";
       if (eqDot) eqDot.className = active
         ? "inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping shadow-[0_0_10px_#fbbf24]"
         : "inline-block w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8]";
@@ -11302,6 +11406,418 @@
     </div>
   </div>
 
+  <!-- FULL PLAYLIST SHATTER POP-OUT OVERLAY (144 SONGS + RUDENESS, PROFANITY, EAR TIER, LENGTH & LYRICS) -->
+  <div id="dmPlaylistModal" role="dialog" aria-modal="true" aria-label="Full Drunken Masterpiece Playlist"
+       class="hidden fixed inset-0 z-[9990] bg-slate-950/92 backdrop-blur-xl flex flex-col">
+    <div id="dmPlaylistModalInner" class="flex flex-col w-full h-full max-w-[1380px] mx-auto px-3 sm:px-6 py-3 sm:py-5 gap-3 overflow-hidden">
+      <!-- Top Header -->
+      <div class="shrink-0 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-2 border-cyan-400/55 px-4 py-3 shadow-[0_0_32px_rgba(56,189,248,0.25)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-300">📋 Complete Drunken Masterpiece Catalogue</div>
+            <h2 class="text-xl sm:text-3xl font-black text-white leading-tight" style="font-family: 'Fraunces', Georgia, serif;">
+              Full Playlist <span id="plMatchCount" class="text-sm sm:text-base font-mono font-bold text-amber-300 ml-2">144 songs</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline text-[10px] font-mono text-slate-400">Rudeness &amp; profanity auto-scanned from lyrics</span>
+            <button id="closePlaylistModalBtn" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs sm:text-sm cursor-pointer shadow">✕ Close</button>
+          </div>
+        </div>
+
+        <!-- Search + Sort -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <input id="plSearchInput" type="search" placeholder="🔍 Search title, genre, or lyric words…"
+                   class="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-black/80 border border-cyan-400/45 text-sm text-white placeholder-cyan-200/55 focus:outline-none focus:border-amber-400" />
+          </div>
+          <select id="plSortSelect" aria-label="Sort full playlist"
+                  class="min-h-[42px] px-3 py-2 rounded-xl bg-black/85 border border-amber-400/45 text-amber-100 text-xs sm:text-sm font-bold cursor-pointer focus:outline-none">
+            <option value="default">Sort: Featured</option>
+            <option value="az">Sort: A → Z</option>
+            <option value="za">Sort: Z → A</option>
+            <option value="rude_desc">Sort: Rudest First</option>
+            <option value="rude_asc">Sort: Cleanest First</option>
+            <option value="prof_desc">Sort: Most Profane</option>
+            <option value="long">Sort: Longest First</option>
+            <option value="short">Sort: Shortest First</option>
+            <option value="rated">Sort: Top Rated</option>
+          </select>
+        </div>
+
+        <!-- Hilarious Ear-Rating Filter Pills + Genres -->
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-pl-ear="all" aria-pressed="true" class="pl-ear-btn shrink-0 min-h-[36px] px-3 py-1 rounded-full bg-cyan-400 text-slate-950 font-black text-xs cursor-pointer transition">🌐 All Ears</button>
+            <button type="button" data-pl-ear="little" aria-pressed="false" class="pl-ear-btn shrink-0 min-h-[36px] px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/60 text-emerald-200 font-black text-xs cursor-pointer transition">👶 Little Ears</button>
+            <button type="button" data-pl-ear="teen" aria-pressed="false" class="pl-ear-btn shrink-0 min-h-[36px] px-3 py-1 rounded-full bg-sky-950/90 border border-sky-400/60 text-sky-200 font-black text-xs cursor-pointer transition">🎧 Teen Ears</button>
+            <button type="button" data-pl-ear="middle" aria-pressed="false" class="pl-ear-btn shrink-0 min-h-[36px] px-3 py-1 rounded-full bg-amber-950/90 border border-amber-400/60 text-amber-200 font-black text-xs cursor-pointer transition">🍺 Middle-Aged Ears</button>
+            <button type="button" data-pl-ear="old" aria-pressed="false" class="pl-ear-btn shrink-0 min-h-[36px] px-3 py-1 rounded-full bg-rose-950/90 border border-rose-400/65 text-rose-200 font-black text-xs cursor-pointer transition">🔥 Old-Assed Ears</button>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-pl-cat="All" class="pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/35 text-white font-bold text-[11px] cursor-pointer">All Genres</button>
+            <button type="button" data-pl-cat="Pub" class="pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-black/60 border border-slate-700 text-slate-300 font-bold text-[11px] cursor-pointer">🍺 Pub</button>
+            <button type="button" data-pl-cat="Comedy" class="pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-black/60 border border-slate-700 text-slate-300 font-bold text-[11px] cursor-pointer">😂 Comedy</button>
+            <button type="button" data-pl-cat="Rock" class="pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-black/60 border border-slate-700 text-slate-300 font-bold text-[11px] cursor-pointer">🎸 Rock</button>
+            <button type="button" data-pl-cat="Country" class="pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-black/60 border border-slate-700 text-slate-300 font-bold text-[11px] cursor-pointer">🤠 Country</button>
+            <button type="button" data-pl-cat="Xmas" class="pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-black/60 border border-slate-700 text-slate-300 font-bold text-[11px] cursor-pointer">🎄 Xmas</button>
+            <button type="button" data-pl-cat="Quiet" class="pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-black/60 border border-slate-700 text-slate-300 font-bold text-[11px] cursor-pointer">🌙 Quiet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Full Catalogue Rows -->
+      <div id="plSongRows" class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-1 pb-6"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initFullPlaylistShatter() {
+      const modal = document.getElementById("dmPlaylistModal");
+      const inner = document.getElementById("dmPlaylistModalInner");
+      const rowsEl = document.getElementById("plSongRows");
+      const countEl = document.getElementById("plMatchCount");
+      const searchEl = document.getElementById("plSearchInput");
+      const sortEl = document.getElementById("plSortSelect");
+      const openBtn = document.getElementById("openFullPlaylistBtn");
+      const littleBtn = document.getElementById("openLittleEarsBtn");
+      const closeBtn = document.getElementById("closePlaylistModalBtn");
+      if (!modal || !rowsEl) return;
+
+      let trackMeta = null;
+      let plLyrics = null;
+      let dataPromise = null;
+      let activeEar = "all";
+      let activePlCat = "All";
+      let expandedYt = null;
+      let shatterBusy = false;
+
+      const EAR_INFO = {
+        little: { label: "Little Ears", emoji: "👶", cls: "bg-emerald-500/20 border-emerald-400/60 text-emerald-200" },
+        teen:   { label: "Teen Ears", emoji: "🎧", cls: "bg-sky-500/20 border-sky-400/60 text-sky-200" },
+        middle: { label: "Middle-Aged Ears", emoji: "🍺", cls: "bg-amber-500/20 border-amber-400/60 text-amber-200" },
+        old:    { label: "Old-Assed Ears", emoji: "🔥", cls: "bg-rose-500/25 border-rose-400/70 text-rose-200" }
+      };
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function ensureData() {
+        if (dataPromise) return dataPromise;
+        dataPromise = Promise.all([
+          fetch("./assets/track-meta.json?v=1").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+          fetch("./assets/lyrics.json?v=3").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+        ]).then(([m, l]) => {
+          trackMeta = m || {};
+          plLyrics = l || {};
+          const counts = { little: 0, teen: 0, middle: 0, old: 0 };
+          (typeof TRACKS !== "undefined" ? TRACKS : []).forEach((t) => {
+            const e = (trackMeta[t.ytId] && trackMeta[t.ytId].ear) || "little";
+            if (counts[e] !== undefined) counts[e]++;
+          });
+          document.querySelectorAll(".pl-ear-btn").forEach((b) => {
+            const key = b.dataset.plEar;
+            if (key === "little") b.textContent = `👶 Little Ears (${counts.little})`;
+            if (key === "teen") b.textContent = `🎧 Teen Ears (${counts.teen})`;
+            if (key === "middle") b.textContent = `🍺 Middle-Aged Ears (${counts.middle})`;
+            if (key === "old") b.textContent = `🔥 Old-Assed Ears (${counts.old})`;
+            if (key === "all") b.textContent = `🌐 All Ears (${(typeof TRACKS !== "undefined" ? TRACKS.length : 144)})`;
+          });
+          renderPlaylist();
+        });
+        return dataPromise;
+      }
+
+      function getMeta(t) {
+        return (trackMeta && trackMeta[t.ytId]) || { dur: "--:--", durSec: 0, prof: 0, rude: 0, profHits: 0, rudeHits: 0, ear: "little" };
+      }
+
+      function scoreColor(n) {
+        if (n === 0) return "#34d399";
+        if (n <= 3) return "#38bdf8";
+        if (n <= 6) return "#fbbf24";
+        return "#fb7185";
+      }
+
+      function updateEarButtons() {
+        document.querySelectorAll(".pl-ear-btn").forEach((b) => {
+          const on = b.dataset.plEar === activeEar;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.style.outline = on ? "2px solid #fff" : "none";
+          b.style.transform = on ? "scale(1.04)" : "scale(1)";
+        });
+      }
+
+      function updateCatButtons() {
+        document.querySelectorAll(".pl-cat-btn").forEach((b) => {
+          const on = b.dataset.plCat === activePlCat;
+          b.className = on
+            ? "pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-cyan-400 text-slate-950 font-black text-[11px] cursor-pointer"
+            : "pl-cat-btn shrink-0 min-h-[30px] px-2.5 py-0.5 rounded-lg bg-black/60 border border-slate-700 text-slate-300 font-bold text-[11px] cursor-pointer";
+        });
+      }
+
+      function getLyricLines(t) {
+        const raw = plLyrics && plLyrics[t.ytId];
+        if (Array.isArray(raw) && raw.length) {
+          return raw.map((item) => (Array.isArray(item) ? String(item[1] || "") : String(item || ""))).filter(Boolean);
+        }
+        if (t.lyrics && String(t.lyrics).trim()) {
+          return String(t.lyrics).split(/\r?\n/).filter(Boolean);
+        }
+        return [];
+      }
+
+      function renderPlaylist() {
+        const all = typeof TRACKS !== "undefined" ? TRACKS : [];
+        const q = (searchEl?.value || "").trim().toLowerCase();
+        const sortBy = sortEl?.value || "default";
+
+        let list = all.filter((t) => {
+          const m = getMeta(t);
+          if (activeEar !== "all" && m.ear !== activeEar) return false;
+          if (activePlCat !== "All" && t.cat !== activePlCat) return false;
+          if (q) {
+            const hay = `${t.title} ${t.cat} ${t.tag || ""}`.toLowerCase();
+            if (!hay.includes(q)) {
+              const lyrHit = getLyricLines(t).join(" ").toLowerCase().includes(q);
+              if (!lyrHit) return false;
+            }
+          }
+          return true;
+        });
+
+        const avgOf = (t) => {
+          try {
+            const r = window.songRatings && window.songRatings[t.ytId];
+            return r && r.count ? r.sum / r.count : 0;
+          } catch { return 0; }
+        };
+
+        if (sortBy === "az") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+        else if (sortBy === "za") list = [...list].sort((a, b) => b.title.localeCompare(a.title));
+        else if (sortBy === "rude_desc") list = [...list].sort((a, b) => (getMeta(b).rude - getMeta(a).rude) || (getMeta(b).prof - getMeta(a).prof));
+        else if (sortBy === "rude_asc") list = [...list].sort((a, b) => (getMeta(a).prof - getMeta(b).prof) || (getMeta(a).rude - getMeta(b).rude));
+        else if (sortBy === "prof_desc") list = [...list].sort((a, b) => (getMeta(b).prof - getMeta(a).prof) || (getMeta(b).profHits - getMeta(a).profHits));
+        else if (sortBy === "long") list = [...list].sort((a, b) => getMeta(b).durSec - getMeta(a).durSec);
+        else if (sortBy === "short") list = [...list].sort((a, b) => (getMeta(a).durSec || 99999) - (getMeta(b).durSec || 99999));
+        else if (sortBy === "rated") list = [...list].sort((a, b) => avgOf(b) - avgOf(a));
+
+        if (countEl) countEl.textContent = `${list.length} song${list.length === 1 ? "" : "s"}`;
+
+        if (!list.length) {
+          rowsEl.innerHTML = `<div class="rounded-2xl bg-black/60 border border-slate-700 p-8 text-center text-slate-300 font-bold">No songs match those filters — try picking "All Ears" or clearing search!</div>`;
+          return;
+        }
+
+        rowsEl.innerHTML = list.map((t, idx) => {
+          const m = getMeta(t);
+          const ei = EAR_INFO[m.ear] || EAR_INFO.little;
+          const dateMatch = String(t.vibe || "").match(/\d{4}-\d{2}-\d{2}/);
+          const isOpen = expandedYt === t.ytId;
+          const lines = isOpen ? getLyricLines(t) : [];
+          const rudeCol = scoreColor(m.rude);
+          const profCol = scoreColor(m.prof);
+          const delayMs = Math.min(idx, 12) * 28;
+
+          return `
+            <article class="dm-pl-row dm-pl-row-anim rounded-2xl border ${isOpen ? "border-amber-400/80 shadow-[0_0_28px_rgba(251,191,36,0.26)]" : "border-white/12"} p-3" style="animation-delay:${delayMs}ms">
+              <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <img src="${esc(t.thumb)}" alt="" loading="lazy" class="w-16 h-12 sm:w-20 sm:h-14 rounded-xl object-cover shrink-0 border border-white/15 bg-black" />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full border text-[10px] font-black ${ei.cls}">${ei.emoji} ${ei.label}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white/10 text-cyan-200 text-[10px] font-bold">${esc(t.cat)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-black/70 border border-slate-600 text-amber-200 font-mono text-[10px] font-bold">⏱ ${esc(m.dur)}</span>
+                      ${dateMatch ? `<span class="hidden sm:inline text-[10px] font-mono text-slate-400">${dateMatch[0]}</span>` : ""}
+                    </div>
+                    <h3 class="text-sm sm:text-base font-black text-white truncate mt-1">${esc(t.title)}</h3>
+                  </div>
+                </div>
+
+                <!-- Rudeness & Profanity Meters -->
+                <div class="grid grid-cols-2 gap-3 sm:w-[290px] shrink-0">
+                  <div class="space-y-1" title="${m.rudeHits} cheeky/adult theme hits in lyrics">
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                      <span class="text-slate-300">🌶 Rudeness</span>
+                      <span class="font-mono" style="color:${rudeCol}">${m.rude}/10</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-black/80 overflow-hidden border border-white/10">
+                      <div class="h-full rounded-full transition-all" style="width:${m.rude * 10}%;background:${rudeCol};box-shadow:0 0 8px ${rudeCol}"></div>
+                    </div>
+                  </div>
+                  <div class="space-y-1" title="${m.profHits} swear hits in lyrics">
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                      <span class="text-slate-300">🤬 Profanity</span>
+                      <span class="font-mono" style="color:${profCol}">${m.prof}/10</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-black/80 overflow-hidden border border-white/10">
+                      <div class="h-full rounded-full transition-all" style="width:${m.prof * 10}%;background:${profCol};box-shadow:0 0 8px ${profCol}"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row Actions -->
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button type="button" data-pl-play="${esc(t.ytId)}" class="min-h-[36px] px-3 py-1 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs cursor-pointer">▶ Play</button>
+                  <button type="button" data-pl-karaoke="${esc(t.ytId)}" class="min-h-[36px] px-2.5 py-1 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-400/75 text-emerald-200 font-black text-xs cursor-pointer">🎤</button>
+                  <button type="button" data-pl-queue="${esc(t.ytId)}" class="min-h-[36px] px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/45 text-cyan-200 font-bold text-xs cursor-pointer">+Q</button>
+                  <button type="button" data-pl-lyr="${esc(t.ytId)}" class="min-h-[36px] px-3 py-1 rounded-xl ${isOpen ? "bg-amber-400 text-stone-950" : "bg-amber-950/90 hover:bg-amber-900 border border-amber-400/55 text-amber-200"} font-black text-xs cursor-pointer">📜 ${isOpen ? "Hide" : "Lyrics"}</button>
+                </div>
+              </div>
+
+              ${isOpen ? `
+                <div class="mt-3 pt-3 border-t border-amber-400/25 rounded-xl bg-black/65 p-3.5 max-h-[260px] overflow-y-auto space-y-1 text-xs sm:text-sm leading-relaxed text-amber-50/95">
+                  ${lines.length
+                    ? lines.map((ln) => `<p>${esc(ln)}</p>`).join("")
+                    : `<p class="italic text-slate-400">No lyrics file found for this track yet — tap ▶ Play and enable CC captions on the video!</p>`}
+                </div>
+              ` : ""}
+            </article>
+          `;
+        }).join("");
+
+        const findTrack = (id) => all.find((x) => x.ytId === id);
+
+        rowsEl.querySelectorAll("[data-pl-play]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const tr = findTrack(b.dataset.plPlay);
+            if (!tr) return;
+            closeModal();
+            if (typeof window.setJukeboxWing === "function") window.setJukeboxWing(1, true);
+            if (typeof selectTrack === "function") selectTrack(tr, true);
+          });
+        });
+        rowsEl.querySelectorAll("[data-pl-karaoke]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const tr = findTrack(b.dataset.plKaraoke);
+            if (!tr) return;
+            closeModal();
+            if (typeof window.setJukeboxWing === "function") window.setJukeboxWing(1, true);
+            if (typeof selectTrack === "function") selectTrack(tr, true);
+            setTimeout(() => { document.getElementById("jbKaraokeQuickBtn")?.click(); }, 180);
+          });
+        });
+        rowsEl.querySelectorAll("[data-pl-queue]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const tr = findTrack(b.dataset.plQueue);
+            if (!tr || typeof queue === "undefined") return;
+            queue.push(tr);
+            if (typeof renderQueue === "function") renderQueue();
+            b.textContent = "✓";
+            b.classList.add("bg-emerald-500", "text-slate-950");
+            setTimeout(() => { b.textContent = "+Q"; b.classList.remove("bg-emerald-500", "text-slate-950"); }, 900);
+          });
+        });
+        rowsEl.querySelectorAll("[data-pl-lyr]").forEach((b) => {
+          b.addEventListener("click", () => {
+            expandedYt = expandedYt === b.dataset.plLyr ? null : b.dataset.plLyr;
+            renderPlaylist();
+          });
+        });
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        inner?.classList.remove("dm-pl-modal-enter");
+        document.body.style.overflow = "";
+      }
+
+      function launchPlaylistShatter(earPreset) {
+        activeEar = earPreset || "all";
+        expandedYt = null;
+        updateEarButtons();
+        updateCatButtons();
+        ensureData();
+        renderPlaylist();
+
+        if (typeof beepTouch === "function") beepTouch();
+        if (typeof window.pulseJbViz === "function") window.pulseJbViz(1.3);
+
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) {
+          modal.classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+          return;
+        }
+        if (shatterBusy) return;
+        shatterBusy = true;
+
+        const target = document.querySelector('.jb-wing[data-pos="center"]') || document.getElementById("mainJukeboxChassis");
+        const rect = target ? target.getBoundingClientRect() : { left: 80, top: 120, width: window.innerWidth - 160, height: window.innerHeight - 240 };
+
+        const overlay = document.createElement("div");
+        overlay.id = "dmPlaylistShatter";
+        overlay.setAttribute("aria-hidden", "true");
+
+        const flash = document.createElement("div");
+        flash.className = "dm-pl-flash";
+        overlay.appendChild(flash);
+
+        const cols = 4, rows = 3;
+        const tw = rect.width / cols;
+        const th = rect.height / rows;
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const tile = document.createElement("div");
+            tile.className = "dm-pl-tile";
+            const tx0 = rect.left + c * tw;
+            const ty0 = rect.top + r * th;
+            const vx = (tx0 + tw / 2) - cx;
+            const vy = (ty0 + th / 2) - cy;
+            const pushX = vx * (1.85 + Math.random() * 0.65) + (Math.random() - 0.5) * 90;
+            const pushY = vy * (1.85 + Math.random() * 0.65) + (Math.random() - 0.5) * 70;
+            tile.style.left = tx0 + "px";
+            tile.style.top = ty0 + "px";
+            tile.style.width = (tw + 2) + "px";
+            tile.style.height = (th + 2) + "px";
+            tile.style.setProperty("--tx", Math.round(pushX) + "px");
+            tile.style.setProperty("--ty", Math.round(pushY) + "px");
+            tile.style.setProperty("--rx", Math.round((vy > 0 ? -1 : 1) * (35 + Math.random() * 55)) + "deg");
+            tile.style.setProperty("--ry", Math.round((vx > 0 ? 1 : -1) * (35 + Math.random() * 55)) + "deg");
+            tile.style.setProperty("--rz", Math.round((Math.random() - 0.5) * 65) + "deg");
+            tile.style.setProperty("--td", ((Math.abs(c - 1.5) + Math.abs(r - 1)) * 0.025).toFixed(3) + "s");
+            overlay.appendChild(tile);
+          }
+        }
+        document.body.appendChild(overlay);
+
+        setTimeout(() => {
+          modal.classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+          if (inner) {
+            inner.classList.remove("dm-pl-modal-enter");
+            void inner.offsetWidth;
+            inner.classList.add("dm-pl-modal-enter");
+          }
+        }, 240);
+
+        setTimeout(() => {
+          overlay.remove();
+          shatterBusy = false;
+        }, 820);
+      }
+
+      openBtn?.addEventListener("click", () => launchPlaylistShatter("all"));
+      littleBtn?.addEventListener("click", () => launchPlaylistShatter("little"));
+      closeBtn?.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal(); });
+      searchEl?.addEventListener("input", () => renderPlaylist());
+      sortEl?.addEventListener("change", () => renderPlaylist());
+      document.querySelectorAll(".pl-ear-btn").forEach((b) => {
+        b.addEventListener("click", () => { activeEar = b.dataset.plEar; updateEarButtons(); renderPlaylist(); });
+      });
+      document.querySelectorAll(".pl-cat-btn").forEach((b) => {
+        b.addEventListener("click", () => { activePlCat = b.dataset.plCat; updateCatButtons(); renderPlaylist(); });
+      });
+    })();
+  </script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 </body>
 </html>
