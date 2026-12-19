@@ -33,14 +33,65 @@
         var stored = null;
         try { stored = localStorage.getItem("dm_tv_lite"); } catch (e) {}
         var ua = navigator.userAgent || "";
-        var isTvUa = /SmartTV|SMART-TV|Tizen|Web0S|webOS|NetCast|BRAVIA|AppleTV|Roku|Viera|AFT[A-Z0-9]*|CrKey|HbbTV|PlayStation|Xbox|Silk|Maple|OMI|DTV|GoogleTV|Android TV|AFTT|AFTS|AFTM|VIDAA|PhilipsTV|Hisense/i.test(ua);
+        var isTvUa = /SmartTV|SMART-TV|Tizen|Web0S|webOS|NetCast|BRAVIA|AppleTV|Roku|Viera|AFT[A-Z0-9]*|CrKey|HbbTV|PlayStation|Xbox|Silk|Maple|OMI|DTV|GoogleTV|Android TV|AFTT|AFTS|AFTM|VIDAA|PhilipsTV|Hisense|Vewd|NetTV|Odin|TitanOS|WhaleOS|MIBOX|MiTV|SHIELD|Chromecast|FireTV|Nintendo|WiiU|LG Browser|SamsungBrowser.*TV/i.test(ua);
         var lowMem = !!(navigator.deviceMemory && navigator.deviceMemory <= 2);
-        var lite = forced === "1" ? true : forced === "0" ? false : (stored === "1" ? true : stored === "0" ? false : (isTvUa || lowMem));
+        var lowCpu = !!(navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+        var lite = forced === "1" ? true : forced === "0" ? false : (stored === "1" ? true : stored === "0" ? false : (isTvUa || lowMem || lowCpu));
         window.__DM_TV_LITE__ = lite;
+        window.__DM_TV_FORCE_FULL__ = (forced === "0" || stored === "0");
         if (forced === "1" || forced === "0") {
           try { localStorage.setItem("dm_tv_lite", forced); } catch (e) {}
         }
         if (lite) document.documentElement.classList.add("dm-tv-lite");
+        window.activateTvLiteNow = function () {
+          if (window.__DM_TV_LITE__) return;
+          window.__DM_TV_LITE__ = true;
+          document.documentElement.classList.add("dm-tv-lite");
+          try {
+            var v = document.getElementById("pubVideoBg");
+            if (v) { v.pause(); v.removeAttribute("src"); v.load && v.load(); }
+          } catch (e) {}
+          try {
+            var b = document.getElementById("tvLiteToggleBtn");
+            if (b) {
+              b.textContent = "⚡ TV Lite: ON";
+              b.className = "min-h-[44px] px-3.5 py-2 rounded-full bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm shadow cursor-pointer";
+            }
+          } catch (e) {}
+          try {
+            var note = document.getElementById("dmTvAutoToast");
+            if (!note && document.body) {
+              note = document.createElement("div");
+              note.id = "dmTvAutoToast";
+              note.style.cssText = "position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;background:#064e3b;color:#ecfdf5;border:1.5px solid #34d399;border-radius:999px;padding:8px 16px;font:800 12px/1.2 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.7);";
+              note.textContent = "⚡ Smooth TV Lite Mode enabled automatically to prevent lag";
+              document.body.appendChild(note);
+              setTimeout(function () { if (note && note.parentNode) note.parentNode.removeChild(note); }, 4500);
+            }
+          } catch (e) {}
+        };
+        if (!lite && !window.__DM_TV_FORCE_FULL__) {
+          var _startCheck = function () {
+            if (!window.requestAnimationFrame) return;
+            var slow = 0, total = 0, last = 0;
+            function probe(ts) {
+              if (window.__DM_TV_LITE__ || document.hidden) return;
+              if (last) {
+                var dt = ts - last;
+                total++;
+                if (dt > 110) slow++;
+                if (dt > 480 && total >= 2) { window.activateTvLiteNow(); return; }
+                if (slow >= 8) { window.activateTvLiteNow(); return; }
+                if (total >= 18) return;
+              }
+              last = ts;
+              requestAnimationFrame(probe);
+            }
+            setTimeout(function () { requestAnimationFrame(probe); }, 900);
+          };
+          if (document.readyState === "complete") _startCheck();
+          else window.addEventListener("load", _startCheck, { once: true });
+        }
       } catch (e) {
         window.__DM_TV_LITE__ = false;
       }
@@ -3462,7 +3513,7 @@
     // Keep the visualizer alive continuously (lightweight 1s seek-sync only on Smart TV Lite mode!)
     if (!window.__DM_TV_LITE__ && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       liveEqInterval = setInterval(() => {
-        updateLEDs(isPlaying);
+        if (!window.__DM_TV_LITE__) updateLEDs(isPlaying);
         // Sync real YouTube time & interactive progress bar while playing!
         if (isPlaying && ytPlayer && typeof ytPlayer.getCurrentTime === "function" && typeof ytPlayer.getDuration === "function") {
           try {
@@ -3745,7 +3796,7 @@
           ctx.fill();
         });
 
-        if (!reduced) requestAnimationFrame(drawFrame);
+        if (!reduced && !window.__DM_TV_LITE__) requestAnimationFrame(drawFrame);
       }
 
       drawFrame();
@@ -6727,6 +6778,7 @@
         fxCtx.fill();
       });
 
+      if (window.__DM_TV_LITE__) return;
       requestAnimationFrame(drawLiveFX);
     }
 
@@ -11578,13 +11630,12 @@
     (function wireTvLiteBtn() {
       const btn = document.getElementById("tvLiteToggleBtn");
       if (!btn) return;
-      const isLite = Boolean(window.__DM_TV_LITE__);
-      btn.textContent = isLite ? "⚡ TV Lite: ON" : "⚡ TV Lite: OFF";
-      if (isLite) {
+      btn.textContent = window.__DM_TV_LITE__ ? "⚡ TV Lite: ON" : "⚡ TV Lite: OFF";
+      if (window.__DM_TV_LITE__) {
         btn.className = "min-h-[44px] px-3.5 py-2 rounded-full bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm shadow cursor-pointer";
       }
       btn.addEventListener("click", () => {
-        const next = isLite ? "0" : "1";
+        const next = window.__DM_TV_LITE__ ? "0" : "1";
         try { localStorage.setItem("dm_tv_lite", next); } catch (e) {}
         const u = new URL(window.location.href);
         u.searchParams.set("tvlite", next);
