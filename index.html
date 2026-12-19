@@ -24,7 +24,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=plshatter" />
+  <link rel="stylesheet" href="./assets/styles.css?v=tvlite" />
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        var forced = qs.get("tvlite") || qs.get("lite");
+        var stored = null;
+        try { stored = localStorage.getItem("dm_tv_lite"); } catch (e) {}
+        var ua = navigator.userAgent || "";
+        var isTvUa = /SmartTV|SMART-TV|Tizen|Web0S|webOS|NetCast|BRAVIA|AppleTV|Roku|Viera|AFT[A-Z0-9]*|CrKey|HbbTV|PlayStation|Xbox|Silk|Maple|OMI|DTV|GoogleTV|Android TV|AFTT|AFTS|AFTM|VIDAA|PhilipsTV|Hisense/i.test(ua);
+        var lowMem = !!(navigator.deviceMemory && navigator.deviceMemory <= 2);
+        var lite = forced === "1" ? true : forced === "0" ? false : (stored === "1" ? true : stored === "0" ? false : (isTvUa || lowMem));
+        window.__DM_TV_LITE__ = lite;
+        if (forced === "1" || forced === "0") {
+          try { localStorage.setItem("dm_tv_lite", forced); } catch (e) {}
+        }
+        if (lite) document.documentElement.classList.add("dm-tv-lite");
+      } catch (e) {
+        window.__DM_TV_LITE__ = false;
+      }
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -1509,6 +1530,62 @@
       .jb-light-tube, .jb-neon-rail, .jb-afterfx-aurora, .jb-glass-sheen::after, .dm-projector-beam, .dm-karaoke-glow, .dm-riddle-breakthrough, .jb-wing, #arcadeTabBar .arcade-tab[data-arcade-tab="riddleSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="dartsSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="quizNightSection"] { animation: none; transition: none; }
       #jbCursorGlint { display: none; }
     }
+
+    /* === SMART TV / LOW-RAM AUTO-LITE MODE (ZERO FREEZE ON SAMSUNG TIZEN, LG WEBOS, HISENSE, FIRE STICK!) === */
+    html.dm-tv-lite #pubVideoBg,
+    html.dm-tv-lite #livePubFX,
+    html.dm-tv-lite #jbCursorGlint,
+    html.dm-tv-lite .jb-afterfx-aurora,
+    html.dm-tv-lite .jb-glass-sheen::after,
+    html.dm-tv-lite .jb-neon-rail,
+    html.dm-tv-lite .jb-light-tube,
+    html.dm-tv-lite .hero-neon-wrap::before,
+    html.dm-tv-lite .hero-neon-wrap::after,
+    html.dm-tv-lite #jbWallWrap::before,
+    html.dm-tv-lite #dmPlaylistModal::before {
+      display: none !important;
+      animation: none !important;
+    }
+    html.dm-tv-lite *,
+    html.dm-tv-lite *::before,
+    html.dm-tv-lite *::after {
+      animation: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      will-change: auto !important;
+    }
+    html.dm-tv-lite .hero-neon-img {
+      filter: none !important;
+    }
+    html.dm-tv-lite #mainJukeboxChassis.tt-chassis {
+      border-image: none !important;
+      border: 4px solid #34d399 !important;
+      border-radius: 20px !important;
+      background: #040812 !important;
+      padding: 6px !important;
+      filter: none !important;
+      transform: none !important;
+      box-shadow: 0 0 18px rgba(52,211,153,0.45) !important;
+    }
+    html.dm-tv-lite #jbTriptychStage {
+      perspective: none !important;
+    }
+    html.dm-tv-lite .jb-wing {
+      width: 100% !important;
+      transform: none !important;
+      filter: none !important;
+      opacity: 1 !important;
+      transition: none !important;
+    }
+    html.dm-tv-lite .jb-wing:not([data-pos="center"]) {
+      display: none !important;
+    }
+    html.dm-tv-lite #npBackdropImg {
+      display: none !important;
+    }
+    html.dm-tv-lite #dmPlaylistModal {
+      background: rgba(2, 6, 23, 0.98) !important;
+    }
   </style>
 </head>
 <body>
@@ -1560,6 +1637,10 @@
         <button id="pubAmbienceBtn"
                 class="min-h-[44px] px-4 py-2 rounded-full bg-amber-950/90 hover:bg-amber-900 border border-amber-400/60 text-amber-200 font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer">
           🔇 Pub Crowd Audio: OFF
+        </button>
+        <button id="tvLiteToggleBtn" type="button"
+                class="min-h-[44px] px-3.5 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-emerald-400/55 text-emerald-200 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+          ⚡ TV Lite: OFF
         </button>
       </div>
 
@@ -3378,8 +3459,8 @@
       }
     }
 
-    // Keep the 24-band visualizer alive continuously (smooth ambient idle + high-energy live beat!)
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Keep the visualizer alive continuously (lightweight 1s seek-sync only on Smart TV Lite mode!)
+    if (!window.__DM_TV_LITE__ && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       liveEqInterval = setInterval(() => {
         updateLEDs(isPlaying);
         // Sync real YouTube time & interactive progress bar while playing!
@@ -3400,6 +3481,25 @@
           } catch {}
         }
       }, 95);
+    } else if (window.__DM_TV_LITE__) {
+      setInterval(() => {
+        if (isPlaying && ytPlayer && typeof ytPlayer.getCurrentTime === "function" && typeof ytPlayer.getDuration === "function") {
+          try {
+            const cur = ytPlayer.getCurrentTime() || 0;
+            const dur = ytPlayer.getDuration() || 0;
+            if (dur > 0) {
+              const pct = Math.min(100, (cur / dur) * 100);
+              const pb = document.getElementById("progressBar");
+              if (pb) pb.style.width = `${pct.toFixed(1)}%`;
+              const cEl = document.getElementById("npCurTime");
+              const dEl = document.getElementById("npDurTime");
+              if (cEl) cEl.textContent = fmtAudioSec(cur);
+              if (dEl) dEl.textContent = fmtAudioSec(dur);
+              if (typeof syncKaraokeHighlight === "function") syncKaraokeHighlight(cur / dur, cur);
+            }
+          } catch {}
+        }
+      }, 650);
     }
 
     // Wire LED theme buttons + 60fps Cinematic Visualizer Stage
@@ -3477,7 +3577,7 @@
         cIdx: i % 3
       }));
       const peaks = new Float32Array(48);
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = Boolean(window.__DM_TV_LITE__) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       let t = 0;
 
       function drawFrame() {
@@ -3708,7 +3808,7 @@
         document.getElementById("progressBar").style.width = progress + "%";
         step++;
       }, ms);
-      ledTimer = setInterval(() => updateLEDs(true), 120);
+      if (!window.__DM_TV_LITE__) ledTimer = setInterval(() => updateLEDs(true), 120);
     }
     function stopPlaybackLoop() {
       if (beatTimer) clearInterval(beatTimer);
@@ -4262,7 +4362,7 @@
       const chassis = document.getElementById("mainJukeboxChassis");
       const innerGlass = chassis ? chassis.querySelector(".tt-inner-glass") : null;
       const fxLayer = innerGlass || chassis;
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = Boolean(window.__DM_TV_LITE__) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
       function triggerJbPulse(swipeDir) {
         if (!chassis || reduced) return;
@@ -4574,12 +4674,13 @@
     };
     pubVideoBg.addEventListener("canplay", ensurePubVideoPlaying);
     window.addEventListener("pointerdown", ensurePubVideoPlaying, { once: true });
-    const isMobileOrSaveData = window.matchMedia("(max-width: 767px)").matches || Boolean(navigator.connection && navigator.connection.saveData) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobileOrSaveData = Boolean(window.__DM_TV_LITE__) || window.matchMedia("(max-width: 767px)").matches || Boolean(navigator.connection && navigator.connection.saveData) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!isMobileOrSaveData) {
       pubVideoBg.src = "./gastropub_loop_web.mp4";
       pubVideoBg.preload = "auto";
       ensurePubVideoPlaying();
     } else {
+      pubVideoBg.removeAttribute("src");
       pubVideoBg.pause();
     }
 
@@ -6629,28 +6730,30 @@
       requestAnimationFrame(drawLiveFX);
     }
 
-    window.addEventListener("mousemove", (e) => {
-      const rx = ((e.clientX / window.innerWidth) - 0.5) * -18;
-      const ry = ((e.clientY / window.innerHeight) - 0.5) * -12;
-      pubPhotoBg.style.transform = `translate(${rx}px, ${ry}px) scale(1.04)`;
-    });
+    if (!window.__DM_TV_LITE__) {
+      window.addEventListener("mousemove", (e) => {
+        const rx = ((e.clientX / window.innerWidth) - 0.5) * -18;
+        const ry = ((e.clientY / window.innerHeight) - 0.5) * -12;
+        pubPhotoBg.style.transform = `translate(${rx}px, ${ry}px) scale(1.04)`;
+      });
 
-    window.addEventListener("click", (e) => {
-      for (let i = 0; i < 8; i++) {
-        fxSparks.push({
-          x: e.clientX,
-          y: e.clientY,
-          vx: (Math.random() - 0.5) * 3.2,
-          vy: (Math.random() - 0.5) * 3.2 - 1,
-          r: 1.5 + Math.random() * 2.5,
-          life: 0.9
-        });
-      }
-    });
+      window.addEventListener("click", (e) => {
+        for (let i = 0; i < 8; i++) {
+          fxSparks.push({
+            x: e.clientX,
+            y: e.clientY,
+            vx: (Math.random() - 0.5) * 3.2,
+            vy: (Math.random() - 0.5) * 3.2 - 1,
+            r: 1.5 + Math.random() * 2.5,
+            life: 0.9
+          });
+        }
+      });
 
-    window.addEventListener("resize", resizeFX);
-    resizeFX();
-    requestAnimationFrame(drawLiveFX);
+      window.addEventListener("resize", resizeFX);
+      resizeFX();
+      requestAnimationFrame(drawLiveFX);
+    }
 
     // ================= 9. LIVE PUB CROWD AMBIENCE AUDIO (REAL BRITISH PUB AUDIO LOOP) =================
     let pubAmbOn = false;
@@ -8274,7 +8377,7 @@
 
     let dmRiddlePortalBusy = false;
     function launchRiddleBreakthrough(sourceBtn, onOpen) {
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = Boolean(window.__DM_TV_LITE__) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       if (reduced || !sourceBtn) {
         onOpen();
         return;
@@ -11472,6 +11575,23 @@
   </div>
 
   <script>
+    (function wireTvLiteBtn() {
+      const btn = document.getElementById("tvLiteToggleBtn");
+      if (!btn) return;
+      const isLite = Boolean(window.__DM_TV_LITE__);
+      btn.textContent = isLite ? "⚡ TV Lite: ON" : "⚡ TV Lite: OFF";
+      if (isLite) {
+        btn.className = "min-h-[44px] px-3.5 py-2 rounded-full bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm shadow cursor-pointer";
+      }
+      btn.addEventListener("click", () => {
+        const next = isLite ? "0" : "1";
+        try { localStorage.setItem("dm_tv_lite", next); } catch (e) {}
+        const u = new URL(window.location.href);
+        u.searchParams.set("tvlite", next);
+        window.location.href = u.toString();
+      });
+    })();
+
     (function initFullPlaylistShatter() {
       const modal = document.getElementById("dmPlaylistModal");
       const inner = document.getElementById("dmPlaylistModalInner");
@@ -11736,7 +11856,7 @@
         if (typeof beepTouch === "function") beepTouch();
         if (typeof window.pulseJbViz === "function") window.pulseJbViz(1.3);
 
-        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reduced = Boolean(window.__DM_TV_LITE__) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
         if (reduced) {
           modal.classList.remove("hidden");
           document.body.style.overflow = "hidden";
