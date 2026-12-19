@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=polish1" />
+  <link rel="stylesheet" href="./assets/styles.css?v=perfmax1" />
   <link rel="stylesheet" href="./assets/jukeboxes.css?v=1" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -1716,7 +1716,7 @@
   <img id="pubPhotoBg" src="./assets/pub-bg.webp" alt="Modern British Pub Crowd" class="pub-photo-bg" decoding="async" />
 
   <!-- LAYER 2: LIVE-ACTION .MP4 PUB VIDEO BACKGROUND -->
-  <video id="pubVideoBg" poster="./gastropub_poster.jpg" autoplay muted loop playsinline preload="none"
+  <video id="pubVideoBg" poster="./assets/gastropub_poster.webp" autoplay muted loop playsinline preload="none"
          style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.95;pointer-events:none;"
          class="fixed inset-0 w-full h-full object-cover z-0 opacity-95 transition-opacity duration-500 pointer-events-none"></video>
 
@@ -2749,7 +2749,7 @@
         <div class="lg:col-span-5 flex flex-col items-center">
           <div class="w-64 h-64 rounded-2xl overflow-hidden border-2 border-cyan-400/70 shadow-[0_0_28px_rgba(56,189,248,0.35)] bg-black relative">
             <!-- Blurred album sleeve masks player (z-10); unblurs cleanly after guessing -->
-            <img id="quizCoverImg" src="./gastropub_poster.jpg" alt="Mystery song sleeve"
+            <img id="quizCoverImg" src="./assets/gastropub_poster.webp" alt="Mystery song sleeve"
                  class="absolute inset-0 w-full h-full object-cover z-10 transition-all duration-500"
                  style="filter: blur(18px); transform: scale(1.14);" decoding="async" />
             <!-- Clickable Mystery Card + 10s Clip Progress (z-20) -->
@@ -3540,7 +3540,7 @@
   <div id="mobileMiniPlayer" class="hidden fixed bottom-0 inset-x-0 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-3xl z-40 bg-slate-950/95 backdrop-blur-md border-t-2 md:border-x-2 border-amber-400/75 md:rounded-t-2xl px-3 sm:px-4 py-2 shadow-[0_-8px_28px_rgba(0,0,0,0.85)]">
     <div class="flex items-center justify-between gap-2 max-w-3xl mx-auto">
       <div class="flex items-center gap-2.5 min-w-0 flex-1">
-        <img id="miniThumb" src="./gastropub_poster.jpg" alt="Now playing" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-amber-400/60" decoding="async" />
+        <img id="miniThumb" src="./assets/gastropub_poster.webp" alt="Now playing" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-amber-400/60" decoding="async" />
         <div class="min-w-0">
           <div class="text-[9px] font-black uppercase tracking-wider text-amber-300">🎵 Now Spinning</div>
           <div id="miniTitle" class="text-xs sm:text-sm font-black text-white truncate">I Only Had Two!</div>
@@ -3647,7 +3647,7 @@
       <button id="closePhotoLightboxBtn" type="button" aria-label="Close photo viewer"
               class="absolute top-3 right-3 z-20 min-w-[44px] min-h-[44px] rounded-full bg-black/85 hover:bg-rose-700 border border-amber-400/60 text-white font-black text-sm cursor-pointer">✕</button>
       <div class="lg:col-span-7 bg-black flex items-center justify-center p-2 sm:p-4 max-h-[52vh] lg:max-h-[92vh]">
-        <img id="lbPhotoImg" src="./gastropub_poster.jpg" alt="" class="max-h-[48vh] lg:max-h-[86vh] w-auto max-w-full object-contain rounded-xl shadow-2xl" decoding="async" />
+        <img id="lbPhotoImg" src="./assets/gastropub_poster.webp" alt="" class="max-h-[48vh] lg:max-h-[86vh] w-auto max-w-full object-contain rounded-xl shadow-2xl" decoding="async" />
       </div>
       <div class="lg:col-span-5 flex flex-col max-h-[40vh] lg:max-h-[92vh] p-4 sm:p-5 border-t lg:border-t-0 lg:border-l border-amber-500/25">
         <div class="pr-10">
@@ -5032,7 +5032,7 @@
     window.addEventListener("pointerdown", ensurePubVideoPlaying, { once: true });
     const isMobileOrSaveData = Boolean(window.__DM_TV_LITE__) || window.matchMedia("(max-width: 767px)").matches || Boolean(navigator.connection && navigator.connection.saveData) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!isMobileOrSaveData) {
-      pubVideoBg.src = "./gastropub_loop_web.mp4";
+      pubVideoBg.src = "https://pub-116ec1b38b544cdbaaa4a8536ce87fc6.r2.dev/gastropub_loop_web.mp4";
       pubVideoBg.preload = "auto";
       ensurePubVideoPlaying();
     } else {
@@ -12664,11 +12664,14 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/10">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
           <span class="shrink-0 text-[9px] font-black uppercase tracking-wider text-amber-300 mr-0.5">Venue:</span>
-          <button type="button" data-k-venue="pub" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-400 text-stone-950 cursor-pointer">🎤 Pub Stage</button>
-          <button type="button" data-k-venue="festival" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🏟️ Festival Crowd</button>
-          <button type="button" data-k-venue="disco" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🪩 Disco Club</button>
-          <button type="button" data-k-venue="vip" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🍸 VIP Lounge</button>
-          <button type="button" data-k-venue="fireplace" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🔥 Cosy Lounge</button>
+          <button type="button" data-k-venue="pubcrowd" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-400 text-stone-950 cursor-pointer">🍻 Pub Crowd</button>
+          <button type="button" data-k-venue="stadium" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🏟️ Stadium</button>
+          <button type="button" data-k-venue="jazzlounge" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🎷 Jazz Lounge</button>
+          <button type="button" data-k-venue="pub" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🎤 Pub Stage</button>
+          <button type="button" data-k-venue="festival" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🎆 Festival</button>
+          <button type="button" data-k-venue="disco" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🪩 Disco</button>
+          <button type="button" data-k-venue="vip" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🍸 VIP</button>
+          <button type="button" data-k-venue="fireplace" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🔥 Cosy</button>
           <button type="button" data-k-venue="rooftop" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🌃 Rooftop</button>
         </div>
         <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
@@ -13699,7 +13702,7 @@
       // 20 photoreal worlds wired to live Cloudflare R2 seamless HD loops (auto-skipped on phones & Smart TV Lite!)
       const R2_BG_BASE = "https://pub-116ec1b38b544cdbaaa4a8536ce87fc6.r2.dev";
       const WORLDS = [
-        { id: "pub",       name: "Classic British Pub",   emoji: "🍺", img: "./assets/pub-bg.webp",          mp4: "./gastropub_loop_web.mp4" },
+        { id: "pub",       name: "Classic British Pub",   emoji: "🍺", img: "./assets/pub-bg.webp",          mp4: `${R2_BG_BASE}/gastropub_loop_web.mp4` },
         { id: "spaceship", name: "Starship Bridge",       emoji: "🚀", img: "./assets/bgs/spaceship.webp",   mp4: `${R2_BG_BASE}/spaceship.mp4` },
         { id: "cyberpunk", name: "Cyberpunk Neon Alley",  emoji: "🌆", img: "./assets/bgs/cyberpunk.webp",   mp4: `${R2_BG_BASE}/cyberpunk.mp4` },
         { id: "fireplace", name: "Cozy Log Fireplace",    emoji: "🔥", img: "./assets/bgs/fireplace.webp",   mp4: `${R2_BG_BASE}/fireplace.mp4` },
@@ -14205,12 +14208,15 @@
     (function initKaraokeVenues() {
       const R2 = "https://pub-116ec1b38b544cdbaaa4a8536ce87fc6.r2.dev";
       const VENUES = {
-        pub:       { img: "./assets/karaoke-stage-pov.webp", mp4: "" },
-        festival:  { img: "./assets/bgs/festival.webp",      mp4: `${R2}/festival.mp4` },
-        disco:     { img: "./assets/bgs/disco.webp",         mp4: `${R2}/disco.mp4` },
-        vip:       { img: "./assets/bgs/vip.webp",           mp4: `${R2}/vip.mp4` },
-        fireplace: { img: "./assets/bgs/fireplace.webp",     mp4: `${R2}/fireplace.mp4` },
-        rooftop:   { img: "./assets/bgs/rooftop.webp",       mp4: `${R2}/rooftop.mp4` }
+        pubcrowd:   { img: "./assets/bgs/k_pubcrowd.webp",   mp4: `${R2}/k_pubcrowd.mp4` },
+        stadium:    { img: "./assets/bgs/k_stadium.webp",    mp4: `${R2}/k_stadium.mp4` },
+        jazzlounge: { img: "./assets/bgs/k_jazzlounge.webp", mp4: `${R2}/k_jazzlounge.mp4` },
+        pub:        { img: "./assets/karaoke-stage-pov.webp", mp4: "" },
+        festival:   { img: "./assets/bgs/festival.webp",      mp4: `${R2}/festival.mp4` },
+        disco:      { img: "./assets/bgs/disco.webp",         mp4: `${R2}/disco.mp4` },
+        vip:        { img: "./assets/bgs/vip.webp",           mp4: `${R2}/vip.mp4` },
+        fireplace:  { img: "./assets/bgs/fireplace.webp",     mp4: `${R2}/fireplace.mp4` },
+        rooftop:    { img: "./assets/bgs/rooftop.webp",       mp4: `${R2}/rooftop.mp4` }
       };
       const STYLES = {
         gold:    { bg: "linear-gradient(180deg, rgba(16,12,4,0.88), rgba(6,5,2,0.92))",   border: "rgba(251,191,36,0.72)", glow: "0 0 38px rgba(251,191,36,0.34)", accent: "#fde047" },
@@ -14221,10 +14227,10 @@
         ice:     { bg: "linear-gradient(180deg, rgba(16,22,34,0.88), rgba(6,10,18,0.92))", border: "rgba(226,232,240,0.82)", glow: "0 0 38px rgba(226,232,240,0.32)", accent: "#ffffff" }
       };
 
-      let curVenue = "pub";
+      let curVenue = "pubcrowd";
       let curStyle = "gold";
       try {
-        curVenue = localStorage.getItem("dm_k_venue") || "pub";
+        curVenue = localStorage.getItem("dm_k_venue") || "pubcrowd";
         curStyle = localStorage.getItem("dm_k_style") || "gold";
       } catch {}
 
@@ -14542,7 +14548,7 @@
   <div id="dmMiniPlayer" class="dm-mini-hide fixed inset-x-0 bottom-0 z-[9940] px-2.5 pt-2 bg-slate-950/92 border-t border-cyan-400/45 backdrop-blur-xl shadow-[0_-8px_32px_rgba(0,0,0,0.75)]">
     <div class="max-w-5xl mx-auto flex items-center gap-2 sm:gap-3">
       <button id="dmMiniJumpBtn" type="button" class="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer" title="Jump back to jukebox">
-        <img id="dmMiniThumb" src="./gastropub_poster.jpg" alt="" class="w-10 h-10 rounded-lg object-cover border border-amber-400/60 shrink-0" decoding="async" />
+        <img id="dmMiniThumb" src="./assets/gastropub_poster.webp" alt="" class="w-10 h-10 rounded-lg object-cover border border-amber-400/60 shrink-0" decoding="async" />
         <div class="min-w-0 flex-1">
           <div id="dmMiniState" class="text-[9px] font-black uppercase tracking-wider text-cyan-300">Ready to spin</div>
           <div id="dmMiniTitle" class="text-xs sm:text-sm font-black text-white truncate">I Only Had Two!</div>
