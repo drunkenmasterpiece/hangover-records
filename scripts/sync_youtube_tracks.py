@@ -251,7 +251,6 @@ def update_ui_counts(html: str, tracks: list[dict]) -> str:
         (r"🎶 Pick Your Mood • \d+ Full-Length Tracks", f"🎶 Pick Your Mood • {total} Full-Length Tracks"),
         (r'id="genreShelfCount"([^>]*)>\d+ songs</span>', rf'id="genreShelfCount"\1>{total} songs</span>'),
         (r"All \d+ Pub Comedy Songs Loaded", f"All {non_quiet} Pub Comedy Songs Loaded"),
-        (r"3-Reel Bandit • \d+ Pub Songs", f"3-Reel Bandit • {non_quiet} Pub Songs"),
         (r"10 Rounds • \d+ Comedy Tracks", f"10 Rounds • {non_quiet} Comedy Tracks"),
         (r"🎄 Seasonal Advent • \d+ Rude Xmas Tracks", f"🎄 Seasonal Advent • {counts['Xmas']} Rude Xmas Tracks"),
     ]
