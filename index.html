@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=riddles50" />
+  <link rel="stylesheet" href="./assets/styles.css?v=jbmobile" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -352,7 +352,7 @@
       }
     }
 
-    /* Bulletproof high-contrast active Arcade tab (fixes light-on-gold contrast on all tabs incl. Roulette) */
+    /* Bulletproof high-contrast active Arcade tab */
     #arcadeTabBar .arcade-tab[aria-selected="true"] {
       background: #fbbf24 !important;
       color: #0c0a09 !important;
@@ -904,16 +904,16 @@
               <!-- Top Touchscreen Bar (Wrapped unclipped genre tabs + Credits) -->
               <div class="px-3 py-2.5 bg-black/65 border-b border-cyan-500/25 space-y-2">
                 <div class="flex items-start justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
-                    <button data-cat="All" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 cursor-pointer">🔥 All Full Songs (144)</button>
-                    <button data-cat="Pub" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🍺 Pub Anthems (18)</button>
-                    <button data-cat="Comedy" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">😂 British Comedy (41)</button>
-                    <button data-cat="Rock" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🎸 Rock &amp; Roasts (18)</button>
-                    <button data-cat="Country" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🤠 Country &amp; Builder (19)</button>
-                    <button data-cat="Xmas" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🎄 Christmas (19)</button>
-                    <button data-cat="Quiet" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 text-indigo-200 hover:bg-slate-700 cursor-pointer">🌙 Quiet Room (29)</button>
-                    <button data-cat="TopRated" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-950/90 border border-amber-400/45 text-amber-200 hover:bg-amber-900 cursor-pointer">⭐ Top Rated</button>
-                    <button data-cat="Recent" class="tt-tab min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-950/90 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-900 cursor-pointer">🕒 Recent</button>
+                  <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 flex-1 min-w-0 overflow-x-auto no-scrollbar pb-0.5">
+                    <button data-cat="All" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-cyan-500 text-slate-950 cursor-pointer">🔥 All (144)</button>
+                    <button data-cat="Pub" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🍺 Pub (18)</button>
+                    <button data-cat="Comedy" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">😂 Comedy (41)</button>
+                    <button data-cat="Rock" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🎸 Rock (18)</button>
+                    <button data-cat="Country" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🤠 Country (19)</button>
+                    <button data-cat="Xmas" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/90 text-cyan-200 hover:bg-slate-700 cursor-pointer">🎄 Xmas (19)</button>
+                    <button data-cat="Quiet" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/90 text-indigo-200 hover:bg-slate-700 cursor-pointer">🌙 Quiet (29)</button>
+                    <button data-cat="TopRated" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-amber-950/90 border border-amber-400/45 text-amber-200 hover:bg-amber-900 cursor-pointer">⭐ Top Rated</button>
+                    <button data-cat="Recent" class="tt-tab shrink-0 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-950/90 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-900 cursor-pointer">🕒 Recent</button>
                   </div>
 
                   <!-- Circular Glowing Credits Badge -->
@@ -994,55 +994,80 @@
                     <span id="npDurTime" class="text-[10px] font-mono font-bold text-cyan-200/80 w-9 shrink-0">--:--</span>
                   </div>
 
-                  <!-- Compact Horizontal Up Next Queue Strip -->
+                  <!-- Compact Horizontal Up Next Queue Strip + Clear Button -->
                   <div class="pt-2 border-t border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
                     <div class="flex items-center gap-1.5 shrink-0">
                       <span class="text-[10px] font-black uppercase tracking-wider text-amber-300">Up Next</span>
                       <span id="queueCount" class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">0 queued</span>
+                      <button id="clearQueueBtn" type="button" class="hidden min-h-[26px] px-2 py-0.5 rounded-full bg-rose-950/90 hover:bg-rose-900 border border-rose-400/45 text-rose-200 text-[10px] font-bold cursor-pointer">Clear</button>
                     </div>
                     <div id="queueList" class="flex items-center gap-1.5 min-w-0 flex-1 text-[11px] text-slate-300">
-                      <div class="italic text-slate-400 truncate">Tap +Q on any cover below to stack your party queue!</div>
+                      <div class="italic text-slate-400 truncate">Tap +Q on any song below to stack your party queue!</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- FULL-WIDTH SCROLLABLE ALBUM COVER-FLOW CAROUSEL -->
+              <!-- THUMB-FRIENDLY TRANSPORT & QUICK OPTIONS BAR (ALWAYS FRONT & CENTRE!) -->
+              <div class="tt-arc-dial px-3 py-2.5 space-y-2 border-b border-cyan-500/25">
+                <div class="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1.5">
+                  <button id="prevTrackBtn" aria-label="Previous song" class="min-h-[44px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-sm transition cursor-pointer">⏮</button>
+                  <button id="playNowScreenBtn" class="col-span-2 sm:col-span-1 min-h-[44px] sm:min-h-[38px] px-4 py-1 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-300 hover:from-cyan-300 hover:to-sky-200 text-slate-950 font-black text-xs sm:text-sm shadow-[0_0_14px_rgba(56,189,248,0.55)] transition cursor-pointer">
+                    ▶ Play Song
+                  </button>
+                  <button id="nextTrackBtn" aria-label="Next song" class="min-h-[44px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-sm transition cursor-pointer">⏭</button>
+                  <button id="jbRandomBtn" type="button" class="min-h-[44px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs shadow transition cursor-pointer">
+                    🎲 Random
+                  </button>
+                  <button id="addToQueueBtn" class="min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-xs transition cursor-pointer">
+                    + Queue
+                  </button>
+                  <button id="toggleLyricsBtn" class="hidden min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">📜 Lyrics</button>
+                  <button id="jbKaraokeQuickBtn" type="button" class="min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/55 text-amber-200 font-bold text-xs transition cursor-pointer">🎤 Sing</button>
+                  <button id="shareSongBtn" class="min-h-[42px] sm:min-h-[38px] px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/45 text-amber-200 font-bold text-xs transition cursor-pointer">
+                    🔗 Share
+                  </button>
+                  <button id="muteBeatBtn" aria-label="Toggle jukebox button sound effects" class="min-h-[42px] sm:min-h-[38px] px-2.5 py-1 rounded-xl bg-slate-900/90 border border-slate-600 text-[11px] font-bold text-slate-200 cursor-pointer">🔊 SFX: ON</button>
+                </div>
+              </div>
+
+              <!-- RICH BROWSE TOOLBAR: LIST vs COVERS + SORT + LIVE COUNT -->
               <div class="flex flex-col justify-between relative">
-                <div class="flex items-center justify-between px-3 pt-2.5">
-                  <span class="text-[11px] font-bold text-cyan-200/90">
-                    ← Scroll, Drag or Click Covers (Tap <span class="text-cyan-300 font-black">+Q</span> to queue!) →
-                  </span>
-                  <div class="flex items-center gap-1">
-                    <button id="scrollLeftBtn" aria-label="Scroll album covers left" class="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">‹</button>
-                    <button id="scrollRightBtn" aria-label="Scroll album covers right" class="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">›</button>
-                  </div>
-                </div>
-
-                <!-- Scrollable Album Strip (Full 100% Width!) -->
-                <div id="coverCarousel" class="cover-carousel">
-                  <!-- Populated by JS -->
-                </div>
-
-                <!-- Curved TouchTunes Bottom Control Arc -->
-                <div class="tt-arc-dial px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button id="prevTrackBtn" aria-label="Previous song" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-xs transition cursor-pointer">⏮</button>
-                    <button id="playNowScreenBtn" class="min-h-[44px] sm:min-h-[34px] px-4 py-1 rounded-full bg-gradient-to-r from-cyan-400 to-sky-300 hover:from-cyan-300 hover:to-sky-200 text-slate-950 font-black text-xs shadow-[0_0_14px_rgba(56,189,248,0.55)] transition cursor-pointer">
-                      ▶ Play Selected
-                    </button>
-                    <button id="nextTrackBtn" aria-label="Next song" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-black text-xs transition cursor-pointer">⏭</button>
-                    <button id="addToQueueBtn" class="min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-xs transition cursor-pointer">
-                      + Add to Queue
-                    </button>
-                    <button id="shareSongBtn" class="min-h-[44px] sm:min-h-[34px] px-3 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-bold text-xs transition cursor-pointer">
-                      🔗 Share
-                    </button>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 pt-2.5 pb-1.5 border-b border-white/10">
+                  <div class="flex items-center gap-1.5">
+                    <div class="inline-flex rounded-xl bg-black/70 border border-cyan-400/35 p-0.5">
+                      <button id="jbViewListBtn" type="button" class="min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-black cursor-pointer transition bg-cyan-400 text-slate-950">☰ List</button>
+                      <button id="jbViewCoversBtn" type="button" class="min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition text-cyan-200 hover:text-white">⊞ Covers</button>
+                    </div>
+                    <span id="jbMatchCount" class="text-[11px] font-mono text-amber-200/90 px-2">144 songs</span>
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <button id="muteBeatBtn" aria-label="Toggle jukebox button sound effects" class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">🔊 UI SFX: ON</button>
-                    <button id="toggleLyricsBtn" class="hidden min-h-[44px] sm:min-h-[34px] px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">📜 Lyrics</button>
+                    <select id="jbSortSelect" aria-label="Sort songs"
+                            class="min-h-[36px] px-2.5 py-1 rounded-xl bg-slate-950 border border-cyan-400/40 text-cyan-100 text-[11px] font-bold cursor-pointer focus:outline-none focus:border-amber-400">
+                      <option value="default">Sort: Featured</option>
+                      <option value="az">Sort: A → Z</option>
+                      <option value="za">Sort: Z → A</option>
+                      <option value="rated">Sort: Top Rated</option>
+                      <option value="newest">Sort: Newest</option>
+                    </select>
+                    <div id="jbCarouselArrows" class="hidden items-center gap-1">
+                      <button id="scrollLeftBtn" aria-label="Scroll album covers left" class="min-w-[36px] min-h-[36px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">‹</button>
+                      <button id="scrollRightBtn" aria-label="Scroll album covers right" class="min-w-[36px] min-h-[36px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-sm font-black transition cursor-pointer">›</button>
+                    </div>
                   </div>
+                </div>
+
+                <!-- MOBILE-FIRST SONG LIST VIEW (DEFAULT ON PHONES <640px!) -->
+                <div id="jbSongListWrap" class="px-2.5 py-2 space-y-2">
+                  <div id="jukeboxSongList" class="space-y-1.5 max-h-[360px] sm:max-h-[320px] overflow-y-auto pr-1"></div>
+                  <div class="flex items-center justify-center">
+                    <button id="jbListShowAllBtn" type="button" class="hidden min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/45 text-amber-200 text-xs font-black cursor-pointer">Show All Songs</button>
+                  </div>
+                </div>
+
+                <!-- CLASSIC COVER-FLOW CAROUSEL VIEW -->
+                <div id="coverCarousel" class="cover-carousel hidden">
+                  <!-- Populated by JS -->
                 </div>
               </div>
 
@@ -1089,8 +1114,8 @@
               </div>
             </div>
 
-            <!-- LOWER HARDWARE DECK (Logo, Glowing Cyan Strip, Bill/Card Slots, Circular Play Button) -->
-            <div class="mt-3 pt-1 px-1 relative z-10">
+            <!-- LOWER HARDWARE DECK (Hidden on narrow phones to keep controls uncluttered; visible sm+) -->
+            <div class="hidden sm:block mt-3 pt-1 px-1 relative z-10">
               <div class="flex items-center justify-between mb-2">
                 <div class="text-sm sm:text-base font-black tracking-tight text-slate-200">
                   Drunken<span class="text-cyan-400">Tunes</span>
@@ -1408,8 +1433,6 @@
           <button type="button" role="tab" data-arcade-tab="dartsSection" aria-selected="true" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">🎯 Darts</button>
           <button type="button" role="tab" data-arcade-tab="pongSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🏓 Beer Pong</button>
           <button type="button" role="tab" data-arcade-tab="poolSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/45 text-emerald-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎱 8-Ball Pool</button>
-          <button type="button" role="tab" data-arcade-tab="fruitMachineSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🍒 Fruit Machine</button>
-          <button type="button" role="tab" data-arcade-tab="rouletteSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🎡 Song Roulette</button>
           <button type="button" role="tab" data-arcade-tab="quizSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/45 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎵 Song Quiz</button>
           <button type="button" role="tab" data-arcade-tab="quizNightSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/55 text-amber-200 font-bold text-xs sm:text-sm transition cursor-pointer">🏆 Quiz Night (30 Packs)</button>
           <button type="button" role="tab" data-arcade-tab="riddleSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-rose-400/55 text-rose-200 font-bold text-xs sm:text-sm transition cursor-pointer">🕵️ Impossible Riddles (500)</button>
@@ -1430,166 +1453,6 @@
           </div>
         </div>
       </div>
-
-    <!-- PUB SONG ROULETTE WHEEL: SPIN FOR A RANDOM DRUNKEN MASTERPIECE TRACK -->
-    <section id="rouletteSection" class="arcade-panel hidden oak-bar-counter p-5 sm:p-7 relative overflow-hidden">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-amber-500/25">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
-            🎰 Can't Decide What To Play? • Spin The Pub Wheel
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
-            Drunken Song Roulette — Spin For a Random Track
-          </h2>
-          <p class="text-xs sm:text-sm text-amber-100/75 mt-1">
-            Give the neon-gold pub wheel a spin and let fate pick the next Drunken Masterpiece banger on the jukebox.
-          </p>
-        </div>
-        <button id="spinRouletteBtn"
-                class="shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-sm shadow-lg shadow-amber-500/35 transition cursor-pointer">
-          🎰 SPIN THE WHEEL
-        </button>
-      </div>
-
-      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <!-- Spinning Canvas Wheel -->
-        <div class="lg:col-span-7 flex flex-col items-center justify-center relative">
-          <!-- Top Neon Gold Pointer -->
-          <div class="relative flex flex-col items-center">
-            <div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-amber-400 drop-shadow-[0_0_12px_rgba(251,191,36,0.95)] -mb-3 z-20"></div>
-            <canvas id="rouletteCanvas" width="380" height="380"
-                    class="w-[290px] h-[290px] sm:w-[360px] sm:h-[360px] rounded-full shadow-[0_0_40px_rgba(245,158,11,0.4)] cursor-pointer"></canvas>
-          </div>
-          <p class="mt-2.5 text-[11px] text-amber-200/75 font-semibold">Tip: Click the wheel or hit SPIN THE WHEEL!</p>
-        </div>
-
-        <!-- Winning Song Result Card -->
-        <div class="lg:col-span-5">
-          <div id="rouletteResultCard" class="rounded-2xl bg-black/65 border-2 border-amber-400/50 p-5 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-black uppercase tracking-widest text-amber-300">🎯 Wheel Result</span>
-              <span id="rouletteStatusPill" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40">READY TO SPIN</span>
-            </div>
-
-            <div class="flex items-center gap-3.5">
-              <img id="rouletteWinImg" src="https://i.ytimg.com/vi/Ki5aQva_qP0/mqdefault.jpg" alt="Winning Track Sleeve"
-                   class="w-20 h-20 rounded-xl object-cover shrink-0 border-2 border-amber-400/70 shadow-lg" />
-              <div class="min-w-0">
-                <div id="rouletteWinTag" class="text-[10px] font-black uppercase tracking-wider text-cyan-300">All 115 Pub Comedy Songs Loaded</div>
-                <h3 id="rouletteWinTitle" class="text-base sm:text-lg font-black text-white leading-tight mt-0.5">
-                  Spin to pick a random song!
-                </h3>
-                <p id="rouletteWinVibe" class="text-xs text-amber-200/75 mt-1 truncate">Every slice is a Drunken Masterpiece track</p>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-2 border-t border-amber-500/20">
-              <button id="roulettePlayBtn" disabled
-                      class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 disabled:opacity-40 text-slate-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
-                ▶ Spin It On Jukebox
-              </button>
-              <button id="rouletteShareBtn" disabled class="min-h-[44px] py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 disabled:opacity-40 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">🍻 Share Round</button>
-              <button id="rouletteQueueBtn" disabled
-                      class="py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-amber-400/45 text-amber-200 font-bold text-xs transition cursor-pointer">
-                + Queue
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PUB FRUIT MACHINE: CLASSIC BRITISH PUB BANDIT THAT PICKS A RANDOM SONG -->
-    <section id="fruitMachineSection" class="arcade-panel hidden rounded-2xl bg-gradient-to-b from-stone-950/92 via-amber-950/85 to-black/95 backdrop-blur-md border-2 border-amber-400/75 p-5 sm:p-7 shadow-[0_0_38px_rgba(245,158,11,0.3)] relative overflow-hidden">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-amber-500/30">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
-            🍒 British Pub Arcade • 3-Reel Bandit • 115 Pub Songs
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
-            The Pub Fruit Machine — Pull For a Random Song
-          </h2>
-          <p class="text-xs sm:text-sm text-amber-100/75 mt-1">
-            Hold a reel if you fancy your luck, then pull the handle — every spin drops a random Drunken Masterpiece track straight onto the jukebox!
-          </p>
-        </div>
-        <button id="pullFruitBtn"
-                class="shrink-0 px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 via-red-500 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-black text-sm shadow-[0_0_20px_rgba(244,63,94,0.65)] border border-amber-300/70 transition cursor-pointer">
-          🎰 PULL HANDLE
-        </button>
-      </div>
-
-      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <!-- Fruit Machine Cabinet -->
-        <div class="lg:col-span-7">
-          <div class="rounded-2xl bg-gradient-to-b from-slate-900 via-black to-slate-950 border-2 border-amber-400/80 p-4 sm:p-5 shadow-[0_0_28px_rgba(251,191,36,0.35),inset_0_0_20px_rgba(0,0,0,0.9)]">
-            <!-- Marquee Light Strip -->
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-gradient-to-r from-rose-950 via-amber-900/70 to-rose-950 border border-amber-400/60 mb-4">
-              <span class="text-[11px] font-black tracking-widest uppercase text-amber-300">🍒 DRUNKEN BANDIT</span>
-              <span id="fruitMarquee" class="text-[11px] font-mono font-black text-yellow-200 animate-pulse">JACKPOT = INSTANT BANGER</span>
-            </div>
-
-            <!-- 3 Spinning Reels Window -->
-            <div class="relative rounded-xl bg-black border-4 border-amber-500/70 p-3 shadow-inner">
-              <!-- Center Win Payline -->
-              <div class="pointer-events-none absolute left-2 right-2 top-1/2 -translate-y-1/2 h-0.5 bg-rose-500/75 shadow-[0_0_8px_#f43f5e] z-10"></div>
-              <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                <div class="rounded-lg bg-gradient-to-b from-stone-900 via-amber-50 to-stone-900 border-2 border-amber-400/60 h-24 sm:h-28 flex items-center justify-center shadow-inner overflow-hidden">
-                  <span id="fruitReel0" class="text-4xl sm:text-5xl select-none transition-transform duration-100">🍺</span>
-                </div>
-                <div class="rounded-lg bg-gradient-to-b from-stone-900 via-amber-50 to-stone-900 border-2 border-amber-400/60 h-24 sm:h-28 flex items-center justify-center shadow-inner overflow-hidden">
-                  <span id="fruitReel1" class="text-4xl sm:text-5xl select-none transition-transform duration-100">🍒</span>
-                </div>
-                <div class="rounded-lg bg-gradient-to-b from-stone-900 via-amber-50 to-stone-900 border-2 border-amber-400/60 h-24 sm:h-28 flex items-center justify-center shadow-inner overflow-hidden">
-                  <span id="fruitReel2" class="text-4xl sm:text-5xl select-none transition-transform duration-100">🔔</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Classic UK Pub HOLD Buttons + SPIN Button -->
-            <div class="mt-4 grid grid-cols-3 gap-2.5">
-              <button data-hold="0" class="fruit-hold-btn py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border-2 border-amber-500/40 text-amber-200 font-black text-xs tracking-wider transition cursor-pointer">HOLD 1</button>
-              <button data-hold="1" class="fruit-hold-btn py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border-2 border-amber-500/40 text-amber-200 font-black text-xs tracking-wider transition cursor-pointer">HOLD 2</button>
-              <button data-hold="2" class="fruit-hold-btn py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border-2 border-amber-500/40 text-amber-200 font-black text-xs tracking-wider transition cursor-pointer">HOLD 3</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Payout / Winning Song Card -->
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-black/70 border-2 border-amber-400/55 p-5 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-black uppercase tracking-widest text-amber-300">🪙 Machine Payout</span>
-              <span id="fruitWinBadge" class="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40">READY</span>
-            </div>
-
-            <div class="flex items-center gap-3.5">
-              <img id="fruitWinImg" src="https://i.ytimg.com/vi/Ki5aQva_qP0/mqdefault.jpg" alt="Fruit Machine Winning Song"
-                   class="w-20 h-20 rounded-xl object-cover shrink-0 border-2 border-amber-400/70 shadow-lg" />
-              <div class="min-w-0">
-                <div id="fruitWinTag" class="text-[10px] font-black uppercase tracking-wider text-rose-300">Pub Bandit Ready</div>
-                <h3 id="fruitWinTitle" class="text-base sm:text-lg font-black text-white leading-tight mt-0.5">
-                  Pull the handle to drop a random song!
-                </h3>
-                <p id="fruitWinVibe" class="text-xs text-amber-200/75 mt-1 truncate">Auto-plays your winning track on the jukebox</p>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-500/20">
-              <button id="fruitPlayBtn" disabled
-                      class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:opacity-40 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
-                ▶ Play On Jukebox
-              </button>
-              <button id="fruitShareBtn" disabled class="min-h-[44px] py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 disabled:opacity-40 border border-amber-400/50 text-amber-200 font-bold text-xs transition cursor-pointer">🍻 Share Round</button>
-              <button id="fruitQueueBtn" disabled
-                      class="py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-amber-400/45 text-amber-200 font-bold text-xs transition cursor-pointer">
-                + Queue
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- INTERACTIVE PUB DARTS GAME (1P VS BOT OR 2-PLAYER LOCAL) -->
     <section id="dartsSection" class="arcade-panel oak-chalkboard p-5 sm:p-7 relative overflow-hidden">
@@ -2852,6 +2715,9 @@
     // ================= 3. STATE & AUDIO ENGINE =================
     let currentTrack = TRACKS[0];
     let activeCat = "All";
+    let jbSort = "default";
+    let jbListShowAll = false;
+    let jbViewMode = (window.innerWidth < 640) ? "list" : "covers";
     let searchQuery = "";
     let isPlaying = false;
     let muted = false;
@@ -2940,10 +2806,18 @@
         const found = ids.map((id) => TRACKS.find((t) => t.ytId === id)).filter((t) => t && matchQ(t));
         return found.length ? found : TRACKS.filter(matchQ).slice(0, 12);
       }
-      return TRACKS.filter((t) => {
+      let out = TRACKS.filter((t) => {
         const matchCat = activeCat === "All" || t.cat === activeCat;
         return matchCat && matchQ(t);
       });
+      if (jbSort === "az") out = [...out].sort((a, b) => a.title.localeCompare(b.title));
+      else if (jbSort === "za") out = [...out].sort((a, b) => b.title.localeCompare(a.title));
+      else if (jbSort === "rated") out = [...out].sort((a, b) => Number(getTrackRatingStats(b.id).avg || 0) - Number(getTrackRatingStats(a.id).avg || 0));
+      else if (jbSort === "newest") {
+        const dt = (tr) => { const m = String(tr.vibe || "").match(/(\d{4}-\d{2}-\d{2})/); return m ? (Date.parse(m[1]) || 0) : 0; };
+        out = [...out].sort((a, b) => dt(b) - dt(a));
+      }
+      return out;
     }
 
     // ================= 4B. 1-10 SONG RATINGS (SAVED IN LOCALSTORAGE) =================
@@ -3014,8 +2888,94 @@
         : "Rate this track (synced globally with the pub crowd)";
     }
     
+    function syncJbViewUI() {
+      const listWrap = document.getElementById("jbSongListWrap");
+      const carEl = document.getElementById("coverCarousel");
+      const arrEl = document.getElementById("jbCarouselArrows");
+      const bList = document.getElementById("jbViewListBtn");
+      const bCov = document.getElementById("jbViewCoversBtn");
+      const isList = jbViewMode === "list";
+      if (listWrap) listWrap.classList.toggle("hidden", !isList);
+      if (carEl) carEl.classList.toggle("hidden", isList);
+      if (arrEl) { arrEl.classList.toggle("hidden", isList); arrEl.classList.toggle("flex", !isList); }
+      if (bList) bList.className = isList
+        ? "min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-black cursor-pointer transition bg-cyan-400 text-slate-950"
+        : "min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition text-cyan-200 hover:text-white";
+      if (bCov) bCov.className = !isList
+        ? "min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-black cursor-pointer transition bg-cyan-400 text-slate-950"
+        : "min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition text-cyan-200 hover:text-white";
+    }
+
+    function renderJukeboxSongList(list) {
+      const el = document.getElementById("jukeboxSongList");
+      const moreBtn = document.getElementById("jbListShowAllBtn");
+      if (!el) return;
+      el.innerHTML = "";
+      if (!list.length) {
+        el.innerHTML = `<div class="text-xs text-cyan-200/75 py-8 text-center">No matching songs — try clearing your search or picking another genre!</div>`;
+        if (moreBtn) moreBtn.classList.add("hidden");
+        return;
+      }
+      const cap = (jbListShowAll || searchQuery || activeCat !== "All") ? list.length : 30;
+      const slice = list.slice(0, cap);
+      const frag = document.createDocumentFragment();
+      slice.forEach((t) => {
+        const active = currentTrack && t.id === currentTrack.id;
+        const stats = getTrackRatingStats(t.id);
+        const row = document.createElement("div");
+        row.className = `flex items-center gap-2.5 p-2 rounded-xl border transition cursor-pointer ${
+          active
+            ? "bg-cyan-500/20 border-cyan-400 shadow-[0_0_12px_rgba(56,189,248,0.28)]"
+            : "bg-slate-950/85 hover:bg-slate-900 border-white/10"
+        }`;
+        row.innerHTML = `
+          <img src="${t.thumb}" alt="" loading="lazy" class="w-12 h-12 rounded-lg object-cover shrink-0 border ${active ? "border-amber-400" : "border-white/15"}" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs sm:text-sm font-black ${active ? "text-amber-200" : "text-white"} truncate">${active ? "♪ " : ""}${t.title}</div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+              <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-slate-800 text-cyan-200 border border-cyan-500/30">${t.cat}</span>
+              <span class="text-[10px] text-slate-400 truncate">${t.tag}</span>
+              ${stats.avg ? `<span class="text-[9px] font-mono font-black px-1.5 py-0.5 rounded bg-amber-400 text-stone-950">⭐${stats.avg}</span>` : ""}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-row-q="${t.id}" aria-label="Add ${t.title} to queue" class="min-w-[40px] min-h-[40px] px-2 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/40 text-cyan-200 text-xs font-black cursor-pointer">+Q</button>
+            <span class="min-w-[34px] min-h-[34px] rounded-full ${active ? "bg-amber-400 text-stone-950" : "bg-cyan-500/20 text-cyan-200 border border-cyan-400/40"} flex items-center justify-center text-xs font-black">▶</span>
+          </div>
+        `;
+        row.querySelector("[data-row-q]")?.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          coinBeep();
+          queue.push(t);
+          renderQueue();
+          const b = ev.currentTarget;
+          b.textContent = "✓";
+          b.classList.add("bg-emerald-400", "text-slate-950");
+          setTimeout(() => { b.textContent = "+Q"; b.classList.remove("bg-emerald-400", "text-slate-950"); }, 900);
+        });
+        row.addEventListener("click", () => {
+          beepTouch();
+          selectTrack(t, true);
+        });
+        frag.appendChild(row);
+      });
+      el.appendChild(frag);
+      if (moreBtn) {
+        if (list.length > cap) {
+          moreBtn.textContent = `Show All ${list.length} Songs`;
+          moreBtn.classList.remove("hidden");
+        } else {
+          moreBtn.classList.add("hidden");
+        }
+      }
+    }
+
     function renderCarousel() {
       const list = getFilteredTracks();
+      const cntEl = document.getElementById("jbMatchCount");
+      if (cntEl) cntEl.textContent = `${list.length} ${list.length === 1 ? "song" : "songs"}`;
+      syncJbViewUI();
+      renderJukeboxSongList(list);
       coverCarousel.innerHTML = "";
       if (!list.length) {
         coverCarousel.innerHTML = `<div class="text-xs text-cyan-200/75 py-10 px-4">No matching tracks found — try another search!</div>`;
@@ -3281,6 +3241,7 @@
         document.getElementById("bigPlayIcon").textContent = "⏸";
         document.getElementById("bigPlayIcon").classList.remove("ml-1");
         document.getElementById("screenStatus").textContent = "SPINNING";
+        const pnb1 = document.getElementById("playNowScreenBtn"); if (pnb1) pnb1.textContent = "⏸ Pause";
         updateMobileMiniPlayer();
       } else {
         updateMobileMiniPlayer();
@@ -3300,12 +3261,14 @@
         document.getElementById("bigPlayIcon").textContent = "⏸";
         document.getElementById("bigPlayIcon").classList.remove("ml-1");
         document.getElementById("screenStatus").textContent = "SPINNING";
+        const pnb2 = document.getElementById("playNowScreenBtn"); if (pnb2) pnb2.textContent = "⏸ Pause";
       } else {
         try { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch {}
         isPlaying = false;
         document.getElementById("bigPlayIcon").textContent = "▶";
         document.getElementById("bigPlayIcon").classList.add("ml-1");
         document.getElementById("screenStatus").textContent = "PAUSED";
+        const pnb3 = document.getElementById("playNowScreenBtn"); if (pnb3) pnb3.textContent = "▶ Play Song";
         if (typeof resumePubAmbienceBetweenSongs === "function") resumePubAmbienceBetweenSongs();
       }
       updateMobileMiniPlayer();
@@ -3314,6 +3277,7 @@
     function renderQueue() {
       const qEl = document.getElementById("queueList");
       document.getElementById("queueCount").textContent = `${queue.length} queued`;
+      document.getElementById("clearQueueBtn")?.classList.toggle("hidden", !queue.length);
       if (!queue.length) {
         qEl.innerHTML = `<div class="italic text-slate-400 truncate">Tap +Q on any cover below to stack your party queue!</div>`;
         return;
@@ -3369,7 +3333,29 @@
       }
     }
     document.getElementById("shareSongBtn")?.addEventListener("click", (e) => { beepTouch(); shareSongLink(currentTrack, e.currentTarget); });
-    document.getElementById("playNowScreenBtn").addEventListener("click", () => { beepTouch(); selectTrack(currentTrack, true); });
+    document.getElementById("playNowScreenBtn").addEventListener("click", () => {
+      beepTouch();
+      setPlaying(!isPlaying);
+    });
+    document.getElementById("jbViewListBtn")?.addEventListener("click", () => { jbViewMode = "list"; beepTouch(); renderCarousel(); });
+    document.getElementById("jbViewCoversBtn")?.addEventListener("click", () => { jbViewMode = "covers"; beepTouch(); renderCarousel(); });
+    document.getElementById("jbSortSelect")?.addEventListener("change", (e) => { jbSort = e.target.value || "default"; renderCarousel(); });
+    document.getElementById("jbListShowAllBtn")?.addEventListener("click", () => { jbListShowAll = true; renderCarousel(); });
+    document.getElementById("clearQueueBtn")?.addEventListener("click", () => { queue = []; beepTouch(); renderQueue(); });
+    document.getElementById("jbKaraokeQuickBtn")?.addEventListener("click", () => {
+      beepTouch();
+      if (!isPlaying) selectTrack(currentTrack, true);
+      showJukeboxLyrics(true);
+      const fsBtn = document.getElementById("karaokeFullscreenBtn");
+      if (fsBtn) fsBtn.click();
+    });
+    document.getElementById("jbRandomBtn")?.addEventListener("click", () => {
+      const pool = TRACKS.filter((t) => t.cat !== "Quiet");
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      coinBeep();
+      selectTrack(pick, true);
+    });
     document.getElementById("toggleLyricsBtn")?.addEventListener("click", () => {
       beepTouch();
       const box = document.getElementById("jukeboxLiveLyrics");
@@ -4107,311 +4093,6 @@
     renderGenreSection();
 
     document.getElementById("jumpBar")?.addEventListener("click", openInteractiveBar);
-
-    // ================= 7B. PUB SONG ROULETTE WHEEL =================
-    const rouletteCanvas = document.getElementById("rouletteCanvas");
-    const rouletteCtx = rouletteCanvas ? rouletteCanvas.getContext("2d") : null;
-    const spinRouletteBtn = document.getElementById("spinRouletteBtn");
-    const roulettePlayBtn = document.getElementById("roulettePlayBtn");
-    const rouletteQueueBtn = document.getElementById("rouletteQueueBtn");
-    const rouletteStatusPill = document.getElementById("rouletteStatusPill");
-    const rouletteWinImg = document.getElementById("rouletteWinImg");
-    const rouletteWinTag = document.getElementById("rouletteWinTag");
-    const rouletteWinTitle = document.getElementById("rouletteWinTitle");
-    const rouletteWinVibe = document.getElementById("rouletteWinVibe");
-
-    let rouletteAngle = 0;
-    let rouletteSpinning = false;
-    let rouletteWinner = null;
-    const ROULETTE_COLORS = ["#7f1d1d", "#064e3b", "#1e293b", "#78350f", "#4c1d95"];
-    function getPubComedyTracks() {
-      return TRACKS.filter((t) => t.cat !== "Quiet");
-    }
-    function pickRoulettePool() {
-      const copy = [...getPubComedyTracks()];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy.slice(0, Math.min(16, copy.length));
-    }
-    let ROULETTE_POOL = pickRoulettePool();
-
-    function drawRouletteWheel() {
-      if (!rouletteCanvas || !rouletteCtx) return;
-      const cx = rouletteCanvas.width / 2;
-      const cy = rouletteCanvas.height / 2;
-      const r = cx - 12;
-      const n = ROULETTE_POOL.length;
-      const slice = (Math.PI * 2) / n;
-
-      rouletteCtx.clearRect(0, 0, rouletteCanvas.width, rouletteCanvas.height);
-
-      // Outer brass/neon-gold rim
-      rouletteCtx.beginPath();
-      rouletteCtx.arc(cx, cy, r + 8, 0, Math.PI * 2);
-      rouletteCtx.fillStyle = "#b45309";
-      rouletteCtx.fill();
-      rouletteCtx.lineWidth = 4;
-      rouletteCtx.strokeStyle = "#fbbf24";
-      rouletteCtx.stroke();
-
-      for (let i = 0; i < n; i++) {
-        const start = rouletteAngle + i * slice - Math.PI / 2;
-        const end = start + slice;
-        rouletteCtx.beginPath();
-        rouletteCtx.moveTo(cx, cy);
-        rouletteCtx.arc(cx, cy, r, start, end);
-        rouletteCtx.closePath();
-        rouletteCtx.fillStyle = ROULETTE_COLORS[i % ROULETTE_COLORS.length];
-        rouletteCtx.fill();
-        rouletteCtx.lineWidth = 1.5;
-        rouletteCtx.strokeStyle = "rgba(251,191,36,0.65)";
-        rouletteCtx.stroke();
-
-        // Track label along slice
-        rouletteCtx.save();
-        rouletteCtx.translate(cx, cy);
-        rouletteCtx.rotate(start + slice / 2);
-        rouletteCtx.textAlign = "right";
-        rouletteCtx.fillStyle = "#fef3c7";
-        rouletteCtx.font = "bold 10.5px sans-serif";
-        const shortName = ROULETTE_POOL[i].title.length > 20 ? ROULETTE_POOL[i].title.slice(0, 19) + "…" : ROULETTE_POOL[i].title;
-        rouletteCtx.fillText(shortName, r - 12, 4);
-        rouletteCtx.restore();
-      }
-
-      // Gold rim pegs
-      for (let i = 0; i < n; i++) {
-        const a = rouletteAngle + i * slice - Math.PI / 2;
-        rouletteCtx.beginPath();
-        rouletteCtx.arc(cx + Math.cos(a) * (r + 2), cy + Math.sin(a) * (r + 2), 3, 0, Math.PI * 2);
-        rouletteCtx.fillStyle = "#fde68a";
-        rouletteCtx.fill();
-      }
-
-      // Center brass hub
-      rouletteCtx.beginPath();
-      rouletteCtx.arc(cx, cy, 26, 0, Math.PI * 2);
-      rouletteCtx.fillStyle = "#0f172a";
-      rouletteCtx.fill();
-      rouletteCtx.lineWidth = 3;
-      rouletteCtx.strokeStyle = "#fbbf24";
-      rouletteCtx.stroke();
-      rouletteCtx.fillStyle = "#fbbf24";
-      rouletteCtx.font = "900 11px sans-serif";
-      rouletteCtx.textAlign = "center";
-      rouletteCtx.fillText("SPIN", cx, cy + 4);
-    }
-
-    function spinPubRoulette() {
-      if (rouletteSpinning || !TRACKS.length) return;
-      rouletteSpinning = true;
-      if (spinRouletteBtn) spinRouletteBtn.disabled = true;
-      if (rouletteStatusPill) rouletteStatusPill.textContent = "SPINNING...";
-
-      ROULETTE_POOL = pickRoulettePool();
-      const n = ROULETTE_POOL.length;
-      const slice = (Math.PI * 2) / n;
-      const winIndex = Math.floor(Math.random() * n);
-      // Target angle so winIndex slice center aligns at top (pointer is at -PI/2)
-      const targetSliceCenter = winIndex * slice + slice / 2;
-      const extraSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
-      const startAngle = rouletteAngle;
-      const currentMod = ((startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      const desiredMod = (Math.PI * 2 - targetSliceCenter) % (Math.PI * 2);
-      const deltaMod = (desiredMod - currentMod + Math.PI * 2) % (Math.PI * 2);
-      const totalDelta = extraSpins + deltaMod;
-      const duration = 3800;
-      const t0 = performance.now();
-      let lastTickSlice = -1;
-
-      function frame(now) {
-        const elapsed = now - t0;
-        const p = Math.min(1, elapsed / duration);
-        // Smooth cubic ease-out
-        const ease = 1 - Math.pow(1 - p, 3);
-        rouletteAngle = startAngle + totalDelta * ease;
-        drawRouletteWheel();
-
-        const currentSlice = Math.floor((((-rouletteAngle) % (Math.PI * 2)) + Math.PI * 2) / slice) % n;
-        if (currentSlice !== lastTickSlice) {
-          lastTickSlice = currentSlice;
-          if (p < 0.96) beepTouch();
-        }
-
-        if (p < 1) {
-          requestAnimationFrame(frame);
-        } else {
-          rouletteSpinning = false;
-          rouletteWinner = ROULETTE_POOL[winIndex];
-          if (spinRouletteBtn) spinRouletteBtn.disabled = false;
-          if (rouletteWinImg) rouletteWinImg.src = rouletteWinner.thumb;
-          if (rouletteWinTag) rouletteWinTag.textContent = rouletteWinner.tag;
-          if (rouletteWinTitle) rouletteWinTitle.textContent = rouletteWinner.title;
-          if (rouletteWinVibe) rouletteWinVibe.textContent = rouletteWinner.vibe;
-          if (roulettePlayBtn) roulettePlayBtn.disabled = false;
-          if (rouletteQueueBtn) rouletteQueueBtn.disabled = false;
-          if (document.getElementById("rouletteShareBtn")) document.getElementById("rouletteShareBtn").disabled = false;
-          coinBeep();
-          if (!isPlaying) {
-            selectTrack(rouletteWinner, true);
-            if (rouletteStatusPill) rouletteStatusPill.textContent = "🎵 PLAYING NOW!";
-          } else {
-            if (rouletteStatusPill) rouletteStatusPill.textContent = "WINNER — TAP PLAY OR QUEUE";
-          }
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-
-    spinRouletteBtn?.addEventListener("click", spinPubRoulette);
-    rouletteCanvas?.addEventListener("click", spinPubRoulette);
-    roulettePlayBtn?.addEventListener("click", () => {
-      if (!rouletteWinner) return;
-      coinBeep();
-      selectTrack(rouletteWinner, true);
-      window.scrollTo({ top: 260, behavior: "smooth" });
-    });
-    rouletteQueueBtn?.addEventListener("click", () => {
-      if (!rouletteWinner) return;
-      beepTouch();
-      queue.push(rouletteWinner);
-      renderQueue();
-      if (rouletteStatusPill) rouletteStatusPill.textContent = "ADDED TO QUEUE!";
-    });
-
-    drawRouletteWheel();
-
-    // ================= 7C. INTERACTIVE PUB FRUIT MACHINE =================
-    const FRUIT_SYMBOLS = ["🍺", "🍒", "🍋", "🔔", "🥃", "👑", "🐝"];
-    const fruitReels = [
-      document.getElementById("fruitReel0"),
-      document.getElementById("fruitReel1"),
-      document.getElementById("fruitReel2")
-    ];
-    const fruitHolds = [false, false, false];
-    let fruitSpinning = false;
-    let fruitWinner = null;
-
-    const pullFruitBtn = document.getElementById("pullFruitBtn");
-    const fruitMarquee = document.getElementById("fruitMarquee");
-    const fruitWinBadge = document.getElementById("fruitWinBadge");
-    const fruitWinImg = document.getElementById("fruitWinImg");
-    const fruitWinTag = document.getElementById("fruitWinTag");
-    const fruitWinTitle = document.getElementById("fruitWinTitle");
-    const fruitWinVibe = document.getElementById("fruitWinVibe");
-    const fruitPlayBtn = document.getElementById("fruitPlayBtn");
-    const fruitQueueBtn = document.getElementById("fruitQueueBtn");
-
-    function updateHoldButtons() {
-      document.querySelectorAll(".fruit-hold-btn").forEach((btn) => {
-        const idx = Number(btn.dataset.hold);
-        const held = fruitHolds[idx];
-        btn.textContent = held ? `HELD ${idx + 1} ✓` : `HOLD ${idx + 1}`;
-        btn.className = held
-          ? "fruit-hold-btn py-2 rounded-lg bg-amber-400 text-stone-950 border-2 border-yellow-200 font-black text-xs tracking-wider shadow-[0_0_14px_rgba(251,191,36,0.9)] transition cursor-pointer"
-          : "fruit-hold-btn py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border-2 border-amber-500/40 text-amber-200 font-black text-xs tracking-wider transition cursor-pointer";
-      });
-    }
-
-    document.querySelectorAll(".fruit-hold-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (fruitSpinning) return;
-        const idx = Number(btn.dataset.hold);
-        fruitHolds[idx] = !fruitHolds[idx];
-        beepTouch();
-        updateHoldButtons();
-      });
-    });
-
-    function pullFruitMachine() {
-      if (fruitSpinning || !TRACKS.length) return;
-      fruitSpinning = true;
-      if (pullFruitBtn) pullFruitBtn.disabled = true;
-      if (fruitMarquee) fruitMarquee.textContent = "REELS SPINNING...";
-      if (fruitWinBadge) fruitWinBadge.textContent = "SPINNING...";
-      beepTouch();
-
-      const finalSymbols = [0, 1, 2].map((i) =>
-        fruitHolds[i] && fruitReels[i] ? fruitReels[i].textContent : FRUIT_SYMBOLS[Math.floor(Math.random() * FRUIT_SYMBOLS.length)]
-      );
-      // 25% fun pub-jackpot boost so triples happen often!
-      if (!fruitHolds[0] && !fruitHolds[1] && !fruitHolds[2] && Math.random() < 0.25) {
-        const sym = FRUIT_SYMBOLS[Math.floor(Math.random() * FRUIT_SYMBOLS.length)];
-        finalSymbols[0] = finalSymbols[1] = finalSymbols[2] = sym;
-      }
-
-      const stopTimes = [950, 1450, 1950];
-      const intervals = [];
-
-      [0, 1, 2].forEach((i) => {
-        if (fruitHolds[i]) return;
-        const iv = setInterval(() => {
-          if (fruitReels[i]) {
-            fruitReels[i].textContent = FRUIT_SYMBOLS[Math.floor(Math.random() * FRUIT_SYMBOLS.length)];
-            fruitReels[i].style.transform = `translateY(${Math.random() > 0.5 ? "-4px" : "4px"})`;
-          }
-        }, 70);
-        intervals.push(iv);
-
-        setTimeout(() => {
-          clearInterval(iv);
-          if (fruitReels[i]) {
-            fruitReels[i].textContent = finalSymbols[i];
-            fruitReels[i].style.transform = "translateY(0)";
-          }
-          beepTouch();
-        }, stopTimes[i]);
-      });
-
-      setTimeout(() => {
-        intervals.forEach(clearInterval);
-        fruitSpinning = false;
-        if (pullFruitBtn) pullFruitBtn.disabled = false;
-
-        // Clear holds after each spin (just like a real UK pub bandit!)
-        fruitHolds[0] = fruitHolds[1] = fruitHolds[2] = false;
-        updateHoldButtons();
-
-        const isJackpot = finalSymbols[0] === finalSymbols[1] && finalSymbols[1] === finalSymbols[2];
-        const isPair = !isJackpot && (finalSymbols[0] === finalSymbols[1] || finalSymbols[1] === finalSymbols[2] || finalSymbols[0] === finalSymbols[2]);
-        const pubPool = getPubComedyTracks();
-        fruitWinner = pubPool[Math.floor(Math.random() * pubPool.length)];
-
-        const banner = isJackpot ? "💥 PUB JACKPOT!" : isPair ? "🍻 DOUBLE WIN!" : "🍺 PUB BANGER!";
-        if (fruitMarquee) fruitMarquee.textContent = `${finalSymbols.join(" ")} — ${banner}`;
-        if (fruitWinBadge) fruitWinBadge.textContent = banner;
-        if (fruitWinImg) fruitWinImg.src = fruitWinner.thumb;
-        if (fruitWinTag) fruitWinTag.textContent = `${banner} • ${fruitWinner.tag}`;
-        if (fruitWinTitle) fruitWinTitle.textContent = fruitWinner.title;
-        if (fruitWinVibe) fruitWinVibe.textContent = fruitWinner.vibe;
-        if (fruitPlayBtn) fruitPlayBtn.disabled = false;
-        if (fruitQueueBtn) fruitQueueBtn.disabled = false;
-        coinBeep();
-        if (document.getElementById("fruitShareBtn")) document.getElementById("fruitShareBtn").disabled = false;
-        if (!isPlaying) {
-          selectTrack(fruitWinner, true);
-        } else {
-          if (fruitWinVibe) fruitWinVibe.textContent = "🎵 Song playing — click Play On Jukebox or + Queue!";
-        }
-      }, 2100);
-    }
-
-    pullFruitBtn?.addEventListener("click", pullFruitMachine);
-    fruitPlayBtn?.addEventListener("click", () => {
-      if (!fruitWinner) return;
-      coinBeep();
-      selectTrack(fruitWinner, true);
-      window.scrollTo({ top: 260, behavior: "smooth" });
-    });
-    fruitQueueBtn?.addEventListener("click", () => {
-      if (!fruitWinner) return;
-      beepTouch();
-      queue.push(fruitWinner);
-      renderQueue();
-      if (fruitWinBadge) fruitWinBadge.textContent = "ADDED TO QUEUE!";
-    });
 
     // ================= 7D. INTERACTIVE PUB DARTS GAME (1P VS BOT OR 2P) =================
     const dartCanvas = document.getElementById("dartboardCanvas");
@@ -6100,15 +5781,6 @@
       e.currentTarget.textContent = "✅ Copied!";
       setTimeout(() => { e.currentTarget.textContent = "🔗 Copy Song Link"; }, 1800);
     });
-
-    document.getElementById("rouletteShareBtn")?.addEventListener("click", () => {
-      if (!rouletteWinner) return;
-      openRoundCard(`The Wheel Picked: ${rouletteWinner.title}`, "Spun on the Drunken Song Roulette!", "🎰 DRUNKEN ROULETTE", rouletteWinner.ytId);
-    });
-    document.getElementById("fruitShareBtn")?.addEventListener("click", () => {
-      if (!fruitWinner) return;
-      openRoundCard(`The Bandit Picked: ${fruitWinner.title}`, document.getElementById("fruitWinBadge")?.textContent || "PUB JACKPOT!", "🍒 PUB FRUIT MACHINE", fruitWinner.ytId);
-    });
     document.getElementById("dartsShareBtn")?.addEventListener("click", () => {
       const winner = getDartPlayerName(dartsTurn);
       openRoundCard(`${winner} Won Pub Darts (${dartsStartScore} → 0)!`, "Game Shot & The Leg at The Drunken Masterpiece", "🎯 PUB DARTS CHAMP", currentTrack?.ytId);
@@ -7483,7 +7155,6 @@
       requestAnimationFrame(() => {
         if (targetId === "dartsSection" && typeof drawDartboard === "function") drawDartboard();
         if (targetId === "pongSection" && typeof drawPongScene === "function") drawPongScene();
-        if (targetId === "rouletteSection" && typeof drawRouletteWheel === "function") drawRouletteWheel();
         if (targetId === "poolSection" && typeof drawPoolTable === "function") drawPoolTable();
       });
     }
@@ -9697,6 +9368,7 @@
                 saveLocal();
                 if (inp) inp.value = "";
                 showFeedback(`✅ SPOT ON! Level ${lvl} cracked — advancing to Level ${lvl + 1}!`, "ok");
+                if (typeof window.bmIncStat === "function") window.bmIncStat("riddle_solved", 1);
                 if (typeof launchScaledConfetti === "function") launchScaledConfetti(lvl % 10 === 0 ? 10 : 7, null, "Nailed it!");
                 if (typeof playPubSfx === "function") playPubSfx("cheer");
                 renderLevel();
@@ -9727,6 +9399,7 @@
             saveLocal();
             if (inp) inp.value = "";
             showFeedback(`✅ SPOT ON! Level ${lvl} cracked — advancing to Level ${lvl + 1}!`, "ok");
+            if (typeof window.bmIncStat === "function") window.bmIncStat("riddle_solved", 1);
             if (typeof launchScaledConfetti === "function") launchScaledConfetti(lvl % 10 === 0 ? 10 : 7, null, "Nailed it!");
             if (typeof playPubSfx === "function") playPubSfx("cheer");
             renderLevel();
@@ -10005,7 +9678,7 @@
       async function ensureBMCatalog() {
         if (bmCatalog) return bmCatalog;
         try {
-          const res = await fetch("assets/beermats.json?v=1", { cache: "default" });
+          const res = await fetch("assets/beermats.json?v=2", { cache: "default" });
           if (res.ok) {
             bmCatalog = await res.json();
             // Check night owl secret (00:00..04:59 UK)
@@ -10219,8 +9892,6 @@
           if (el.dataset.arcadeTab === "poolSection") incStat("game_pool", 1);
           if (el.dataset.arcadeTab === "quizNightSection") incStat("qn_opens", 1);
         }
-        if (id === "pullFruitBtn") incStat("fruit_pulls", 1);
-        if (id === "spinRouletteBtn") incStat("roulette_spins", 1);
         if (id === "quizPlayClipBtn") incStat("songquiz_clips", 1);
         if (el.classList.contains("pub-sfx-btn")) {
           incStat("sfx_clicks", 1);
