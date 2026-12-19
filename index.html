@@ -49,27 +49,68 @@
       pointer-events: none;
     }
 
-    /* ================= FLOATING 3D GLOWING NEON SIGN (NO BOX!) ================= */
+    /* ================= FLOATING 3D GLOWING NEON SIGN (WOW BACKLIGHT + TUBE BLOOM!) ================= */
     .hero-neon-wrap {
       position: relative;
       background: transparent;
       border: none;
       box-shadow: none;
       pointer-events: none;
+      isolation: isolate;
+    }
+    .hero-neon-wrap::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: min(760px, 96vw);
+      height: 280px;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 58% 52% at 50% 48%, rgba(254,240,138,0.52) 0%, rgba(251,191,36,0.42) 28%, rgba(249,115,22,0.28) 52%, rgba(217,70,239,0.1) 70%, transparent 82%),
+        radial-gradient(ellipse 75% 42% at 50% 56%, rgba(56,189,248,0.22) 0%, transparent 72%);
+      filter: blur(28px);
+      animation: heroWallGlow 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-neon-wrap::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: min(460px, 78vw);
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 9999px;
+      z-index: -1;
+      background: linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.35) 18%, rgba(254,240,138,0.75) 50%, rgba(251,146,60,0.4) 82%, transparent 100%);
+      filter: blur(8px);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    @keyframes heroWallGlow {
+      0%, 100% { opacity: 0.82; transform: translate(-50%, -50%) scale(0.98); }
+      50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.06); }
     }
     .hero-neon-img {
       width: 100%;
-      max-width: 470px;
+      max-width: 560px;
       margin: 0 auto;
       display: block;
-      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.65));
-      animation: neonPulse 6s ease-in-out infinite;
+      filter:
+        drop-shadow(0 0 8px rgba(254,249,195,0.62))
+        drop-shadow(0 0 24px rgba(251,191,36,0.58))
+        drop-shadow(0 0 58px rgba(245,158,11,0.36))
+        drop-shadow(0 12px 26px rgba(0,0,0,0.88));
+      animation: neonPulse 5.2s ease-in-out infinite;
     }
     @keyframes neonPulse {
-      0%, 100% { filter: brightness(1.02) contrast(1.04); }
-      48%      { filter: brightness(1.08) contrast(1.06); }
-      50%      { filter: brightness(0.96); }
-      52%      { filter: brightness(1.09); }
+      0%, 100% { filter: brightness(1.05) contrast(1.08) drop-shadow(0 0 8px rgba(254,249,195,0.62)) drop-shadow(0 0 24px rgba(251,191,36,0.58)) drop-shadow(0 0 58px rgba(245,158,11,0.36)) drop-shadow(0 12px 26px rgba(0,0,0,0.88)); }
+      46%      { filter: brightness(1.13) contrast(1.12) drop-shadow(0 0 12px rgba(255,255,255,0.78)) drop-shadow(0 0 34px rgba(251,191,36,0.78)) drop-shadow(0 0 74px rgba(249,115,22,0.52)) drop-shadow(0 12px 26px rgba(0,0,0,0.88)); }
+      49%      { filter: brightness(0.95) contrast(1.04) drop-shadow(0 0 6px rgba(254,240,138,0.45)) drop-shadow(0 0 18px rgba(251,191,36,0.42)) drop-shadow(0 12px 26px rgba(0,0,0,0.88)); }
+      52%      { filter: brightness(1.14) contrast(1.12) drop-shadow(0 0 12px rgba(255,255,255,0.82)) drop-shadow(0 0 36px rgba(251,191,36,0.82)) drop-shadow(0 0 76px rgba(249,115,22,0.55)) drop-shadow(0 12px 26px rgba(0,0,0,0.88)); }
     }
 
     /* ================= MODERN TOUCHTUNES / AMI DIGITAL JUKEBOX CHASSIS (GLASS-FRONTED HARDWARE) ================= */
@@ -1161,90 +1202,104 @@
       background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 25%), rgba(255, 250, 220, 0.14), rgba(56, 189, 248, 0.06) 35%, transparent 65%);
     }
     .tt-chassis:hover #jbCursorGlint { opacity: 1; }
-    /* === PHOTOREAL 3D NSM-STYLE HORIZONTAL PUB JUKEBOX (GLOSS BLACK + NEON GREEN/WHITE/BLUE RIM) === */
-    #mainJukeboxChassis.tt-chassis {
-      padding: 8px;
-      border-radius: 34px;
-      background:
-        linear-gradient(125deg,
-          #ffffff 0%,
-          #d1fae5 12%,
-          #4ade80 28%,
-          #10b981 42%,
-          #38bdf8 55%,
-          #0ea5e9 68%,
-          #4ade80 84%,
-          #ffffff 100%);
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,0.92),
-        0 0 16px 2px rgba(255,255,255,0.75),
-        0 0 32px 4px rgba(52,211,153,0.9),
-        0 0 68px 10px rgba(16,185,129,0.52),
-        0 0 110px 18px rgba(14,165,233,0.28),
-        0 38px 92px rgba(0,0,0,0.94),
-        inset 0 2px 3px rgba(255,255,255,0.98);
-      animation: nsmRimBreathe 5.5s ease-in-out infinite;
+    /* === PHOTOREAL 3D NSM-STYLE HORIZONTAL PUB JUKEBOX (REAL STUDIO HARDWARE FRAME + 3D TILT!) === */
+    #jbWallWrap {
+      position: relative;
+      perspective: 1850px;
+      isolation: isolate;
     }
-    @keyframes nsmRimBreathe {
-      0%, 100% {
-        box-shadow:
-          0 0 0 1px rgba(255,255,255,0.92),
-          0 0 14px 2px rgba(255,255,255,0.68),
-          0 0 30px 4px rgba(52,211,153,0.88),
-          0 0 64px 10px rgba(16,185,129,0.48),
-          0 0 105px 16px rgba(14,165,233,0.26),
-          0 38px 92px rgba(0,0,0,0.94),
-          inset 0 2px 3px rgba(255,255,255,0.98);
+    #jbWallWrap::before {
+      content: "";
+      position: absolute;
+      inset: -18px -20px -24px;
+      border-radius: 56px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 46% 62% at 6% 50%, rgba(52,211,153,0.44) 0%, transparent 72%),
+        radial-gradient(ellipse 46% 62% at 94% 50%, rgba(56,189,248,0.44) 0%, transparent 72%),
+        radial-gradient(ellipse 72% 48% at 50% 4%, rgba(56,189,248,0.34) 0%, transparent 70%),
+        radial-gradient(ellipse 72% 48% at 50% 96%, rgba(16,185,129,0.34) 0%, transparent 70%);
+      filter: blur(30px);
+      animation: jbWallWash 5.8s ease-in-out infinite;
+    }
+    @keyframes jbWallWash {
+      0%, 100% { opacity: 0.78; transform: scale(0.99); }
+      50%      { opacity: 1;    transform: scale(1.03); }
+    }
+    #mainJukeboxChassis.tt-chassis {
+      padding: 0;
+      border-radius: 36px;
+      background: transparent;
+      border-style: solid;
+      border-color: transparent;
+      border-width: 56px 52px 54px 52px;
+      border-image: url(./assets/jukebox-frame.webp) 168 184 164 184 fill / 56px 52px 54px 52px stretch;
+      box-shadow: none;
+      filter:
+        drop-shadow(0 0 18px rgba(52,211,153,0.52))
+        drop-shadow(0 0 38px rgba(14,165,233,0.34))
+        drop-shadow(0 36px 76px rgba(0,0,0,0.92));
+      overflow: visible;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--jb-rx, 0deg)) rotateY(var(--jb-ry, 0deg));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      animation: none;
+    }
+    #mainJukeboxChassis.tt-chassis::before,
+    #mainJukeboxChassis.tt-chassis::after {
+      display: none !important;
+    }
+    @media (max-width: 1023px) {
+      #mainJukeboxChassis.tt-chassis {
+        border-width: 38px 32px 36px 32px;
+        border-image-width: 38px 32px 36px 32px;
+        border-radius: 26px;
       }
-      50% {
-        box-shadow:
-          0 0 0 1px rgba(255,255,255,1),
-          0 0 20px 3px rgba(255,255,255,0.88),
-          0 0 42px 6px rgba(74,222,128,1),
-          0 0 82px 14px rgba(16,185,129,0.68),
-          0 0 125px 22px rgba(56,189,248,0.38),
-          0 38px 92px rgba(0,0,0,0.94),
-          inset 0 2px 4px rgba(255,255,255,1);
+    }
+    @media (max-width: 639px) {
+      #mainJukeboxChassis.tt-chassis {
+        border-width: 24px 18px 24px 18px;
+        border-image-width: 24px 18px 24px 18px;
+        border-radius: 20px;
       }
     }
     #mainJukeboxChassis.dm-jb-pulse {
       animation: nsmRimPulse 0.36s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
     @keyframes nsmRimPulse {
-      0%   { filter: brightness(1.38) saturate(1.25); transform: scale(1.006); }
-      100% { filter: brightness(1) saturate(1); transform: scale(1); }
+      0%   { filter: drop-shadow(0 0 30px rgba(110,231,183,0.95)) drop-shadow(0 0 60px rgba(56,189,248,0.72)) drop-shadow(0 36px 76px rgba(0,0,0,0.92)) brightness(1.22); }
+      100% { filter: drop-shadow(0 0 18px rgba(52,211,153,0.52)) drop-shadow(0 0 38px rgba(14,165,233,0.34)) drop-shadow(0 36px 76px rgba(0,0,0,0.92)) brightness(1); }
     }
     #mainJukeboxChassis .tt-inner-glass {
-      border-radius: 27px;
+      border-radius: 16px;
       background:
-        radial-gradient(ellipse 80% 38% at 50% 0%, rgba(255,255,255,0.11) 0%, rgba(56,189,248,0.06) 38%, transparent 72%),
-        radial-gradient(ellipse 60% 45% at 0% 50%, rgba(52,211,153,0.11) 0%, transparent 65%),
-        radial-gradient(ellipse 60% 45% at 100% 50%, rgba(56,189,248,0.12) 0%, transparent 65%),
-        linear-gradient(168deg, #1b2029 0%, #070a10 18%, #020305 56%, #060a12 88%, #101620 100%);
-      border: 1.5px solid rgba(255,255,255,0.28);
+        radial-gradient(ellipse 80% 38% at 50% 0%, rgba(255,255,255,0.09) 0%, rgba(56,189,248,0.05) 38%, transparent 72%),
+        radial-gradient(ellipse 60% 45% at 0% 50%, rgba(52,211,153,0.09) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 45% at 100% 50%, rgba(56,189,248,0.1) 0%, transparent 65%),
+        linear-gradient(168deg, #0b1019 0%, #03050a 22%, #020306 58%, #040812 100%);
+      border: 1px solid rgba(255,255,255,0.14);
       box-shadow:
-        inset 0 2px 2px rgba(255,255,255,0.35),
-        inset 0 0 28px rgba(0,0,0,0.95),
-        inset 0 -3px 16px rgba(16,185,129,0.2);
+        inset 0 2px 18px rgba(0,0,0,0.96),
+        inset 0 0 34px rgba(0,0,0,0.92);
     }
     #mainJukeboxChassis .tt-glass-glare {
-      border-radius: 27px;
+      border-radius: 16px;
       background:
         linear-gradient(116deg,
-          rgba(255,255,255,0.19) 0%,
-          rgba(255,255,255,0.07) 14%,
+          rgba(255,255,255,0.15) 0%,
+          rgba(255,255,255,0.05) 14%,
           rgba(255,255,255,0.01) 27%,
           transparent 28.5%,
           transparent 72%,
-          rgba(52,211,153,0.06) 76%,
-          rgba(255,255,255,0.09) 79%,
+          rgba(52,211,153,0.05) 76%,
+          rgba(255,255,255,0.07) 79%,
           transparent 83%),
-        linear-gradient(180deg, rgba(255,255,255,0.18) 0%, transparent 6%, transparent 94%, rgba(52,211,153,0.12) 100%);
+        linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 6%, transparent 94%, rgba(52,211,153,0.08) 100%);
     }
     #mainJukeboxChassis .jb-neon-rail,
     #mainJukeboxChassis .jb-light-tube {
-      opacity: 0.45;
-      filter: blur(0.4px);
+      display: none !important;
     }
     /* NSM signature curved wing screen reflections & vivid glass depth */
     #mainJukeboxChassis .jb-wing {
@@ -1400,8 +1455,8 @@
     <!-- MAIN STAGE: FULL-WIDTH MODERN TOUCHSCREEN DIGITAL JUKEBOX + AFTER EFFECTS -->
     <section class="space-y-5">
 
-      <!-- FULL-WIDTH TOUCHTUNES / AMI STYLE DIGITAL JUKEBOX -->
-      <div class="w-full relative">
+      <!-- FULL-WIDTH PHOTOREAL 3D NSM-STYLE DIGITAL JUKEBOX -->
+      <div id="jbWallWrap" class="w-full relative">
         <div class="tt-chassis relative overflow-hidden" id="mainJukeboxChassis" data-eq-theme="blue">
           <div class="jb-afterfx-aurora" aria-hidden="true"></div>
           <div class="jb-neon-rail jb-neon-rail-top" aria-hidden="true"></div>
@@ -3841,6 +3896,8 @@
       let activeWing = 1; // Default: Now Playing dead centre, Browse angled left, Queue angled right
 
       const chassis = document.getElementById("mainJukeboxChassis");
+      const innerGlass = chassis ? chassis.querySelector(".tt-inner-glass") : null;
+      const fxLayer = innerGlass || chassis;
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function triggerJbPulse(swipeDir) {
@@ -3849,29 +3906,45 @@
         void chassis.offsetWidth;
         chassis.classList.add("dm-jb-pulse");
         setTimeout(() => chassis.classList.remove("dm-jb-pulse"), 380);
-        if (swipeDir) {
+        if (swipeDir && fxLayer) {
           const beam = document.createElement("div");
           beam.className = "dm-fx-swipe-beam" + (swipeDir < 0 ? " rev" : "");
           beam.setAttribute("aria-hidden", "true");
-          chassis.appendChild(beam);
+          fxLayer.appendChild(beam);
           setTimeout(() => beam.remove(), 620);
         }
       }
 
       if (chassis && !reduced) {
         chassis.addEventListener("pointerdown", (e) => {
-          const rect = chassis.getBoundingClientRect();
-          const ripple = document.createElement("div");
-          ripple.className = "dm-fx-ripple";
-          ripple.setAttribute("aria-hidden", "true");
-          ripple.style.left = (e.clientX - rect.left) + "px";
-          ripple.style.top = (e.clientY - rect.top) + "px";
-          chassis.appendChild(ripple);
-          setTimeout(() => ripple.remove(), 560);
+          if (fxLayer) {
+            const rect = fxLayer.getBoundingClientRect();
+            const ripple = document.createElement("div");
+            ripple.className = "dm-fx-ripple";
+            ripple.setAttribute("aria-hidden", "true");
+            ripple.style.left = (e.clientX - rect.left) + "px";
+            ripple.style.top = (e.clientY - rect.top) + "px";
+            fxLayer.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 560);
+          }
           if (e.target.closest("button")) {
             triggerJbPulse(0);
           }
         });
+        // Subtle 3D hardware cabinet tilt on desktop mouse move
+        if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          chassis.addEventListener("pointermove", (e) => {
+            const r = chassis.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width - 0.5;
+            const ny = (e.clientY - r.top) / r.height - 0.5;
+            chassis.style.setProperty("--jb-ry", (nx * 2.4).toFixed(2) + "deg");
+            chassis.style.setProperty("--jb-rx", (-ny * 1.6).toFixed(2) + "deg");
+          });
+          chassis.addEventListener("pointerleave", () => {
+            chassis.style.setProperty("--jb-ry", "0deg");
+            chassis.style.setProperty("--jb-rx", "0deg");
+          });
+        }
       }
 
       function applyWingPositions(idx, triggerFx) {
