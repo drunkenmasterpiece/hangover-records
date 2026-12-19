@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=nsm3way2" />
+  <link rel="stylesheet" href="./assets/styles.css?v=vizwave" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -1489,23 +1489,29 @@
             <div class="jb-glass-sheen" aria-hidden="true"></div>
             <div id="jbCursorGlint" aria-hidden="true"></div>
 
-            <!-- TOP 24-BAND LIVE SPECTRUM LED EQUALIZER WITH PEAK-HOLD CAPS -->
-            <div class="relative z-10 px-2 pt-0.5 pb-2.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+            <!-- TOP FULL-WIDTH CINEMATIC AUDIO VISUALIZER STAGE (60FPS CANVAS + 4 FX MODES!) -->
+            <div class="relative z-10 px-2 pt-0.5 pb-2 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono">
                 <div class="flex items-center gap-2">
                   <span id="eqLiveDot" class="inline-block w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8]"></span>
-                  <span id="eqModeLabel" class="font-bold uppercase tracking-widest text-cyan-200">24-Band Spectrum · Ambient</span>
+                  <span id="eqModeLabel" class="font-bold uppercase tracking-widest text-cyan-200">Live Visualizer · Ambient</span>
                 </div>
-                <div class="flex items-center gap-1">
+                <div class="flex flex-wrap items-center gap-1">
+                  <button type="button" data-viz-mode="wave" class="viz-mode-btn px-2 py-0.5 rounded bg-emerald-500/35 border border-emerald-300/80 text-emerald-100 font-bold cursor-pointer">🌊 Wave</button>
+                  <button type="button" data-viz-mode="aurora" class="viz-mode-btn px-2 py-0.5 rounded bg-black/55 border border-cyan-400/35 text-cyan-200 font-bold cursor-pointer">🌌 Aurora</button>
+                  <button type="button" data-viz-mode="bars" class="viz-mode-btn px-2 py-0.5 rounded bg-black/55 border border-sky-400/35 text-sky-200 font-bold cursor-pointer">⚡ Prism</button>
+                  <button type="button" data-viz-mode="pulse" class="viz-mode-btn px-2 py-0.5 rounded bg-black/55 border border-fuchsia-400/35 text-fuchsia-200 font-bold cursor-pointer">🪩 Pulse</button>
+                  <span class="hidden sm:inline text-white/25 px-0.5">|</span>
                   <button type="button" data-eq-theme="blue" class="eq-theme-btn px-2 py-0.5 rounded bg-cyan-500/30 border border-cyan-400/70 text-cyan-100 font-bold cursor-pointer">⚡ Blue</button>
                   <button type="button" data-eq-theme="gold" class="eq-theme-btn px-2 py-0.5 rounded bg-black/50 border border-amber-400/35 text-amber-200 font-bold cursor-pointer">🔥 Gold</button>
                   <button type="button" data-eq-theme="neon" class="eq-theme-btn px-2 py-0.5 rounded bg-black/50 border border-fuchsia-400/35 text-fuchsia-200 font-bold cursor-pointer">🌈 Neon</button>
                 </div>
               </div>
-              <div id="ledMatrix" data-theme="blue" class="grid gap-1 sm:gap-1.5"
-                   style="grid-template-columns: repeat(24, minmax(0, 1fr));">
-                <!-- Populated by JS: 24 columns x 10 LED dots -->
+              <div id="dmJbVizStage" class="relative w-full h-[68px] sm:h-[92px] rounded-xl overflow-hidden border border-cyan-400/30 bg-black/80 shadow-[inset_0_2px_18px_rgba(0,0,0,0.95),0_0_24px_rgba(56,189,248,0.18)]">
+                <canvas id="dmJbVizCanvas" class="w-full h-full block"></canvas>
+                <div class="pointer-events-none absolute inset-0" style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 28%, transparent 74%, rgba(52,211,153,0.12) 100%);"></div>
               </div>
+              <div id="ledMatrix" data-theme="blue" class="hidden" aria-hidden="true"></div>
             </div>
 
             <!-- 3-WAY ANGLED FULL-WIDTH JUKEBOX COCKPIT NAVIGATION -->
@@ -3292,10 +3298,18 @@
       }, 95);
     }
 
-    // Wire LED theme buttons
+    // Wire LED theme buttons + 60fps Cinematic Visualizer Stage
+    let dmVizTheme = "blue";
+    let dmVizMode = "wave";
+    let dmVizBurst = 0;
+    window.pulseJbViz = (strength) => {
+      dmVizBurst = Math.min(1.6, dmVizBurst + (strength || 0.75));
+    };
+
     document.querySelectorAll(".eq-theme-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const theme = btn.dataset.eqTheme || "blue";
+        dmVizTheme = theme;
         if (ledMatrix) ledMatrix.dataset.theme = theme;
         const ch = document.getElementById("mainJukeboxChassis");
         if (ch) ch.dataset.eqTheme = theme;
@@ -3304,9 +3318,234 @@
           b.style.outline = on ? "2px solid #fff" : "none";
           b.style.opacity = on ? "1" : "0.72";
         });
+        window.pulseJbViz(0.95);
         beepTouch();
       });
     });
+
+    document.querySelectorAll(".viz-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dmVizMode = btn.dataset.vizMode || "wave";
+        document.querySelectorAll(".viz-mode-btn").forEach((b) => {
+          const on = b.dataset.vizMode === dmVizMode;
+          b.style.outline = on ? "2px solid #fff" : "none";
+          b.style.opacity = on ? "1" : "0.7";
+        });
+        window.pulseJbViz(1.0);
+        beepTouch();
+      });
+    });
+
+    (function initCinematicJbVisualizer() {
+      const canvas = document.getElementById("dmJbVizCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const PALETTES = {
+        blue: { a: [52, 211, 153], b: [56, 189, 248], c: [254, 240, 138], glow: "rgba(56,189,248," },
+        gold: { a: [245, 158, 11], b: [250, 204, 21], c: [255, 255, 255], glow: "rgba(251,191,36," },
+        neon: { a: [236, 72, 153], b: [34, 211, 238], c: [168, 85, 247], glow: "rgba(236,72,153," }
+      };
+      const rgba = (rgb, a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
+
+      let cw = 1000, ch = 92;
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = Math.round(rect.width);
+        ch = Math.round(rect.height);
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const sparks = Array.from({ length: 44 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.0018,
+        vy: -0.002 - Math.random() * 0.0045,
+        r: 1 + Math.random() * 2.2,
+        phase: Math.random() * Math.PI * 2,
+        cIdx: i % 3
+      }));
+      const peaks = new Float32Array(48);
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let t = 0;
+
+      function drawFrame() {
+        const pal = PALETTES[dmVizTheme] || PALETTES.blue;
+        const spinning = document.body.classList.contains("jukebox-spinning");
+        const energy = (spinning ? 1.0 : 0.46) + dmVizBurst * 0.72;
+        dmVizBurst *= 0.92;
+        t += spinning ? 0.055 : 0.026;
+
+        // Deep obsidian trail wipe
+        ctx.fillStyle = dmVizMode === "aurora" ? "rgba(2,6,18,0.28)" : "rgba(2,5,14,0.42)";
+        ctx.fillRect(0, 0, cw, ch);
+
+        const midY = ch * 0.52;
+        const beat = 0.5 + 0.5 * Math.sin(t * 2.2) * Math.cos(t * 0.85);
+
+        // Soft glowing centre bass halo
+        const orbR = Math.min(cw * 0.34, ch * 1.9) * (0.75 + beat * 0.25 + dmVizBurst * 0.3);
+        const orb = ctx.createRadialGradient(cw * 0.5, midY, 2, cw * 0.5, midY, orbR);
+        orb.addColorStop(0, rgba(pal.a, 0.28 * Math.min(1.3, energy)));
+        orb.addColorStop(0.45, rgba(pal.b, 0.14 * Math.min(1.3, energy)));
+        orb.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = orb;
+        ctx.fillRect(0, 0, cw, ch);
+
+        if (dmVizMode === "wave") {
+          // Faint glass spectrum filaments behind ribbons
+          const bars = 56;
+          const bw = cw / bars;
+          for (let i = 0; i < bars; i++) {
+            const nx = i / (bars - 1);
+            const env = Math.sin(nx * Math.PI);
+            const v = (0.28 + 0.72 * Math.abs(Math.sin(t * 1.9 + i * 0.34) * Math.cos(t * 0.9 - i * 0.17))) * env * energy;
+            const bh = Math.min(ch * 0.82, v * ch * 0.58);
+            ctx.fillStyle = i % 2 === 0 ? rgba(pal.b, 0.16) : rgba(pal.a, 0.14);
+            ctx.fillRect(i * bw + bw * 0.28, midY - bh * 0.5, Math.max(1.5, bw * 0.44), bh);
+          }
+
+          // Triple mirrored silk-neon waveforms with white-hot core
+          [
+            { amp: 0.32, freq: 0.014, speed: 1.4, color: pal.b, lw: 4.5, alpha: 0.85 },
+            { amp: 0.26, freq: 0.021, speed: -1.8, color: pal.a, lw: 3.5, alpha: 0.9 },
+            { amp: 0.18, freq: 0.029, speed: 2.3, color: pal.c, lw: 2.2, alpha: 0.92 }
+          ].forEach((wave) => {
+            ctx.save();
+            ctx.beginPath();
+            const step = Math.max(3, Math.round(cw / 160));
+            for (let x = 0; x <= cw; x += step) {
+              const nx = x / cw;
+              const env = Math.pow(Math.sin(nx * Math.PI), 0.72);
+              const yOff = Math.sin(x * wave.freq + t * wave.speed) * Math.cos(x * wave.freq * 0.45 - t * 0.9) * ch * wave.amp * env * energy;
+              if (x === 0) ctx.moveTo(x, midY + yOff);
+              else ctx.lineTo(x, midY + yOff);
+            }
+            ctx.strokeStyle = rgba(wave.color, wave.alpha);
+            ctx.lineWidth = wave.lw;
+            ctx.shadowColor = rgba(wave.color, 0.95);
+            ctx.shadowBlur = 14;
+            ctx.stroke();
+
+            // Thin white filament core for genuine neon-tube look
+            ctx.strokeStyle = "rgba(255,255,255,0.68)";
+            ctx.lineWidth = Math.max(0.8, wave.lw * 0.28);
+            ctx.shadowBlur = 4;
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // Reflected floor wave
+          ctx.beginPath();
+          for (let x = 0; x <= cw; x += 6) {
+            const nx = x / cw;
+            const env = Math.sin(nx * Math.PI);
+            const yOff = Math.sin(x * 0.016 + t * 1.4) * ch * 0.2 * env * energy;
+            if (x === 0) ctx.moveTo(x, ch - 6 - Math.abs(yOff));
+            else ctx.lineTo(x, ch - 6 - Math.abs(yOff));
+          }
+          ctx.strokeStyle = rgba(pal.a, 0.34);
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else if (dmVizMode === "aurora") {
+          [
+            { base: 0.44, amp: 0.28, color: pal.a, speed: 1.0, phase: 0 },
+            { base: 0.56, amp: 0.26, color: pal.b, speed: -1.35, phase: 1.8 },
+            { base: 0.5,  amp: 0.2,  color: pal.c, speed: 0.8, phase: 3.3 }
+          ].forEach((layer) => {
+            ctx.beginPath();
+            ctx.moveTo(0, ch);
+            for (let x = 0; x <= cw; x += 8) {
+              const y = ch * layer.base + Math.sin(x * 0.0085 + t * layer.speed + layer.phase) * ch * layer.amp * energy + Math.cos(x * 0.019 - t * 0.7) * ch * 0.08;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(cw, ch);
+            ctx.closePath();
+            const grad = ctx.createLinearGradient(0, 0, 0, ch);
+            grad.addColorStop(0, rgba(layer.color, 0.44));
+            grad.addColorStop(0.55, rgba(layer.color, 0.16));
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = grad;
+            ctx.fill();
+          });
+        } else if (dmVizMode === "bars") {
+          const n = 48;
+          const bw = cw / n;
+          for (let i = 0; i < n; i++) {
+            const nx = i / (n - 1);
+            const env = 0.52 + 0.48 * Math.sin(nx * Math.PI);
+            const raw = (0.18 + 0.82 * Math.abs(Math.sin(t * 2.1 + i * 0.42) * Math.sin(t * 0.85 + i * 0.19))) * env * Math.min(1.25, energy);
+            const h = Math.min(ch * 0.82, raw * ch * 0.82);
+            if (raw > peaks[i]) peaks[i] = raw;
+            else peaks[i] = Math.max(0.02, peaks[i] - 0.014);
+            const py = ch - peaks[i] * ch * 0.82;
+            const x = i * bw + 2;
+            const w = Math.max(2, bw - 4);
+            const g = ctx.createLinearGradient(0, ch, 0, ch - h);
+            g.addColorStop(0, rgba(pal.b, 0.88));
+            g.addColorStop(0.58, rgba(pal.a, 0.94));
+            g.addColorStop(1, rgba(pal.c, 0.96));
+            ctx.fillStyle = g;
+            ctx.shadowColor = rgba(pal.a, 0.7);
+            ctx.shadowBlur = 8;
+            ctx.fillRect(x, ch - h, w, h);
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "rgba(255,255,255,0.92)";
+            ctx.fillRect(x, Math.max(2, py - 2), w, 2.5);
+          }
+        } else {
+          // Pulse radar shockwaves + sweeping neon beams
+          for (let r = 0; r < 6; r++) {
+            const prog = ((t * 0.55 + r / 6) % 1);
+            const rx = prog * cw * 0.52;
+            const ry = prog * ch * 1.15;
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cw * 0.5, midY, Math.max(4, rx), Math.max(3, ry), 0, 0, Math.PI * 2);
+            ctx.strokeStyle = rgba(r % 2 ? pal.a : pal.b, (1 - prog) * 0.82 * Math.min(1.2, energy));
+            ctx.lineWidth = 2.6 * (1 - prog * 0.5);
+            ctx.shadowColor = rgba(pal.b, 0.85);
+            ctx.shadowBlur = 12;
+            ctx.stroke();
+            ctx.restore();
+          }
+          // Twin glowing horizontal sweep lasers
+          const lx = (0.5 + 0.48 * Math.sin(t * 1.4)) * cw;
+          const beam = ctx.createLinearGradient(lx - 140, 0, lx + 140, 0);
+          beam.addColorStop(0, "rgba(0,0,0,0)");
+          beam.addColorStop(0.5, rgba(pal.c, 0.55));
+          beam.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = beam;
+          ctx.fillRect(lx - 140, 0, 280, ch);
+        }
+
+        // Floating rising neon sparks across all modes
+        sparks.forEach((s) => {
+          s.x += s.vx * (1 + energy * 0.5);
+          s.y += s.vy * (0.8 + energy * 0.9);
+          if (s.y < -0.05) { s.y = 1.05; s.x = Math.random(); }
+          if (s.x < 0) s.x = 1;
+          if (s.x > 1) s.x = 0;
+          const tw = 0.45 + 0.55 * Math.sin(t * 3 + s.phase);
+          const col = s.cIdx === 0 ? pal.a : s.cIdx === 1 ? pal.b : pal.c;
+          ctx.fillStyle = rgba(col, tw * 0.88);
+          ctx.beginPath();
+          ctx.arc(s.x * cw, s.y * ch, s.r * (0.8 + dmVizBurst * 0.35), 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (!reduced) requestAnimationFrame(drawFrame);
+      }
+
+      drawFrame();
+    })();
 
     // ================= 3. STATE & AUDIO ENGINE =================
     let currentTrack = TRACKS[0];
@@ -3923,6 +4162,7 @@
 
       function triggerJbPulse(swipeDir) {
         if (!chassis || reduced) return;
+        if (typeof window.pulseJbViz === "function") window.pulseJbViz(swipeDir ? 1.0 : 0.7);
         chassis.classList.remove("dm-jb-pulse");
         void chassis.offsetWidth;
         chassis.classList.add("dm-jb-pulse");
