@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=machines1" />
+  <link rel="stylesheet" href="./assets/styles.css?v=mobilenav" />
   <link rel="stylesheet" href="./assets/jukeboxes.css?v=1" />
   <script>
     (function () {
@@ -1803,13 +1803,27 @@
               <div id="ledMatrix" data-theme="blue" class="hidden" aria-hidden="true"></div>
             </div>
 
+            <!-- MOBILE-FIRST INSTANT SONG BAR (makes browsing & changing songs impossible to miss on phones!) -->
+            <div class="relative z-10 flex sm:hidden items-center gap-1.5 px-1 pb-2">
+              <button type="button" onclick="document.querySelector('[data-jb-wing-btn=&quot;0&quot;]')?.click();"
+                      class="flex-1 min-h-[42px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-stone-950 font-black text-xs shadow-[0_0_16px_rgba(251,191,36,0.55)] whitespace-nowrap cursor-pointer">
+                🎵 Songs (144)
+              </button>
+              <button type="button" onclick="document.getElementById('prevTrackBtn')?.click();" aria-label="Previous song"
+                      class="shrink-0 min-w-[42px] min-h-[42px] rounded-xl bg-slate-900/95 border border-cyan-400/60 text-cyan-200 font-black text-sm cursor-pointer">⏮</button>
+              <button type="button" onclick="document.getElementById('nextTrackBtn')?.click();" aria-label="Next song"
+                      class="shrink-0 min-w-[42px] min-h-[42px] rounded-xl bg-slate-900/95 border border-cyan-400/60 text-cyan-200 font-black text-sm cursor-pointer">⏭</button>
+              <button type="button" onclick="document.getElementById('jbRandomBtn')?.click();" aria-label="Random song"
+                      class="shrink-0 min-w-[42px] min-h-[42px] px-2.5 rounded-xl bg-cyan-500/20 border border-cyan-300/75 text-cyan-100 font-black text-xs whitespace-nowrap cursor-pointer">🎲</button>
+            </div>
+
             <!-- 3-WAY ANGLED FULL-WIDTH JUKEBOX COCKPIT NAVIGATION -->
             <div id="jbTriptychNav" class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-1 sm:px-2 pb-2">
               <div class="flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 w-full sm:w-auto flex-nowrap overflow-x-auto no-scrollbar">
                 <button id="jbWingPrevBtn" type="button" aria-label="Swing previous jukebox screen to centre"
                         class="shrink-0 min-w-[34px] min-h-[34px] sm:min-w-[38px] sm:min-h-[38px] rounded-full bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/50 text-cyan-200 text-base font-black transition cursor-pointer">‹</button>
                 <button type="button" data-jb-wing-btn="0" aria-pressed="false"
-                        class="jb-wing-pill shrink-0 whitespace-nowrap min-h-[34px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 text-[11px] sm:text-xs font-black transition cursor-pointer">🔍 Browse</button>
+                        class="jb-wing-pill shrink-0 whitespace-nowrap min-h-[34px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-amber-400/60 text-amber-200 text-[11px] sm:text-xs font-black transition cursor-pointer">🎵 Songs<span class="hidden sm:inline"> (144)</span></button>
                 <button type="button" data-jb-wing-btn="1" aria-pressed="true"
                         class="jb-wing-pill shrink-0 whitespace-nowrap min-h-[34px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 text-[11px] sm:text-xs font-black transition cursor-pointer">▶ <span class="hidden sm:inline">Now </span>Playing</button>
                 <button type="button" data-jb-wing-btn="2" aria-pressed="false"
