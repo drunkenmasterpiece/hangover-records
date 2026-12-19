@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=tvlite" />
+  <link rel="stylesheet" href="./assets/styles.css?v=mqbar" />
   <script>
     (function () {
       try {
@@ -340,6 +340,24 @@
       color: #082f49 !important;
       box-shadow: 0 0 22px rgba(56,189,248,0.85), 0 0 38px rgba(2,132,199,0.55) !important;
     }
+    @keyframes dmTabGlowPurple {
+      0%, 100% { box-shadow: 0 0 8px rgba(192,132,252,0.65), 0 0 20px rgba(147,51,234,0.42), inset 0 0 7px rgba(216,180,254,0.22); }
+      50%      { box-shadow: 0 0 15px rgba(233,213,255,0.95), 0 0 32px rgba(168,85,247,0.72), inset 0 0 11px rgba(250,232,255,0.3); }
+    }
+    #arcadeTabBar .arcade-tab[data-arcade-tab="musicQuizSection"] {
+      background: linear-gradient(180deg, rgba(88,28,135,0.92), rgba(46,16,101,0.96)) !important;
+      border: 2px solid rgba(216,180,254,0.95) !important;
+      color: #f3e8ff !important;
+      animation: dmTabGlowPurple 2.25s ease-in-out infinite;
+    }
+    #arcadeTabBar .arcade-tab[data-arcade-tab="musicQuizSection"][aria-selected="true"] {
+      background: #a855f7 !important;
+      border-color: #f3e8ff !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 22px rgba(168,85,247,0.88), 0 0 38px rgba(126,34,206,0.58) !important;
+    }
+    @keyframes mqVinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .mq-vinyl-spin { animation: mqVinylSpin 2.4s linear infinite; }
 
     /* === IMPOSSIBLE RIDDLES: ZOOM-IN & BREAK-THROUGH PORTAL EFFECT === */
     #dmRiddlePortal {
@@ -2172,10 +2190,10 @@
             🍻 Pull Up a Stool • 18 House Pours &amp; Song Pairings
           </span>
           <h2 class="text-2xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
-            The Bar — Browse Behind The Bar, Spin Its Song
+            The Bar — Recipes &amp; What's In Your Cupboard?
           </h2>
           <p class="text-xs sm:text-sm text-amber-100/75 mt-1">
-            Browse pints, whiskies, cocktails, wines &amp; shots behind the bar — every drink is paired with a suggested Drunken Masterpiece track.
+            Tap the bottles &amp; mixers you have at home to see every amazing drink you can make right now — complete with measures, method &amp; video guides!
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -2189,17 +2207,33 @@
         </div>
       </div>
 
+      <!-- WHAT'S IN YOUR CUPBOARD? INTERACTIVE INGREDIENT MATCHER -->
+      <div id="cupboardPanel" class="mt-4 rounded-2xl bg-black/55 border border-emerald-400/40 p-3.5 sm:p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider text-emerald-300">🍾 What's In Your Cupboard?</span>
+            <span id="cupboardStatus" class="ml-2 text-[11px] font-bold text-amber-200/90">Tap what you have at home — we'll match recipes!</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="cupboardReadyOnlyBtn" type="button" class="hidden min-h-[32px] px-3 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/60 text-emerald-200 font-black text-[11px] cursor-pointer">✅ Ready Only</button>
+            <button id="cupboardClearBtn" type="button" class="hidden min-h-[32px] px-3 py-1 rounded-full bg-rose-950/90 hover:bg-rose-900 border border-rose-400/50 text-rose-200 font-bold text-[11px] cursor-pointer">Clear</button>
+          </div>
+        </div>
+        <div id="cupboardChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
       <!-- Bar Category Tabs & Search -->
       <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div id="barCatTabs" class="flex flex-wrap gap-1.5">
-          <button data-bcat="All" class="bar-cat-btn px-3 py-1.5 rounded-full text-xs font-black bg-amber-400 text-stone-950 transition">All Drinks (18)</button>
+          <button data-bcat="All" class="bar-cat-btn px-3 py-1.5 rounded-full text-xs font-black bg-amber-400 text-stone-950 transition">All Recipes (24)</button>
           <button data-bcat="Draught" class="bar-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/50 text-amber-200 border border-amber-500/35 hover:bg-amber-900/50 transition">🍺 Draught &amp; Cider</button>
           <button data-bcat="Spirits" class="bar-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/50 text-amber-200 border border-amber-500/35 hover:bg-amber-900/50 transition">🥃 Spirits &amp; Whisky</button>
           <button data-bcat="Cocktails" class="bar-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/50 text-amber-200 border border-amber-500/35 hover:bg-amber-900/50 transition">🍸 Cocktails</button>
           <button data-bcat="Wine" class="bar-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/50 text-amber-200 border border-amber-500/35 hover:bg-amber-900/50 transition">🍷 Wine &amp; Specials</button>
           <button data-bcat="Shots" class="bar-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/50 text-amber-200 border border-amber-500/35 hover:bg-amber-900/50 transition">🧪 Shots &amp; Chaos</button>
+          <button data-bcat="Mocktails" class="bar-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/50 text-amber-200 border border-amber-500/35 hover:bg-amber-900/50 transition">🥤 Zero / Mocktails</button>
         </div>
-        <input id="barSearchInput" type="text" placeholder="Search drinks or songs..."
+        <input id="barSearchInput" type="text" placeholder="Search drinks or ingredients..."
                class="px-3.5 py-1.5 rounded-full bg-black/60 border border-amber-400/40 text-xs text-amber-50 placeholder-amber-200/50 focus:outline-none focus:border-amber-300 sm:w-56" />
       </div>
 
@@ -2208,7 +2242,7 @@
       </div>
       <div id="barShowMoreWrap" class="mt-4 text-center hidden">
         <button id="barShowMoreBtn" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
-          🍻 Show All 18 Drinks
+          🍻 Show All 24 Recipes
         </button>
       </div>
     </section>
@@ -2273,6 +2307,7 @@
           <button type="button" role="tab" data-arcade-tab="poolSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/45 text-emerald-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎱 8-Ball Pool</button>
           <button type="button" role="tab" data-arcade-tab="quizSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/45 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎵 Song Quiz</button>
           <button type="button" role="tab" data-arcade-tab="quizNightSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-sky-950/90 hover:bg-sky-900 border-2 border-sky-400 text-sky-100 font-black text-xs sm:text-sm transition cursor-pointer">🏆 Quiz Night (30 Packs)</button>
+          <button type="button" role="tab" data-arcade-tab="musicQuizSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-purple-950/90 hover:bg-purple-900 border-2 border-purple-400 text-purple-100 font-black text-xs sm:text-sm transition cursor-pointer">🎧 Music Quiz (30 Packs)</button>
           <button type="button" role="tab" data-arcade-tab="riddleSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-rose-950/90 hover:bg-rose-900 border-2 border-rose-400 text-rose-100 font-black text-xs sm:text-sm transition cursor-pointer">🕵️ Impossible Riddles (500)</button>
         </div>
 
@@ -2912,6 +2947,132 @@
           <button id="qnShareWinnerBtn" type="button" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs sm:text-sm shadow-lg cursor-pointer">🍻 Share Champions Card</button>
           <button id="qnReplayPackBtn" type="button" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm cursor-pointer">↻ Replay Pack</button>
           <button id="qnPickAnotherBtn" type="button" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-white font-bold text-xs sm:text-sm cursor-pointer">📚 Pick Another Pack</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-SECOND AUDIO MUSIC QUIZ (30 PACKS x 30 TRACKS — PEN & PAPER, ZERO OPERA!) -->
+    <section id="musicQuizSection" class="arcade-panel hidden rounded-2xl border-2 border-purple-400/75 p-4 sm:p-6 shadow-[0_0_38px_rgba(168,85,247,0.22)] space-y-5 scroll-mt-4"
+             style="background: linear-gradient(160deg, rgba(24,8,48,0.96) 0%, rgba(10,6,22,0.98) 60%, rgba(4,4,12,0.98) 100%);">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-purple-400/30">
+        <div>
+          <span class="text-[11px] font-black uppercase tracking-[0.22em] text-purple-300">🎧 5-Second Audio Music Quiz • Zero Opera</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white mt-0.5" style="font-family: 'Fraunces', Georgia, serif;">
+            30 Music Packs • Guess Artist &amp; Song
+          </h3>
+          <p class="text-xs sm:text-sm text-purple-100/80 mt-0.5">
+            Hear <strong>5 seconds</strong> of each track — write <strong>Artist + Song</strong> (<em>"close enough"</em> counts if the table agrees!). Live 30s previews via Deezer / Apple Music.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="mqPlayedCount" class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/50 text-purple-200 font-mono text-[11px] font-bold">0 / 30 played</span>
+          <button id="mqResetPlayedBtn" type="button" class="min-h-[38px] px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- LOBBY VIEW -->
+      <div id="mqLobbyView" class="space-y-4">
+        <div class="rounded-2xl bg-black/50 border border-purple-400/30 p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-black uppercase tracking-wider text-amber-300">👥 Teams Playing (Up to 4)</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-mq-tcount="1" class="mq-tcount-btn min-h-[34px] px-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-black text-white cursor-pointer">1</button>
+              <button type="button" data-mq-tcount="2" class="mq-tcount-btn min-h-[34px] px-2.5 rounded-lg bg-purple-500 text-white text-xs font-black cursor-pointer">2</button>
+              <button type="button" data-mq-tcount="3" class="mq-tcount-btn min-h-[34px] px-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-black text-white cursor-pointer">3</button>
+              <button type="button" data-mq-tcount="4" class="mq-tcount-btn min-h-[34px] px-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-black text-white cursor-pointer">4</button>
+            </div>
+          </div>
+          <div id="mqTeamInputs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-mq-group="All" class="mq-grp-btn min-h-[36px] px-3 py-1 rounded-full bg-purple-400 text-slate-950 font-black text-xs cursor-pointer">All (30)</button>
+            <button type="button" data-mq-group="Mixed" class="mq-grp-btn min-h-[36px] px-3 py-1 rounded-full bg-slate-900 border border-purple-400/35 text-purple-200 font-bold text-xs cursor-pointer">🍻 Mixed</button>
+            <button type="button" data-mq-group="Era" class="mq-grp-btn min-h-[36px] px-3 py-1 rounded-full bg-slate-900 border border-purple-400/35 text-purple-200 font-bold text-xs cursor-pointer">💿 Eras</button>
+            <button type="button" data-mq-group="Genre" class="mq-grp-btn min-h-[36px] px-3 py-1 rounded-full bg-slate-900 border border-purple-400/35 text-purple-200 font-bold text-xs cursor-pointer">🎸 Genres</button>
+            <button type="button" data-mq-group="TV & Film" class="mq-grp-btn min-h-[36px] px-3 py-1 rounded-full bg-slate-900 border border-purple-400/35 text-purple-200 font-bold text-xs cursor-pointer">🎬 TV &amp; Film</button>
+          </div>
+          <input id="mqSearchInput" type="search" placeholder="🔍 Search packs…" class="w-full sm:w-52 min-h-[38px] px-3 py-1.5 rounded-xl bg-black/75 border border-purple-400/40 text-xs text-white placeholder-purple-200/50 focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div id="mqPacksStatus" class="hidden text-center py-6 text-sm font-bold text-purple-200">Loading 30 music quiz packs…</div>
+        <div id="mqPacksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- INTRO VIEW -->
+      <div id="mqIntroView" class="hidden text-center space-y-5 rounded-2xl bg-black/55 border border-purple-400/40 p-5 sm:p-8">
+        <div id="mqIntroPackBadge" class="inline-block px-4 py-1.5 rounded-full bg-purple-500/25 border border-purple-400/60 text-xs font-black text-purple-100 uppercase tracking-wider"></div>
+        <div class="text-4xl sm:text-6xl font-black text-amber-300 tracking-tight" style="font-family: 'Fraunces', Georgia, serif; text-shadow: 0 5px 0 #78350f, 0 0 32px rgba(251,191,36,0.65);">
+          ARE YOU READY?!
+        </div>
+        <div class="max-w-lg mx-auto space-y-2 text-sm text-purple-100/90">
+          <div class="text-lg font-black text-white">✍️ Grab Pen &amp; Paper — Number 1 to 30!</div>
+          <p>Each track plays for <strong>5 seconds</strong>. Write the <strong>Artist</strong> and <strong>Song Name</strong> (<strong>1 pt each = 60 pts max</strong>). <em>"Close enough" counts if your table agrees!</em></p>
+        </div>
+        <div id="mqIntroTeamPills" class="flex flex-wrap justify-center gap-2"></div>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button type="button" data-mq-pace="0" class="mq-pace-btn min-h-[40px] px-4 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs cursor-pointer">✋ Manual (Click Next)</button>
+          <button type="button" data-mq-pace="15" class="mq-pace-btn min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-900 border border-purple-400/45 text-purple-100 font-bold text-xs cursor-pointer">⏱ Auto 15s Timer</button>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="mqBackLobbyBtn" type="button" class="min-h-[48px] px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm cursor-pointer">← Change Pack</button>
+          <button id="mqHellYeahBtn" type="button" class="min-h-[54px] px-8 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-lg shadow-[0_0_28px_rgba(251,191,36,0.75)] cursor-pointer">🔥 HELL YEAH — PLAY CLIP 1!</button>
+        </div>
+      </div>
+
+      <!-- PLAY VIEW (ZERO SPOILERS!) -->
+      <div id="mqPlayView" class="hidden space-y-5 rounded-2xl bg-black/60 border border-purple-400/45 p-5 sm:p-7 text-center">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <span id="mqPlayPackTitle" class="text-purple-200 font-black"></span>
+          <span id="mqPlayCounter" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 font-mono">Clip 1 / 30</span>
+          <button id="mqExitBtn" type="button" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-300 cursor-pointer">✕ Exit</button>
+        </div>
+
+        <div class="flex flex-col items-center gap-3 py-2">
+          <div id="mqVinylDisc" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-purple-400/80 shadow-[0_0_38px_rgba(168,85,247,0.5)] flex items-center justify-center relative"
+               style="background: radial-gradient(circle at center, #fbbf24 0%, #78350f 16%, #111827 18%, #020617 44%, #1e1b4b 46%, #020617 72%, #312e81 74%, #020617 100%);">
+            <span class="text-3xl sm:text-4xl drop-shadow">🎧</span>
+          </div>
+          <div id="mqClipStatus" class="text-sm font-black text-amber-200">Tap Play 5s Clip when everyone has pens ready!</div>
+          <div class="w-full max-w-md h-3 rounded-full bg-slate-900 border border-purple-400/35 overflow-hidden">
+            <div id="mqClipBar" class="h-full w-0 bg-gradient-to-r from-purple-400 via-fuchsia-400 to-amber-300 transition-all duration-100"></div>
+          </div>
+          <div id="mqTimerLabel" class="text-xs font-mono text-purple-200/80">Write down #1: Artist &amp; Song Name</div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2">
+          <button id="mqPlay5Btn" type="button" class="min-h-[48px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-black text-sm shadow-lg cursor-pointer">▶ Play 5s Clip</button>
+          <button id="mqPlay10Btn" type="button" class="min-h-[48px] px-4 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-400/60 text-indigo-200 font-bold text-xs cursor-pointer">✨ 10s Hint</button>
+        </div>
+
+        <div class="flex flex-wrap justify-center items-center gap-2 pt-3 border-t border-white/10">
+          <button id="mqPrevBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer">← Prev</button>
+          <button id="mqNextBtn" type="button" class="min-h-[44px] px-6 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-sm cursor-pointer">Next Clip →</button>
+          <button id="mqJumpMarkBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-400/55 text-emerald-200 font-bold text-xs cursor-pointer">✅ Reveal Answers</button>
+        </div>
+      </div>
+
+      <!-- MARK / ANSWER REVEAL VIEW -->
+      <div id="mqMarkView" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-xl sm:text-2xl font-black text-amber-300" style="font-family: 'Fraunces', Georgia, serif;">✅ Answer Reveal — Mark Your Sheets!</h4>
+          <div class="flex gap-2">
+            <button id="mqFinishPodiumBtn" type="button" class="min-h-[40px] px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs cursor-pointer">🏆 Final Scores</button>
+            <button id="mqMarkExitBtn" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-800 text-white font-bold text-xs cursor-pointer">✕ Back to Packs</button>
+          </div>
+        </div>
+        <p class="text-xs text-purple-100/80">Tick <strong>Artist (+1)</strong> and <strong>Song (+1)</strong> for each team — <em>"close enough"</em> counts if the table agrees! Tap <strong>▶ Full 30s</strong> to double-check any track.</p>
+        <div id="mqAnswerRows" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- PODIUM VIEW -->
+      <div id="mqPodiumView" class="hidden text-center space-y-5 rounded-2xl bg-black/60 border border-amber-400/50 p-6">
+        <div class="text-5xl">🏆</div>
+        <h4 class="text-2xl sm:text-4xl font-black text-amber-300" style="font-family: 'Fraunces', Georgia, serif;">Final Music Quiz Standings!</h4>
+        <div id="mqPodiumCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto"></div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="mqPlayAgainBtn" type="button" class="min-h-[46px] px-6 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-black text-sm cursor-pointer">🎧 Pick Another Pack</button>
         </div>
       </div>
     </section>
@@ -5160,9 +5321,284 @@
     ];
     BAR_DRINKS.push(...EXTRA_BAR_DRINKS);
 
+    // Classic Cupboard-Friendly Bonus Recipes (adds easy everyday cocktails & zero-ABV mocktails!)
+    BAR_DRINKS.push(
+      {
+        name: "Classic Vodka Orange (Screwdriver)",
+        img: "./assets/drink-8.webp",
+        imgFilter: "hue-rotate(-28deg) saturate(1.45)",
+        cat: "Cocktails", abv: "12% ABV", price: "Home Pour",
+        desc: "Two cupboard staples, ice cold and dangerously easy to drink.",
+        trackId: 16
+      },
+      {
+        name: "Dark & Stormy",
+        img: "./assets/drink-12.webp",
+        imgFilter: "brightness(0.9) contrast(1.15)",
+        cat: "Cocktails", abv: "13% ABV", price: "Home Pour",
+        desc: "Fiery ginger beer floating over rich spiced rum with a sharp lime squeeze.",
+        trackId: 18
+      },
+      {
+        name: "Pub Mojito",
+        img: "./assets/drink-11.webp",
+        imgFilter: "hue-rotate(115deg) saturate(1.2)",
+        cat: "Cocktails", abv: "11% ABV", price: "Home Pour",
+        desc: "Crisp white rum, bruised mint, fresh lime, sugar & fizzy soda.",
+        trackId: 65
+      },
+      {
+        name: "Whisky & Ginger Highball",
+        img: "./assets/drink-1.webp",
+        imgFilter: "brightness(1.08)",
+        cat: "Spirits", abv: "14% ABV", price: "Home Pour",
+        desc: "Smooth whisky lengthened with cold ginger ale and a twist of lime.",
+        trackId: 3
+      },
+      {
+        name: "Sparkling Mocktail Spritz",
+        img: "./assets/drink-13.webp",
+        imgFilter: "saturate(1.35)",
+        cat: "Mocktails", abv: "0% ABV", price: "Zero Alc",
+        desc: "Refreshing alcohol-free orange, lime & lemonade fizz for designated drivers.",
+        trackId: 27
+      },
+      {
+        name: "Zingy Virgin Mary",
+        img: "./assets/drink-0.webp",
+        imgFilter: "saturate(1.15)",
+        cat: "Mocktails", abv: "0% ABV", price: "Zero Alc",
+        desc: "All the Sunday morning Bloody Mary spice without the extra alcohol.",
+        trackId: 100
+      }
+    );
+
+    const DRINK_RECIPES = {
+      "Hair of the Dog Bloody Mary": {
+        glass: "Tall highball + ice",
+        keys: ["Vodka", "Tomato Juice", "Lemon / Lime", "Spices / Hot Sauce"],
+        ing: ["50ml Vodka", "120ml Tomato Juice", "15ml Lemon juice", "Dash Worcestershire & Tabasco", "Pinch celery salt & black pepper"],
+        steps: ["Fill a tall glass with ice.", "Pour in vodka, tomato juice, lemon juice & sauces.", "Stir gently (don't shake!) and garnish with a celery stick."],
+        vid: "how to make classic bloody mary cocktail"
+      },
+      "Double Whisky (Don't Pour Small!)": {
+        glass: "Heavy rocks tumbler",
+        keys: ["Whisky"],
+        ing: ["50ml Single malt or blended whisky", "Optional splash cold water or 1 large ice cube"],
+        steps: ["Pour a proper 50ml double into a clean tumbler.", "Add a few drops of still water to open up the flavour — or one big ice cube if you like it chilled."],
+        vid: "how to serve whisky neat or on the rocks"
+      },
+      "Proper Pint of House Lager": {
+        glass: "Chilled pint glass",
+        keys: ["Lager / Beer"],
+        ing: ["568ml (1 pint) cold lager"],
+        steps: ["Tilt a clean chilled glass at 45° and pour slowly down the side.", "Straighten the glass near the top to leave a crisp 1cm foamy head."],
+        vid: "how to pour the perfect pint of lager"
+      },
+      "Last-Bus Espresso Martini": {
+        glass: "Chilled martini / coupe",
+        keys: ["Vodka", "Coffee Liqueur", "Espresso / Coffee"],
+        ing: ["50ml Vodka", "25ml Kahlúa / Coffee liqueur", "30ml fresh espresso (cooled)", "10ml sugar syrup (optional)"],
+        steps: ["Add everything to a shaker (or lidded jam jar!) packed with ice.", "Shake HARD for 15 seconds to build a rich creamy foam.", "Double-strain into a chilled glass and top with 3 coffee beans."],
+        vid: "how to make espresso martini cocktail at home"
+      },
+      "Wasp-Sting Cloudy Cider": {
+        glass: "Tall pint glass + ice",
+        keys: ["Cider"],
+        ing: ["500ml cloudy apple cider", "Handful of ice (optional apple slice)"],
+        steps: ["Drop ice cubes into a tall glass.", "Pour cold cider gently down the inside wall and serve sharp & frosty."],
+        vid: "how to serve cloudy cider"
+      },
+      "Biohazard Green Absinthe Shot": {
+        glass: "Shot glass (or coupe for louche)",
+        keys: ["Absinthe", "Sugar"],
+        ing: ["25ml Green Absinthe", "1 sugar cube", "50ml ice-cold water (traditional serve)"],
+        steps: ["Rest a sugar cube over a slotted spoon above the absinthe.", "Slowly drip ice-cold water over the cube until the drink turns milky opal green (the louche)."],
+        vid: "how to serve absinthe properly louche"
+      },
+      "Velvet Pint of Irish Stout": {
+        glass: "Tulip pint glass",
+        keys: ["Stout"],
+        ing: ["440ml–568ml cold Irish stout"],
+        steps: ["Hold glass at 45° and pour smoothly to three-quarters full.", "Let it settle until the cascading bubbles calm (~90–120s), then top straight up to form a domed cream head."],
+        vid: "how to pour perfect pint of guinness from can"
+      },
+      "Pub Landlord's Craft IPA": {
+        glass: "Schooner / tulip glass",
+        keys: ["Beer / IPA"],
+        ing: ["330ml–500ml chilled IPA"],
+        steps: ["Serve slightly cool (not freezing, ~7–9°C) so the hops shine.", "Pour down the side at 45°, straightening halfway to trap the aroma in the foam."],
+        vid: "how to pour craft ipa beer"
+      },
+      "£1.99 \"Poundland\" Vodka & Cola": {
+        glass: "Highball + ice",
+        keys: ["Vodka", "Cola", "Lemon / Lime"],
+        ing: ["50ml Vodka", "150ml cold Cola", "Fresh lime wedge"],
+        steps: ["Pack a tall glass with plenty of ice.", "Add vodka, top gently with cola, squeeze in the lime wedge and drop it in."],
+        vid: "how to make vodka and coke cocktail"
+      },
+      "Midlife Crisis Gin & Tonic": {
+        glass: "Big copa / balloon glass + ice",
+        keys: ["Gin", "Tonic", "Lemon / Lime"],
+        ing: ["50ml Gin", "150ml chilled Tonic water", "Ice + cucumber ribbon or lemon/lime wheel"],
+        steps: ["Fill a giant balloon glass right to the brim with big ice cubes.", "Pour gin over the ice, add tonic gently down the side, stir once and garnish."],
+        vid: "how to make the perfect gin and tonic"
+      },
+      "Wrong-Chimney Spiced Brandy": {
+        glass: "Brandy snifter / balloon",
+        keys: ["Brandy", "Spices / Hot Sauce"],
+        ing: ["50ml Brandy", "Optional cinnamon stick & peel of orange"],
+        steps: ["Swirl brandy gently in a balloon glass warmed by your hands.", "Drop in a twist of orange peel or cinnamon stick for festive pub aroma."],
+        vid: "how to serve brandy properly"
+      },
+      "80s Neon Blue Lagoon": {
+        glass: "Hurricane / highball + ice",
+        keys: ["Vodka", "Blue Curaçao", "Lemonade", "Lemon / Lime"],
+        ing: ["40ml Vodka", "25ml Blue Curaçao", "15ml lemon juice", "Top with cold Lemonade"],
+        steps: ["Fill a tall glass with ice.", "Pour vodka, Blue Curaçao & lemon juice, then top with lemonade and give it a gentle stir."],
+        vid: "how to make blue lagoon cocktail"
+      },
+      "Vice City Rum Punch": {
+        glass: "Highball + lots of ice",
+        keys: ["Rum", "Orange Juice", "Pineapple Juice", "Lemon / Lime"],
+        ing: ["50ml Spiced or dark rum", "60ml Pineapple juice", "60ml Orange juice", "15ml Lime juice", "Dash grenadine (optional)"],
+        steps: ["Fill a shaker or jar with ice and add all ingredients.", "Shake hard for 10 seconds, strain over fresh ice and garnish with orange/lime."],
+        vid: "how to make caribbean rum punch cocktail"
+      },
+      "Unflappable Pinot Grigio (Large)": {
+        glass: "White wine glass",
+        keys: ["White Wine"],
+        ing: ["250ml chilled Pinot Grigio (fridge cold ~8°C)"],
+        steps: ["Chill the bottle for 2+ hours in the fridge.", "Hold the glass by the stem so your hand doesn't warm it up."],
+        vid: "how to serve white wine correctly"
+      },
+      "\"Just One Glass\" Fishbowl Red": {
+        glass: "Large red wine balloon",
+        keys: ["Red Wine"],
+        ing: ["250ml smooth Merlot / red wine (cool room temp ~16°C)"],
+        steps: ["Pour into the widest glass you own so the wine breathes.", "Swirl once to open up berry & oak aromas — claim it's 'just one glass'."],
+        vid: "how to serve red wine properly"
+      },
+      "Spiced Mulled Wine (Festive Chaos)": {
+        glass: "Heatproof mug",
+        keys: ["Red Wine", "Orange", "Sugar", "Spices / Hot Sauce"],
+        ing: ["750ml Red wine", "1 sliced orange", "2 tbsp brown sugar", "2 cinnamon sticks, 4 cloves, pinch nutmeg"],
+        steps: ["Warm everything gently in a saucepan for 15–20 mins — DO NOT boil!", "Taste, adjust sugar, and ladle into warm mugs with an orange slice."],
+        vid: "how to make easy british mulled wine"
+      },
+      "2AM Rainy-Queue Jägerbomb": {
+        glass: "Pint/tumbler + shot glass",
+        keys: ["Jägermeister", "Energy Drink"],
+        ing: ["25ml cold Jägermeister", "125ml cold Energy drink"],
+        steps: ["Half-fill a tumbler with chilled energy drink.", "Drop a shot of Jägermeister gently in (or drink straight after!)."],
+        vid: "how to make a jagerbomb properly"
+      },
+      "T-Rex Triple Espresso Shot": {
+        glass: "Shot glass",
+        keys: ["Coffee Liqueur", "Espresso / Coffee", "Vodka"],
+        ing: ["20ml Coffee liqueur", "20ml cold strong Espresso", "10ml Vodka (optional kick)"],
+        steps: ["Layer or shake lightly with ice until chilled.", "Strain into a shot glass and knock back before 6am cartoon chaos."],
+        vid: "how to make baby guinness or espresso shot"
+      },
+      "Classic Vodka Orange (Screwdriver)": {
+        glass: "Highball + ice",
+        keys: ["Vodka", "Orange Juice"],
+        ing: ["50ml Vodka", "150ml chilled Orange juice"],
+        steps: ["Fill a tall glass with ice.", "Pour vodka in first, top with fresh cold orange juice, and stir once."],
+        vid: "how to make screwdriver vodka orange cocktail"
+      },
+      "Dark & Stormy": {
+        glass: "Highball + ice",
+        keys: ["Rum", "Ginger Beer", "Lemon / Lime"],
+        ing: ["50ml Dark or spiced rum", "125ml cold Ginger beer", "15ml fresh lime juice"],
+        steps: ["Fill glass with ice, add lime juice and ginger beer.", "Float the dark rum slowly over the back of a spoon on top."],
+        vid: "how to make dark and stormy cocktail"
+      },
+      "Pub Mojito": {
+        glass: "Highball + crushed ice",
+        keys: ["Rum", "Mint", "Lemon / Lime", "Sugar", "Lemonade"],
+        ing: ["50ml White rum", "8 fresh mint leaves", "25ml Lime juice", "2 tsp sugar", "Top with soda or lemonade"],
+        steps: ["Gently press mint, lime & sugar at the bottom of the glass (don't shred the leaves).", "Add crushed ice & rum, stir well, top with fizzy soda/lemonade."],
+        vid: "how to make classic mojito cocktail at home"
+      },
+      "Whisky & Ginger Highball": {
+        glass: "Highball + ice",
+        keys: ["Whisky", "Ginger Beer", "Lemon / Lime"],
+        ing: ["50ml Whisky", "150ml Ginger ale / ginger beer", "Squeeze of lime"],
+        steps: ["Pack a tall glass with ice.", "Pour whisky, add ginger beer/ale, squeeze fresh lime over the top and stir."],
+        vid: "how to make whisky ginger highball"
+      },
+      "Sparkling Mocktail Spritz": {
+        glass: "Wine / highball + ice",
+        keys: ["Orange Juice", "Lemonade", "Lemon / Lime"],
+        ing: ["80ml chilled Orange juice", "120ml Lemonade", "Squeeze of fresh lime + orange slice"],
+        steps: ["Fill a glass with ice.", "Pour orange juice and top gently with lemonade, finishing with a slice of orange & lime."],
+        vid: "how to make easy orange lemonade mocktail"
+      },
+      "Zingy Virgin Mary": {
+        glass: "Highball + ice",
+        keys: ["Tomato Juice", "Lemon / Lime", "Spices / Hot Sauce"],
+        ing: ["150ml Tomato juice", "15ml Lemon juice", "Dash Worcestershire & Tabasco", "Pinch black pepper"],
+        steps: ["Fill a tall glass with ice.", "Add tomato juice, lemon juice & spices, stir well and garnish with celery or lemon."],
+        vid: "how to make virgin mary mocktail"
+      }
+    };
+
+    const CUPBOARD_ITEMS = [
+      "Vodka", "Gin", "Rum", "Whisky", "Brandy", "Absinthe", "Jägermeister",
+      "Blue Curaçao", "Coffee Liqueur", "Red Wine", "White Wine",
+      "Lager / Beer", "Stout", "Beer / IPA", "Cider",
+      "Cola", "Tonic", "Lemonade", "Ginger Beer", "Energy Drink",
+      "Orange Juice", "Pineapple Juice", "Tomato Juice", "Espresso / Coffee",
+      "Lemon / Lime", "Orange", "Mint", "Sugar", "Spices / Hot Sauce"
+    ];
+
     let activeBarCat = "All";
     let barSearchQuery = "";
     let barMobileExpanded = false;
+    let cupboardReadyOnly = false;
+    let cupboardSet = new Set();
+    let expandedRecipeName = null;
+    try {
+      const svCup = JSON.parse(localStorage.getItem("dm_cupboard") || "[]");
+      if (Array.isArray(svCup)) svCup.forEach((x) => cupboardSet.add(x));
+    } catch {}
+
+    function renderCupboardChips() {
+      const wrap = document.getElementById("cupboardChips");
+      if (!wrap) return;
+      wrap.innerHTML = CUPBOARD_ITEMS.map((item) => {
+        const on = cupboardSet.has(item);
+        return `<button type="button" data-cup-item="${escapeHtml(item)}" class="min-h-[30px] px-2.5 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${on ? "bg-emerald-400 text-slate-950 font-black shadow-[0_0_10px_rgba(52,211,153,0.55)]" : "bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200"}">${on ? "✓ " : "+ "}${escapeHtml(item)}</button>`;
+      }).join("");
+      wrap.querySelectorAll("[data-cup-item]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const k = b.dataset.cupItem;
+          if (cupboardSet.has(k)) cupboardSet.delete(k);
+          else cupboardSet.add(k);
+          try { localStorage.setItem("dm_cupboard", JSON.stringify([...cupboardSet])); } catch {}
+          renderCupboardChips();
+          renderBarDrinks();
+        });
+      });
+      document.getElementById("cupboardClearBtn")?.classList.toggle("hidden", cupboardSet.size === 0);
+      document.getElementById("cupboardReadyOnlyBtn")?.classList.toggle("hidden", cupboardSet.size === 0);
+    }
+
+    document.getElementById("cupboardClearBtn")?.addEventListener("click", () => {
+      cupboardSet.clear();
+      cupboardReadyOnly = false;
+      try { localStorage.removeItem("dm_cupboard"); } catch {}
+      renderCupboardChips();
+      renderBarDrinks();
+    });
+    document.getElementById("cupboardReadyOnlyBtn")?.addEventListener("click", (e) => {
+      cupboardReadyOnly = !cupboardReadyOnly;
+      e.currentTarget.className = cupboardReadyOnly
+        ? "min-h-[32px] px-3 py-1 rounded-full bg-emerald-400 text-slate-950 font-black text-[11px] cursor-pointer"
+        : "min-h-[32px] px-3 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/60 text-emerald-200 font-black text-[11px] cursor-pointer";
+      renderBarDrinks();
+    });
 
     function renderMiniBarPreview() {
       if (!miniBarPreview) return;
@@ -5193,40 +5629,75 @@
       });
     }
 
+    function getDrinkMatch(d) {
+      const rec = DRINK_RECIPES[d.name] || { glass: "Pub glass", keys: [], ing: [], steps: [], vid: `how to make ${d.name}` };
+      const missing = rec.keys.filter((k) => !cupboardSet.has(k));
+      const have = rec.keys.length - missing.length;
+      return { rec, missing, have, total: rec.keys.length, ready: rec.keys.length > 0 && missing.length === 0 };
+    }
+
     function buildDrinkCard(d, fromModal) {
       const matched = TRACKS.find((t) => t.id === d.trackId) || TRACKS[0];
+      const { rec, missing, ready } = getDrinkMatch(d);
+      const hasCup = cupboardSet.size > 0;
+      const isOpen = expandedRecipeName === d.name;
+      const vidUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(rec.vid)}`;
       const card = document.createElement("div");
-      card.className = "drink-card overflow-hidden flex flex-col justify-between";
+      const ringCls = hasCup && ready ? "border-emerald-400 shadow-[0_0_22px_rgba(52,211,153,0.3)]" : (hasCup && missing.length === 1 ? "border-amber-400/75" : "");
+      card.className = `drink-card overflow-hidden flex flex-col justify-between ${ringCls}`;
       const filterStyle = d.imgFilter ? `style="filter: ${d.imgFilter};"` : "";
+      const matchBadge = !hasCup ? "" : ready
+        ? `<span class="px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">✅ Ready Now!</span>`
+        : missing.length === 1
+        ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[9px] font-black">Missing: ${escapeHtml(missing[0])}</span>`
+        : `<span class="px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-600 text-slate-300 text-[9px] font-bold">Need ${missing.length} more</span>`;
+
       card.innerHTML = `
         <div>
-          <!-- Backlit Pub Shelf Drink Showcase -->
           <div class="relative aspect-[16/10] w-full overflow-hidden bg-black border-b border-amber-400/30">
-            <img src="${d.img}" alt="${d.name}" loading="lazy" ${filterStyle} class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="absolute top-2.5 left-2.5 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/75 text-amber-200 border border-amber-400/45 backdrop-blur-sm">${d.cat} · ${d.abv}</span>
-            <span class="absolute top-2.5 right-2.5 text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-stone-950 shadow-lg">${d.price}</span>
-            <h3 class="absolute bottom-2 left-3 right-3 text-base font-black text-amber-50 leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]" style="font-family: 'Fraunces', Georgia, serif;">${d.name}</h3>
+            <img src="${d.img}" alt="${escapeHtml(d.name)}" loading="lazy" ${filterStyle} class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/88 via-black/15 to-transparent pointer-events-none"></div>
+            <span class="absolute top-2.5 left-2.5 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/75 text-amber-200 border border-amber-400/45">${escapeHtml(d.cat)} · ${escapeHtml(d.abv)}</span>
+            <span class="absolute top-2.5 right-2.5 text-[10px] font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-stone-950 shadow-lg">${escapeHtml(d.price)}</span>
+            ${matchBadge ? `<div class="absolute top-9 left-2.5">${matchBadge}</div>` : ""}
+            <h3 class="absolute bottom-2 left-3 right-3 text-base font-black text-amber-50 leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]" style="font-family: 'Fraunces', Georgia, serif;">${escapeHtml(d.name)}</h3>
           </div>
-          <p class="px-3.5 pt-2.5 text-xs text-amber-100/80 leading-relaxed">${d.desc}</p>
+          <p class="px-3.5 pt-2.5 text-xs text-amber-100/80 leading-relaxed">${escapeHtml(d.desc)}</p>
+
+          <!-- Key Ingredients Chips -->
+          <div class="px-3.5 pt-2 flex flex-wrap gap-1">
+            ${rec.keys.map((k) => {
+              const ok = cupboardSet.has(k);
+              return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ok ? "bg-emerald-500/25 border border-emerald-400/60 text-emerald-200" : "bg-black/55 border border-white/15 text-amber-100/85"}">${ok ? "✓ " : ""}${escapeHtml(k)}</span>`;
+            }).join("")}
+          </div>
+
+          ${isOpen ? `
+            <div class="mx-3.5 mt-2.5 p-3 rounded-xl bg-black/70 border border-amber-400/35 space-y-2 text-[11px]">
+              <div class="text-cyan-300 font-black uppercase tracking-wider text-[10px]">🥃 Glass: ${escapeHtml(rec.glass)}</div>
+              <ul class="space-y-0.5 text-amber-50/95 list-disc list-inside">
+                ${rec.ing.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+              </ul>
+              <ol class="pt-1.5 border-t border-white/10 space-y-1 text-emerald-100/90 list-decimal list-inside">
+                ${rec.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+              </ol>
+            </div>
+          ` : ""}
         </div>
 
-        <div class="p-3.5 pt-2.5 mt-2 border-t border-amber-500/20 space-y-2.5">
-          <!-- Paired Song Mini Album Sleeve -->
-          <div class="flex items-center gap-2.5 p-1.5 rounded-xl bg-black/55 border border-cyan-500/25">
-            <img src="${matched.thumb}" alt="" loading="lazy" class="w-12 aspect-video rounded-md object-cover shrink-0 border border-amber-400/45" />
-            <div class="min-w-0 flex-1">
-              <div class="text-[9px] font-black uppercase tracking-wider text-cyan-300">🎵 Paired Track</div>
-              <div class="text-[11px] font-bold text-white truncate">${matched.title}</div>
-            </div>
-          </div>
-
+        <div class="p-3.5 pt-2.5 mt-2 border-t border-amber-500/20 space-y-2">
           <div class="flex gap-2">
-            <button data-tid="${matched.id}" data-dname="${d.name}" data-modal="${fromModal ? "1" : "0"}" class="pour-spin-btn flex-1 min-h-[40px] py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-black text-xs shadow transition cursor-pointer">
-              🍻 Pour &amp; Spin
+            <button type="button" data-rec-toggle="${escapeHtml(d.name)}" class="recipe-toggle-btn flex-1 min-h-[38px] py-1.5 px-3 rounded-xl ${isOpen ? "bg-amber-400 text-stone-950" : "bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-400/60 text-emerald-200"} font-black text-xs transition cursor-pointer">
+              📋 ${isOpen ? "Hide Recipe" : "Recipe & Steps"}
             </button>
-            <button data-tid="${matched.id}" data-dname="${d.name}" class="pour-queue-btn min-h-[40px] py-1.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/45 text-cyan-200 font-bold text-xs transition cursor-pointer">
-              + Queue
+            <a href="${vidUrl}" target="_blank" rel="noopener noreferrer" class="min-h-[38px] inline-flex items-center px-3 py-1.5 rounded-xl bg-rose-950/90 hover:bg-rose-900 border border-rose-400/60 text-rose-200 font-black text-xs transition">
+              ▶ Video
+            </a>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-[10px]">
+            <span class="text-cyan-200/75 truncate">🎵 ${escapeHtml(matched.title)}</span>
+            <button data-tid="${matched.id}" data-dname="${escapeHtml(d.name)}" data-modal="${fromModal ? "1" : "0"}" class="pour-spin-btn shrink-0 px-2 py-0.5 rounded bg-black/60 hover:bg-amber-400 hover:text-stone-950 border border-amber-400/35 text-amber-200 font-bold cursor-pointer">
+              Spin
             </button>
           </div>
         </div>
@@ -5236,12 +5707,33 @@
 
     function renderBarDrinks() {
       const q = barSearchQuery.trim().toLowerCase();
-      const filtered = BAR_DRINKS.filter((d) => {
+      let filtered = BAR_DRINKS.filter((d) => {
         if (activeBarCat !== "All" && d.cat !== activeBarCat) return false;
+        const m = getDrinkMatch(d);
+        if (cupboardSet.size > 0 && cupboardReadyOnly && !m.ready) return false;
         if (!q) return true;
-        const matched = TRACKS.find((t) => t.id === d.trackId) || TRACKS[0];
-        return d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || matched.title.toLowerCase().includes(q);
+        const hay = `${d.name} ${d.desc} ${m.rec.keys.join(" ")} ${m.rec.ing.join(" ")}`.toLowerCase();
+        return hay.includes(q);
       });
+
+      // Sort cupboard matches: Ready Now first, then fewest missing ingredients!
+      if (cupboardSet.size > 0) {
+        filtered = [...filtered].sort((a, b) => {
+          const ma = getDrinkMatch(a), mb = getDrinkMatch(b);
+          return (ma.missing.length - mb.missing.length) || (mb.have - ma.have);
+        });
+        const readyCount = BAR_DRINKS.filter((d) => getDrinkMatch(d).ready).length;
+        const closeCount = BAR_DRINKS.filter((d) => getDrinkMatch(d).missing.length === 1).length;
+        const stEl = document.getElementById("cupboardStatus");
+        if (stEl) stEl.textContent = readyCount > 0
+          ? `✅ ${readyCount} ready to make right now!${closeCount ? ` • ${closeCount} just 1 away` : ""}`
+          : closeCount > 0
+          ? `🟡 ${closeCount} drink${closeCount === 1 ? "" : "s"} just 1 ingredient away — add one more!`
+          : `Keep tapping what's in your cupboard to unlock recipes!`;
+      } else {
+        const stEl = document.getElementById("cupboardStatus");
+        if (stEl) stEl.textContent = "Tap what you have at home — we'll match recipes!";
+      }
 
       [
         { el: barDrinksGrid, fromModal: false },
@@ -5250,16 +5742,24 @@
         if (!el) return;
         el.innerHTML = "";
         if (!filtered.length) {
-          el.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-amber-200/70">No drinks or paired songs match "${escapeHtml(barSearchQuery)}". Try clearing the search!</div>`;
+          el.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-amber-200/70">No recipes match right now — try clearing search or tapping more cupboard items!</div>`;
           return;
         }
-        const isMob = !fromModal && window.matchMedia("(max-width: 767px)").matches && !barMobileExpanded && !q && activeBarCat === "All";
+        const isMob = !fromModal && window.matchMedia("(max-width: 767px)").matches && !barMobileExpanded && !q && activeBarCat === "All" && cupboardSet.size === 0;
         const toShow = isMob ? filtered.slice(0, 4) : filtered;
         toShow.forEach((d) => el.appendChild(buildDrinkCard(d, fromModal)));
         if (!fromModal) {
           const wrap = document.getElementById("barShowMoreWrap");
           if (wrap) wrap.classList.toggle("hidden", !isMob || filtered.length <= 4);
         }
+      });
+
+      document.querySelectorAll(".recipe-toggle-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const nm = b.dataset.recToggle;
+          expandedRecipeName = expandedRecipeName === nm ? null : nm;
+          renderBarDrinks();
+        });
       });
 
       document.querySelectorAll(".pour-spin-btn").forEach((b) => {
@@ -5275,20 +5775,8 @@
           window.scrollTo({ top: 260, behavior: "smooth" });
         });
       });
-
-      document.querySelectorAll(".pour-queue-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          const track = TRACKS.find((t) => t.id === Number(b.dataset.tid));
-          if (!track) return;
-          beepTouch();
-          queue.push(track);
-          renderQueue();
-          const msg = `🍺 ${b.dataset.dname} ordered — "${track.title}" added to Queue!`;
-          if (barOrderToast) barOrderToast.textContent = msg;
-          if (modalBarToast) modalBarToast.textContent = msg;
-        });
-      });
     }
+    renderCupboardChips();
 
     function openInteractiveBar() {
       if (!interactiveBarModal) return;
@@ -8387,11 +8875,14 @@
       if ((collapsing || targetId !== "quizNightSection") && typeof qnStopAll === "function") {
         qnStopAll();
       }
+      if ((collapsing || targetId !== "musicQuizSection") && typeof mqStopAll === "function") {
+        mqStopAll();
+      }
       if (collapsing) {
         panels.forEach((p) => p.classList.add("hidden"));
         document.querySelectorAll("#arcadeTabBar .arcade-tab").forEach((btn) => {
           btn.setAttribute("aria-selected", "false");
-          if (!["dartsSection", "quizNightSection", "riddleSection"].includes(btn.dataset.arcadeTab)) {
+          if (!["dartsSection", "quizNightSection", "musicQuizSection", "riddleSection"].includes(btn.dataset.arcadeTab)) {
             btn.className = "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer";
           } else {
             btn.className = "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm transition cursor-pointer";
@@ -8402,6 +8893,9 @@
       if (targetId === "quizNightSection" && typeof qnEnsureLoaded === "function") {
         qnEnsureLoaded();
       }
+      if (targetId === "musicQuizSection" && typeof mqEnsureLoaded === "function") {
+        mqEnsureLoaded();
+      }
       if (targetId === "riddleSection" && typeof ridEnsureLoaded === "function") {
         ridEnsureLoaded();
       }
@@ -8411,7 +8905,7 @@
       document.querySelectorAll("#arcadeTabBar .arcade-tab").forEach((btn) => {
         const active = btn.dataset.arcadeTab === targetId;
         btn.setAttribute("aria-selected", active ? "true" : "false");
-        if (["dartsSection", "quizNightSection", "riddleSection"].includes(btn.dataset.arcadeTab)) {
+        if (["dartsSection", "quizNightSection", "musicQuizSection", "riddleSection"].includes(btn.dataset.arcadeTab)) {
           btn.className = "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm transition cursor-pointer";
         } else {
           btn.className = active
@@ -10179,7 +10673,7 @@
         const lbl = document.getElementById("qnTimerLabel");
         if (lbl) lbl.textContent = qnVoiceOn ? "Quizmaster is reading the question…" : "Write your answer on paper!";
         const qClip = qnHasStudioPack(qnActivePack.id)
-          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/q${qnPad2(qnIdx + 1)}.mp3?v=1`
+          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/q${qnPad2(qnIdx + 1)}.mp3?v=2`
           : "";
         playQuizClip(qClip, `Question ${qnIdx + 1}. ${item.q}`, () => {
           if (!document.getElementById("qnPlayView")?.classList.contains("hidden")) {
@@ -10267,7 +10761,7 @@
           wrap.appendChild(row);
         }
         const aClip = qnHasStudioPack(qnActivePack.id)
-          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/a${qnPad2(qnIdx + 1)}.mp3?v=1`
+          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/a${qnPad2(qnIdx + 1)}.mp3?v=2`
           : "";
         playQuizClip(aClip, `Question ${qnIdx + 1}. The answer is: ${item.a}.`);
       }
@@ -10394,7 +10888,7 @@
       document.getElementById("qnRepeatQBtn")?.addEventListener("click", () => {
         if (!qnActivePack) return;
         const qClip = qnHasStudioPack(qnActivePack.id)
-          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/q${qnPad2(qnIdx + 1)}.mp3?v=1`
+          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/q${qnPad2(qnIdx + 1)}.mp3?v=2`
           : "";
         playQuizClip(qClip, `Question ${qnIdx + 1}. ${qnActivePack.questions[qnIdx].q}`);
       });
@@ -10414,7 +10908,7 @@
       document.getElementById("qnMarkRepeatBtn")?.addEventListener("click", () => {
         if (!qnActivePack) return;
         const aClip = qnHasStudioPack(qnActivePack.id)
-          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/a${qnPad2(qnIdx + 1)}.mp3?v=1`
+          ? `./assets/quiz-audio/p${qnPad2(qnActivePack.id)}/a${qnPad2(qnIdx + 1)}.mp3?v=2`
           : "";
         playQuizClip(aClip, `Question ${qnIdx + 1}. The answer is: ${qnActivePack.questions[qnIdx].a}.`);
       });
@@ -12006,6 +12500,395 @@
       document.querySelectorAll(".pl-cat-btn").forEach((b) => {
         b.addEventListener("click", () => { activePlCat = b.dataset.plCat; updateCatButtons(); renderPlaylist(); });
       });
+    })();
+  </script>
+  <script>
+    // === 5-SECOND AUDIO MUSIC QUIZ (30 PACKS x 30 TRACKS — PEN & PAPER, ZERO OPERA!) ===
+    (function initMusicQuiz() {
+      const sec = document.getElementById("musicQuizSection");
+      if (!sec) return;
+      const mqAudio = new Audio();
+      mqAudio.preload = "none";
+
+      let mqPacks = null;
+      let mqActivePack = null;
+      let mqIdx = 0;
+      let mqGroup = "All";
+      let mqSearch = "";
+      let mqAutoSec = 0;
+      let mqTeamCount = 2;
+      let mqTeams = ["Team 1", "Team 2", "Team 3", "Team 4"];
+      let mqScores = []; // [trackIdx][teamIdx] = { a: bool, s: bool }
+      let mqPlayed = [];
+      let mqClipTimer = null;
+      let mqClipBarIv = null;
+      let mqThinkIv = null;
+      let mqPlaySeq = 0;
+
+      try {
+        const svT = JSON.parse(localStorage.getItem("dm_mq_teams") || "null");
+        if (Array.isArray(svT) && svT.length === 4) mqTeams = svT;
+        const svP = JSON.parse(localStorage.getItem("dm_mq_played") || "[]");
+        if (Array.isArray(svP)) mqPlayed = svP.map(Number);
+      } catch {}
+
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      function pauseMainMusic() {
+        try { if (typeof stopQuizClip === "function") stopQuizClip(); } catch {}
+        try { if (typeof setPlaying === "function") setPlaying(false); } catch {}
+        try { if (typeof ytPlayer !== "undefined" && ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo(); } catch {}
+        try { if (typeof pubAmbAudio !== "undefined" && pubAmbAudio && !pubAmbAudio.paused) pubAmbAudio.pause(); } catch {}
+        try { document.getElementById("mobileMiniPlayer")?.classList.add("hidden"); } catch {}
+      }
+
+      function stopClip() {
+        mqPlaySeq++;
+        clearTimeout(mqClipTimer); mqClipTimer = null;
+        clearInterval(mqClipBarIv); mqClipBarIv = null;
+        clearInterval(mqThinkIv); mqThinkIv = null;
+        try { mqAudio.pause(); } catch {}
+        document.getElementById("mqVinylDisc")?.classList.remove("mq-vinyl-spin");
+      }
+
+      window.mqStopAll = stopClip;
+
+      function showView(which) {
+        ["mqLobbyView", "mqIntroView", "mqPlayView", "mqMarkView", "mqPodiumView"].forEach((id) => {
+          document.getElementById(id)?.classList.toggle("hidden", id !== which);
+        });
+        if (which !== "mqLobbyView") pauseMainMusic();
+        requestAnimationFrame(() => {
+          const topY = Math.max(0, sec.getBoundingClientRect().top + window.pageYOffset - 12);
+          try { window.scrollTo({ top: topY, behavior: "auto" }); } catch { window.scrollTo(0, topY); }
+        });
+      }
+
+      function renderTeams() {
+        const wrap = document.getElementById("mqTeamInputs");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        for (let i = 0; i < mqTeamCount; i++) {
+          const lbl = document.createElement("label");
+          lbl.className = "flex items-center gap-2 rounded-xl bg-black/55 border border-purple-400/30 px-3 py-1.5";
+          lbl.innerHTML = `<span class="shrink-0 w-5 h-5 rounded-full bg-purple-400 text-slate-950 font-black text-[11px] flex items-center justify-center">${i + 1}</span>`;
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.maxLength = 26;
+          inp.value = mqTeams[i] || `Team ${i + 1}`;
+          inp.className = "w-full bg-transparent text-xs font-bold text-white focus:outline-none";
+          inp.addEventListener("input", () => {
+            mqTeams[i] = inp.value.trim() || `Team ${i + 1}`;
+            try { localStorage.setItem("dm_mq_teams", JSON.stringify(mqTeams)); } catch {}
+          });
+          lbl.appendChild(inp);
+          wrap.appendChild(lbl);
+        }
+        document.querySelectorAll(".mq-tcount-btn").forEach((b) => {
+          const on = Number(b.dataset.mqTcount) === mqTeamCount;
+          b.className = on
+            ? "mq-tcount-btn min-h-[34px] px-2.5 rounded-lg bg-purple-400 text-slate-950 text-xs font-black cursor-pointer"
+            : "mq-tcount-btn min-h-[34px] px-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-black text-white cursor-pointer";
+        });
+      }
+
+      function renderPacks() {
+        const grid = document.getElementById("mqPacksGrid");
+        const cntEl = document.getElementById("mqPlayedCount");
+        if (cntEl) cntEl.textContent = `${mqPlayed.length} / ${mqPacks ? mqPacks.length : 30} played`;
+        if (!grid || !mqPacks) return;
+        const q = mqSearch.trim().toLowerCase();
+        const list = mqPacks.filter((p) => {
+          if (mqGroup !== "All" && p.group !== mqGroup) return false;
+          if (q && !(`${p.title} ${p.tagline || ""} ${p.group}`).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        grid.innerHTML = list.map((p) => {
+          const done = mqPlayed.includes(p.id);
+          const diffCls = p.difficulty === "Easy"
+            ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-200"
+            : p.difficulty === "Hard"
+            ? "bg-rose-500/20 border-rose-400/50 text-rose-200"
+            : "bg-amber-500/20 border-amber-400/50 text-amber-200";
+          return `
+            <button type="button" data-mq-pack="${p.id}" class="text-left rounded-2xl bg-black/55 hover:bg-purple-950/65 border border-purple-400/35 hover:border-amber-300 p-4 flex flex-col justify-between gap-2.5 transition cursor-pointer shadow">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-2xl">${esc(p.emoji || "🎧")}</span>
+                  <div class="flex items-center gap-1">
+                    ${done ? `<span class="px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">✓ Played</span>` : ""}
+                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-black uppercase ${diffCls}">${esc(p.difficulty || "Medium")}</span>
+                  </div>
+                </div>
+                <div class="text-base font-black text-white" style="font-family: 'Fraunces', Georgia, serif;">${esc(p.title)}</div>
+                <p class="text-[11px] text-purple-100/75 leading-snug">${esc(p.tagline || "")}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] font-bold">
+                <span class="font-mono text-cyan-200/85">${p.tracks.length} Audio Clips · ${esc(p.group)}</span>
+                <span class="text-amber-300">Start →</span>
+              </div>
+            </button>
+          `;
+        }).join("") || `<div class="col-span-full text-center py-6 text-xs text-purple-200/75">No matching packs found.</div>`;
+
+        grid.querySelectorAll("[data-mq-pack]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const pk = mqPacks.find((x) => x.id === Number(b.dataset.mqPack));
+            if (pk) openPackIntro(pk);
+          });
+        });
+      }
+
+      window.mqEnsureLoaded = function () {
+        renderTeams();
+        if (mqPacks) { renderPacks(); return; }
+        const st = document.getElementById("mqPacksStatus");
+        if (st) st.classList.remove("hidden");
+        fetch("./assets/music-quiz-packs.json?v=1", { cache: "default" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (st) st.classList.add("hidden");
+            if (!Array.isArray(data)) return;
+            mqPacks = data;
+            renderPacks();
+          })
+          .catch(() => {
+            if (st) st.textContent = "Could not load music quiz packs — please try again shortly.";
+          });
+      };
+
+      function openPackIntro(pack) {
+        if (!pack || !pack.tracks || !pack.tracks.length) return;
+        stopClip();
+        pauseMainMusic();
+        mqActivePack = pack;
+        mqIdx = 0;
+        mqScores = pack.tracks.map(() => Array.from({ length: mqTeamCount }, () => ({ a: false, s: false })));
+        document.getElementById("mqIntroPackBadge").textContent = `${pack.emoji || "🎧"} ${pack.title} · ${pack.tracks.length} Clips · ${pack.difficulty}`;
+        document.getElementById("mqPlayPackTitle").textContent = `${pack.emoji || "🎧"} ${pack.title}`;
+        document.getElementById("mqIntroTeamPills").innerHTML = Array.from({ length: mqTeamCount }, (_, i) =>
+          `<span class="px-3 py-1 rounded-full bg-purple-950/90 border border-purple-400/50 text-xs font-bold text-amber-100">Team ${i + 1}: ${esc(mqTeams[i])}</span>`
+        ).join("");
+        showView("mqIntroView");
+      }
+
+      function refreshDeezerPreview(deezerId) {
+        return new Promise((resolve) => {
+          if (!deezerId) { resolve(null); return; }
+          const cbName = "__dmDzCb_" + Math.floor(Math.random() * 1e9);
+          const sc = document.createElement("script");
+          const timer = setTimeout(() => { cleanup(); resolve(null); }, 6000);
+          function cleanup() {
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch {}
+            sc.remove();
+          }
+          window[cbName] = (data) => {
+            cleanup();
+            resolve(data && data.preview ? data.preview : null);
+          };
+          sc.src = `https://api.deezer.com/track/${encodeURIComponent(deezerId)}?output=jsonp&callback=${cbName}`;
+          sc.onerror = () => { cleanup(); resolve(null); };
+          document.head.appendChild(sc);
+        });
+      }
+
+      function playSnippet(url, seconds, full, trackObj, retried) {
+        stopClip();
+        pauseMainMusic();
+        const seq = mqPlaySeq;
+        const bar = document.getElementById("mqClipBar");
+        const st = document.getElementById("mqClipStatus");
+        const disc = document.getElementById("mqVinylDisc");
+        if (!url) { if (st) st.textContent = "Preview unavailable — skip to next clip!"; return; }
+        mqAudio.src = url;
+        mqAudio.currentTime = 0;
+        if (bar) bar.style.width = "0%";
+        if (st) st.textContent = full ? "🔊 Playing full 30s preview…" : `🎵 Playing ${seconds}s clip — listen closely!`;
+        disc?.classList.add("mq-vinyl-spin");
+        const t0 = Date.now();
+        mqAudio.play().then(() => {
+          if (seq !== mqPlaySeq) return;
+          if (!full) {
+            mqClipBarIv = setInterval(() => {
+              const pct = Math.min(100, ((Date.now() - t0) / (seconds * 1000)) * 100);
+              if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+            }, 80);
+            mqClipTimer = setTimeout(() => {
+              if (seq !== mqPlaySeq) return;
+              try { mqAudio.pause(); } catch {}
+              clearInterval(mqClipBarIv);
+              disc?.classList.remove("mq-vinyl-spin");
+              if (bar) bar.style.width = "100%";
+              if (st) st.textContent = "✍️ Time! Write Artist & Song Name — or tap Replay!";
+              if (mqAutoSec > 0 && !document.getElementById("mqPlayView")?.classList.contains("hidden")) {
+                let left = mqAutoSec;
+                const lbl = document.getElementById("mqTimerLabel");
+                if (lbl) lbl.textContent = `Auto-advancing in ${left}s…`;
+                mqThinkIv = setInterval(() => {
+                  left--;
+                  if (lbl) lbl.textContent = left > 0 ? `Auto-advancing in ${left}s…` : "Next clip!";
+                  if (left <= 0) {
+                    clearInterval(mqThinkIv);
+                    if (mqIdx + 1 < mqActivePack.tracks.length) { mqIdx++; showPlayClip(true); }
+                    else showMarkView();
+                  }
+                }, 1000);
+              }
+            }, seconds * 1000);
+          }
+        }).catch(() => {
+          if (!retried && trackObj && trackObj.deezerId) {
+            if (st) st.textContent = "Refreshing live preview link…";
+            refreshDeezerPreview(trackObj.deezerId).then((fresh) => {
+              if (seq !== mqPlaySeq) return;
+              if (fresh) {
+                trackObj.previewUrl = fresh;
+                playSnippet(fresh, seconds, full, trackObj, true);
+              } else {
+                disc?.classList.remove("mq-vinyl-spin");
+                if (st) st.textContent = "Tap ▶ Play 5s Clip to retry audio.";
+              }
+            });
+            return;
+          }
+          disc?.classList.remove("mq-vinyl-spin");
+          if (st) st.textContent = "Tap ▶ Play 5s Clip to start audio on this device.";
+        });
+        mqAudio.onended = () => {
+          if (seq !== mqPlaySeq) return;
+          disc?.classList.remove("mq-vinyl-spin");
+          if (st) st.textContent = "Preview finished!";
+        };
+      }
+
+      function showPlayClip(autoPlay) {
+        if (!mqActivePack) return;
+        stopClip();
+        const total = mqActivePack.tracks.length;
+        document.getElementById("mqPlayCounter").textContent = `Clip ${mqIdx + 1} / ${total}`;
+        document.getElementById("mqTimerLabel").textContent = `Write down #${mqIdx + 1}: Artist & Song Name`;
+        document.getElementById("mqClipBar").style.width = "0%";
+        document.getElementById("mqClipStatus").textContent = autoPlay ? "🎵 Playing 5s clip…" : "Tap ▶ Play 5s Clip to listen!";
+        document.getElementById("mqNextBtn").textContent = mqIdx + 1 < total ? "Next Clip →" : "Reveal Answers →";
+        showView("mqPlayView");
+        if (autoPlay) playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 5, false, mqActivePack.tracks[mqIdx], false);
+      }
+
+      function showMarkView() {
+        stopClip();
+        if (!mqActivePack) return;
+        const rows = document.getElementById("mqAnswerRows");
+        rows.innerHTML = mqActivePack.tracks.map((tr, i) => `
+          <div class="rounded-xl bg-black/60 border border-purple-400/30 p-3 flex flex-col md:flex-row md:items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <span class="shrink-0 w-7 h-7 rounded-full bg-amber-400 text-stone-950 font-black text-xs flex items-center justify-center">${i + 1}</span>
+              ${tr.art ? `<img src="${esc(tr.art)}" alt="" loading="lazy" class="w-12 h-12 rounded-lg object-cover shrink-0 border border-white/15 bg-black" />` : ""}
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-black text-white truncate">${esc(tr.song)} ${tr.year ? `<span class="text-xs font-mono text-purple-300">(${esc(tr.year)})</span>` : ""}</div>
+                <div class="text-xs font-bold text-amber-200 truncate">${esc(tr.artist)}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button type="button" data-mq-revplay="${i}" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-purple-900 hover:bg-purple-800 border border-purple-400/50 text-purple-100 text-[11px] font-bold cursor-pointer">▶ Full 30s</button>
+              ${tr.link ? `<a href="${esc(tr.link)}" target="_blank" rel="noopener noreferrer" class="min-h-[34px] inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 text-[11px] font-bold">${tr.src === "it" ? "Apple Music ↗" : "Full Track ↗"}</a>` : ""}
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              ${Array.from({ length: mqTeamCount }, (_, ti) => `
+                <div class="flex items-center gap-1 rounded-lg bg-slate-950 border border-white/10 px-2 py-1 text-[10px]">
+                  <span class="font-bold text-slate-300 max-w-[68px] truncate">${esc(mqTeams[ti])}</span>
+                  <button type="button" data-mq-tick="${i}:${ti}:a" class="px-1.5 py-0.5 rounded font-black cursor-pointer ${mqScores[i][ti].a ? "bg-emerald-400 text-slate-950" : "bg-slate-800 text-slate-400"}">Art</button>
+                  <button type="button" data-mq-tick="${i}:${ti}:s" class="px-1.5 py-0.5 rounded font-black cursor-pointer ${mqScores[i][ti].s ? "bg-cyan-400 text-slate-950" : "bg-slate-800 text-slate-400"}">Song</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        rows.querySelectorAll("[data-mq-revplay]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const tr = mqActivePack.tracks[Number(b.dataset.mqRevplay)];
+            if (tr) playSnippet(tr.previewUrl, 30, true, tr, false);
+          });
+        });
+        rows.querySelectorAll("[data-mq-tick]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const [iStr, tiStr, key] = b.dataset.mqTick.split(":");
+            const i = Number(iStr), ti = Number(tiStr);
+            mqScores[i][ti][key] = !mqScores[i][ti][key];
+            const on = mqScores[i][ti][key];
+            b.className = on
+              ? `px-1.5 py-0.5 rounded font-black cursor-pointer ${key === "a" ? "bg-emerald-400 text-slate-950" : "bg-cyan-400 text-slate-950"}`
+              : "px-1.5 py-0.5 rounded font-black cursor-pointer bg-slate-800 text-slate-400";
+          });
+        });
+        showView("mqMarkView");
+      }
+
+      function showPodium() {
+        stopClip();
+        if (mqActivePack && !mqPlayed.includes(mqActivePack.id)) {
+          mqPlayed.push(mqActivePack.id);
+          try { localStorage.setItem("dm_mq_played", JSON.stringify(mqPlayed)); } catch {}
+        }
+        const maxPts = mqActivePack.tracks.length * 2;
+        const standings = Array.from({ length: mqTeamCount }, (_, ti) => {
+          const pts = mqScores.reduce((sum, row) => sum + (row[ti].a ? 1 : 0) + (row[ti].s ? 1 : 0), 0);
+          return { name: mqTeams[ti], pts };
+        }).sort((a, b) => b.pts - a.pts);
+        const medals = ["🥇", "🥈", "🥉", "🍺"];
+        document.getElementById("mqPodiumCards").innerHTML = standings.map((s, idx) => `
+          <div class="rounded-2xl bg-slate-950/90 border-2 ${idx === 0 ? "border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.4)]" : "border-purple-400/35"} p-4 space-y-1">
+            <div class="text-3xl">${medals[idx] || "🍺"}</div>
+            <div class="text-base font-black text-white truncate">${esc(s.name)}</div>
+            <div class="text-2xl font-black font-mono text-amber-300">${s.pts} / ${maxPts}</div>
+          </div>
+        `).join("");
+        if (typeof fireConfetti === "function") try { fireConfetti(10); } catch {}
+        showView("mqPodiumView");
+      }
+
+      document.querySelectorAll(".mq-tcount-btn").forEach((b) => b.addEventListener("click", () => { mqTeamCount = Number(b.dataset.mqTcount); renderTeams(); }));
+      document.querySelectorAll(".mq-grp-btn").forEach((b) => b.addEventListener("click", () => {
+        mqGroup = b.dataset.mqGroup;
+        document.querySelectorAll(".mq-grp-btn").forEach((x) => {
+          const on = x.dataset.mqGroup === mqGroup;
+          x.className = on
+            ? "mq-grp-btn min-h-[36px] px-3 py-1 rounded-full bg-purple-400 text-slate-950 font-black text-xs cursor-pointer"
+            : "mq-grp-btn min-h-[36px] px-3 py-1 rounded-full bg-slate-900 border border-purple-400/35 text-purple-200 font-bold text-xs cursor-pointer";
+        });
+        renderPacks();
+      }));
+      document.querySelectorAll(".mq-pace-btn").forEach((b) => b.addEventListener("click", () => {
+        mqAutoSec = Number(b.dataset.mqPace);
+        document.querySelectorAll(".mq-pace-btn").forEach((x) => {
+          const on = Number(x.dataset.mqPace) === mqAutoSec;
+          x.className = on
+            ? "mq-pace-btn min-h-[40px] px-4 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs cursor-pointer"
+            : "mq-pace-btn min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-900 border border-purple-400/45 text-purple-100 font-bold text-xs cursor-pointer";
+        });
+      }));
+      document.getElementById("mqSearchInput")?.addEventListener("input", (e) => { mqSearch = e.target.value; renderPacks(); });
+      document.getElementById("mqResetPlayedBtn")?.addEventListener("click", () => {
+        mqPlayed = [];
+        try { localStorage.removeItem("dm_mq_played"); } catch {}
+        renderPacks();
+      });
+      document.getElementById("mqBackLobbyBtn")?.addEventListener("click", () => { stopClip(); showView("mqLobbyView"); renderPacks(); });
+      document.getElementById("mqHellYeahBtn")?.addEventListener("click", () => showPlayClip(true));
+      document.getElementById("mqPlay5Btn")?.addEventListener("click", () => mqActivePack && playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 5, false, mqActivePack.tracks[mqIdx], false));
+      document.getElementById("mqPlay10Btn")?.addEventListener("click", () => mqActivePack && playSnippet(mqActivePack.tracks[mqIdx].previewUrl, 10, false, mqActivePack.tracks[mqIdx], false));
+      document.getElementById("mqPrevBtn")?.addEventListener("click", () => { if (mqIdx > 0) { mqIdx--; showPlayClip(false); } });
+      document.getElementById("mqNextBtn")?.addEventListener("click", () => {
+        if (!mqActivePack) return;
+        if (mqIdx + 1 < mqActivePack.tracks.length) { mqIdx++; showPlayClip(true); }
+        else showMarkView();
+      });
+      document.getElementById("mqJumpMarkBtn")?.addEventListener("click", showMarkView);
+      document.getElementById("mqFinishPodiumBtn")?.addEventListener("click", showPodium);
+      document.getElementById("mqExitBtn")?.addEventListener("click", () => { stopClip(); showView("mqLobbyView"); renderPacks(); });
+      document.getElementById("mqMarkExitBtn")?.addEventListener("click", () => { stopClip(); showView("mqLobbyView"); renderPacks(); });
+      document.getElementById("mqPlayAgainBtn")?.addEventListener("click", () => { stopClip(); showView("mqLobbyView"); renderPacks(); });
     })();
   </script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
