@@ -179,6 +179,54 @@
     .dm-karaoke-glow {
       animation: dmKaraokeGlow 2.2s ease-in-out infinite;
     }
+    @keyframes dmTabGlowRed {
+      0%, 100% { box-shadow: 0 0 8px rgba(244,63,94,0.65), 0 0 20px rgba(225,29,72,0.42), inset 0 0 7px rgba(251,113,133,0.22); }
+      50%      { box-shadow: 0 0 15px rgba(251,113,133,0.95), 0 0 32px rgba(244,63,94,0.72), inset 0 0 11px rgba(254,205,211,0.32); }
+    }
+    @keyframes dmTabGlowGreen {
+      0%, 100% { box-shadow: 0 0 8px rgba(52,211,153,0.65), 0 0 20px rgba(16,185,129,0.42), inset 0 0 7px rgba(52,211,153,0.22); }
+      50%      { box-shadow: 0 0 15px rgba(110,231,183,0.95), 0 0 32px rgba(16,185,129,0.72), inset 0 0 11px rgba(167,243,208,0.32); }
+    }
+    @keyframes dmTabGlowBlue {
+      0%, 100% { box-shadow: 0 0 8px rgba(56,189,248,0.65), 0 0 20px rgba(14,165,233,0.42), inset 0 0 7px rgba(56,189,248,0.22); }
+      50%      { box-shadow: 0 0 15px rgba(125,211,252,0.95), 0 0 32px rgba(59,130,246,0.72), inset 0 0 11px rgba(186,230,253,0.32); }
+    }
+    #arcadeTabBar .arcade-tab[data-arcade-tab="riddleSection"] {
+      background: linear-gradient(180deg, rgba(136,19,55,0.92), rgba(76,5,25,0.96)) !important;
+      border: 2px solid rgba(251,113,133,0.95) !important;
+      color: #ffe4e6 !important;
+      animation: dmTabGlowRed 2.1s ease-in-out infinite;
+    }
+    #arcadeTabBar .arcade-tab[data-arcade-tab="dartsSection"] {
+      background: linear-gradient(180deg, rgba(6,78,59,0.92), rgba(2,44,34,0.96)) !important;
+      border: 2px solid rgba(52,211,153,0.95) !important;
+      color: #d1fae5 !important;
+      animation: dmTabGlowGreen 2.2s ease-in-out infinite;
+    }
+    #arcadeTabBar .arcade-tab[data-arcade-tab="quizNightSection"] {
+      background: linear-gradient(180deg, rgba(12,74,110,0.92), rgba(8,47,73,0.96)) !important;
+      border: 2px solid rgba(56,189,248,0.95) !important;
+      color: #e0f2fe !important;
+      animation: dmTabGlowBlue 2.3s ease-in-out infinite;
+    }
+    #arcadeTabBar .arcade-tab[data-arcade-tab="riddleSection"][aria-selected="true"] {
+      background: #f43f5e !important;
+      border-color: #fecdd3 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 22px rgba(244,63,94,0.85), 0 0 38px rgba(225,29,72,0.55) !important;
+    }
+    #arcadeTabBar .arcade-tab[data-arcade-tab="dartsSection"][aria-selected="true"] {
+      background: #10b981 !important;
+      border-color: #a7f3d0 !important;
+      color: #022c22 !important;
+      box-shadow: 0 0 22px rgba(16,185,129,0.85), 0 0 38px rgba(5,150,105,0.55) !important;
+    }
+    #arcadeTabBar .arcade-tab[data-arcade-tab="quizNightSection"][aria-selected="true"] {
+      background: #38bdf8 !important;
+      border-color: #bae6fd !important;
+      color: #082f49 !important;
+      box-shadow: 0 0 22px rgba(56,189,248,0.85), 0 0 38px rgba(2,132,199,0.55) !important;
+    }
 
     .album-card {
       scroll-snap-align: center;
@@ -911,7 +959,7 @@
     }
     .tt-chassis:hover #jbCursorGlint { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .jb-light-tube, .jb-neon-rail, .jb-afterfx-aurora, .jb-glass-sheen::after, .dm-projector-beam, .dm-karaoke-glow { animation: none; transform: none; }
+      .jb-light-tube, .jb-neon-rail, .jb-afterfx-aurora, .jb-glass-sheen::after, .dm-projector-beam, .dm-karaoke-glow, #arcadeTabBar .arcade-tab[data-arcade-tab="riddleSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="dartsSection"], #arcadeTabBar .arcade-tab[data-arcade-tab="quizNightSection"] { animation: none; transform: none; }
       #jbCursorGlint { display: none; }
     }
   </style>
@@ -1492,12 +1540,12 @@
           <span class="text-[11px] font-bold text-cyan-200/85">🎵 Switching games never stops your music!</span>
         </div>
         <div id="arcadeTabBar" class="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Pub games selector">
-          <button type="button" role="tab" data-arcade-tab="dartsSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/45 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🎯 Darts</button>
+          <button type="button" role="tab" data-arcade-tab="dartsSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border-2 border-emerald-400 text-emerald-100 font-black text-xs sm:text-sm transition cursor-pointer">🎯 Darts</button>
           <button type="button" role="tab" data-arcade-tab="pongSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">🏓 Beer Pong</button>
           <button type="button" role="tab" data-arcade-tab="poolSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/45 text-emerald-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎱 8-Ball Pool</button>
           <button type="button" role="tab" data-arcade-tab="quizSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/45 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer">🎵 Song Quiz</button>
-          <button type="button" role="tab" data-arcade-tab="quizNightSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/55 text-amber-200 font-bold text-xs sm:text-sm transition cursor-pointer">🏆 Quiz Night (30 Packs)</button>
-          <button type="button" role="tab" data-arcade-tab="riddleSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-rose-400/55 text-rose-200 font-bold text-xs sm:text-sm transition cursor-pointer">🕵️ Impossible Riddles (500)</button>
+          <button type="button" role="tab" data-arcade-tab="quizNightSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-sky-950/90 hover:bg-sky-900 border-2 border-sky-400 text-sky-100 font-black text-xs sm:text-sm transition cursor-pointer">🏆 Quiz Night (30 Packs)</button>
+          <button type="button" role="tab" data-arcade-tab="riddleSection" aria-selected="false" class="arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-rose-950/90 hover:bg-rose-900 border-2 border-rose-400 text-rose-100 font-black text-xs sm:text-sm transition cursor-pointer">🕵️ Impossible Riddles (500)</button>
         </div>
 
         <!-- Compact Pub Soundboard + Regulars Leaderboard & Rank Bar -->
@@ -7208,7 +7256,11 @@
         panels.forEach((p) => p.classList.add("hidden"));
         document.querySelectorAll("#arcadeTabBar .arcade-tab").forEach((btn) => {
           btn.setAttribute("aria-selected", "false");
-          btn.className = "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer";
+          if (!["dartsSection", "quizNightSection", "riddleSection"].includes(btn.dataset.arcadeTab)) {
+            btn.className = "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer";
+          } else {
+            btn.className = "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm transition cursor-pointer";
+          }
         });
         return;
       }
@@ -7224,9 +7276,13 @@
       document.querySelectorAll("#arcadeTabBar .arcade-tab").forEach((btn) => {
         const active = btn.dataset.arcadeTab === targetId;
         btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.className = active
-          ? "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer"
-          : "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer";
+        if (["dartsSection", "quizNightSection", "riddleSection"].includes(btn.dataset.arcadeTab)) {
+          btn.className = "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm transition cursor-pointer";
+        } else {
+          btn.className = active
+            ? "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs sm:text-sm shadow transition cursor-pointer"
+            : "arcade-tab min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer";
+        }
       });
       // Redraw canvas-based games cleanly when their tab becomes visible
       requestAnimationFrame(() => {
