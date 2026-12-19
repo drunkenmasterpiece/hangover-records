@@ -2220,7 +2220,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-400/25">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-rose-300">🕵️ Visual Research Challenge • 100 Live / 500 Roadmap</span>
+            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-rose-300">🕵️ Visual Research Challenge • 200 Live / 500 Roadmap</span>
             <span id="ridTierBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-[10px] font-black uppercase">Semi-Easy</span>
           </div>
           <h3 class="text-xl sm:text-3xl font-black text-amber-50 mt-1" style="font-family: 'Fraunces', Georgia, serif;">
@@ -2240,11 +2240,11 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="rounded-xl bg-black/55 border border-amber-400/30 px-3 py-2">
           <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Level</div>
-          <div id="ridLevelCounter" class="text-lg font-mono font-black text-amber-300">1 / 100</div>
+          <div id="ridLevelCounter" class="text-lg font-mono font-black text-amber-300">1 / 200</div>
         </div>
         <div class="rounded-xl bg-black/55 border border-emerald-400/30 px-3 py-2">
           <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Furthest Cleared</div>
-          <div id="ridClearedCounter" class="text-lg font-mono font-black text-emerald-300">0 / 100</div>
+          <div id="ridClearedCounter" class="text-lg font-mono font-black text-emerald-300">0 / 200</div>
         </div>
         <div class="rounded-xl bg-black/55 border border-rose-400/30 px-3 py-2">
           <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Attempts Left</div>
@@ -2318,7 +2318,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400">
             <span id="ridAuthNote">💡 Playing as guest — sign in to lock your progress on the Live Leaderboard.</span>
-            <span class="font-mono">100 live (scaling to 500)</span>
+            <span class="font-mono">200 live (scaling to 500)</span>
           </div>
         </div>
       </div>
@@ -2326,8 +2326,8 @@
       <!-- All Levels Cleared View -->
       <div id="ridCompleteWrap" class="hidden rounded-3xl bg-black/75 border-2 border-amber-400 p-6 sm:p-8 text-center space-y-3">
         <div class="text-5xl">👑</div>
-        <h4 class="text-2xl sm:text-4xl font-black text-amber-300" style="font-family: 'Fraunces', Georgia, serif;">Absolute Legend — Tier 2 Conquered!</h4>
-        <p class="text-sm text-emerald-100/85 max-w-xl mx-auto">You cleared all 100 live research riddles! Tiers 3–10 (Levels 101–500) are coming next — your spot is saved.</p>
+        <h4 class="text-2xl sm:text-4xl font-black text-amber-300" style="font-family: 'Fraunces', Georgia, serif;">Absolute Legend — Tier 4 Conquered!</h4>
+        <p class="text-sm text-emerald-100/85 max-w-xl mx-auto">You cleared all 200 live research riddles! Tiers 5–10 (Levels 201–500) are coming next — your spot is saved.</p>
       </div>
     </section>
 
@@ -9521,7 +9521,7 @@
       }
 
       function updateCounters() {
-        const total = ridList ? ridList.length : 100;
+        const total = ridList ? ridList.length : 200;
         const lvl = Math.min(total, ridState.current_level || 1);
         const cleared = ridState.max_level_cleared || 0;
         const left = Math.max(0, 3 - (ridState.attempts_on_current || 0));
@@ -9756,7 +9756,7 @@
           const st = document.getElementById("ridStatusMsg");
           if (st) st.classList.remove("hidden");
           try {
-            const resp = await fetch("assets/riddles.json?v=2", { cache: "default" });
+            const resp = await fetch("assets/riddles.json?v=3", { cache: "default" });
             if (resp.ok) ridList = await resp.json();
           } catch {}
           if (st) st.classList.add("hidden");
