@@ -171,6 +171,7 @@
       scrollbar-width: none;
     }
     .cover-carousel::-webkit-scrollbar { display: none; }
+    .cover-carousel.hidden { display: none !important; }
 
     .album-card {
       scroll-snap-align: center;
@@ -2792,6 +2793,11 @@
       list.unshift(ytId);
       try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 20))); } catch {}
     }
+    function getPubComedyTracks() {
+      const list = TRACKS.filter((t) => t.cat !== "Quiet");
+      return list.length ? list : TRACKS;
+    }
+
     function getFilteredTracks() {
       const q = (searchQuery || "").toLowerCase();
       const matchQ = (t) => !q || t.title.toLowerCase().includes(q) || t.tag.toLowerCase().includes(q);
