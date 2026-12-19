@@ -494,13 +494,13 @@
     grid.innerHTML = MACHINES.map((m) => {
       const on = m.id === curMachine;
       return `
-        <button type="button" data-pick-machine="${m.id}" class="group flex flex-col w-full rounded-2xl overflow-hidden border-2 ${on ? "border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.55)]" : "border-white/15 hover:border-cyan-300"} bg-slate-950 text-left transition cursor-pointer">
-          <div class="relative shrink-0 w-full aspect-video bg-black overflow-hidden">
-            <img src="${m.thumb}" alt="${esc(m.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        <button type="button" data-pick-machine="${m.id}" class="group block w-full rounded-2xl overflow-hidden border-2 ${on ? "border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.55)]" : "border-white/15 hover:border-cyan-300"} bg-slate-950 text-left transition cursor-pointer" style="align-self:start;">
+          <div class="relative w-full aspect-video bg-black overflow-hidden">
+            <img src="${m.thumb}" alt="${esc(m.name)}" loading="lazy" class="w-full h-full object-cover block group-hover:scale-105 transition duration-300" />
             <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/80 border border-white/20 text-[9px] font-mono font-black text-amber-200">${m.era}</span>
             ${on ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-amber-400 text-stone-950 text-[9px] font-black">ON</span>` : ""}
           </div>
-          <div class="p-2.5 bg-slate-950 border-t border-white/10 space-y-0.5 flex-1">
+          <div class="p-2.5 bg-slate-950 border-t border-white/10 space-y-0.5">
             <div class="text-xs font-black text-white leading-tight">${esc(m.name)}</div>
             <div class="text-[10px] text-slate-300 leading-snug">${esc(m.desc)}</div>
           </div>

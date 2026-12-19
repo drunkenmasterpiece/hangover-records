@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=qolpack1" />
+  <link rel="stylesheet" href="./assets/styles.css?v=gridfix1" />
   <link rel="stylesheet" href="./assets/jukeboxes.css?v=1" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -13675,9 +13675,11 @@
         <button type="button" data-theme-tab="skins" class="dm-theme-tab min-h-[40px] px-4 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm cursor-pointer">🎛 20 Frame Styles</button>
       </div>
 
-      <div id="dmMachinesGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 content-start items-start gap-3 pr-1 pb-6"></div>
-      <div id="dmWorldsGrid" class="hidden flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pr-1 pb-6"></div>
-      <div id="dmSkinsGrid" class="hidden flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 pr-1 pb-6"></div>
+      <div class="flex-1 min-h-0 overflow-y-auto pr-1 pb-8">
+        <div id="dmMachinesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 auto-rows-max gap-3"></div>
+        <div id="dmWorldsGrid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-max gap-3"></div>
+        <div id="dmSkinsGrid" class="hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 auto-rows-max gap-3"></div>
+      </div>
     </div>
   </div>
 
@@ -14603,11 +14605,13 @@
       });
 
       window.addEventListener("scroll", updateMini, { passive: true });
+      window.addEventListener("load", updateMini);
+      window.addEventListener("resize", updateMini, { passive: true });
       setInterval(updateMini, 600);
       updateMini();
     })();
   </script>
-  <script src="./assets/jukeboxes.js?v=3"></script>
+  <script src="./assets/jukeboxes.js?v=4"></script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 </body>
 </html>
