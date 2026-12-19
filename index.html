@@ -938,7 +938,7 @@
                 <div class="flex items-center gap-2">
                   <div class="relative flex-1">
                     <input id="searchInput" type="search" aria-label="Search all 144 songs"
-                           placeholder="🔍 Search all 144 songs by title or genre..."
+                           placeholder="🔍 Search 144 songs…"
                            class="w-full min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-xs sm:text-sm text-white placeholder-cyan-200/55 focus:outline-none focus:border-amber-400" />
                   </div>
                   <button id="clearSearchBtn" aria-label="Clear search" class="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">Clear</button>
@@ -3292,7 +3292,7 @@
       document.getElementById("queueCount").textContent = `${queue.length} queued`;
       document.getElementById("clearQueueBtn")?.classList.toggle("hidden", !queue.length);
       if (!queue.length) {
-        qEl.innerHTML = `<div class="italic text-slate-400 truncate">Tap +Q on any cover below to stack your party queue!</div>`;
+        qEl.innerHTML = `<div class="italic text-slate-400 truncate">Tap +Q on any song to queue it!</div>`;
         return;
       }
       qEl.innerHTML = queue.map((t, i) => `
