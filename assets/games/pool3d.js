@@ -340,18 +340,19 @@
       const well = new THREE.Mesh(new THREE.CylinderGeometry(p.r * 1.02, p.r * 0.88, 0.09, 24), pocketWellMat);
       well.position.set(p.x, -0.02, p.z);
       scene.add(well);
-      // Outer horseshoe leather rim wrapped cleanly around the outside of the hole
+      // Outer horseshoe leather rim wrapped cleanly around the outer back edge of each pocket
       const leatherRing = new THREE.Mesh(
-        new THREE.TorusGeometry(p.r + 0.012, 0.018, 10, 24, isCorner ? Math.PI * 1.35 : Math.PI),
+        new THREE.TorusGeometry(p.r + 0.012, 0.018, 10, 24, isCorner ? Math.PI * 1.25 : Math.PI),
         leatherMat
       );
+      // In XY plane rotated +90deg around X: angle 0 = +X, PI/2 = +Z (front), PI = -X, 3PI/2 = -Z (back)
       leatherRing.rotation.x = Math.PI / 2;
-      if (idx === 0) leatherRing.rotation.z = Math.PI * 0.82;
-      else if (idx === 2) leatherRing.rotation.z = Math.PI * 0.32;
-      else if (idx === 3) leatherRing.rotation.z = Math.PI * 1.32;
-      else if (idx === 5) leatherRing.rotation.z = Math.PI * 1.82;
-      else if (idx === 1) leatherRing.rotation.z = Math.PI * 0.5;
-      else if (idx === 4) leatherRing.rotation.z = Math.PI * 1.5;
+      if (idx === 0) leatherRing.rotation.z = Math.PI * 0.875;      // top-left: wraps -X & -Z
+      else if (idx === 2) leatherRing.rotation.z = Math.PI * 1.375; // top-right: wraps +X & -Z
+      else if (idx === 3) leatherRing.rotation.z = Math.PI * 0.375; // bottom-left: wraps -X & +Z
+      else if (idx === 5) leatherRing.rotation.z = -Math.PI * 0.125; // bottom-right: wraps +X & +Z
+      else if (idx === 1) leatherRing.rotation.z = Math.PI;           // top-side: wraps -Z
+      else if (idx === 4) leatherRing.rotation.z = 0;                 // bottom-side: wraps +Z
       leatherRing.position.set(p.x, 0.048, p.z);
       scene.add(leatherRing);
       // Thin shiny brass outer collar accent

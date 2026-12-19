@@ -12545,9 +12545,11 @@
   </script>
   <!-- FULL-SCREEN POV PUB KARAOKE SING-ALONG STAGE -->
   <div id="karaokeModal" role="dialog" aria-modal="true" aria-label="Full-screen Pub Karaoke"
-       class="hidden fixed inset-0 z-[9995] bg-[#060911] p-3 sm:p-6 flex flex-col justify-between gap-3 overflow-hidden">
-    <img id="karaokeModalBg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom opacity-95" />
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-black/72" aria-hidden="true"></div>
+       class="hidden fixed inset-0 z-[9995] bg-[#060911] p-3 sm:p-5 flex flex-col justify-between gap-2.5 overflow-hidden">
+    <img id="karaokeModalBg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom opacity-95 transition-opacity duration-500" />
+    <video id="karaokeModalVideo" autoplay loop muted playsinline preload="none" aria-hidden="true"
+           class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-90"></video>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/72 via-black/28 to-black/70" aria-hidden="true"></div>
 
     <div class="relative z-10 flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl bg-black/60 border border-amber-400/35 shadow-xl">
       <div class="flex items-center gap-3 min-w-0">
@@ -12584,7 +12586,7 @@
           <div class="w-1.5 h-1.5 rounded-full bg-slate-300/60"></div>
         </div>
         <!-- Unrolled Projection Screen Canvas -->
-        <div class="dm-projector-canvas w-full max-h-[50vh] sm:max-h-[54vh] px-4 sm:px-9 py-4 overflow-hidden flex flex-col">
+        <div id="karaokeProjectorCanvas" class="dm-projector-canvas w-full max-h-[46vh] sm:max-h-[52vh] px-4 sm:px-9 py-4 overflow-hidden flex flex-col transition-all duration-300">
           <div id="karaokeModalLines" class="flex-1 min-h-0 overflow-y-auto space-y-3 py-4 text-center w-full"></div>
         </div>
         <!-- Weighted Bottom Pull-Bar & Ring -->
@@ -12594,7 +12596,28 @@
       </div>
     </div>
 
-    <div class="relative z-10 max-w-3xl mx-auto w-full px-4 py-2.5 rounded-2xl bg-black/65 border border-amber-400/30 space-y-1.5">
+    <div class="relative z-10 max-w-4xl mx-auto w-full px-3.5 py-2.5 rounded-2xl bg-black/70 border border-amber-400/35 space-y-2 backdrop-blur-md">
+      <!-- 1-Tap Venue & Screen Style Switcher -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/10">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <span class="shrink-0 text-[9px] font-black uppercase tracking-wider text-amber-300 mr-0.5">Venue:</span>
+          <button type="button" data-k-venue="pub" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-400 text-stone-950 cursor-pointer">🎤 Pub Stage</button>
+          <button type="button" data-k-venue="festival" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🏟️ Festival Crowd</button>
+          <button type="button" data-k-venue="disco" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🪩 Disco Club</button>
+          <button type="button" data-k-venue="vip" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🍸 VIP Lounge</button>
+          <button type="button" data-k-venue="fireplace" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🔥 Cosy Lounge</button>
+          <button type="button" data-k-venue="rooftop" class="k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer">🌃 Rooftop</button>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <span class="shrink-0 text-[9px] font-black uppercase tracking-wider text-cyan-300 mr-0.5">Screen:</span>
+          <button type="button" data-k-style="gold" class="k-style-btn shrink-0 px-2 py-1 rounded-full text-[10px] font-black bg-amber-400 text-stone-950 cursor-pointer">Gold</button>
+          <button type="button" data-k-style="cyan" class="k-style-btn shrink-0 px-2 py-1 rounded-full text-[10px] font-bold bg-cyan-950 border border-cyan-400/50 text-cyan-200 cursor-pointer">Cyan</button>
+          <button type="button" data-k-style="pink" class="k-style-btn shrink-0 px-2 py-1 rounded-full text-[10px] font-bold bg-pink-950 border border-pink-400/50 text-pink-200 cursor-pointer">Pink</button>
+          <button type="button" data-k-style="emerald" class="k-style-btn shrink-0 px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-950 border border-emerald-400/50 text-emerald-200 cursor-pointer">Pub Green</button>
+          <button type="button" data-k-style="crimson" class="k-style-btn shrink-0 px-2 py-1 rounded-full text-[10px] font-bold bg-rose-950 border border-rose-400/50 text-rose-200 cursor-pointer">Rock Red</button>
+          <button type="button" data-k-style="ice" class="k-style-btn shrink-0 px-2 py-1 rounded-full text-[10px] font-bold bg-slate-800 border border-slate-300/60 text-white cursor-pointer">Ice</button>
+        </div>
+      </div>
       <div class="flex items-center gap-3 text-xs font-mono text-amber-200/95">
         <span id="karaokeModalCur">0:00</span>
         <div class="flex-1 h-2 rounded-full bg-white/15 overflow-hidden">
@@ -12602,7 +12625,7 @@
         </div>
         <span id="karaokeModalDur">--:--</span>
       </div>
-      <div class="text-center text-[11px] font-mono text-cyan-200/80">Words light up gold as you sing · Tap any line to jump · Press Escape to leave the stage</div>
+      <div class="text-center text-[10px] font-mono text-cyan-200/80">Words light up as you sing · Tap any line to jump · Pick your crowd &amp; screen style above!</div>
     </div>
   </div>
 
@@ -14074,6 +14097,102 @@
 
       syncPoolUI();
       syncPongUI();
+    })();
+  </script>
+  <script>
+    (function initKaraokeVenues() {
+      const R2 = "https://pub-116ec1b38b544cdbaaa4a8536ce87fc6.r2.dev";
+      const VENUES = {
+        pub:       { img: "./assets/karaoke-stage-pov.webp", mp4: "" },
+        festival:  { img: "./assets/bgs/festival.webp",      mp4: `${R2}/festival.mp4` },
+        disco:     { img: "./assets/bgs/disco.webp",         mp4: `${R2}/disco.mp4` },
+        vip:       { img: "./assets/bgs/vip.webp",           mp4: `${R2}/vip.mp4` },
+        fireplace: { img: "./assets/bgs/fireplace.webp",     mp4: `${R2}/fireplace.mp4` },
+        rooftop:   { img: "./assets/bgs/rooftop.webp",       mp4: `${R2}/rooftop.mp4` }
+      };
+      const STYLES = {
+        gold:    { bg: "linear-gradient(180deg, rgba(16,12,4,0.88), rgba(6,5,2,0.92))",   border: "rgba(251,191,36,0.72)", glow: "0 0 38px rgba(251,191,36,0.34)", accent: "#fde047" },
+        cyan:    { bg: "linear-gradient(180deg, rgba(4,20,34,0.88), rgba(2,10,18,0.92))",  border: "rgba(56,189,248,0.78)", glow: "0 0 38px rgba(56,189,248,0.38)", accent: "#67e8f9" },
+        pink:    { bg: "linear-gradient(180deg, rgba(36,6,28,0.88), rgba(16,2,14,0.92))",  border: "rgba(244,114,182,0.78)", glow: "0 0 38px rgba(244,114,182,0.38)", accent: "#f9a8d4" },
+        emerald: { bg: "linear-gradient(180deg, rgba(4,28,18,0.88), rgba(2,14,8,0.92))",   border: "rgba(52,211,153,0.78)", glow: "0 0 38px rgba(52,211,153,0.36)", accent: "#6ee7b7" },
+        crimson: { bg: "linear-gradient(180deg, rgba(38,6,10,0.88), rgba(18,2,4,0.92))",   border: "rgba(251,113,133,0.8)", glow: "0 0 38px rgba(244,63,94,0.4)",  accent: "#fda4af" },
+        ice:     { bg: "linear-gradient(180deg, rgba(16,22,34,0.88), rgba(6,10,18,0.92))", border: "rgba(226,232,240,0.82)", glow: "0 0 38px rgba(226,232,240,0.32)", accent: "#ffffff" }
+      };
+
+      let curVenue = "pub";
+      let curStyle = "gold";
+      try {
+        curVenue = localStorage.getItem("dm_k_venue") || "pub";
+        curStyle = localStorage.getItem("dm_k_style") || "gold";
+      } catch {}
+
+      function applyVenue(id, save) {
+        const v = VENUES[id] || VENUES.pub;
+        curVenue = VENUES[id] ? id : "pub";
+        if (save) try { localStorage.setItem("dm_k_venue", curVenue); } catch {}
+        const bg = document.getElementById("karaokeModalBg");
+        const vid = document.getElementById("karaokeModalVideo");
+        if (bg) bg.src = v.img;
+        if (vid) {
+          const allowVid = !window.__DM_TV_LITE__ && !!v.mp4 && !document.getElementById("karaokeModal")?.classList.contains("hidden");
+          if (allowVid) {
+            if (vid.getAttribute("src") !== v.mp4) {
+              vid.src = v.mp4;
+              vid.load();
+            }
+            vid.classList.remove("hidden");
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+            vid.classList.add("hidden");
+          }
+        }
+        document.querySelectorAll(".k-venue-btn").forEach((b) => {
+          const on = b.dataset.kVenue === curVenue;
+          b.className = on
+            ? "k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-400 text-stone-950 cursor-pointer"
+            : "k-venue-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-900/90 border border-white/15 text-amber-100 cursor-pointer";
+        });
+      }
+
+      function applyStyle(id, save) {
+        const st = STYLES[id] || STYLES.gold;
+        curStyle = STYLES[id] ? id : "gold";
+        if (save) try { localStorage.setItem("dm_k_style", curStyle); } catch {}
+        const canvas = document.getElementById("karaokeProjectorCanvas");
+        if (canvas) {
+          canvas.style.background = st.bg;
+          canvas.style.borderColor = st.border;
+          canvas.style.boxShadow = st.glow;
+        }
+        const bar = document.getElementById("karaokeModalBar");
+        if (bar) bar.style.background = `linear-gradient(90deg, ${st.accent}, ${st.border})`;
+        document.querySelectorAll(".k-style-btn").forEach((b) => {
+          const on = b.dataset.kStyle === curStyle;
+          b.style.outline = on ? "2px solid #ffffff" : "none";
+          b.style.outlineOffset = on ? "1px" : "0";
+        });
+      }
+
+      document.querySelectorAll(".k-venue-btn").forEach((b) => b.addEventListener("click", () => {
+        applyVenue(b.dataset.kVenue, true);
+        if (typeof beepTouch === "function") beepTouch();
+      }));
+      document.querySelectorAll(".k-style-btn").forEach((b) => b.addEventListener("click", () => {
+        applyStyle(b.dataset.kStyle, true);
+        if (typeof beepTouch === "function") beepTouch();
+      }));
+
+      // Sync video start/stop automatically whenever karaokeModal opens or closes!
+      const km = document.getElementById("karaokeModal");
+      if (km) {
+        const mo = new MutationObserver(() => {
+          const open = !km.classList.contains("hidden");
+          if (open) { applyVenue(curVenue, false); applyStyle(curStyle, false); }
+          else { const vid = document.getElementById("karaokeModalVideo"); if (vid) { vid.pause(); vid.classList.add("hidden"); } }
+        });
+        mo.observe(km, { attributes: true, attributeFilter: ["class"] });
+      }
     })();
   </script>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
