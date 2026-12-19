@@ -260,37 +260,35 @@
     const width = Math.max(300, containerEl.clientWidth || 560);
     const height = Math.round(Math.min(500, Math.max(290, width * 0.78)));
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", alpha: false });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", alpha: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
-    renderer.domElement.style.cssText = "width:100%;height:auto;display:block;border-radius:14px;touch-action:none;cursor:grab;";
+    renderer.toneMappingExposure = 1.05;
+    renderer.domElement.style.cssText = "width:100%;height:auto;display:block;border-radius:14px;touch-action:none;cursor:grab;background:linear-gradient(180deg, rgba(16,8,4,0.45) 0%, rgba(10,5,2,0.78) 65%, rgba(6,3,1,0.92) 100%), url('./assets/bgs/irish.webp') center/cover no-repeat;";
     containerEl.innerHTML = "";
     containerEl.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x100805);
-    scene.fog = new THREE.Fog(0x100805, 5.2, 12.5);
 
-    const camera = new THREE.PerspectiveCamera(48, width / height, 0.05, 25);
+    const camera = new THREE.PerspectiveCamera(46, width / height, 0.05, 25);
 
     // Cozy British pub overhead Edison lighting
-    scene.add(new THREE.HemisphereLight(0xffe9c2, 0x1a1026, 0.56));
-    const lamp = new THREE.SpotLight(0xfff1cf, 2.2, 12, Math.PI * 0.48, 0.5, 1.0);
-    lamp.position.set(0, 3.1, -0.35);
+    scene.add(new THREE.HemisphereLight(0xffe7bc, 0x1a1026, 0.48));
+    const lamp = new THREE.SpotLight(0xfff0c8, 1.85, 12, Math.PI * 0.5, 0.55, 1.1);
+    lamp.position.set(0, 3.0, -0.35);
     lamp.castShadow = true;
     lamp.shadow.mapSize.set(1024, 1024);
     lamp.shadow.bias = -0.0005;
     scene.add(lamp);
-    const neonL = new THREE.PointLight(0xf59e0b, 0.85, 8);
-    neonL.position.set(-2.2, 1.8, -2.5);
+    const neonL = new THREE.PointLight(0xf59e0b, 0.9, 8);
+    neonL.position.set(-2.2, 1.7, -2.5);
     scene.add(neonL);
-    const neonR = new THREE.PointLight(0xa855f7, 0.72, 8);
-    neonR.position.set(2.2, 1.8, -2.5);
+    const neonR = new THREE.PointLight(0xa855f7, 0.8, 8);
+    neonR.position.set(2.2, 1.7, -2.5);
     scene.add(neonR);
 
     // Oak Beer Pong table
@@ -310,18 +308,18 @@
     apron.position.y = -0.095;
     scene.add(apron);
 
-    // Glowing overhead hanging lamp shade (adds awesome depth!)
+    // Glowing overhead hanging lamp shade lowered slightly into frame for real pub atmosphere!
     const shade = new THREE.Mesh(
-      new THREE.ConeGeometry(0.42, 0.22, 20, 1, true),
-      new THREE.MeshStandardMaterial({ color: 0x0f5132, roughness: 0.3, metalness: 0.65, side: THREE.DoubleSide })
+      new THREE.ConeGeometry(0.46, 0.24, 24, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0x0c4a2e, roughness: 0.26, metalness: 0.7, side: THREE.DoubleSide })
     );
-    shade.position.set(0, 2.35, -0.55);
+    shade.position.set(0, 1.62, -1.1);
     scene.add(shade);
     const bulb = new THREE.Mesh(
       new THREE.SphereGeometry(0.065, 14, 12),
       new THREE.MeshBasicMaterial({ color: 0xfff3b0 })
     );
-    bulb.position.set(0, 2.24, -0.55);
+    bulb.position.set(0, 1.50, -1.1);
     scene.add(bulb);
 
     // Ping-pong ball
@@ -468,8 +466,8 @@
       s.ballMesh.position.set(s.ball.x, s.ball.y, s.ball.z);
       s.aimYaw = 0;
       s.aimPower = 0.72;
-      s.camTargetPos.set(0, s.camHigh ? 2.15 : 1.32, HALF_L + (s.camHigh ? 1.15 : 1.02));
-      s.camTargetLook.set(0, 0.14, -0.68);
+      s.camTargetPos.set(0, s.camHigh ? 1.85 : 1.08, HALF_L + (s.camHigh ? 1.05 : 0.88));
+      s.camTargetLook.set(0, 0.16, -0.82);
     }
 
     function computeLaunchVel(yaw, power, loft) {
@@ -854,7 +852,7 @@
     toggleCamera: () => {
       if (!state) return false;
       state.camHigh = !state.camHigh;
-      state.camTargetPos.set(0, state.camHigh ? 2.15 : 1.32, HALF_L + (state.camHigh ? 1.15 : 1.02));
+      s.camTargetPos.set(0, state.camHigh ? 1.85 : 1.08, HALF_L + (state.camHigh ? 1.05 : 0.88));
       return state.camHigh;
     }
   };

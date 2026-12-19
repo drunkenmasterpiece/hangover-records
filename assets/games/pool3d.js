@@ -138,17 +138,17 @@
     const c = document.createElement("canvas");
     c.width = 1024; c.height = 512;
     const ctx = c.getContext("2d");
-    const grad = ctx.createRadialGradient(512, 256, 40, 512, 256, 620);
-    grad.addColorStop(0, "#128955");
-    grad.addColorStop(0.55, "#0b6e43");
-    grad.addColorStop(1, "#06492d");
+    const grad = ctx.createRadialGradient(512, 256, 30, 512, 256, 600);
+    grad.addColorStop(0, "#0b6639");
+    grad.addColorStop(0.5, "#064726");
+    grad.addColorStop(1, "#032714");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 1024, 512);
     // Fine wool weave grain
-    for (let i = 0; i < 16000; i++) {
+    for (let i = 0; i < 20000; i++) {
       const x = Math.random() * 1024;
       const y = Math.random() * 512;
-      ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.032)" : "rgba(0,0,0,0.045)";
+      ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.06)";
       ctx.fillRect(x, y, 2, 1);
     }
     // Crisp championship baulk line & D
@@ -178,9 +178,9 @@
     c.width = 512; c.height = 128;
     const ctx = c.getContext("2d");
     const g = ctx.createLinearGradient(0, 0, 0, 128);
-    g.addColorStop(0, "#5a2d14");
-    g.addColorStop(0.5, "#3e1d0b");
-    g.addColorStop(1, "#2a1206");
+    g.addColorStop(0, "#3d1b0a");
+    g.addColorStop(0.5, "#260f04");
+    g.addColorStop(1, "#160702");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 512, 128);
     for (let y = 0; y < 128; y += 2) {
@@ -245,34 +245,32 @@
     const width = Math.max(320, containerEl.clientWidth || 900);
     const height = Math.round(Math.min(540, Math.max(260, width * 0.56)));
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", alpha: false });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", alpha: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    renderer.domElement.style.cssText = "width:100%;height:auto;display:block;border-radius:12px;touch-action:none;cursor:crosshair;";
+    renderer.toneMappingExposure = 1.02;
+    renderer.domElement.style.cssText = "width:100%;height:auto;display:block;border-radius:12px;touch-action:none;cursor:crosshair;background:radial-gradient(ellipse at 50% 42%, rgba(38,24,12,0.55) 0%, rgba(10,6,3,0.92) 78%), url('./assets/bgs/fireplace.webp') center/cover no-repeat;";
     containerEl.innerHTML = "";
     containerEl.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0c0705);
-    scene.fog = new THREE.Fog(0x0c0705, 5.2, 11.5);
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.05, 25);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.05, 25);
 
-    // Rich warm British pub lighting
-    const hemi = new THREE.HemisphereLight(0xfff1d6, 0x1e293b, 0.58);
+    // Rich warm British pub lighting (deep shadows, glowing emerald baize, shiny phenolic balls!)
+    const hemi = new THREE.HemisphereLight(0xffe7bc, 0x0f172a, 0.52);
     scene.add(hemi);
-    const keyLight = new THREE.SpotLight(0xfff4d9, 1.85, 8.5, Math.PI * 0.44, 0.52, 1.1);
-    keyLight.position.set(0, 2.55, 0.15);
+    const keyLight = new THREE.SpotLight(0xfff0cc, 1.55, 8.5, Math.PI * 0.44, 0.58, 1.2);
+    keyLight.position.set(0, 2.45, 0.08);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.bias = -0.0006;
+    keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
-    const rimLeft = new THREE.PointLight(0x38bdf8, 0.35, 6);
+    const rimLeft = new THREE.PointLight(0x38bdf8, 0.28, 6);
     rimLeft.position.set(-2.3, 1.5, -1.2);
     scene.add(rimLeft);
     const rimRight = new THREE.PointLight(0xf59e0b, 0.42, 6);
@@ -282,12 +280,13 @@
     // Build table geometry
     const feltTex = makeFeltTexture();
     const woodTex = makeWoodTexture();
-    const feltMat = new THREE.MeshStandardMaterial({ map: feltTex, roughness: 0.92, metalness: 0.02 });
-    const cushionMat = new THREE.MeshStandardMaterial({ color: 0x0a5d38, roughness: 0.86, metalness: 0.03 });
-    const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.36, metalness: 0.08 });
-    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a441, roughness: 0.24, metalness: 0.88 });
-    const pocketWellMat = new THREE.MeshBasicMaterial({ color: 0x040406 });
-    const pearlMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.2, metalness: 0.2 });
+    const feltMat = new THREE.MeshStandardMaterial({ map: feltTex, roughness: 0.94, metalness: 0.02 });
+    const cushionMat = new THREE.MeshStandardMaterial({ color: 0x043d20, roughness: 0.88, metalness: 0.03 });
+    const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.28, metalness: 0.12 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xc9962c, roughness: 0.22, metalness: 0.92 });
+    const leatherMat = new THREE.MeshStandardMaterial({ color: 0x1c120d, roughness: 0.65, metalness: 0.08 });
+    const pocketWellMat = new THREE.MeshBasicMaterial({ color: 0x020203 });
+    const pearlMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.2, metalness: 0.25 });
 
     // Felt surface
     const bed = new THREE.Mesh(new THREE.BoxGeometry(TABLE_W + 0.08, 0.08, TABLE_H + 0.08), feltMat);
@@ -295,14 +294,13 @@
     bed.receiveShadow = true;
     scene.add(bed);
 
-    // Pub floor underneath for spatial depth
-    const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(14, 14),
-      new THREE.MeshStandardMaterial({ color: 0x160c07, roughness: 0.95 })
+    // Carved lower skirt apron under the table (gives real weighty 3D silhouette!)
+    const skirt = new THREE.Mesh(
+      new THREE.BoxGeometry(TABLE_W + 0.30, 0.18, TABLE_H + 0.30),
+      new THREE.MeshStandardMaterial({ color: 0x1d0b04, roughness: 0.48, metalness: 0.1 })
     );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.78;
-    scene.add(floor);
+    skirt.position.y = -0.145;
+    scene.add(skirt);
 
     // Solid mahogany outer frame rails
     const rw = 0.14, rh = 0.078;
@@ -335,11 +333,36 @@
       scene.add(bm);
     });
 
-    // Brass corner castings
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.115, 0.088, 18), brassMat);
-      cap.position.set(sx * (HALF_W + 0.05), 0.032, sz * (HALF_H + 0.05));
-      scene.add(cap);
+    // Outer dark leather pocket jaws + brass accent corners (never block the pocket hole!)
+    POCKETS.forEach((p, idx) => {
+      const isCorner = idx !== 1 && idx !== 4;
+      // Open black drop well sitting cleanly in the pocket opening
+      const well = new THREE.Mesh(new THREE.CylinderGeometry(p.r * 1.02, p.r * 0.88, 0.09, 24), pocketWellMat);
+      well.position.set(p.x, -0.02, p.z);
+      scene.add(well);
+      // Outer horseshoe leather rim wrapped cleanly around the outside of the hole
+      const leatherRing = new THREE.Mesh(
+        new THREE.TorusGeometry(p.r + 0.012, 0.018, 10, 24, isCorner ? Math.PI * 1.35 : Math.PI),
+        leatherMat
+      );
+      leatherRing.rotation.x = Math.PI / 2;
+      if (idx === 0) leatherRing.rotation.z = Math.PI * 0.82;
+      else if (idx === 2) leatherRing.rotation.z = Math.PI * 0.32;
+      else if (idx === 3) leatherRing.rotation.z = Math.PI * 1.32;
+      else if (idx === 5) leatherRing.rotation.z = Math.PI * 1.82;
+      else if (idx === 1) leatherRing.rotation.z = Math.PI * 0.5;
+      else if (idx === 4) leatherRing.rotation.z = Math.PI * 1.5;
+      leatherRing.position.set(p.x, 0.048, p.z);
+      scene.add(leatherRing);
+      // Thin shiny brass outer collar accent
+      const brassTrim = new THREE.Mesh(
+        new THREE.TorusGeometry(p.r + 0.026, 0.008, 8, 24, isCorner ? Math.PI * 1.3 : Math.PI),
+        brassMat
+      );
+      brassTrim.rotation.x = Math.PI / 2;
+      brassTrim.rotation.z = leatherRing.rotation.z;
+      brassTrim.position.set(p.x, 0.056, p.z);
+      scene.add(brassTrim);
     });
 
     // Inlaid diamond rail sights
@@ -365,17 +388,6 @@
         scene.add(dm);
       });
     }
-
-    // Deep pockets with subtle brass rim ring
-    POCKETS.forEach((p) => {
-      const well = new THREE.Mesh(new THREE.CylinderGeometry(p.r, p.r * 0.85, 0.085, 22), pocketWellMat);
-      well.position.set(p.x, -0.028, p.z);
-      scene.add(well);
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(p.r + 0.006, 0.009, 8, 22), brassMat);
-      collar.rotation.x = Math.PI / 2;
-      collar.position.set(p.x, 0.012, p.z);
-      scene.add(collar);
-    });
 
     // Balls
     const ballGeo = new THREE.SphereGeometry(BALL_R, 28, 22);
@@ -424,32 +436,38 @@
     cueGroup.add(tip);
     scene.add(cueGroup);
 
-    // Glowing Aiming Guide + Ghost Ball + Deflection Ray
-    const aimLineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-    const aimLineMat = new THREE.LineDashedMaterial({ color: 0xfef08a, dashSize: 0.035, gapSize: 0.022, transparent: true, opacity: 0.85 });
-    const aimLine = new THREE.Line(aimLineGeo, aimLineMat);
-    scene.add(aimLine);
+    // Crisp 3D Laser Aiming Guide (always razor-sharp across every GPU — never thin GL lines!)
+    const aimDots = [];
+    const aimDotGeo = new THREE.SphereGeometry(0.0075, 8, 6);
+    const aimDotMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.9 });
+    for (let i = 0; i < 24; i++) {
+      const dm = new THREE.Mesh(aimDotGeo, aimDotMat);
+      dm.visible = false;
+      scene.add(dm);
+      aimDots.push(dm);
+    }
 
     const ghostRing = new THREE.Mesh(
-      new THREE.RingGeometry(BALL_R * 0.88, BALL_R * 1.12, 24),
-      new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+      new THREE.RingGeometry(BALL_R * 0.88, BALL_R * 1.18, 28),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.92 })
     );
     ghostRing.rotation.x = -Math.PI / 2;
     ghostRing.visible = false;
     scene.add(ghostRing);
 
-    const targetLineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-    const targetLine = new THREE.Line(
-      targetLineGeo,
-      new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 })
-    );
-    targetLine.visible = false;
-    scene.add(targetLine);
+    const targetDots = [];
+    const targetDotMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 });
+    for (let i = 0; i < 8; i++) {
+      const tm = new THREE.Mesh(aimDotGeo, targetDotMat);
+      tm.visible = false;
+      scene.add(tm);
+      targetDots.push(tm);
+    }
 
     // Game State
     state = {
       containerEl, renderer, scene, camera, opts: opts || {},
-      balls, cueGroup, aimLine, ghostRing, targetLine,
+      balls, cueGroup, aimDots, ghostRing, targetDots,
       aimAngle: 0,
       pullPower: 0,
       cueStrikeAnim: 0,
@@ -848,9 +866,9 @@
 
       // Ghost-ball aiming raycast
       if (!showCue || (s.mode === "bot" && s.turn === 1)) {
-        s.aimLine.visible = false;
+        s.aimDots.forEach((d) => { d.visible = false; });
         s.ghostRing.visible = false;
-        s.targetLine.visible = false;
+        s.targetDots.forEach((d) => { d.visible = false; });
         return;
       }
       const dx = Math.cos(s.aimAngle), dz = Math.sin(s.aimAngle);
@@ -875,27 +893,29 @@
         if (dz < 0) bestT = Math.min(bestT, (-HALF_H + BALL_R - cue.z) / dz);
       }
       const ex = cue.x + dx * bestT, ez = cue.z + dz * bestT;
-      s.aimLine.visible = true;
-      s.aimLine.geometry.setFromPoints([
-        new THREE.Vector3(cue.x, 0.008, cue.z),
-        new THREE.Vector3(ex, 0.008, ez)
-      ]);
-      s.aimLine.computeLineDistances();
+      const numDots = s.aimDots.length;
+      for (let i = 0; i < numDots; i++) {
+        const frac = (i + 1) / (numDots + 1);
+        const dotDist = frac * bestT;
+        if (dotDist < BALL_R * 1.4) { s.aimDots[i].visible = false; continue; }
+        s.aimDots[i].visible = true;
+        s.aimDots[i].position.set(cue.x + dx * dotDist, 0.012, cue.z + dz * dotDist);
+      }
 
       if (hitBall) {
         s.ghostRing.visible = true;
-        s.ghostRing.position.set(ex, 0.008, ez);
+        s.ghostRing.position.set(ex, 0.009, ez);
         const nx = hitBall.x - ex, nz = hitBall.z - ez;
         const nd = Math.hypot(nx, nz) || 1;
-        const guideLen = s.easyAim ? 0.56 : 0.24;
-        s.targetLine.visible = true;
-        s.targetLine.geometry.setFromPoints([
-          new THREE.Vector3(hitBall.x, 0.009, hitBall.z),
-          new THREE.Vector3(hitBall.x + (nx / nd) * guideLen, 0.009, hitBall.z + (nz / nd) * guideLen)
-        ]);
+        const guideLen = s.easyAim ? 0.56 : 0.28;
+        s.targetDots.forEach((td, i) => {
+          const frac = (i + 1) / s.targetDots.length;
+          td.visible = true;
+          td.position.set(hitBall.x + (nx / nd) * guideLen * frac, 0.013, hitBall.z + (nz / nd) * guideLen * frac);
+        });
       } else {
         s.ghostRing.visible = false;
-        s.targetLine.visible = false;
+        s.targetDots.forEach((td) => { td.visible = false; });
       }
     }
 
